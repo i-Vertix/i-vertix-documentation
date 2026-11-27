@@ -181,8 +181,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `json.match.total.count` |  |  |  |
-| `http.response.time.seconds` | `s` |  |  |
+| `json.match.total.count` |  |  | `WARNING-NUMERIC`, `CRITICAL-NUMERIC` |
+| `http.response.time.seconds` | `s` |  | `WARNING-TIME`, `CRITICAL-TIME` |
 
 </div>
 
@@ -231,8 +231,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `json.match.total.count` |  |  |  |
-| `http.response.time.seconds` | `s` |  |  |
+| `json.match.total.count` |  |  | `WARNING-NUMERIC`, `CRITICAL-NUMERIC` |
+| `http.response.time.seconds` | `s` |  | `WARNING-TIME`, `CRITICAL-TIME` |
 
 </div>
 
@@ -281,8 +281,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `json.match.total.count` |  |  |  |
-| `http.response.time.seconds` | `s` |  |  |
+| `json.match.total.count` |  |  | `WARNING-NUMERIC`, `CRITICAL-NUMERIC` |
+| `http.response.time.seconds` | `s` |  | `WARNING-TIME`, `CRITICAL-TIME` |
 
 </div>
 
@@ -331,8 +331,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `json.match.total.count` |  |  |  |
-| `http.response.time.seconds` | `s` |  |  |
+| `json.match.total.count` |  |  | `WARNING-NUMERIC`, `CRITICAL-NUMERIC` |
+| `http.response.time.seconds` | `s` |  | `WARNING-TIME`, `CRITICAL-TIME` |
 
 </div>
 
@@ -381,8 +381,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `json.match.total.count` |  |  |  |
-| `http.response.time.seconds` | `s` |  |  |
+| `json.match.total.count` |  |  | `WARNING-NUMERIC`, `CRITICAL-NUMERIC` |
+| `http.response.time.seconds` | `s` |  | `WARNING-TIME`, `CRITICAL-TIME` |
 
 </div>
 
@@ -431,8 +431,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `json.match.total.count` |  |  |  |
-| `http.response.time.seconds` | `s` |  |  |
+| `json.match.total.count` |  |  | `WARNING-NUMERIC`, `CRITICAL-NUMERIC` |
+| `http.response.time.seconds` | `s` |  | `WARNING-TIME`, `CRITICAL-TIME` |
 
 </div>
 
@@ -647,9 +647,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `load.1m.average.count` |  |  |  |
-| `load.5m.average.count` |  |  |  |
-| `load.15m.average.count` |  |  |  |
+| `load.1m.average.count` |  |  | `WARNING`, `CRITICAL` |
+| `load.5m.average.count` |  |  | `WARNING`, `CRITICAL` |
+| `load.15m.average.count` |  |  | `WARNING`, `CRITICAL` |
 | `load.1m.count` |  |  |  |
 | `load.5m.count` |  |  |  |
 | `load.15m.count` |  |  |  |
@@ -854,6 +854,16 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -872,6 +882,19 @@ These service templates are linked to the host template: the services are create
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 
@@ -901,7 +924,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connection.time.milliseconds` | `ms` |  |  |
+| `connection.time.milliseconds` | `ms` |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -1005,7 +1028,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.longqueries.count` |  |  |  |
+| `database.longqueries.count` |  |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -1179,7 +1202,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.slowqueries.delta.count` |  |  |  |
+| `database.slowqueries.delta.count` |  |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -1245,7 +1268,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.uptime.seconds` | `s` |  |  |
+| `database.uptime.seconds` | `s` |  | `WARNING`, `CRITICAL` |
 
 </div>
 

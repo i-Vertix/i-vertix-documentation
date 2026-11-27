@@ -20,6 +20,7 @@ The plugin pack provides these checks:
 * [CPU](#network-fortinet-fortiauthenticator-snmp-cpu)
 * [Disk-log](#network-fortinet-fortiauthenticator-snmp-disk-log)
 * [High Availability](#network-fortinet-fortiauthenticator-snmp-ha)
+* [Interfaces](#network-fortinet-fortiauthenticator-snmp-interfaces)
 * [Memory](#network-fortinet-fortiauthenticator-snmp-memory)
 * [Tokens](#network-fortinet-fortiauthenticator-restapi-fortitoken)
 * [Uptime](#os-linux-snmp-uptime)
@@ -32,13 +33,9 @@ The service discovery creates one service per discovered object, with these rule
 
 <div className="plugin-pack-templates">
 
-<div className="plugin-pack-templates">
-
 | Service template | Service name |
 |------------------|--------------|
-| `network-fortinet-fortiauthenticator-snmp-interfaces` | `Interfaces - <name>` |
-
-</div>
+| [Interfaces](#network-fortinet-fortiauthenticator-snmp-interfaces) | `Interfaces - <name>` |
 
 </div>
 
@@ -102,6 +99,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | Service template | Name |
 |------------------|------|
 | [High Availability](#network-fortinet-fortiauthenticator-snmp-ha) | `network-fortinet-fortiauthenticator-snmp-ha` |
+| [Interfaces](#network-fortinet-fortiauthenticator-snmp-interfaces) | `network-fortinet-fortiauthenticator-snmp-interfaces` |
 | [Tokens](#network-fortinet-fortiauthenticator-restapi-fortitoken) | `network-fortinet-fortiauthenticator-restapi-fortitoken` |
 
 </div>
@@ -162,6 +160,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | [CPU](#network-fortinet-fortiauthenticator-snmp-cpu) | `network-fortinet-fortiauthenticator-snmp-cpu` |
 | [Disk-log](#network-fortinet-fortiauthenticator-snmp-disk-log) | `network-fortinet-fortiauthenticator-snmp-disk-log` |
 | [High Availability](#network-fortinet-fortiauthenticator-snmp-ha) | `network-fortinet-fortiauthenticator-snmp-ha` |
+| [Interfaces](#network-fortinet-fortiauthenticator-snmp-interfaces) | `network-fortinet-fortiauthenticator-snmp-interfaces` |
 | [Memory](#network-fortinet-fortiauthenticator-snmp-memory) | `network-fortinet-fortiauthenticator-snmp-memory` |
 | [Uptime](#os-linux-snmp-uptime) | `os-linux-snmp-uptime` |
 
@@ -226,6 +225,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Service template | Name |
 |------------------|------|
+| [Interfaces](#network-fortinet-fortiauthenticator-snmp-interfaces) | `network-fortinet-fortiauthenticator-snmp-interfaces` |
 | [Tokens](#network-fortinet-fortiauthenticator-restapi-fortitoken) | `network-fortinet-fortiauthenticator-restapi-fortitoken` |
 
 </div>
@@ -395,6 +395,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -413,6 +423,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 
@@ -483,6 +506,72 @@ These service templates are part of the plugin pack, but not linked to the host 
 |-------|---------------|-------------|
 | `WARNING-STATUS` |  | Set warning threshold for status. Can used special variables like: %\{ha_status\}, %\{ha_status_last\} |
 | `CRITICAL-STATUS` |  | Set critical threshold for status (Default: '%\{ha_status\} ne %\{ha_status_last\}'). Can used special variables like: %\{ha_status\}, %\{ha_status_last\} |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Interfaces {/* #network-fortinet-fortiauthenticator-snmp-interfaces */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `UNITS-TRAFFIC` | `%` | Units of thresholds for the traffic (Default: '%') ('%', 'b/s') |
+| `UNITS-ERROR` | `%` | Units of thresholds for errors/discards (Default: '%') ('%', 'absolute') |
+| `OID-DISPLAY` | `ifName` | Choose OID used to display interface (default: ifName) (values: ifDesc, ifAlias, ifName, IpAddr) |
+| `WARNING-DISCARD-IN` | `0` | Threshold warning number Packets In Discard |
+| `WARNING-DISCARD-OUT` | `0` | Threshold warning number Packets Out Discard |
+| `WARNING-ERROR-IN` | `0` | Threshold warning number Packets In Error |
+| `WARNING-ERROR-OUT` | `0` | Threshold warning number Packets Out Error |
+| `WARNING-TRAFFIC-IN` | `80` | Threshold warning traffic in |
+| `WARNING-TRAFFIC-OUT` | `80` | Threshold warning traffic out |
+| `CRITICAL-DISCARD-IN` | `10` | Threshold critical number Packets In Discard |
+| `CRITICAL-DISCARD-OUT` | `10` | Threshold critical number Packets Out Discard |
+| `CRITICAL-ERROR-IN` | `10` | Threshold critical number Packets In Error |
+| `CRITICAL-ERROR-OUT` | `10` | Threshold critical number Packets Out Error |
+| `CRITICAL-TRAFFIC-IN` | `90` | Threshold critical traffic in |
+| `CRITICAL-TRAFFIC-OUT` | `90` | Threshold critical traffic out |
+| `INTERFACE` |  | Interface name - you can use regex |
+| `SPEED` |  | Set interface speed for incoming/outgoing traffic (in Mb) |
+| `SPEED-IN` |  | Set interface speed for incoming traffic (in Mb) |
+| `SPEED-OUT` |  | Set interface speed for outgoing traffic (in Mb) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `total.interfaces.count` |  | Total port |  |
+| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
+| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
+| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
+| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  |  |  |
+| `interface.packets.in.broadcast.count` |  |  |  |
+| `interface.packets.in.multicast.count` |  |  |  |
+| `interface.packets.out.unicast.count` |  |  |  |
+| `interface.packets.out.broadcast.count` |  |  |  |
+| `interface.packets.out.multicast.count` |  |  |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
+| `interface.volume.in.bytes` | `B` | Volume In |  |
+| `interface.volume.out.bytes` | `B` | Volume Out |  |
 
 </div>
 

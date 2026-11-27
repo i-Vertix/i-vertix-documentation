@@ -33,13 +33,9 @@ The service discovery creates one service per discovered object, with these rule
 
 <div className="plugin-pack-templates">
 
-<div className="plugin-pack-templates">
-
 | Service template | Service name |
 |------------------|--------------|
 | [Transit gateway](#cloud-aws-transitgateway-traffic) | `Transit gateway - <name>` |
-
-</div>
 
 </div>
 
@@ -161,6 +157,19 @@ These service templates are linked to the host template: the services are create
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 

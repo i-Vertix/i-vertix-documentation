@@ -36,15 +36,11 @@ The service discovery creates one service per discovered object, with these rule
 
 <div className="plugin-pack-templates">
 
-<div className="plugin-pack-templates">
-
 | Service template | Service name |
 |------------------|--------------|
 | [Device usage](#network-cisco-meraki-cloudcontroller-restapi-devices) | `Device - <name>` |
 | [Device usage](#network-cisco-meraki-cloudcontroller-restapi-devices) | `Devices tag - <name>` |
 | [VPN tunnels](#network-cisco-meraki-cloudcontroller-restapi-vpn-tunnels) | `VPN tunnel - <name>` |
-
-</div>
 
 </div>
 
@@ -382,6 +378,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 

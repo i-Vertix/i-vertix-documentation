@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plugininfo import plugin_info, option_description  # noqa: E402
@@ -210,7 +211,8 @@ class Page:
         defined = {bare(m['name']) for m in macros}
         rows = ['| Metric | Unit | Description | Threshold macros |', '|--------|------|-------------|------------------|']
         for m in info['metrics']:
-            thresholds = [option_macro.get(f'{kind}-{m["label"]}') for kind in ('warning', 'critical')] if m['label'] else []
+            options = m.get('threshold_options') or ([f'{kind}-{m["label"]}' for kind in ('warning', 'critical')] if m['label'] else [])
+            thresholds = [option_macro.get(o) for o in options]
             thresholds = [f'`{t}`' for t in thresholds if t and t in defined]
             rows.append(f"| `{m['name']}` | {code(m['unit'])} | {cell(m['description'])} | {', '.join(thresholds)} |")
         return nowrap_table(rows)
@@ -432,8 +434,16 @@ def main():
     prereq = open(a.prerequisites, encoding='utf-8').read() if a.prerequisites else ''
     page = Page(pack, a.plugins_src)
     text, count = page.render(a.image, prereq, a.host_macro_hint)
-    with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(text)
+    # Windows: the dev server's file watcher or a virus scanner can hold the page for a moment (OSError 22/13)
+    for attempt in range(10):
+        try:
+            with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
+                f.write(text)
+            break
+        except OSError:
+            if attempt == 9:
+                raise
+            time.sleep(0.5)
     print(f'written {a.out}: {count} service templates, '
           f'{sum(len(i["metrics"]) for i in page.infos.values())} metrics from {sum(1 for i in page.infos.values() if i["mode"])} plugin modes')
 

@@ -25,6 +25,7 @@ The plugin pack provides these checks:
 * [File exists](#os-linux-local-cmd-return-file-exists)
 * [Files date](#os-linux-local-files-date)
 * [Files size](#os-linux-local-files-size)
+* [Inodes](#os-linux-local-inodes)
 * [Load](#os-linux-local-load)
 * [LVM usage](#os-linux-local-lvm)
 * [Memory](#os-linux-local-memory)
@@ -37,6 +38,7 @@ The plugin pack provides these checks:
 * [Process](#os-linux-local-process) (`os-linux-local-process`)
 * [Process](#os-linux-local-process-open-files) (`os-linux-local-process-open-files`)
 * [Quota](#os-linux-local-quota)
+* [Storage](#os-linux-local-storage)
 * [Swap](#os-linux-local-swap)
 * [Systemd Journal](#os-linux-local-systemd-journal)
 * [Systemd Journal - CentEngine reloads](#os-linux-local-systemd-journal-centengine-reloads)
@@ -62,10 +64,10 @@ The service discovery creates one service per discovered object, with these rule
 | Service template | Service name |
 |------------------|--------------|
 | [Disk IO](#os-linux-local-diskio) | `Disk IO <name>` |
-| `os-linux-local-inodes` | `Inodes <name>` |
+| [Inodes](#os-linux-local-inodes) | `Inodes <name>` |
 | [Packet Errors](#os-linux-local-packet-errors) | `Packet Errors <name>` |
 | [Traffic](#os-linux-local-traffic) | `Traffic - <name>` |
-| `os-linux-local-storage` | `Storage <name>` |
+| [Storage](#os-linux-local-storage) | `Storage <name>` |
 | [Systemd SC status](#os-linux-local-systemd-sc-status) | `Service - <name>` |
 
 </div>
@@ -142,11 +144,13 @@ These service templates are part of the plugin pack, but not linked to the host 
 | [File exists](#os-linux-local-cmd-return-file-exists) | `os-linux-local-cmd-return-file-exists` |
 | [Files date](#os-linux-local-files-date) | `os-linux-local-files-date` |
 | [Files size](#os-linux-local-files-size) | `os-linux-local-files-size` |
+| [Inodes](#os-linux-local-inodes) | `os-linux-local-inodes` |
 | [LVM usage](#os-linux-local-lvm) | `os-linux-local-lvm` |
 | [Open Files](#os-linux-local-open-files) | `os-linux-local-open-files` |
 | [Process](#os-linux-local-process) | `os-linux-local-process` |
 | [Process](#os-linux-local-process-open-files) | `os-linux-local-process-open-files` |
 | [Quota](#os-linux-local-quota) | `os-linux-local-quota` |
+| [Storage](#os-linux-local-storage) | `os-linux-local-storage` |
 | [Systemd Journal](#os-linux-local-systemd-journal) | `os-linux-local-systemd-journal` |
 | [Systemd Journal - CentEngine reloads](#os-linux-local-systemd-journal-centengine-reloads) | `os-linux-local-systemd-journal-centengine-reloads` |
 | [Systemd Journal - Postfix sent mails](#os-linux-local-systemd-journal-postfix-sent-mails) | `os-linux-local-systemd-journal-postfix-sent-mails` |
@@ -304,6 +308,21 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `WARNING` | `3,2,2` | Threshold warning (1min,5min,15min) |
 | `CRITICAL` | `5,4,4` | Threshold critical (1min,5min,15min) |
 | `EXTRA-OPTS` | `--average` | Additional options appended to the plugin command line (host level). |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `avg_load1` |  |  | `WARNING`, `CRITICAL` |
+| `avg_load5` |  |  | `WARNING`, `CRITICAL` |
+| `avg_load15` |  |  | `WARNING`, `CRITICAL` |
+| `load1` |  |  |  |
+| `load5` |  |  |  |
+| `load15` |  |  |  |
 
 </div>
 
@@ -656,7 +675,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` |  |  |
+| `system.uptime.seconds` | `s` | Uptime | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -678,6 +697,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 
@@ -830,7 +862,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `file.mtime.last.seconds` | `s` |  |  |
+| `file.mtime.last.seconds` | `s` |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -867,6 +899,41 @@ These service templates are part of the plugin pack, but not linked to the host 
 |--------|------|-------------|------------------|
 | `file.size.bytes` | `B` |  |  |
 | `files.size.bytes` | `B` |  |  |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Inodes {/* #os-linux-local-inodes */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-USAGE` | `85` | Threshold warning in percent |
+| `CRITICAL-USAGE` | `90` | Threshold critical in percent. |
+| `FILTER-TYPE` | `^((?!^\/run\|^\/sys\|^\/dev\|.*overlay-containers.*\|.*docker\/containers\/.*\/shm\|xc-install).)*$` | Filter filesystem type (regexp can be used) |
+| `FILTER-MOUNTPOINT` |  | Filter filesystem mount point (regexp can be used) |
+| `FILTER-FS` |  | Filter filesystem (regexp can be used) |
+| `EXCLUDE-FS` |  | Exclude filesystem (regexp can be used) |
+| `EXCLUDE-MOUNTPOINT` |  | Exclude filesystem mount point (regexp can be used) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `storage.inodes.usage.percentage` | `%` | used:  %% | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -1114,6 +1181,42 @@ These service templates are part of the plugin pack, but not linked to the host 
 <details className="plugin-pack-details">
 <summary>
 
+### Storage {/* #os-linux-local-storage */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `UNITS` | `%` | Units of thresholds (Default: '%') ('%', 'B') |
+| `WARNING-USAGE` | `85` | Threshold warning |
+| `CRITICAL-USAGE` | `90` | Threshold critical |
+| `FILTER-TYPE` | `^(?!(tmpfs\|devtmpfs\|squashfs\|vfat)$).*$` | Filter filesystem type (regexp can be used) |
+| `FILTER-MOUNTPOINT` |  | Filter filesystem mount point (regexp can be used) |
+| `FILTER-FS` |  | Filter filesystem (regexp can be used) |
+| `EXCLUDE-FS` |  | Exclude filesystem (regexp can be used) |
+| `EXCLUDE-MOUNTPOINT` |  | Exclude filesystem mount point (regexp can be used) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
 ### Systemd Journal {/* #os-linux-local-systemd-journal */}
 
 </summary>
@@ -1299,6 +1402,8 @@ Changes of the plugin pack per release, compared with the previous release.
     - Option `--sshcli-option='$_HOSTSSHCLI-OPTION2$'` added
 - Command `os-linux-local-files-size`
     - Option `--sshcli-option='$_HOSTSSHCLI-OPTION2$'` added
+- Command `os-linux-local-inodes`
+    - Option `--sshcli-option='$_HOSTSSHCLI-OPTION2$'` added
 - Command `os-linux-local-load`
     - Option `--sshcli-option='$_HOSTSSHCLI-OPTION2$'` added
 - Command `os-linux-local-lvm`
@@ -1321,6 +1426,8 @@ Changes of the plugin pack per release, compared with the previous release.
     - Option `--sshcli-option='$_HOSTSSHCLI-OPTION2$'` added
 - Command `os-linux-local-quota`
     - Option `--sshcli-option='$_HOSTSSHCLI-OPTION2$'` added
+- Command `os-linux-local-storage`
+    - Option `--sshcli-option='$_HOSTSSHCLI-OPTION2$'` added
 - Command `os-linux-local-swap`
     - Option `--sshcli-option='$_HOSTSSHCLI-OPTION2$'` added
 - Command `os-linux-local-systemd-journal`
@@ -1342,6 +1449,14 @@ Changes of the plugin pack per release, compared with the previous release.
     - Option `--exclude-state=$_SERVICEEXCLUDE-STATE$` added
     - Macro `EXCLUDE-NAME` added
     - Macro `EXCLUDE-STATE` added
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>20250114 - 20250210</summary>
+
+- Service template [`os-linux-local-inodes`](#os-linux-local-inodes)
+    - Macro `FILTER-TYPE`: default changed from `^(?!(tmpfs|devtmpfs|squashfs|vfat)$).*$` to `^((?!^\/run|^\/sys|^\/dev|.*overlay-containers.*|.*docker\/containers\/.*\/shm|xc-install).)*$`
 
 </details>
 

@@ -19,6 +19,7 @@ The plugin pack provides these checks:
 * [CPU](#os-linux-snmp-cpu)
 * [CPU detailed](#os-linux-snmp-cpu-detailed)
 * [Disk IO](#os-linux-snmp-diskio)
+* [Interfaces](#os-linux-snmp-interfaces)
 * [Memory](#os-linux-snmp-memory-no-swap)
 * [NTP](#os-linux-snmp-time)
 * [Process - Application Server](#os-linux-snmp-processcount-ise-jsvc)
@@ -29,7 +30,9 @@ The plugin pack provides these checks:
 * [Process - Oracle PMON](#os-linux-snmp-processcount-ise-ora_pmon)
 * [Process - Oracle SMON](#os-linux-snmp-processcount-ise-ora_smon)
 * [Process - Profiler Database](#os-linux-snmp-processcount-ise-redis-server)
+* [Process count](#os-linux-snmp-processcount)
 * [Sessions](#apps-cisco-ise-restapi-session)
+* [Storage](#os-linux-snmp-storage)
 * [System Load](#os-linux-snmp-load)
 * [TCP OCPS](#apps-protocols-tcp-connection-status-ise-ocsp)
 * [TCP SCEP](#apps-protocols-tcp-connection-status-ise-scep)
@@ -49,15 +52,11 @@ The service discovery creates one service per discovered object, with these rule
 
 <div className="plugin-pack-templates">
 
-<div className="plugin-pack-templates">
-
 | Service template | Service name |
 |------------------|--------------|
-| [`os-linux-snmp-interfaces`](/monitoringplugins/operating-system/linux-snmp#os-linux-snmp-interfaces) | `Interface - <name>` |
-| [`os-linux-snmp-processcount`](/monitoringplugins/operating-system/linux-snmp#os-linux-snmp-processcount) | `Process memory <name>` |
-| [`os-linux-snmp-storage`](/monitoringplugins/network/cisco-call-manager-snmp#os-linux-snmp-storage) | `Storage <name>` |
-
-</div>
+| [Interfaces](#os-linux-snmp-interfaces) | `Interface - <name>` |
+| [Process count](#os-linux-snmp-processcount) | `Process memory <name>` |
+| [Storage](#os-linux-snmp-storage) | `Storage <name>` |
 
 </div>
 
@@ -118,6 +117,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | [CPU](#os-linux-snmp-cpu) | `os-linux-snmp-cpu` |
 | [CPU detailed](#os-linux-snmp-cpu-detailed) | `os-linux-snmp-cpu-detailed` |
 | [Disk IO](#os-linux-snmp-diskio) | `os-linux-snmp-diskio` |
+| [Interfaces](#os-linux-snmp-interfaces) | `os-linux-snmp-interfaces` |
 | [Memory](#os-linux-snmp-memory-no-swap) | `os-linux-snmp-memory-no-swap` |
 | [NTP](#os-linux-snmp-time) | `os-linux-snmp-time` |
 | [Process - Application Server](#os-linux-snmp-processcount-ise-jsvc) | `os-linux-snmp-processcount-ise-jsvc` |
@@ -128,6 +128,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 | [Process - Oracle PMON](#os-linux-snmp-processcount-ise-ora_pmon) | `os-linux-snmp-processcount-ise-ora_pmon` |
 | [Process - Oracle SMON](#os-linux-snmp-processcount-ise-ora_smon) | `os-linux-snmp-processcount-ise-ora_smon` |
 | [Process - Profiler Database](#os-linux-snmp-processcount-ise-redis-server) | `os-linux-snmp-processcount-ise-redis-server` |
+| [Process count](#os-linux-snmp-processcount) | `os-linux-snmp-processcount` |
+| [Storage](#os-linux-snmp-storage) | `os-linux-snmp-storage` |
 | [System Load](#os-linux-snmp-load) | `os-linux-snmp-load` |
 | [TCP OCPS](#apps-protocols-tcp-connection-status-ise-ocsp) | `apps-protocols-tcp-connection-status-ise-ocsp` |
 | [TCP SCEP](#apps-protocols-tcp-connection-status-ise-scep) | `apps-protocols-tcp-connection-status-ise-scep` |
@@ -206,7 +208,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Service template | Name |
 |------------------|------|
+| [Interfaces](#os-linux-snmp-interfaces) | `os-linux-snmp-interfaces` |
+| [Process count](#os-linux-snmp-processcount) | `os-linux-snmp-processcount` |
 | [Sessions](#apps-cisco-ise-restapi-session) | `apps-cisco-ise-restapi-session` |
+| [Storage](#os-linux-snmp-storage) | `os-linux-snmp-storage` |
 
 </div>
 
@@ -268,6 +273,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 
@@ -509,9 +527,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `load.1m.average.count` |  |  |  |
-| `load.5m.average.count` |  |  |  |
-| `load.15m.average.count` |  |  |  |
+| `load.1m.average.count` |  |  | `WARNING`, `CRITICAL` |
+| `load.5m.average.count` |  |  | `WARNING`, `CRITICAL` |
+| `load.15m.average.count` |  |  | `WARNING`, `CRITICAL` |
 | `load.1m.count` |  |  |  |
 | `load.5m.count` |  |  |  |
 | `load.15m.count` |  |  |  |
@@ -596,6 +614,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -623,6 +654,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-AVG` |  | Threshold critical of average memory used by matching processes (in Bytes) |
 | `CRITICAL-CPU-TOTAL` |  | Threshold critical of cpu usage for all processes (in percent). CPU usage is in % of one cpu, so maximum can be 100% * number of CPU and a process can have a value greater than 100%. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -656,6 +700,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -683,6 +740,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-AVG` |  | Threshold critical of average memory used by matching processes (in Bytes) |
 | `CRITICAL-CPU-TOTAL` |  | Threshold critical of cpu usage for all processes (in percent). CPU usage is in % of one cpu, so maximum can be 100% * number of CPU and a process can have a value greater than 100%. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -716,6 +786,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -743,6 +826,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-AVG` |  | Threshold critical of average memory used by matching processes (in Bytes) |
 | `CRITICAL-CPU-TOTAL` |  | Threshold critical of cpu usage for all processes (in percent). CPU usage is in % of one cpu, so maximum can be 100% * number of CPU and a process can have a value greater than 100%. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -776,6 +872,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -803,6 +912,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-AVG` |  | Threshold critical of average memory used by matching processes (in Bytes) |
 | `CRITICAL-CPU-TOTAL` |  | Threshold critical of cpu usage for all processes (in percent). CPU usage is in % of one cpu, so maximum can be 100% * number of CPU and a process can have a value greater than 100%. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -857,6 +979,162 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Interfaces {/* #os-linux-snmp-interfaces */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `OID-FILTER` | `ifName` | Choose OID used to filter interface (default: ifName) (values: ifDesc, ifAlias, ifName, IpAddr) |
+| `OID-DISPLAY` | `ifName` | Choose OID used to display interface (default: ifName) (values: ifDesc, ifAlias, ifName, IpAddr) |
+| `WARNING-DISCARD-IN` | `5` | Threshold warning number Packets In Discard |
+| `WARNING-DISCARD-OUT` | `5` | Threshold warning number Packets Out Discard |
+| `WARNING-ERROR-IN` | `5` | Threshold warning number Packets In Error |
+| `WARNING-ERROR-OUT` | `5` | Threshold warning number Packets Out Error |
+| `WARNING-TRAFFIC-IN` | `80` | Threshold warning traffic in |
+| `WARNING-TRAFFIC-OUT` | `80` | Threshold warning traffic out |
+| `CRITICAL-DISCARD-IN` | `10` | Threshold critical number Packets In Discard |
+| `CRITICAL-DISCARD-OUT` | `10` | Threshold critical number Packets Out Discard |
+| `CRITICAL-ERROR-IN` | `10` | Threshold critical number Packets In Error |
+| `CRITICAL-ERROR-OUT` | `10` | Threshold critical number Packets Out Error |
+| `CRITICAL-TRAFFIC-IN` | `90` | Threshold critical traffic in |
+| `CRITICAL-TRAFFIC-OUT` | `90` | Threshold critical traffic out |
+| `INTERFACE` |  | Interface name - you can use regex |
+| `SPEED` |  | Set interface speed for incoming/outgoing traffic (in Mb) |
+| `SPEED-IN` |  | Set interface speed for incoming traffic (in Mb) |
+| `SPEED-OUT` |  | Set interface speed for outgoing traffic (in Mb) |
+| `MAP-SPEED-DSL` |  | Get interface speed configuration for interface type 'adsl' and 'vdsl2' Syntax: --map-speed-dsl=interface-src-name,interface-dsl-name |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `total.interfaces.count` |  | Total port |  |
+| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
+| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
+| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
+| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  |  |  |
+| `interface.packets.in.broadcast.count` |  |  |  |
+| `interface.packets.in.multicast.count` |  |  |  |
+| `interface.packets.out.unicast.count` |  |  |  |
+| `interface.packets.out.broadcast.count` |  |  |  |
+| `interface.packets.out.multicast.count` |  |  |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
+| `interface.volume.in.bytes` | `B` | Volume In |  |
+| `interface.volume.out.bytes` | `B` | Volume Out |  |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Process count {/* #os-linux-snmp-processcount */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `CRITICAL` | `1:` | Threshold critical (process count) |
+| `WARNING` |  | Threshold warning of matching processes count |
+| `PROCESS` |  | Process name - can be a regexp |
+| `PROCESS-ARGS` |  | Filter process arguments - can be a regexp |
+| `WARNING-MEM-TOTAL` |  | Threshold warning of total memory used by matching processes (in Bytes) |
+| `WARNING-MEM-EACH` |  | Threshold warning of memory used by each matching processes (in Bytes) |
+| `WARNING-MEM-AVG` |  | Threshold warning of average memory used by matching processes (in Bytes) |
+| `WARNING-CPU-TOTAL` |  | Threshold warning of cpu usage for all processes (in percent). CPU usage is in % of one cpu, so maximum can be 100% * number of CPU and a process can have a value greater than 100%. |
+| `CRITICAL-MEM-TOTAL` |  | Threshold critical of total memory used by matching processes (in Bytes) |
+| `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
+| `CRITICAL-MEM-AVG` |  | Threshold critical of average memory used by matching processes (in Bytes) |
+| `CRITICAL-CPU-TOTAL` |  | Threshold critical of cpu usage for all processes (in percent). CPU usage is in % of one cpu, so maximum can be 100% * number of CPU and a process can have a value greater than 100%. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Storage {/* #os-linux-snmp-storage */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `STORAGE` | `.*` | Set the storage (number expected) ex: 1, 2,... (empty means  'check all storage') - can be a regexp |
+| `WARNING-USAGE` | `85` | Threshold warning |
+| `CRITICAL-USAGE` | `90` | Threshold critical |
+| `CRITICAL-ACCESS` | `readOnly` | Threshold critical. Check if storage is readOnly: --critical-access=readOnly |
+| `UNIT` | `%` | Units of thresholds (Default: '%') ('%', 'B') |
+| `SPACE-RESERVATION` | `0` | Some filesystem has space reserved (like ext4 for root). The value is in percent of total (Default: none) (results like 'df' command) |
+| `WARNING-ACCESS` |  | Threshold warning |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `storage.partitions.count` |  | Partitions count |  |
+| `storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.access.count` |  |  | `WARNING-ACCESS`, `CRITICAL-ACCESS` |
+
+</div>
+
 </details>
 
 ## Changelog
@@ -880,9 +1158,13 @@ Changes of the plugin pack per release, compared with the previous release.
     - Service template added
 - Service template [`os-linux-snmp-diskio`](#os-linux-snmp-diskio)
     - Service template added
+- Service template [`os-linux-snmp-interfaces`](#os-linux-snmp-interfaces)
+    - Service template added
 - Service template [`os-linux-snmp-load`](#os-linux-snmp-load)
     - Service template added
 - Service template [`os-linux-snmp-memory-no-swap`](#os-linux-snmp-memory-no-swap)
+    - Service template added
+- Service template [`os-linux-snmp-processcount`](#os-linux-snmp-processcount)
     - Service template added
 - Service template [`os-linux-snmp-processcount-ise-jsvc`](#os-linux-snmp-processcount-ise-jsvc)
     - Service template added
@@ -900,6 +1182,8 @@ Changes of the plugin pack per release, compared with the previous release.
     - Service template added
 - Service template [`os-linux-snmp-processcount-ise-tnslsnr`](#os-linux-snmp-processcount-ise-tnslsnr)
     - Service template added
+- Service template [`os-linux-snmp-storage`](#os-linux-snmp-storage)
+    - Service template added
 - Service template [`os-linux-snmp-time`](#os-linux-snmp-time)
     - Service template added
 - Service template [`os-linux-snmp-uptime`](#os-linux-snmp-uptime)
@@ -912,11 +1196,15 @@ Changes of the plugin pack per release, compared with the previous release.
     - Command added
 - Command `os-linux-snmp-diskio`
     - Command added
+- Command `os-linux-snmp-interfaces`
+    - Command added
 - Command `os-linux-snmp-load`
     - Command added
 - Command `os-linux-snmp-memory-no-swap`
     - Command added
 - Command `os-linux-snmp-processcount`
+    - Command added
+- Command `os-linux-snmp-storage`
     - Command added
 - Command `os-linux-snmp-time`
     - Command added

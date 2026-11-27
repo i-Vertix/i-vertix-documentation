@@ -300,9 +300,19 @@ These service templates are linked to the host template: the services are create
 
 | Macro | Default value | Description |
 |-------|---------------|-------------|
-| `WARNING-UPTIME` | `1800:` |  |
-| `CRITICAL-UPTIME` | `900:` |  |
+| `WARNING-UPTIME` | `1800:` | Warning threshold for Uptime (s) |
+| `CRITICAL-UPTIME` | `900:` | Critical threshold for Uptime (s) |
 | `REBOOT-WINDOW` | `5000` | To be used with check-overload option. Time in milliseconds (default: 5000) You increase the chance of not missing a reboot if you decrease that value. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -324,6 +334,19 @@ These service templates are linked to the host template: the services are create
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 

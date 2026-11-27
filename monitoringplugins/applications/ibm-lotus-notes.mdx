@@ -100,6 +100,17 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `dead` | `mail` |  | `WARNING-DEAD`, `CRITICAL-DEAD` |
+| `waiting` | `mail` |  | `WARNING-WAITING`, `CRITICAL-WAITING` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -117,6 +128,18 @@ These service templates are linked to the host template: the services are create
 |-------|---------------|-------------|
 | `WARNING` | `10` | Threshold warning for the mail average delivery time (in seconds) |
 | `CRITICAL` | `30` | Threshold critical for the mail average delivery time (in seconds) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `avgTime` | `s` |  | `WARNING`, `CRITICAL` |
+| `minTime` | `s` |  |  |
+| `maxTime` | `s` |  |  |
 
 </div>
 
@@ -140,6 +163,16 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `availability` | `%` |  | `WARNING`, `CRITICAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -157,6 +190,16 @@ These service templates are linked to the host template: the services are create
 |-------|---------------|-------------|
 | `WARNING` |  | Threshold warning number of transactions per minute |
 | `CRITICAL` |  | Threshold critical number of transactions per minute |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `srv_transactions` | `tr` |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -180,6 +223,16 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `users` | `users` |  | `WARNING`, `CRITICAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -198,6 +251,19 @@ These service templates are linked to the host template: the services are create
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 

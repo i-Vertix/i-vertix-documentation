@@ -226,6 +226,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -244,6 +254,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 
@@ -340,6 +363,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-AVG` |  | Threshold critical of average memory used by matching processes (in Bytes) |
 | `CRITICAL-CPU-TOTAL` |  | Threshold critical of cpu usage for all processes (in percent). CPU usage is in % of one cpu, so maximum can be 100% * number of CPU and a process can have a value greater than 100%. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 

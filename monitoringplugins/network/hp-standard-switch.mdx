@@ -21,6 +21,7 @@ The plugin pack provides these checks:
 * [Interfaces](#network-hp-standard-snmp-interfaces)
 * [IRF stack status](#network-hp-standard-snmp-irf-stack)
 * [Memory](#network-hp-standard-snmp-memory)
+* [Spanning tree](#network-hp-standard-snmp-spanning-tree)
 * [Uptime](#network-hp-standard-snmp-uptime)
 * [VRRP status](#network-hp-standard-snmp-vrrp)
 
@@ -39,14 +40,10 @@ The service discovery creates one service per discovered object, with these rule
 
 <div className="plugin-pack-templates">
 
-<div className="plugin-pack-templates">
-
 | Service template | Service name |
 |------------------|--------------|
 | [Interfaces](#network-hp-standard-snmp-interfaces) | `Interface - <name>` |
-| `network-hp-standard-snmp-spanning-tree` | `Spanning tree - <port>` |
-
-</div>
+| [Spanning tree](#network-hp-standard-snmp-spanning-tree) | `Spanning tree - <port>` |
 
 </div>
 
@@ -110,6 +107,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | Service template | Name |
 |------------------|------|
 | [Interfaces](#network-hp-standard-snmp-interfaces) | `network-hp-standard-snmp-interfaces` |
+| [Spanning tree](#network-hp-standard-snmp-spanning-tree) | `network-hp-standard-snmp-spanning-tree` |
 | [VRRP status](#network-hp-standard-snmp-vrrp) | `network-hp-standard-snmp-vrrp` |
 
 </div>
@@ -173,6 +171,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 |------------------|------|
 | [Interfaces](#network-hp-standard-snmp-interfaces) | `network-hp-standard-snmp-interfaces` |
 | [IRF stack status](#network-hp-standard-snmp-irf-stack) | `network-hp-standard-snmp-irf-stack` |
+| [Spanning tree](#network-hp-standard-snmp-spanning-tree) | `network-hp-standard-snmp-spanning-tree` |
 | [VRRP status](#network-hp-standard-snmp-vrrp) | `network-hp-standard-snmp-vrrp` |
 
 </div>
@@ -237,6 +236,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 |------------------|------|
 | [Interfaces](#network-hp-standard-snmp-interfaces) | `network-hp-standard-snmp-interfaces` |
 | [IRF stack status](#network-hp-standard-snmp-irf-stack) | `network-hp-standard-snmp-irf-stack` |
+| [Spanning tree](#network-hp-standard-snmp-spanning-tree) | `network-hp-standard-snmp-spanning-tree` |
 
 </div>
 
@@ -374,6 +374,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -392,6 +402,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 
@@ -484,6 +507,27 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </details>
 
+<details className="plugin-pack-details">
+<summary>
+
+### Spanning tree {/* #network-hp-standard-snmp-spanning-tree */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `CRITICAL-STATUS` | `'%{op_status} =~ /up/ && %{state} =~ /broken/'` | Set critical threshold for status (Default: '%\{op_status\} =~ /up/ && %\{state\} =~ /blocking\|broken/'). Can used special variables like: %\{state\}, %\{op_status\}, %\{admin_status\}, %\{port\}, %\{index\} |
+| `FILTER-PORT` |  | Filter on port description (can be a regexp) |
+| `WARNING-STATUS` |  | Set warning threshold for status. Can used special variables like: %\{state\}, %\{op_status\}, %\{admin_status\}, %\{port\}, %\{index\} |
+
+</div>
+
+</details>
+
 ## Changelog
 
 Changes of the plugin pack per release, compared with the previous release.
@@ -499,12 +543,8 @@ Changes of the plugin pack per release, compared with the previous release.
     - Service template `network-hp-standard-snmp-spanning-tree` unlinked
 - Service template [`network-hp-standard-snmp-irf-stack`](#network-hp-standard-snmp-irf-stack)
     - Service template added
-- Service template `network-hp-standard-snmp-spanning-tree`
-    - Service template removed
 - Command `network-hp-standard-snmp-irf-stack`
     - Command added
-- Command `network-hp-standard-snmp-spanning-tree`
-    - Command removed
 
 </details>
 

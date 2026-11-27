@@ -30,6 +30,7 @@ The plugin pack provides these checks:
 * [Pending reboot](#os-windows-wsman-pending-reboot)
 * [Pending updates](#os-windows-wsman-updates)
 * [Processes](#os-windows-wsman-processes)
+* [Service status](#os-windows-wsman-services)
 * [Service status - DHCP Client](#os-windows-wsman-services-dhcp-client)
 * [Service status - DNS Client](#os-windows-wsman-services-dns-client)
 * [Service status - Plug and Play](#os-windows-wsman-services-plug-and-play)
@@ -59,7 +60,7 @@ The service discovery creates one service per discovered object, with these rule
 |------------------|--------------|
 | [Interfaces](#os-windows-wsman-interfaces) | `Interface - <name>` |
 | [Processes](#os-windows-wsman-processes) | `Process - <name>` |
-| `os-windows-wsman-services` | `Service status - <name>` |
+| [Service status](#os-windows-wsman-services) | `Service status - <name>` |
 | [Disks](#os-windows-wsman-storages) | `Disk - <name>` |
 | [Task scheduler](#os-windows-wsman-taskscheduler) | `Task scheduler - <taskname>` |
 
@@ -142,6 +143,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | [Files size](#os-windows-wsman-files-size) | `os-windows-wsman-files-size` |
 | [Interfaces](#os-windows-wsman-interfaces) | `os-windows-wsman-interfaces` |
 | [Processes](#os-windows-wsman-processes) | `os-windows-wsman-processes` |
+| [Service status](#os-windows-wsman-services) | `os-windows-wsman-services` |
 | [Task scheduler](#os-windows-wsman-taskscheduler) | `os-windows-wsman-taskscheduler` |
 
 </div>
@@ -222,6 +224,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | [Files size](#os-windows-wsman-files-size) | `os-windows-wsman-files-size` |
 | [Interfaces](#os-windows-wsman-interfaces) | `os-windows-wsman-interfaces` |
 | [Processes](#os-windows-wsman-processes) | `os-windows-wsman-processes` |
+| [Service status](#os-windows-wsman-services) | `os-windows-wsman-services` |
 | [Task scheduler](#os-windows-wsman-taskscheduler) | `os-windows-wsman-taskscheduler` |
 
 </div>
@@ -643,6 +646,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `system.uptime.seconds` | `s` | Uptime |  |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -661,6 +674,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 
@@ -796,7 +822,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `file.mtime.last.seconds` | `s` |  |  |
+| `file.mtime.last.seconds` | `s` |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -913,7 +939,30 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `processes.detected.count` |  |  |  |
+| `processes.detected.count` |  |  | `WARNING`, `CRITICAL` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Service status {/* #os-windows-wsman-services */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `SERVICE-STATE` | `Running` | Available states are: - Stopped - Start Pending - Stop Pending - Running - Continue Pending - Pause Pending - Paused - Unknown |
+| `SERVICE-NAME` |  | Service to monitor |
+| `EXCLUDE` |  | Exclude some services for --auto option (Can be a regexp) |
+| `WARNING` |  | Return warning |
+| `CRITICAL` |  | Return critical |
 
 </div>
 

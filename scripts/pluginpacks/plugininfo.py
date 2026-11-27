@@ -14,6 +14,13 @@ GENERIC_PODS = ['centreon/plugins/mode.pm', 'centreon/plugins/templates/counter.
                 'centreon/plugins/snmp.pm', 'centreon/plugins/http.pm', 'centreon/plugins/ssh.pm', 'centreon/plugins/wsman.pm',
                 'centreon/plugins/dbi.pm', 'centreon/plugins/script_sql.pm', 'centreon/plugins/script_wsman.pm']
 GENERIC_POD_DIRS = ['centreon/plugins/backend/http', 'centreon/plugins/backend/ssh']
+# perfdata of check_icmp (monitoring-plugins): rta=15.4ms;100.000;200.000;0; pl=0%;20;60;0;100 rtmax=45.7ms;;;; rtmin=4.8ms;;;;
+ICMP_METRICS = [
+    {'name': 'rta', 'unit': 'ms', 'description': 'Round-trip average', 'threshold_options': ['w', 'c']},
+    {'name': 'pl', 'unit': '%', 'description': 'Packet loss', 'threshold_options': ['w', 'c']},
+    {'name': 'rtmax', 'unit': 'ms', 'description': 'Maximum round-trip time'},
+    {'name': 'rtmin', 'unit': 'ms', 'description': 'Minimum round-trip time'},
+]
 
 
 def _read(path):
@@ -218,14 +225,133 @@ def _metrics_from_counter_loops(code):
     return metrics
 
 
-def _metrics_from_perfdata_add(code):
+def option_values(files, command_line):
+    """Values of the mode options: the defaults of the add_options declarations ('unit:s' => { name => 'unit',
+    default => 's' }), overridden by literal values of the command line (--unit=d; macros are not resolved)."""
+    values = {}
+    for _, code in reversed(files):  # base classes first, the mode itself wins
+        for m in re.finditer(r"['\"][\w-]+(?::[\w@%]+)?['\"]\s*=>\s*\{\s*name\s*=>\s*['\"](\w+)['\"]\s*,\s*default\s*=>\s*['\"]([^'\"]*)['\"]",
+                             code or ''):
+            values[m.group(1)] = m.group(2)
+    for m in re.finditer(r"--([\w-]+)=['\"]?([^\s'\"$]+)['\"]?(?=\s|$)", command_line or ''):
+        values[m.group(1).replace('-', '_')] = m.group(2)
+    return values
+
+
+def _hash_literals(code):
+    """File-level "my $name = { key => 'value', ... };" hashes with scalar values."""
+    out = {}
+    for m in re.finditer(r'my\s+\$(\w+)\s*=\s*\{([^{}]*)\};', code or ''):
+        out[m.group(1)] = dict(re.findall(r"['\"]?(\w+)['\"]?\s*=>\s*['\"]?([\w.%/-]*)['\"]?", m.group(2)))
+    return out
+
+
+def _concat_parts(expr):
+    """Operands of a Perl '.' concatenation (split outside of quotes and braces)."""
+    parts, cur, quote, depth = [], '', None, 0
+    for ch in expr.strip():
+        if quote:
+            quote = None if ch == quote else quote
+        elif ch in '\'"':
+            quote = ch
+        elif ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+        elif ch == '.' and depth == 0:
+            parts.append(cur)
+            cur = ''
+            continue
+        cur += ch
+    parts.append(cur)
+    return [p.strip() for p in parts]
+
+
+def _name_variants(expr, code, options, hashes):
+    """Metric names of a perfdata_add label/nlabel expression. Besides what _option_expr resolves, a part
+    $options{key} takes every value the mode passes as "key => ..." (network::alcatel::omniswitch::snmp::mode::cpu:
+    "cpu1m" . $options{perf_label} with perf_label => '_device' / "_module_$1" -> cpu1m_device, cpu1m_module_<instance>)."""
+    variants = ['']
+    for part in _concat_parts(expr):
+        # only *_label keys: generic keys (label, name, instance) also appear in every option and counter definition
+        m = re.fullmatch(r"\$options\{\s*['\"]?(\w+_label)['\"]?\s*\}", part)
+        if m:
+            values = []
+            for v in re.findall(r"(?<![\w$])['\"]?%s['\"]?\s*=>\s*('[^']*'|\"[^\"]*\")" % m.group(1), code):
+                value = re.sub(r'\$\{?\w+\}?', '<instance>', v[1:-1]) if v[0] == '"' else v[1:-1]
+                if value not in values:
+                    values.append(value)
+            if not values:
+                return []
+        else:
+            value = _option_expr(part, options, hashes)
+            if value is None:
+                return []
+            values = [value]
+        variants = [a + b for a in variants for b in values]
+    return variants
+
+
+def _option_expr(expr, options, hashes):
+    """Value of a perfdata_add argument built from quoted strings, option values ($self->{...}->{option_results}->{x})
+    and lookups in file-level hashes ($hash->{ <option> }), joined with '.'; None for anything else."""
+    option = r"\$self->\{(?:instance_mode|instance)\}->\{option_results\}->\{(\w+)\}|\$self->\{option_results\}->\{(\w+)\}"
+    out = []
+    for part in _concat_parts(expr):
+        part = part.strip()
+        if m := re.fullmatch(r"'([^']*)'|\"([^\"$]*)\"", part):
+            out.append(m.group(1) if m.group(1) is not None else m.group(2))
+        elif m := re.fullmatch(option, part):
+            value = options.get(m.group(1) or m.group(2))
+            if value is None:
+                return None
+            out.append(value)
+        elif m := re.fullmatch(r"\$(\w+)->\{\s*(?:%s)\s*\}" % option, part):
+            value = hashes.get(m.group(1), {}).get(options.get(m.group(2) or m.group(3)))
+            if value is None:
+                return None
+            out.append(value)
+        else:
+            return None
+    return ''.join(out)
+
+
+def _metrics_from_perfdata_add(code, options=None):
+    """perfdata_add calls with a literal nlabel, or one built from option values (snmp_standard::mode::uptime:
+    nlabel => 'system.uptime.' . $unitdiv_long->{ $self->{instance_mode}->{option_results}->{unit} })."""
+    options = options or {}
+    hashes = _hash_literals(code)
     metrics = []
     for m in re.finditer(r'perfdata_add\s*\((.*?)\);', code, flags=re.S):
-        nlabel = re.search(r"nlabel\s*=>\s*['\"]([^'\"$]+)['\"](?!\s*\.)", m.group(1))
-        if not nlabel:
-            continue
-        unit = re.search(r"unit\s*=>\s*['\"]([^'\"]*)['\"]", m.group(1))
-        metrics.append({'name': nlabel.group(1), 'unit': unit.group(1) if unit else '', 'description': '', 'label': None})
+        args = m.group(1)
+        arg = lambda key: re.search(r"(?<![\w-])%s\s*=>\s*(.+?)\s*(?:,\s*(?=\w+\s*=>)|,?\s*$)" % key, args)
+        label = re.match(r"\s*label\s*=>\s*['\"]([\w-]+)['\"]\s*,", args) or re.search(r"(?<!n)label\s*=>\s*['\"]([\w-]+)['\"]\s*,", args)
+        expr = arg('nlabel')
+        if not expr:
+            # older modes have no nlabel: the perfdata keeps its legacy name (snmp_standard::mode::processcount: nbproc, mem_total)
+            expr = re.match(r"\s*label\s*=>\s*(.+?)\s*(?:,\s*(?=\w+\s*=>)|,?\s*$)", args) or \
+                re.search(r"(?<![\w-])label\s*=>\s*(.+?)\s*(?:,\s*(?=\w+\s*=>)|,?\s*$)", args)
+        names = _name_variants(expr.group(1), code, options, hashes) if expr else []
+        unit = arg('unit')
+        # perfdata of a counter's custom perfdata closure: a counter label that is a plain word describes the metric
+        # (snmp_standard::mode::uptime: counter "uptime" -> "Uptime")
+        desc = ''
+        if label and re.fullmatch(r'[a-z]+', label.group(1)) and \
+                re.search(r"\{\s*label\s*=>\s*['\"]%s['\"]\s*,\s*set\s*=>" % label.group(1), code):
+            desc = label.group(1).capitalize()
+        # literal threshold labels name the threshold options (get_perfdata_for_output(label => 'warning-mem-total'));
+        # warn*/crit* labels are parts of --warning/--critical (network::alcatel::omniswitch::snmp::mode::cpu: warn1m, crit1h)
+        thresholds = []
+        for t in re.findall(r"get_perfdata_for_output\s*\(\s*label\s*=>\s*['\"]((?:warn|crit)[\w-]*)['\"]\s*\)", args):
+            if not t.startswith(('warning', 'critical')):
+                t = 'warning' if t.startswith('warn') else 'critical'
+            thresholds.append(t)
+        for name in names:
+            metric = {'name': name, 'unit': (_option_expr(unit.group(1), options, hashes) or '') if unit else '',
+                      'description': desc, 'label': label.group(1) if label else None}
+            if thresholds:
+                metric['threshold_options'] = thresholds
+            metrics.append(metric)
     return metrics
 
 
@@ -247,6 +373,12 @@ def plugin_info(src, command_line):
         return info
     for m in OPTION_MACRO.finditer(command_line):
         info['macro_options'].setdefault(m.group(2) + m.group(3), m.group(1))
+    if re.search(r'[/$]check_icmp\b', command_line):
+        # monitoring-plugins check_icmp (Ping-LAN): fixed perfdata, -w/-c thresholds apply to rta and pl
+        for m in re.finditer(r"(?<![\w-])-([wc])\s+['\"]?\$_(HOST|SERVICE)([A-Za-z0-9_.-]+)\$", command_line):
+            info['macro_options'].setdefault(m.group(2) + m.group(3), m.group(1))
+        info['metrics'] = [dict(m, label=None) for m in ICMP_METRICS]
+        return info
     plugin = re.search(r'--plugin=([\w:]+)', command_line)
     mode = re.search(r'--mode=([\w-]+)', command_line)
     custommode = re.search(r'--custommode=([\w-]+)', command_line)
@@ -285,13 +417,17 @@ def plugin_info(src, command_line):
 
     # metrics of the mode and its base classes (e.g. snmp_standard::mode::interfaces), first definition wins
     metrics, names = [], set()
-    for _, code in _class_chain(src, mode_pkg):
+    chain = _class_chain(src, mode_pkg)
+    options = option_values(chain, command_line)
+    for _, code in chain:
         for x in (_metrics_from_mapping(code, per_sec=bool(re.search(r'--per-sec\b', command_line))) +_metrics_from_counters(code) + _metrics_from_counter_loops(code)
-                  + _metrics_from_perfdata_add(code)):
+                  + _metrics_from_perfdata_add(code, options)):
             if x['name'] not in names:
                 names.add(x['name'])
                 if not x['unit']:
                     x['unit'] = unit_from_nlabel(x['name'])
+                if not x['description'] and x['name'].startswith('system.uptime.'):
+                    x['description'] = 'Uptime'  # uptime modes build their output in a closure
                 metrics.append(x)
     info['metrics'] = metrics
     return info

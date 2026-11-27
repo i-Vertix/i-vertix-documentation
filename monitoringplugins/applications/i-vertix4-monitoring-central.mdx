@@ -32,6 +32,7 @@ The plugin pack provides these checks:
 * [i-Vertix4 Broker Master statistics](#apps-centreon-local-broker-stats-broker-master-ivertix4)
 * [i-Vertix4 Broker Module Master statistics](#apps-centreon-local-broker-stats-broker-module-ivertix4)
 * [i-Vertix4 Broker RRD statistics](#apps-centreon-local-broker-stats-broker-rrd-ivertix4)
+* [Inodes usage](#os-linux-snmp-inodes)
 * [MariaDB Connection time](#database-mysql-connection-time)
 * [MariaDB Databases size](#database-mysql-databases-size)
 * [MariaDB Innodb bufferpool hitrate](#database-mysql-innodb-bufferpool-hitrate)
@@ -60,6 +61,7 @@ The plugin pack provides these checks:
 * [Process - rrdcached](#os-linux-snmp-processcount-rrdcached)
 * [Process - rsyslogd](#os-linux-snmp-processcount-rsyslogd)
 * [Process - snmptrapd](#os-linux-snmp-processcount-snmptrapd)
+* [Process count](#os-linux-snmp-processcount)
 * [SMTP login](#apps-protocols-smtp-login)
 * [Swap](#os-linux-snmp-swap)
 * [System Load](#os-linux-snmp-load)
@@ -77,8 +79,8 @@ The service discovery creates one service per discovered object, with these rule
 
 | Service template | Service name |
 |------------------|--------------|
-| [`os-linux-snmp-inodes`](/monitoringplugins/operating-system/linux-snmp#os-linux-snmp-inodes) | `Inodes <name>` |
-| [`os-linux-snmp-processcount`](/monitoringplugins/operating-system/linux-snmp#os-linux-snmp-processcount) | `Process memory <name>` |
+| [Inodes usage](#os-linux-snmp-inodes) | `Inodes <name>` |
+| [Process count](#os-linux-snmp-processcount) | `Process memory <name>` |
 
 </div>
 
@@ -197,7 +199,16 @@ These service templates are linked to the host template: the services are create
 </TabItem>
 <TabItem value="others" label="Other service templates">
 
-*All service templates of the plugin pack are linked to this host template.*
+These service templates are part of the plugin pack, but not linked to the host template. Create the services manually or by a service discovery.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Inodes usage](#os-linux-snmp-inodes) | `os-linux-snmp-inodes` |
+| [Process count](#os-linux-snmp-processcount) | `os-linux-snmp-processcount` |
+
+</div>
 
 </TabItem>
 </Tabs>
@@ -546,6 +557,19 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -573,6 +597,19 @@ These service templates are linked to the host template: the services are create
 | `WARNING-MEM-EACH` |  | Threshold warning of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-TOTAL` |  | Threshold critical of total memory used by matching processes (in Bytes) |
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -606,6 +643,19 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -633,6 +683,19 @@ These service templates are linked to the host template: the services are create
 | `WARNING-MEM-EACH` |  | Threshold warning of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-TOTAL` |  | Threshold critical of total memory used by matching processes (in Bytes) |
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -666,6 +729,19 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -693,6 +769,19 @@ These service templates are linked to the host template: the services are create
 | `WARNING-MEM-EACH` |  | Threshold warning of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-TOTAL` |  | Threshold critical of total memory used by matching processes (in Bytes) |
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -726,6 +815,19 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -753,6 +855,19 @@ These service templates are linked to the host template: the services are create
 | `WARNING-MEM-EACH` |  | Threshold warning of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-TOTAL` |  | Threshold critical of total memory used by matching processes (in Bytes) |
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -786,6 +901,19 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -813,6 +941,19 @@ These service templates are linked to the host template: the services are create
 | `WARNING-MEM-EACH` |  | Threshold warning of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-TOTAL` |  | Threshold critical of total memory used by matching processes (in Bytes) |
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -846,6 +987,19 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -876,6 +1030,19 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -903,6 +1070,19 @@ These service templates are linked to the host template: the services are create
 | `WARNING-MEM-EACH` |  | Threshold warning of memory used by each matching processes (in Bytes) |
 | `CRITICAL-MEM-TOTAL` |  | Threshold critical of total memory used by matching processes (in Bytes) |
 | `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
 
 </div>
 
@@ -1072,9 +1252,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `load.1m.average.count` |  |  |  |
-| `load.5m.average.count` |  |  |  |
-| `load.15m.average.count` |  |  |  |
+| `load.1m.average.count` |  |  | `WARNING`, `CRITICAL` |
+| `load.5m.average.count` |  |  | `WARNING`, `CRITICAL` |
+| `load.15m.average.count` |  |  | `WARNING`, `CRITICAL` |
 | `load.1m.count` |  |  |  |
 | `load.5m.count` |  |  |  |
 | `load.15m.count` |  |  |  |
@@ -1279,6 +1459,16 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -1297,6 +1487,19 @@ These service templates are linked to the host template: the services are create
 | `PING_NUMBER` | `5` | number of packets to send |
 | `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
 | `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
 
 </div>
 
@@ -1326,7 +1529,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connection.time.milliseconds` | `ms` |  |  |
+| `connection.time.milliseconds` | `ms` |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -1430,7 +1633,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.longqueries.count` |  |  |  |
+| `database.longqueries.count` |  |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -1604,7 +1807,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.slowqueries.delta.count` |  |  |  |
+| `database.slowqueries.delta.count` |  |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -1670,7 +1873,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.uptime.seconds` | `s` |  |  |
+| `database.uptime.seconds` | `s` |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -1694,6 +1897,16 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `time` | `s` |  | `WARNING`, `CRITICAL` |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -1711,6 +1924,16 @@ These service templates are linked to the host template: the services are create
 |-------|---------------|-------------|
 | `WARNING` | `80` | Warning Threshold for CpuLoad |
 | `CRITICAL` | `90` | Critical Threshold for CpuLoad |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `cpuload` | `%` |  | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -1836,6 +2059,17 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `idle_workers` |  |  |  |
+| `busy_workers` |  |  |  |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -1859,6 +2093,90 @@ These service templates are linked to the host template: the services are create
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `time` | `s` |  | `WARNING`, `CRITICAL` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Inodes usage {/* #os-linux-snmp-inodes */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `DISCPATH` | `^((?!^\/run\|^\/sys\|^\/dev\|.*overlay-containers.*\|.*docker\/containers\/.*\/shm\|xc-install).)*$` | Set the disk path name (empty means 'check all disks path') - can be a regexp |
+| `WARNING` | `80` | Threshold warning in percent |
+| `CRITICAL` | `90` | Threshold critical in percent |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `storage.inodes.usage.percentage` | `%` | Used:  %% | `WARNING`, `CRITICAL` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Process count {/* #os-linux-snmp-processcount */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `CRITICAL` | `1:` | Threshold critical (process count) |
+| `WARNING` |  | Threshold warning of matching processes count |
+| `PROCESS` |  | Process name - can be a regexp |
+| `PROCESS-ARGS` |  | Filter process arguments - can be a regexp |
+| `WARNING-MEM-TOTAL` |  | Threshold warning of total memory used by matching processes (in Bytes) |
+| `WARNING-MEM-EACH` |  | Threshold warning of memory used by each matching processes (in Bytes) |
+| `WARNING-MEM-AVG` |  | Threshold warning of average memory used by matching processes (in Bytes) |
+| `WARNING-CPU-TOTAL` |  | Threshold warning of cpu usage for all processes (in percent). CPU usage is in % of one cpu, so maximum can be 100% * number of CPU and a process can have a value greater than 100%. |
+| `CRITICAL-MEM-TOTAL` |  | Threshold critical of total memory used by matching processes (in Bytes) |
+| `CRITICAL-MEM-EACH` |  | Threshold critical of memory used by each matching processes (in Bytes) |
+| `CRITICAL-MEM-AVG` |  | Threshold critical of average memory used by matching processes (in Bytes) |
+| `CRITICAL-CPU-TOTAL` |  | Threshold critical of cpu usage for all processes (in percent). CPU usage is in % of one cpu, so maximum can be 100% * number of CPU and a process can have a value greater than 100%. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `nbproc` |  |  | `WARNING`, `CRITICAL` |
+| `mem_total` | `B` |  | `WARNING-MEM-TOTAL`, `CRITICAL-MEM-TOTAL` |
+| `mem_avg` | `B` |  | `WARNING-MEM-AVG`, `CRITICAL-MEM-AVG` |
+| `cpu_total` | `%` |  | `WARNING-CPU-TOTAL`, `CRITICAL-CPU-TOTAL` |
+
+</div>
+
 </details>
 
 ## Changelog
@@ -1871,6 +2189,14 @@ Changes of the plugin pack per release, compared with the previous release.
 - Service template [`os-linux-snmp-processcount-centengine`](#os-linux-snmp-processcount-centengine)
     - Macro `WARNING-MEM-AVG`: default changed from `100MB` to `200MB`
     - Macro `CRITICAL-MEM-AVG`: default changed from `200MB` to `400MB`
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>20250114 - 20250210</summary>
+
+- Service template [`os-linux-snmp-inodes`](#os-linux-snmp-inodes)
+    - Macro `DISCPATH`: default changed from `.*` to `^((?!^\/run|^\/sys|^\/dev|.*overlay-containers.*|.*docker\/containers\/.*\/shm|xc-install).)*$`
 
 </details>
 
@@ -1909,6 +2235,10 @@ Changes of the plugin pack per release, compared with the previous release.
     - Macro `GORGONE-PROTO` added (default `http`)
     - Macro `MYSQLUSER` removed
     - Macro `MYSQLPASSWORD` removed
+- Service template [`os-linux-snmp-inodes`](#os-linux-snmp-inodes)
+    - Service template added
+- Service template [`os-linux-snmp-processcount`](#os-linux-snmp-processcount)
+    - Service template added
 - Service template [`os-linux-snmp-processcount-gorgone-action`](#os-linux-snmp-processcount-gorgone-action)
     - Macro `WARNING-MEM-AVG`: default changed from `70MB` to `150MB`
     - Macro `CRITICAL-MEM-AVG`: default changed from `100MB` to `250MB`
@@ -1933,6 +2263,8 @@ Changes of the plugin pack per release, compared with the previous release.
 - Service template [`os-linux-snmp-processcount-gorgone-nodes`](#os-linux-snmp-processcount-gorgone-nodes)
     - Macro `WARNING-MEM-AVG`: default changed from `100MB` to `150MB`
     - Macro `CRITICAL-MEM-AVG`: default changed from `200MB` to `250MB`
+- Command `os-linux-snmp-inodes`
+    - Command added
 
 </details>
 

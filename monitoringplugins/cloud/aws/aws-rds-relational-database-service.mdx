@@ -107,6 +107,69 @@ These service templates are part of the plugin pack, but not linked to the host 
 </TabItem>
 </Tabs>
 
+### AWS-RDS-Clusters
+
+*Amazon AWS Relational Database Service* · Parent template: `generic-host`
+
+<details className="plugin-pack-details">
+<summary>Macros (6)</summary>
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `REGION` |  | Set the region name (required). |
+| `TIMEOUT` | `50` | *(not used by the check command)* |
+| `AWS-SECRET-KEY` | *(password)* | Set AWS secret key. |
+| `INSTANCE-TYPE` | `cluster` | Set the instance type (required) (can be: 'cluster', 'instance'). |
+| `AWS-ACCESS-KEY` |  | Set AWS access key. |
+| `INSTANCE-NAME` |  | Set the instance name (required) (can be defined multiple times). |
+
+</div>
+
+Macros without a default value are only defined in the check commands. Set them on the host where needed (e.g. the AWS credentials and the region).
+
+</details>
+
+#### Service Templates
+
+<Tabs>
+<TabItem value="linked" label="Linked to the host template" default>
+
+These service templates are linked to the host template: the services are created automatically on every host using it.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Connections](#cloud-aws-rds-connections) | `cloud-aws-rds-connections` |
+| [CPU usage](#cloud-aws-rds-cpu) | `cloud-aws-rds-cpu` |
+| [Disk IO](#cloud-aws-rds-diskio) | `cloud-aws-rds-diskio` |
+| [Network usage](#cloud-aws-rds-network) | `cloud-aws-rds-network` |
+| [Query statistics](#cloud-aws-rds-queries) | `cloud-aws-rds-queries` |
+| [Storage](#cloud-aws-rds-storage) | `cloud-aws-rds-storage` |
+| [Transactions](#cloud-aws-rds-transactions) | `cloud-aws-rds-transactions` |
+| [Volume usage](#cloud-aws-rds-volume) | `cloud-aws-rds-volume` |
+| [Ping](#ping-lan) (inherited from `generic-host`) | `Ping-LAN` |
+
+</div>
+
+</TabItem>
+<TabItem value="others" label="Other service templates">
+
+These service templates are part of the plugin pack, but not linked to the host template. Create the services manually or by a service discovery.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Instance status](#cloud-aws-rds-instance-status) | `cloud-aws-rds-instance-status` |
+
+</div>
+
+</TabItem>
+</Tabs>
+
 ## Service Templates
 
 <details className="plugin-pack-details">
@@ -472,6 +535,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </div>
 
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
+
+</div>
+
 </details>
 
 <details className="plugin-pack-details">
@@ -521,6 +597,14 @@ These service templates are part of the plugin pack, but not linked to the host 
 Changes of the plugin pack per release, compared with the previous release.
 
 <details className="plugin-pack-details" open>
+<summary>20260800-new-discovery - 20260911</summary>
+
+- Host template `AWS-RDS-Clusters`
+    - Host template added
+
+</details>
+
+<details className="plugin-pack-details">
 <summary>20260800 - 20260827</summary>
 
 - Host template `AWS-RDS`
