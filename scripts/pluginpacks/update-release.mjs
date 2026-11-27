@@ -24,8 +24,10 @@ const sidebarFile = path.join(repoRoot, "monitoringplugins_sidebars", "sidebar.y
 const notesFile = path.join(docsDir, "monitoring-plugins", "release-notes.md");
 const CATEGORY_FOLDERS = {
     Application: "applications", Cloud: "cloud", Database: "database", Hardware: "hardware", Network: "network",
-    Notification: "notification", "Operating System": "operating-system", Storage: "storage",
+    "Operating System": "operating-system", Storage: "storage",
 };
+// plugin pack categories that are not documented (notification commands have no host/service templates)
+const EXCLUDED_CATEGORIES = new Set(["Notification"]);
 
 // ---------------------------------------------------------------------------------------------- arguments
 const args = { version: "latest", packs: [], new: false, dryRun: false, fetch: true, notes: true };
@@ -68,7 +70,7 @@ try {
         : (await listVersions(false)).find((v) => v.id < target.id);
     if (previous) {
         const before = new Map((await listPluginPacks({ versionId: previous.id, withDescription: false })).map((p) => [p.unique_id, p]));
-        for (const [id, p] of inTarget) if (!before.has(id)) report.newInRelease.push(p);
+        for (const [id, p] of inTarget) if (!before.has(id) && !EXCLUDED_CATEGORIES.has(p.category)) report.newInRelease.push(p);
         for (const [id, p] of before) if (!inTarget.has(id)) report.removedInRelease.push(p);
     }
 
@@ -77,6 +79,7 @@ try {
     const requested = args.packs.map((ref) => {
         const p = /^\d+$/.test(ref) ? inTarget.get(Number(ref)) ?? inOpen.get(Number(ref)) : byName.get(ref.toLowerCase());
         if (!p) throw new Error(`plugin pack "${ref}" not found in release ${target.config_version}` + (open ? ` or open ${open.config_version}` : ""));
+        if (EXCLUDED_CATEGORIES.has(p.category)) throw new Error(`"${p.name}" is a ${p.category} pack; that category is not documented`);
         const known = manifest.packs[p.unique_id];
         if (known && known.name !== p.name && !/^\d+$/.test(ref))
             throw new Error(`"${p.name}" has unique_id ${p.unique_id}, which packs.json assigns to "${known.name}" (${known.page}). ` +
