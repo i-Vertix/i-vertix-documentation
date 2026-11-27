@@ -108,12 +108,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connections.reading.count` | `connections` | Reading | `WARNING-READING`, `CRITICAL-READING` |
-| `connections.waiting.count` | `connections` | Waiting | `WARNING-WAITING`, `CRITICAL-WAITING` |
-| `connections.writing.count` | `connections` | Writing | `WARNING-WRITING`, `CRITICAL-WRITING` |
-| `connections.active.count` | `connections` | Active | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
-| `connections.accepted.persecond` | `connections/s` | Accepted: /s | `WARNING-ACCEPTED`, `CRITICAL-ACCEPTED` |
-| `connections.handled.persecond` | `connections/s` | Handled: /s | `WARNING-HANDLED`, `CRITICAL-HANDLED` |
+| `connections.reading.count` | `connections` | Number of connections reading requests | `WARNING-READING`, `CRITICAL-READING` |
+| `connections.waiting.count` | `connections` | Number of waiting connections | `WARNING-WAITING`, `CRITICAL-WAITING` |
+| `connections.writing.count` | `connections` | Number of connections writing responses | `WARNING-WRITING`, `CRITICAL-WRITING` |
+| `connections.active.count` | `connections` | Number of active connections | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
+| `connections.accepted.persecond` | `connections/s` | Rate of accepted connections | `WARNING-ACCEPTED`, `CRITICAL-ACCEPTED` |
+| `connections.handled.persecond` | `connections/s` | Rate of handled connections | `WARNING-HANDLED`, `CRITICAL-HANDLED` |
 
 </div>
 
@@ -152,10 +152,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `requests.total.persecond` | `requests/s` | Requests: /s | `WARNING-REQUESTS`, `CRITICAL-REQUESTS` |
-| `namespace.requests.2xx.persecond` | `requests/s` | Requests 2xx: /s | `WARNING-REQUESTS-2xx`, `CRITICAL-REQUESTS-2xx` |
-| `namespace.requests.4xx.persecond` | `requests/s` | Requests 4xx: /s | `WARNING-REQUESTS-4xx`, `CRITICAL-REQUESTS-4xx` |
-| `namespace.requests.5xx.persecond` | `requests/s` | Requests 5xx: /s | `WARNING-REQUESTS-5xx`, `CRITICAL-REQUESTS-5xx` |
+| `requests.total.persecond` | `requests/s` | Request rate | `WARNING-REQUESTS`, `CRITICAL-REQUESTS` |
+| `namespace.requests.2xx.persecond` | `requests/s` | Requests with HTTP 2xx status | `WARNING-REQUESTS-2xx`, `CRITICAL-REQUESTS-2xx` |
+| `namespace.requests.4xx.persecond` | `requests/s` | Requests with HTTP 4xx status | `WARNING-REQUESTS-4xx`, `CRITICAL-REQUESTS-4xx` |
+| `namespace.requests.5xx.persecond` | `requests/s` | Requests with HTTP 5xx status | `WARNING-REQUESTS-5xx`, `CRITICAL-REQUESTS-5xx` |
 
 </div>
 
@@ -186,7 +186,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

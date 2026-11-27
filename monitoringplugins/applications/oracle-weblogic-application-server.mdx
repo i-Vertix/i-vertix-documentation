@@ -105,9 +105,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `class.loaded.current.count` |  | current | `WARNING-CURRENT`, `CRITICAL-CURRENT` |
-| `class.loaded.count` |  | loaded | `WARNING-LOADED`, `CRITICAL-LOADED` |
-| `class.unloaded.count` |  | unloaded | `WARNING-UNLOADED`, `CRITICAL-UNLOADED` |
+| `class.loaded.current.count` |  | Number of currently loaded classes | `WARNING-CURRENT`, `CRITICAL-CURRENT` |
+| `class.loaded.count` |  | Total number of loaded classes | `WARNING-LOADED`, `CRITICAL-LOADED` |
+| `class.unloaded.count` |  | Number of unloaded classes | `WARNING-UNLOADED`, `CRITICAL-UNLOADED` |
 
 </div>
 
@@ -140,8 +140,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.heap.usage.bytes` | `B` |  | `WARNING-HEAP`, `CRITICAL-HEAP` |
-| `memory.nonheap.usage.bytes` | `B` |  | `WARNING-NONHEAP`, `CRITICAL-NONHEAP` |
+| `memory.heap.usage.bytes` | `B` | Used JVM heap memory | `WARNING-HEAP`, `CRITICAL-HEAP` |
+| `memory.nonheap.usage.bytes` | `B` | Used JVM non-heap memory | `WARNING-NONHEAP`, `CRITICAL-NONHEAP` |
 
 </div>
 
@@ -180,11 +180,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.eden.usage.bytes` | `B` |  | `WARNING-EDEN`, `CRITICAL-EDEN` |
-| `memory.tenured.usage.bytes` | `B` |  | `WARNING-TENURED`, `CRITICAL-TENURED` |
-| `memory.survivor.usage.bytes` | `B` |  | `WARNING-SURVIVOR`, `CRITICAL-SURVIVOR` |
-| `memory.permanent.usage.bytes` | `B` |  | `WARNING-PERMANET`, `CRITICAL-PERMANET` |
-| `memory.code.usage.bytes` | `B` |  | `CRITICAL-CODE` |
+| `memory.eden.usage.bytes` | `B` | Used JVM Eden space memory | `WARNING-EDEN`, `CRITICAL-EDEN` |
+| `memory.tenured.usage.bytes` | `B` | Used JVM tenured generation memory | `WARNING-TENURED`, `CRITICAL-TENURED` |
+| `memory.survivor.usage.bytes` | `B` | Used JVM survivor space memory | `WARNING-SURVIVOR`, `CRITICAL-SURVIVOR` |
+| `memory.permanent.usage.bytes` | `B` | Used JVM permanent generation memory | `WARNING-PERMANET`, `CRITICAL-PERMANET` |
+| `memory.code.usage.bytes` | `B` | Used JVM code cache memory | `CRITICAL-CODE` |
 
 </div>
 
@@ -218,9 +218,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `threads.active.count` |  | active | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
-| `threads.started.count` |  | started | `WARNING-STARTED`, `CRITICAL-STARTED` |
-| `threads.daemon.count` |  | daemon | `WARNING-DAEMON`, `CRITICAL-DAEMON` |
+| `threads.active.count` |  | Number of active threads | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
+| `threads.started.count` |  | Number of started threads | `WARNING-STARTED`, `CRITICAL-STARTED` |
+| `threads.daemon.count` |  | Number of daemon threads | `WARNING-DAEMON`, `CRITICAL-DAEMON` |
 
 </div>
 
@@ -258,9 +258,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `request_completed` |  | Requests completed | `WARNING-REQUEST-COMPLETED`, `CRITICAL-REQUEST-COMPLETED` |
-| `request_pending` |  | Requests pending | `WARNING-REQUEST-PENDING`, `CRITICAL-REQUEST-PENDING` |
-| `thread_stuck` |  | Threads stuck | `WARNING-THREAD-STUCK`, `CRITICAL-THREAD-STUCK` |
+| `request_completed` |  | Number of completed requests | `WARNING-REQUEST-COMPLETED`, `CRITICAL-REQUEST-COMPLETED` |
+| `request_pending` |  | Number of pending requests | `WARNING-REQUEST-PENDING`, `CRITICAL-REQUEST-PENDING` |
+| `thread_stuck` |  | Number of stuck threads | `WARNING-THREAD-STUCK`, `CRITICAL-THREAD-STUCK` |
 
 </div>
 
@@ -291,7 +291,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

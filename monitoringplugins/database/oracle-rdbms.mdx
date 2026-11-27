@@ -274,7 +274,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connected_users` |  |  | `WARNING`, `CRITICAL` |
+| `connected_users` |  | Number of connected users | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -304,7 +304,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connection.time.milliseconds` | `ms` |  | `WARNING`, `CRITICAL` |
+| `connection.time.milliseconds` | `ms` | Time to establish the connection | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -334,7 +334,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `corrupted_blocks` |  |  | `WARNING`, `CRITICAL` |
+| `corrupted_blocks` |  | Number of corrupted blocks | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -370,7 +370,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datafiles.traffic.io.usage.iops` | `iops` | Total Traffic IOPs | `WARNING-TOTAL-TRAFFIC`, `CRITICAL-TOTAL-TRAFFIC` |
+| `datafiles.traffic.io.usage.iops` | `iops` | Total IOPS of the data files | `WARNING-TOTAL-TRAFFIC`, `CRITICAL-TOTAL-TRAFFIC` |
 
 </div>
 
@@ -400,7 +400,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sga_data_buffer_hit_ratio` | `%` | Buffer cache hit ratio is %% | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `sga_data_buffer_hit_ratio` | `%` | Buffer cache hit ratio | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -430,7 +430,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `dictionary.cache.get.hitratio.percentage` | `%` | get hit ratio %% | `WARNING-GET-HITS`, `CRITICAL-GET-HITS` |
+| `dictionary.cache.get.hitratio.percentage` | `%` | Hit ratio of dictionary cache gets | `WARNING-GET-HITS`, `CRITICAL-GET-HITS` |
 
 </div>
 
@@ -467,9 +467,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `event_wait_count` |  | Event Wait Count :  events | `WARNING-EVENT-COUNT`, `CRITICAL-EVENT-COUNT` |
-| `total_waits` | `/s` | Total Waits : /s | `WARNING-TOTAL-WAITS-SEC`, `CRITICAL-TOTAL-WAITS-SEC` |
-| `total_waits_time` | `%` | Total Waits Time :  %% | `WARNING-TOTAL-WAITS-TIME`, `CRITICAL-TOTAL-WAITS-TIME` |
+| `event_wait_count` |  | Number of event waits | `WARNING-EVENT-COUNT`, `CRITICAL-EVENT-COUNT` |
+| `total_waits` | `/s` | Total number of waits | `WARNING-TOTAL-WAITS-SEC`, `CRITICAL-TOTAL-WAITS-SEC` |
+| `total_waits_time` | `%` | Share of total wait time | `WARNING-TOTAL-WAITS-TIME`, `CRITICAL-TOTAL-WAITS-TIME` |
 
 </div>
 
@@ -506,8 +506,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `recoveryarea.space.usage.percentage` | `%` | used:  %% | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `recoveryarea.space.reclaimable.percentage` | `%` | reclaimable:  %% | `WARNING-SPACE-RECLAIMABLE`, `CRITICAL-SPACE-RECLAIMABLE` |
+| `recoveryarea.space.usage.percentage` | `%` | Used recovery area space in percent | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `recoveryarea.space.reclaimable.percentage` | `%` | Reclaimable recovery area space in percent | `WARNING-SPACE-RECLAIMABLE`, `CRITICAL-SPACE-RECLAIMABLE` |
 
 </div>
 
@@ -547,11 +547,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `invalid_objects` |  | objects | `WARNING-OBJECTS`, `CRITICAL-OBJECTS` |
-| `invalid_indexes` |  | indexes | `WARNING-INDEXES`, `CRITICAL-INDEXES` |
-| `invalid_ind_partitions` |  | index partitions | `WARNING-IND-PARTITIONS`, `CRITICAL-IND-PARTITIONS` |
-| `invalid_ind_subpartitions` |  | index subpartitions | `WARNING-IND-SUBPARTITIONS`, `CRITICAL-IND-SUBPARTITIONS` |
-| `invalid_registry_components` |  | registry components | `WARNING-REGISTRY-COMPONENTS`, `CRITICAL-REGISTRY-COMPONENTS` |
+| `invalid_objects` |  | Invalid objects | `WARNING-OBJECTS`, `CRITICAL-OBJECTS` |
+| `invalid_indexes` |  | Invalid indexes | `WARNING-INDEXES`, `CRITICAL-INDEXES` |
+| `invalid_ind_partitions` |  | Invalid index partitions | `WARNING-IND-PARTITIONS`, `CRITICAL-IND-PARTITIONS` |
+| `invalid_ind_subpartitions` |  | Invalid index subpartitions | `WARNING-IND-SUBPARTITIONS`, `CRITICAL-IND-SUBPARTITIONS` |
+| `invalid_registry_components` |  | Invalid registry components | `WARNING-REGISTRY-COMPONENTS`, `CRITICAL-REGISTRY-COMPONENTS` |
 
 </div>
 
@@ -587,10 +587,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `library.cache.get.hitratio.percentage` | `%` | get hit ratio %% | `WARNING-GET-HITS`, `CRITICAL-GET-HITS` |
-| `library.cache.pin.hitratio.percentage` | `%` | pin hit ratio %% | `WARNING-PIN-HITS`, `CRITICAL-PIN-HITS` |
-| `library.cache.reloads.persecond` | `/s` | reloads /s | `WARNING-RELOADS`, `CRITICAL-RELOADS` |
-| `library.cache.invalids.persecond` | `/s` | invalids /s | `WARNING-INVALIDS`, `CRITICAL-INVALIDS` |
+| `library.cache.get.hitratio.percentage` | `%` | Library cache get hit ratio | `WARNING-GET-HITS`, `CRITICAL-GET-HITS` |
+| `library.cache.pin.hitratio.percentage` | `%` | Library cache pin hit ratio | `WARNING-PIN-HITS`, `CRITICAL-PIN-HITS` |
+| `library.cache.reloads.persecond` | `/s` | Library cache reloads | `WARNING-RELOADS`, `CRITICAL-RELOADS` |
+| `library.cache.invalids.persecond` | `/s` | Library cache invalidations | `WARNING-INVALIDS`, `CRITICAL-INVALIDS` |
 
 </div>
 
@@ -640,7 +640,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `process_used` | `%` |  | `WARNING`, `CRITICAL` |
+| `process_used` | `%` | Used processes in percent of the limit | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -672,8 +672,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `redolog.retry.ratio.percentage` | `%` | retry ratio %% | `WARNING-RETRY-RATIO`, `CRITICAL-RETRY-RATIO` |
-| `redolog.traffic.io.bytespersecond` | `B/s` | traffic io  /s | `WARNING-TRAFFIC-IO`, `CRITICAL-TRAFFIC-IO` |
+| `redolog.retry.ratio.percentage` | `%` | Redo log retry ratio | `WARNING-RETRY-RATIO`, `CRITICAL-RETRY-RATIO` |
+| `redolog.traffic.io.bytespersecond` | `B/s` | Redo log I/O traffic | `WARNING-TRAFFIC-IO`, `CRITICAL-TRAFFIC-IO` |
 
 </div>
 
@@ -739,10 +739,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rman.backups.completed.count` |  | completed | `WARNING-COMPLETED`, `CRITICAL-COMPLETED` |
-| `rman.backups.failed.count` |  | failed | `WARNING-FAILED`, `CRITICAL-FAILED` |
-| `rman.backups.completed_with_warnings.count` |  | completed with warnings | `WARNING-COMPLETED-WARNINGS`, `CRITICAL-COMPLETED-WARNINGS` |
-| `rman.backups.completed_with_errors.count` |  | completed with errors | `WARNING-COMPLETED-ERRORS`, `CRITICAL-COMPLETED-ERRORS` |
+| `rman.backups.completed.count` |  | RMAN backups completed | `WARNING-COMPLETED`, `CRITICAL-COMPLETED` |
+| `rman.backups.failed.count` |  | RMAN backups failed | `WARNING-FAILED`, `CRITICAL-FAILED` |
+| `rman.backups.completed_with_warnings.count` |  | RMAN backups completed with warnings | `WARNING-COMPLETED-WARNINGS`, `CRITICAL-COMPLETED-WARNINGS` |
+| `rman.backups.completed_with_errors.count` |  | RMAN backups completed with errors | `WARNING-COMPLETED-ERRORS`, `CRITICAL-COMPLETED-ERRORS` |
 
 </div>
 
@@ -780,11 +780,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `extends` | `/s` | Extends : /s | `WARNING-EXTENDS`, `CRITICAL-EXTENDS` |
-| `wraps` | `/s` | Wraps : /s | `WARNING-WRAPS`, `CRITICAL-WRAPS` |
-| `header_contention` | `%` | Header Contention :   %% | `WARNING-HEADER-CONTENTION`, `CRITICAL-HEADER-CONTENTION` |
-| `block_contention` | `%` | Block Contention :   %% | `WARNING-BLOCK-CONTENTION`, `CRITICAL-BLOCK-CONTENTION` |
-| `hit_ratio` | `%` | gets/waits Ratio :   %% | `WARNING-HIT-RATIO`, `CRITICAL-HIT-RATIO` |
+| `extends` | `/s` | Rollback segment extends per second | `WARNING-EXTENDS`, `CRITICAL-EXTENDS` |
+| `wraps` | `/s` | Rollback segment wrap rate | `WARNING-WRAPS`, `CRITICAL-WRAPS` |
+| `header_contention` | `%` | Rollback segment header contention | `WARNING-HEADER-CONTENTION`, `CRITICAL-HEADER-CONTENTION` |
+| `block_contention` | `%` | Block contention of the rollback segment | `WARNING-BLOCK-CONTENTION`, `CRITICAL-BLOCK-CONTENTION` |
+| `hit_ratio` | `%` | Rollback segment gets/waits hit ratio | `WARNING-HIT-RATIO`, `CRITICAL-HIT-RATIO` |
 
 </div>
 
@@ -814,7 +814,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `session_used` | `%` |  | `WARNING`, `CRITICAL` |
+| `session_used` | `%` | Used sessions in percent | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -876,7 +876,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -911,7 +911,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `dataguard.standby.lag.minutes` | `m` | dataguard standby lag  minutes | `WARNING-STANDBY-LAG`, `CRITICAL-STANDBY-LAG` |
+| `dataguard.standby.lag.minutes` | `m` | Lag of the Data Guard standby | `WARNING-STANDBY-LAG`, `CRITICAL-STANDBY-LAG` |
 
 </div>
 
@@ -1009,8 +1009,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqlrequest.execution.time.seconds` | `s` | execution time:  second(s) | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
-| `value` |  |  |  |
+| `sqlrequest.execution.time.seconds` | `s` | Execution time of the SQL query | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
+| `value` |  | Received value |  |
 
 </div>
 

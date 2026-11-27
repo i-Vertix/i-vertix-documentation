@@ -136,10 +136,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cluster.io.read.usage.bytespersecond` | `B/s` | read:  /s | `WARNING-READ`, `CRITICAL-READ` |
-| `cluster.io.write.usage.bytespersecond` | `B/s` | write:  /s | `WARNING-WRITE`, `CRITICAL-WRITE` |
-| `cluster.io.read.usage.iops` | `iops` | read iops | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
-| `cluster.io.write.usage.iops` | `iops` | write iops | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
+| `cluster.io.read.usage.bytespersecond` | `B/s` | Read throughput of the cluster | `WARNING-READ`, `CRITICAL-READ` |
+| `cluster.io.write.usage.bytespersecond` | `B/s` | Write throughput of the cluster | `WARNING-WRITE`, `CRITICAL-WRITE` |
+| `cluster.io.read.usage.iops` | `iops` | Read IOPS of the cluster | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
+| `cluster.io.write.usage.iops` | `iops` | Write IOPS of the cluster | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
 
 </div>
 
@@ -172,8 +172,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `backup.objects.incompliance.24h.count` |  | in compliance | `WARNING-INCOMPLIANCE`, `CRITICAL-INCOMPLIANCE` |
-| `backup.objects.noncompliance.24h.count` |  | non compliance | `WARNING-NONCOMPLIANCE`, `CRITICAL-NONCOMPLIANCE` |
+| `backup.objects.incompliance.24h.count` |  | Objects in backup compliance (24 hours) | `WARNING-INCOMPLIANCE`, `CRITICAL-INCOMPLIANCE` |
+| `backup.objects.noncompliance.24h.count` |  | Objects not in backup compliance (24 hours) | `WARNING-NONCOMPLIANCE`, `CRITICAL-NONCOMPLIANCE` |
 
 </div>
 
@@ -209,8 +209,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cluster.disks.total.count` |  | total | `WARNING-CLUSTER-DISKS-TOTAL`, `CRITICAL-CLUSTER-DISKS-TOTAL` |
-| `cluster.disks.active.count` |  | active | `WARNING-CLUSTER-DISKS-ACTIVE`, `CRITICAL-CLUSTER-DISKS-ACTIVE` |
+| `cluster.disks.total.count` |  | Total number of cluster disks | `WARNING-CLUSTER-DISKS-TOTAL`, `CRITICAL-CLUSTER-DISKS-TOTAL` |
+| `cluster.disks.active.count` |  | Number of active cluster disks | `WARNING-CLUSTER-DISKS-ACTIVE`, `CRITICAL-CLUSTER-DISKS-ACTIVE` |
 
 </div>
 
@@ -256,10 +256,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `jobs.executions.detected.count` |  | executions detected | `WARNING-JOBS-EXECUTIONS-DETECTED`, `CRITICAL-JOBS-EXECUTIONS-DETECTED` |
-| `job.executions.failed.percentage` | `%` | number of failed executions:  %% | `WARNING-JOB-EXECUTIONS-FAILED-PRCT`, `CRITICAL-JOB-EXECUTIONS-FAILED-PRCT` |
-| `job.execution.last` |  | last execution | `WARNING-JOB-EXECUTION-LAST`, `CRITICAL-JOB-EXECUTION-LAST` |
-| `job.running.duration` |  | running duration | `WARNING-JOB-RUNNING-DURATION`, `CRITICAL-JOB-RUNNING-DURATION` |
+| `jobs.executions.detected.count` |  | Number of detected job executions | `WARNING-JOBS-EXECUTIONS-DETECTED`, `CRITICAL-JOBS-EXECUTIONS-DETECTED` |
+| `job.executions.failed.percentage` | `%` | Failed job executions in percent | `WARNING-JOB-EXECUTIONS-FAILED-PRCT`, `CRITICAL-JOB-EXECUTIONS-FAILED-PRCT` |
+| `job.execution.last` |  | Time since last job execution | `WARNING-JOB-EXECUTION-LAST`, `CRITICAL-JOB-EXECUTION-LAST` |
+| `job.running.duration` |  | Running duration of the job | `WARNING-JOB-RUNNING-DURATION`, `CRITICAL-JOB-RUNNING-DURATION` |
 
 </div>
 
@@ -295,8 +295,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cluster.nodes.total.count` |  | total | `WARNING-CLUSTER-NODES-TOTAL`, `CRITICAL-CLUSTER-NODES-TOTAL` |
-| `cluster.nodes.ok.count` |  | ok | `WARNING-CLUSTER-NODES-OK`, `CRITICAL-CLUSTER-NODES-OK` |
+| `cluster.nodes.total.count` |  | Total number of cluster nodes | `WARNING-CLUSTER-NODES-TOTAL`, `CRITICAL-CLUSTER-NODES-TOTAL` |
+| `cluster.nodes.ok.count` |  | Number of cluster nodes in OK state | `WARNING-CLUSTER-NODES-OK`, `CRITICAL-CLUSTER-NODES-OK` |
 
 </div>
 
@@ -333,10 +333,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `storage.space.free.bytes` | `B` |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `storage.space.usage.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
-| `storage.full.remaining.days.count` | `d` | remaining days before filled | `WARNING-FULL-REMAIN-DAYS`, `CRITICAL-FULL-REMAIN-DAYS` |
+| `storage.space.usage.bytes` | `B` | Used storage space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.space.free.bytes` | `B` | Free storage space | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `storage.space.usage.percentage` | `%` | Used storage space in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `storage.full.remaining.days.count` | `d` | Days remaining until storage is full | `WARNING-FULL-REMAIN-DAYS`, `CRITICAL-FULL-REMAIN-DAYS` |
 
 </div>
 
@@ -371,9 +371,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `tasks.succeeded.24h.count` |  | succeeded | `WARNING-SUCCEEDED`, `CRITICAL-SUCCEEDED` |
-| `tasks.failed.24h.count` |  | failed | `WARNING-FAILED`, `CRITICAL-FAILED` |
-| `tasks.canceled.24h.count` |  | canceled | `WARNING-CANCELED`, `CRITICAL-CANCELED` |
+| `tasks.succeeded.24h.count` |  | Tasks succeeded in the last 24 hours | `WARNING-SUCCEEDED`, `CRITICAL-SUCCEEDED` |
+| `tasks.failed.24h.count` |  | Tasks failed in the last 24 hours | `WARNING-FAILED`, `CRITICAL-FAILED` |
+| `tasks.canceled.24h.count` |  | Tasks canceled in the last 24 hours | `WARNING-CANCELED`, `CRITICAL-CANCELED` |
 
 </div>
 
@@ -404,7 +404,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

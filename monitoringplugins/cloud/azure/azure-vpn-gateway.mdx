@@ -138,9 +138,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azvpngateway.site.traffic.bandwidth.bytespersecond` | `B` | Average bandwidth | `WARNING-BANDWIDTH-AVERAGE`, `CRITICAL-BANDWIDTH-AVERAGE` |
+| `azvpngateway.site.traffic.bandwidth.bytespersecond` | `B` | Average gateway bandwidth | `WARNING-BANDWIDTH-AVERAGE`, `CRITICAL-BANDWIDTH-AVERAGE` |
 | `azvpngateway.p2s.traffic.bandwidth.bytespersecond` | `B` | Point-to-site bandwidth | `WARNING-P2S-BANDWIDTH`, `CRITICAL-P2S-BANDWIDTH` |
-| `azvpngateway.p2s.connections.count` |  | Point-to-site connections | `WARNING-P2S-CONNECTIONS`, `CRITICAL-P2S-CONNECTIONS` |
+| `azvpngateway.p2s.connections.count` |  | Number of point-to-site connections | `WARNING-P2S-CONNECTIONS`, `CRITICAL-P2S-CONNECTIONS` |
 
 </div>
 
@@ -180,12 +180,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azvpngateway.tunnel.ingress.bytes` | `B` | Ingress bytes | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `azvpngateway.tunnel.egress.bytes` | `B` | Egress bytes | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `azvpngateway.tunnel.packets.in.count` |  | Ingress packets | `WARNING-PACKETS-IN`, `CRITICAL-PACKETS-IN` |
-| `azvpngateway.tunnel.packets.out.count` |  | Egress packets | `WARNING-PACKETS-OUT`, `CRITICAL-PACKETS-OUT` |
-| `azvpngateway.tunnel.dropped.packets.in.count` |  | Ingress packets dropped (TSmismatch) | `WARNING-DROPPED-PACKETS-IN`, `CRITICAL-DROPPED-PACKETS-IN` |
-| `azvpngateway.tunnel.dropped.packets.out.count` |  | Egress packets dropped (TSmismatch) | `WARNING-DROPPED-PACKETS-OUT`, `CRITICAL-DROPPED-PACKETS-OUT` |
+| `azvpngateway.tunnel.ingress.bytes` | `B` | Bytes received through the tunnel | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `azvpngateway.tunnel.egress.bytes` | `B` | Bytes sent through the tunnel | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `azvpngateway.tunnel.packets.in.count` |  | Number of inbound tunnel packets | `WARNING-PACKETS-IN`, `CRITICAL-PACKETS-IN` |
+| `azvpngateway.tunnel.packets.out.count` |  | Number of outbound tunnel packets | `WARNING-PACKETS-OUT`, `CRITICAL-PACKETS-OUT` |
+| `azvpngateway.tunnel.dropped.packets.in.count` |  | Inbound packets dropped by the tunnel | `WARNING-DROPPED-PACKETS-IN`, `CRITICAL-DROPPED-PACKETS-IN` |
+| `azvpngateway.tunnel.dropped.packets.out.count` |  | Outbound packets dropped by the tunnel | `WARNING-DROPPED-PACKETS-OUT`, `CRITICAL-DROPPED-PACKETS-OUT` |
 
 </div>
 
@@ -237,7 +237,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

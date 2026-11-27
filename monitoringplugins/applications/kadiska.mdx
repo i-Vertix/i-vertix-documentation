@@ -184,14 +184,14 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rules.total.count` |  | total rules |  |
-| `rules.criticals.count` |  | total criticals |  |
-| `rules.warnings.count` |  | total warnings |  |
-| `rules.nodata.count` |  | total no data |  |
-| `rule.ok.count` |  | ok count |  |
-| `rule.warning.count` |  | warning count |  |
-| `rule.critical.count` |  | critical count |  |
-| `rule.nodata.count` |  | no data count |  |
+| `rules.total.count` |  | Total number of rules |  |
+| `rules.criticals.count` |  | Total rules in critical state |  |
+| `rules.warnings.count` |  | Total rules in warning state |  |
+| `rules.nodata.count` |  | Total rules without data |  |
+| `rule.ok.count` |  | Rules in OK state |  |
+| `rule.warning.count` |  | Rules in warning state |  |
+| `rule.critical.count` |  | Rules in critical state |  |
+| `rule.nodata.count` |  | Rules without data |  |
 
 </div>
 
@@ -227,9 +227,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `tracer.round.trip.persecond` | `/s` | round trip:  ms | `WARNING-ROUND-TRIP`, `CRITICAL-ROUND-TRIP` |
-| `tracer.path.length` |  | path length | `WARNING-PATH-LENGHT`, `CRITICAL-PATH-LENGHT` |
-| `tracer.packets.loss.percentage` | `%` | packets loss:  %% | `WARNING-PACKET-LOSS-PRCT`, `CRITICAL-PACKET-LOSS-PRCT` |
+| `tracer.round.trip.persecond` | `/s` | Round-trip time rate | `WARNING-ROUND-TRIP`, `CRITICAL-ROUND-TRIP` |
+| `tracer.path.length` |  | Path length to the target | `WARNING-PATH-LENGHT`, `CRITICAL-PATH-LENGHT` |
+| `tracer.packets.loss.percentage` | `%` | Packet loss in percent | `WARNING-PACKET-LOSS-PRCT`, `CRITICAL-PACKET-LOSS-PRCT` |
 
 </div>
 
@@ -260,7 +260,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -362,35 +362,35 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `isp.dtt.spent.time.milliseconds` | `ms` | DTT spent:  ms | `WARNING-ISP-DTT-SPENT`, `CRITICAL-ISP-DTT-SPENT` |
-| `isp.errors.percentage` | `%` | Errors: %% | `WARNING-ISP-ERRORS-PRCT`, `CRITICAL-ISP-ERRORS-PRCT` |
-| `isp.network.spent.time.milliseconds` | `ms` | Full time network spent:  ms |  |
-| `isp.sessions.count` |  | Sessions | `WARNING-ISP-SESSIONS`, `CRITICAL-ISP-SESSIONS` |
-| `isp.srt.spent.time.milliseconds` | `ms` | SRT spent:  ms | `WARNING-ISP-SRT-SPENT`, `CRITICAL-ISP-SRT-SPENT` |
-| `isp.requests.count` |  | Requests | `WARNING-ISP-REQUESTS`, `CRITICAL-ISP-REQUESTS` |
-| `isp.redirect.time.milliseconds` | `ms` | Redirect time avg:  ms | `WARNING-ISP-REDIRECT-TIME-AVG`, `CRITICAL-ISP-REDIRECT-TIME-AVG` |
-| `isp.loading.page.duration.milliseconds` | `ms` | Loading page duration:  ms | `WARNING-ISP-LOADING-PAGE`, `CRITICAL-ISP-LOADING-PAGE` |
-| `isp.pages.count` |  | Loaded pages | `WARNING-ISP-PAGES`, `CRITICAL-ISP-PAGES` |
-| `isp.processing.duration.milliseconds` | `ms` | API Processing duration:  ms |  |
-| `isp.users.count` |  | Connected users | `WARNING-ISP-USERS`, `CRITICAL-ISP-USERS` |
-| `isp.waiting.time.milliseconds` | `ms` | Waiting time avg:  ms | `WARNING-ISP-WAITING-TIME-AVG`, `CRITICAL-ISP-WAITING-TIME-AVG` |
-| `watcher.dtt.spent.time.milliseconds` | `ms` | DTT spent:  ms | `WARNING-COUNTRY-DTT-SPENT`, `CRITICAL-COUNTRY-DTT-SPENT` |
-| `watcher.errors.percentage` | `%` | Errors: %% | `WARNING-COUNTRY-ERRORS-PRCT`, `CRITICAL-COUNTRY-ERRORS-PRCT` |
-| `watcher.network.spent.time.milliseconds` | `ms` | Full time network spent:  ms |  |
-| `watcher.sessions.count` |  | Sessions | `WARNING-COUNTRY-SESSIONS`, `CRITICAL-COUNTRY-SESSIONS` |
-| `watcher.srt.spent.time.milliseconds` | `ms` | SRT spent:  ms | `WARNING-COUNTRY-SRT-SPENT`, `CRITICAL-COUNTRY-SRT-SPENT` |
-| `watcher.requests.count` |  | Requests | `WARNING-COUNTRY-REQUESTS`, `CRITICAL-COUNTRY-REQUESTS` |
-| `watcher.redirect.time.milliseconds` | `ms` | Redirect time avg:  ms | `WARNING-COUNTRY-REDIRECT-TIME-AVG`, `CRITICAL-COUNTRY-REDIRECT-TIME-AVG` |
-| `watchers.loading.page.duration.milliseconds` | `ms` | Loading page duration:  ms | `WARNING-COUNTRY-LOADING-PAGE`, `CRITICAL-COUNTRY-LOADING-PAGE` |
-| `watchers.pages.count` |  | Loaded pages | `WARNING-COUNTRY-PAGES`, `CRITICAL-COUNTRY-PAGES` |
-| `watchers.processing.duration.milliseconds` | `ms` | API Processing duration:  ms |  |
-| `watchers.users.count` |  | Connected users | `WARNING-COUNTRY-USERS`, `CRITICAL-COUNTRY-USERS` |
-| `watchers.waiting.time.milliseconds` | `ms` | Waiting time avg:  ms | `WARNING-COUNTRY-WAITING-TIME-AVG`, `CRITICAL-COUNTRY-WAITING-TIME-AVG` |
-| `watcher.loading.page.duration.milliseconds` | `ms` | Loading page duration:  ms | `WARNING-WATCHER-LOADING-PAGE`, `CRITICAL-WATCHER-LOADING-PAGE` |
-| `watcher.pages.count` |  | Loaded pages | `WARNING-WATCHER-PAGES`, `CRITICAL-WATCHER-PAGES` |
-| `watcher.processing.duration.milliseconds` | `ms` | API Processing duration:  ms |  |
-| `watcher.users.count` |  | Connected users | `WARNING-WATCHER-USERS`, `CRITICAL-WATCHER-USERS` |
-| `watcher.waiting.time.milliseconds` | `ms` | Waiting time:  ms |  |
+| `isp.dtt.spent.time.milliseconds` | `ms` | Time spent on DTT | `WARNING-ISP-DTT-SPENT`, `CRITICAL-ISP-DTT-SPENT` |
+| `isp.errors.percentage` | `%` | Error rate | `WARNING-ISP-ERRORS-PRCT`, `CRITICAL-ISP-ERRORS-PRCT` |
+| `isp.network.spent.time.milliseconds` | `ms` | Time spent in the network per ISP |  |
+| `isp.sessions.count` |  | Number of sessions per ISP | `WARNING-ISP-SESSIONS`, `CRITICAL-ISP-SESSIONS` |
+| `isp.srt.spent.time.milliseconds` | `ms` | Time spent on SRT | `WARNING-ISP-SRT-SPENT`, `CRITICAL-ISP-SRT-SPENT` |
+| `isp.requests.count` |  | Number of requests per ISP | `WARNING-ISP-REQUESTS`, `CRITICAL-ISP-REQUESTS` |
+| `isp.redirect.time.milliseconds` | `ms` | Average redirect time per ISP | `WARNING-ISP-REDIRECT-TIME-AVG`, `CRITICAL-ISP-REDIRECT-TIME-AVG` |
+| `isp.loading.page.duration.milliseconds` | `ms` | Page loading duration per ISP | `WARNING-ISP-LOADING-PAGE`, `CRITICAL-ISP-LOADING-PAGE` |
+| `isp.pages.count` |  | Number of loaded pages per ISP | `WARNING-ISP-PAGES`, `CRITICAL-ISP-PAGES` |
+| `isp.processing.duration.milliseconds` | `ms` | API processing duration per ISP |  |
+| `isp.users.count` |  | Number of connected users per ISP | `WARNING-ISP-USERS`, `CRITICAL-ISP-USERS` |
+| `isp.waiting.time.milliseconds` | `ms` | Average waiting time per ISP | `WARNING-ISP-WAITING-TIME-AVG`, `CRITICAL-ISP-WAITING-TIME-AVG` |
+| `watcher.dtt.spent.time.milliseconds` | `ms` | Time spent in data transfer (DTT) | `WARNING-COUNTRY-DTT-SPENT`, `CRITICAL-COUNTRY-DTT-SPENT` |
+| `watcher.errors.percentage` | `%` | Error rate in percent | `WARNING-COUNTRY-ERRORS-PRCT`, `CRITICAL-COUNTRY-ERRORS-PRCT` |
+| `watcher.network.spent.time.milliseconds` | `ms` | Time spent in the network |  |
+| `watcher.sessions.count` |  | Number of sessions | `WARNING-COUNTRY-SESSIONS`, `CRITICAL-COUNTRY-SESSIONS` |
+| `watcher.srt.spent.time.milliseconds` | `ms` | Time spent in server response (SRT) | `WARNING-COUNTRY-SRT-SPENT`, `CRITICAL-COUNTRY-SRT-SPENT` |
+| `watcher.requests.count` |  | Number of requests | `WARNING-COUNTRY-REQUESTS`, `CRITICAL-COUNTRY-REQUESTS` |
+| `watcher.redirect.time.milliseconds` | `ms` | Average redirect time | `WARNING-COUNTRY-REDIRECT-TIME-AVG`, `CRITICAL-COUNTRY-REDIRECT-TIME-AVG` |
+| `watchers.loading.page.duration.milliseconds` | `ms` | Page loading duration per country | `WARNING-COUNTRY-LOADING-PAGE`, `CRITICAL-COUNTRY-LOADING-PAGE` |
+| `watchers.pages.count` |  | Number of loaded pages per country | `WARNING-COUNTRY-PAGES`, `CRITICAL-COUNTRY-PAGES` |
+| `watchers.processing.duration.milliseconds` | `ms` | API processing duration per country |  |
+| `watchers.users.count` |  | Number of connected users per country | `WARNING-COUNTRY-USERS`, `CRITICAL-COUNTRY-USERS` |
+| `watchers.waiting.time.milliseconds` | `ms` | Average waiting time per country | `WARNING-COUNTRY-WAITING-TIME-AVG`, `CRITICAL-COUNTRY-WAITING-TIME-AVG` |
+| `watcher.loading.page.duration.milliseconds` | `ms` | Page loading duration | `WARNING-WATCHER-LOADING-PAGE`, `CRITICAL-WATCHER-LOADING-PAGE` |
+| `watcher.pages.count` |  | Number of loaded pages | `WARNING-WATCHER-PAGES`, `CRITICAL-WATCHER-PAGES` |
+| `watcher.processing.duration.milliseconds` | `ms` | API processing duration |  |
+| `watcher.users.count` |  | Number of connected users | `WARNING-WATCHER-USERS`, `CRITICAL-WATCHER-USERS` |
+| `watcher.waiting.time.milliseconds` | `ms` | Waiting time |  |
 
 </div>
 

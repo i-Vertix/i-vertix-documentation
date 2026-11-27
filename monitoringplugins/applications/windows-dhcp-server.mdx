@@ -117,10 +117,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `subnet.addresses.usage.count` |  |  | `WARNING-ADDRESSES-USAGE`, `CRITICAL-ADDRESSES-USAGE` |
-| `subnet.addresses.free.count` |  |  | `WARNING-ADDRESSES-USAGE-FREE`, `CRITICAL-ADDRESSES-USAGE-FREE` |
-| `subnet.addresses.usage.percentage` | `%` |  | `WARNING-ADDRESSES-USAGE-PRCT`, `CRITICAL-ADDRESSES-USAGE-PRCT` |
-| `subnet.pending.offers.count` |  | pending offers | `WARNING-PENDING-OFFERS`, `CRITICAL-PENDING-OFFERS` |
+| `subnet.addresses.usage.count` |  | Used addresses in the subnet | `WARNING-ADDRESSES-USAGE`, `CRITICAL-ADDRESSES-USAGE` |
+| `subnet.addresses.free.count` |  | Free addresses in the subnet | `WARNING-ADDRESSES-USAGE-FREE`, `CRITICAL-ADDRESSES-USAGE-FREE` |
+| `subnet.addresses.usage.percentage` | `%` | Used addresses in the subnet in percent | `WARNING-ADDRESSES-USAGE-PRCT`, `CRITICAL-ADDRESSES-USAGE-PRCT` |
+| `subnet.pending.offers.count` |  | Pending DHCP offers | `WARNING-PENDING-OFFERS`, `CRITICAL-PENDING-OFFERS` |
 
 </div>
 
@@ -149,11 +149,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `services.total.count` |  | total |  |
-| `services.active.count` |  | active |  |
-| `services.continue.pending.count` |  | continue pending |  |
-| `services.pause.pending.count` |  | pause pending |  |
-| `services.paused.count` |  | Service paused |  |
+| `services.total.count` |  | Total number of services |  |
+| `services.active.count` |  | Services in active state |  |
+| `services.continue.pending.count` |  | Services in continue-pending state |  |
+| `services.pause.pending.count` |  | Services in pause-pending state |  |
+| `services.paused.count` |  | Services in paused state |  |
 
 </div>
 
@@ -184,7 +184,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

@@ -113,7 +113,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connection.time.milliseconds` | `ms` |  | `WARNING`, `CRITICAL` |
+| `connection.time.milliseconds` | `ms` | Time to establish the connection | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -146,7 +146,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `longqueries.count` |  |  | `WARNING`, `CRITICAL` |
+| `longqueries.count` |  | Number of long-running queries | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -184,11 +184,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.usage.bytes` | `B` |  | `WARNING-USED`, `CRITICAL-USED` |
-| `attachment.usage.bytes` | `B` |  | `WARNING-ATTACHMENT`, `CRITICAL-ATTACHMENT` |
-| `transaction.usage.bytes` | `B` |  | `WARNING-TRANSACTION`, `CRITICAL-TRANSACTION` |
-| `statement.usage.bytes` | `B` |  | `WARNING-STATEMENT`, `CRITICAL-STATEMENT` |
-| `call.usage.bytes` | `B` |  | `WARNING-CALL`, `CRITICAL-CALL` |
+| `database.usage.bytes` | `B` | Memory used by the database | `WARNING-USED`, `CRITICAL-USED` |
+| `attachment.usage.bytes` | `B` | Memory used by attachments | `WARNING-ATTACHMENT`, `CRITICAL-ATTACHMENT` |
+| `transaction.usage.bytes` | `B` | Memory used by transactions | `WARNING-TRANSACTION`, `CRITICAL-TRANSACTION` |
+| `statement.usage.bytes` | `B` | Memory used by statements | `WARNING-STATEMENT`, `CRITICAL-STATEMENT` |
+| `call.usage.bytes` | `B` | Memory used by calls | `WARNING-CALL`, `CRITICAL-CALL` |
 
 </div>
 
@@ -224,10 +224,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `pages.reads.persecond` | `/s` | Reads | `WARNING-READS`, `CRITICAL-READS` |
-| `pages.writes.persecond` | `/s` | Writes | `WARNING-WRITES`, `CRITICAL-WRITES` |
-| `pages.fetches.persecond` | `/s` | Fetches | `WARNING-FETCHES`, `CRITICAL-FETCHES` |
-| `pages.marks.persecond` | `/s` | Marks | `WARNING-MARKS`, `CRITICAL-MARKS` |
+| `pages.reads.persecond` | `/s` | Page read rate | `WARNING-READS`, `CRITICAL-READS` |
+| `pages.writes.persecond` | `/s` | Page write rate | `WARNING-WRITES`, `CRITICAL-WRITES` |
+| `pages.fetches.persecond` | `/s` | Page fetch rate | `WARNING-FETCHES`, `CRITICAL-FETCHES` |
+| `pages.marks.persecond` | `/s` | Page mark rate | `WARNING-MARKS`, `CRITICAL-MARKS` |
 
 </div>
 
@@ -271,14 +271,14 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `queries.total.persecond` | `/s` | Total | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
-| `queries.sequentialreads.persecond` | `/s` | Seq Reads | `WARNING-SEQ-READS`, `CRITICAL-SEQ-READS` |
-| `queries.insert.persecond` | `/s` | Inserts | `WARNING-INSERTS`, `CRITICAL-INSERTS` |
-| `queries.updates.persecond` | `/s` | Updates | `WARNING-UPDATES`, `CRITICAL-UPDATES` |
-| `queries.deletes.persecond` | `/s` | Deletes | `WARNING-DELETES`, `CRITICAL-DELETES` |
-| `queries.backout.persecond` | `/s` | Backouts | `WARNING-BACKOUTS`, `CRITICAL-BACKOUTS` |
-| `queries.purges.persecond` | `/s` | Purges | `WARNING-PURGES`, `CRITICAL-PURGES` |
-| `queries.expunges.persecond` | `/s` | Expunges | `WARNING-EXPUNGES`, `CRITICAL-EXPUNGES` |
+| `queries.total.persecond` | `/s` | Rate of executed queries | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `queries.sequentialreads.persecond` | `/s` | Rate of sequential reads | `WARNING-SEQ-READS`, `CRITICAL-SEQ-READS` |
+| `queries.insert.persecond` | `/s` | Rate of insert operations | `WARNING-INSERTS`, `CRITICAL-INSERTS` |
+| `queries.updates.persecond` | `/s` | Rate of update operations | `WARNING-UPDATES`, `CRITICAL-UPDATES` |
+| `queries.deletes.persecond` | `/s` | Rate of delete operations | `WARNING-DELETES`, `CRITICAL-DELETES` |
+| `queries.backout.persecond` | `/s` | Rate of backed-out transactions | `WARNING-BACKOUTS`, `CRITICAL-BACKOUTS` |
+| `queries.purges.persecond` | `/s` | Rate of purge operations | `WARNING-PURGES`, `CRITICAL-PURGES` |
+| `queries.expunges.persecond` | `/s` | Rate of expunge operations | `WARNING-EXPUNGES`, `CRITICAL-EXPUNGES` |
 
 </div>
 
@@ -308,7 +308,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `users.count` |  |  | `WARNING`, `CRITICAL` |
+| `users.count` |  | Number of connected users | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -339,7 +339,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -380,8 +380,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqlrequest.execution.time.seconds` | `s` | execution time:  second(s) | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
-| `value` |  |  |  |
+| `sqlrequest.execution.time.seconds` | `s` | Execution time of the SQL query | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
+| `value` |  | Received value |  |
 
 </div>
 

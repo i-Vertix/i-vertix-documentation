@@ -138,9 +138,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.5s.percentage` | `%` | %% (5s) | `WARNING-CPU-UTILIZATION-5S`, `CRITICAL-CPU-UTILIZATION-5S` |
-| `cpu.utilization.1m.percentage` | `%` | %% (1m) | `WARNING-CPU-UTILIZATION-1M`, `CRITICAL-CPU-UTILIZATION-1M` |
-| `cpu.utilization.5m.percentage` | `%` | %% (5m) | `WARNING-CPU-UTILIZATION-5M`, `CRITICAL-CPU-UTILIZATION-5M` |
+| `cpu.utilization.5s.percentage` | `%` | Average CPU usage over 5 seconds | `WARNING-CPU-UTILIZATION-5S`, `CRITICAL-CPU-UTILIZATION-5S` |
+| `cpu.utilization.1m.percentage` | `%` | Average CPU usage over 1 minute | `WARNING-CPU-UTILIZATION-1M`, `CRITICAL-CPU-UTILIZATION-1M` |
+| `cpu.utilization.5m.percentage` | `%` | Average CPU usage over 5 minutes | `WARNING-CPU-UTILIZATION-5M`, `CRITICAL-CPU-UTILIZATION-5M` |
 
 </div>
 
@@ -163,10 +163,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `CRITICAL-STATUS` | `'%{status} eq "critical"'` | Set critical threshold for status (Default: '%\{status\} eq "critical"'). Can used special variables like: %\{status\} |
 | `EXTRA-OPTS` |  | Additional options appended to the plugin command line (host level). |
 | `UNKNOWN-STATUS` |  | Set unknown threshold for status. Can used special variables like: %\{status\} |
-| `WARNING-SENSOR-TEMPERATURE` |  | Warning threshold for temperature is  C (C) |
-| `WARNING-FAN-SPEED` |  | Warning threshold for speed is  rpm (rpm) |
-| `CRITICAL-SENSOR-TEMPERATURE` |  | Critical threshold for temperature is  C (C) |
-| `CRITICAL-FAN-SPEED` |  | Critical threshold for speed is  rpm (rpm) |
+| `WARNING-SENSOR-TEMPERATURE` |  | Warning threshold for sensor temperature (C) |
+| `WARNING-FAN-SPEED` |  | Warning threshold for fan speed (rpm) |
+| `CRITICAL-SENSOR-TEMPERATURE` |  | Critical threshold for sensor temperature (C) |
+| `CRITICAL-FAN-SPEED` |  | Critical threshold for fan speed (rpm) |
 
 </div>
 
@@ -176,8 +176,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `hardware.sensor.temperature.celsius` | `C` | temperature is  C | `WARNING-SENSOR-TEMPERATURE`, `CRITICAL-SENSOR-TEMPERATURE` |
-| `hardware.fan.speed.rpm` | `rpm` | speed is  rpm | `WARNING-FAN-SPEED`, `CRITICAL-FAN-SPEED` |
+| `hardware.sensor.temperature.celsius` | `C` | Sensor temperature | `WARNING-SENSOR-TEMPERATURE`, `CRITICAL-SENSOR-TEMPERATURE` |
+| `hardware.fan.speed.rpm` | `rpm` | Fan speed | `WARNING-FAN-SPEED`, `CRITICAL-FAN-SPEED` |
 
 </div>
 
@@ -212,9 +212,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `memory.free.bytes` | `B` |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `memory.usage.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `memory.usage.bytes` | `B` | Used memory | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `memory.free.bytes` | `B` | Free memory | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
 
 </div>
 
@@ -248,7 +248,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -279,7 +279,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -306,34 +306,34 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `UNITS-ERROR` | `%` | Units of thresholds for errors/discards (Default:'percent_delta')('percent_delta', 'percent', 'delta', 'counter'). |
 | `OID-DISPLAY` | `ifName` | Choose OID used to display interface (default: ifName) (values: ifDesc, ifAlias, ifName, IpAddr). |
 | `OID-EXTRA-DISPLAY` | `ifAlias` | Add an OID to display. |
-| `WARNING-DISCARD-IN` | `5` | Warning threshold for in-discard |
-| `WARNING-DISCARD-OUT` | `5` | Warning threshold for out-discard |
-| `WARNING-ERROR-IN` | `0` | Warning threshold for in-error |
-| `WARNING-ERROR-OUT` | `0` | Warning threshold for out-error |
-| `WARNING-TRAFFIC-IN` | `80` | Warning threshold for in-traffic (b/s) |
-| `WARNING-TRAFFIC-OUT` | `80` | Warning threshold for out-traffic (b/s) |
-| `CRITICAL-DISCARD-IN` | `10` | Critical threshold for in-discard |
-| `CRITICAL-DISCARD-OUT` | `10` | Critical threshold for out-discard |
-| `CRITICAL-ERROR-IN` | `10` | Critical threshold for in-error |
-| `CRITICAL-ERROR-OUT` | `10` | Critical threshold for out-error |
-| `CRITICAL-TRAFFIC-IN` | `90` | Critical threshold for in-traffic (b/s) |
-| `CRITICAL-TRAFFIC-OUT` | `90` | Critical threshold for out-traffic (b/s) |
+| `WARNING-DISCARD-IN` | `5` | Warning threshold for discarded inbound packets |
+| `WARNING-DISCARD-OUT` | `5` | Warning threshold for discarded outbound packets |
+| `WARNING-ERROR-IN` | `0` | Warning threshold for inbound packets with errors |
+| `WARNING-ERROR-OUT` | `0` | Warning threshold for outbound packets with errors |
+| `WARNING-TRAFFIC-IN` | `80` | Warning threshold for inbound traffic of the interface (b/s) |
+| `WARNING-TRAFFIC-OUT` | `80` | Warning threshold for outbound traffic of the interface (b/s) |
+| `CRITICAL-DISCARD-IN` | `10` | Critical threshold for discarded inbound packets |
+| `CRITICAL-DISCARD-OUT` | `10` | Critical threshold for discarded outbound packets |
+| `CRITICAL-ERROR-IN` | `10` | Critical threshold for inbound packets with errors |
+| `CRITICAL-ERROR-OUT` | `10` | Critical threshold for outbound packets with errors |
+| `CRITICAL-TRAFFIC-IN` | `90` | Critical threshold for inbound traffic of the interface (b/s) |
+| `CRITICAL-TRAFFIC-OUT` | `90` | Critical threshold for outbound traffic of the interface (b/s) |
 | `CRITICAL-STATUS` | `'%{admstatus} eq "up" and %{opstatus} ne "up"'` | Set critical threshold for status (Default: '%\{admstatus\} eq "up" and %\{opstatus\} ne "up"').Can used special variables like: %\{admstatus\}, %\{opstatus\}, %\{duplexstatus\}, %\{display\} |
 | `SPEED` |  | Set interface speed for incoming/outgoing traffic (in Mb). |
 | `SPEED-IN` |  | Set interface speed for incoming traffic (in Mb). |
 | `SPEED-OUT` |  | Set interface speed for outgoing traffic (in Mb). |
 | `EXTRA-OPTS` |  | Additional options appended to the plugin command line (host level). |
 | `WARNING-STATUS` |  | Set warning threshold for status. Can used special variables like: %\{admstatus\}, %\{opstatus\}, %\{duplexstatus\}, %\{display\} |
-| `WARNING-TOTAL-PORT` |  | Warning threshold for Total port |
-| `WARNING-TOTAL-ADMIN-UP` |  | Warning threshold for AdminStatus Up |
-| `WARNING-TOTAL-ADMIN-DOWN` |  | Warning threshold for AdminStatus Down |
-| `WARNING-TOTAL-OPER-UP` |  | Warning threshold for OperStatus Up |
-| `WARNING-TOTAL-OPER-DOWN` |  | Warning threshold for OperStatus Down |
-| `CRITICAL-TOTAL-PORT` |  | Critical threshold for Total port |
-| `CRITICAL-TOTAL-ADMIN-UP` |  | Critical threshold for AdminStatus Up |
-| `CRITICAL-TOTAL-ADMIN-DOWN` |  | Critical threshold for AdminStatus Down |
-| `CRITICAL-TOTAL-OPER-UP` |  | Critical threshold for OperStatus Up |
-| `CRITICAL-TOTAL-OPER-DOWN` |  | Critical threshold for OperStatus Down |
+| `WARNING-TOTAL-PORT` |  | Warning threshold for total number of interfaces |
+| `WARNING-TOTAL-ADMIN-UP` |  | Warning threshold for interfaces with administrative status up |
+| `WARNING-TOTAL-ADMIN-DOWN` |  | Warning threshold for interfaces with administrative status down |
+| `WARNING-TOTAL-OPER-UP` |  | Warning threshold for interfaces with operational status up |
+| `WARNING-TOTAL-OPER-DOWN` |  | Warning threshold for interfaces with operational status down |
+| `CRITICAL-TOTAL-PORT` |  | Critical threshold for total number of interfaces |
+| `CRITICAL-TOTAL-ADMIN-UP` |  | Critical threshold for interfaces with administrative status up |
+| `CRITICAL-TOTAL-ADMIN-DOWN` |  | Critical threshold for interfaces with administrative status down |
+| `CRITICAL-TOTAL-OPER-UP` |  | Critical threshold for interfaces with operational status up |
+| `CRITICAL-TOTAL-OPER-DOWN` |  | Critical threshold for interfaces with operational status down |
 
 </div>
 
@@ -343,26 +343,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port | `WARNING-TOTAL-PORT`, `CRITICAL-TOTAL-PORT` |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up | `WARNING-TOTAL-ADMIN-UP`, `CRITICAL-TOTAL-ADMIN-UP` |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down | `WARNING-TOTAL-ADMIN-DOWN`, `CRITICAL-TOTAL-ADMIN-DOWN` |
-| `total.interfaces.operational.up.count` |  | OperStatus Up | `WARNING-TOTAL-OPER-UP`, `CRITICAL-TOTAL-OPER-UP` |
-| `total.interfaces.operational.down.count` |  | OperStatus Down | `WARNING-TOTAL-OPER-DOWN`, `CRITICAL-TOTAL-OPER-DOWN` |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces | `WARNING-TOTAL-PORT`, `CRITICAL-TOTAL-PORT` |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up | `WARNING-TOTAL-ADMIN-UP`, `CRITICAL-TOTAL-ADMIN-UP` |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down | `WARNING-TOTAL-ADMIN-DOWN`, `CRITICAL-TOTAL-ADMIN-DOWN` |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up | `WARNING-TOTAL-OPER-UP`, `CRITICAL-TOTAL-OPER-UP` |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down | `WARNING-TOTAL-OPER-DOWN`, `CRITICAL-TOTAL-OPER-DOWN` |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 

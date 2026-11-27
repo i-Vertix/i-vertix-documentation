@@ -829,9 +829,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `arp.total.entries.count` |  | total entries | `WARNING-TOTAL-ENTRIES`, `CRITICAL-TOTAL-ENTRIES` |
-| `arp.duplicate.macaddr.count` |  | duplicate mac address | `WARNING-DUPLICATE-MACADDR`, `CRITICAL-DUPLICATE-MACADDR` |
-| `arp.duplicate.ipaddr.count` |  | duplicate ip address | `WARNING-DUPLICATE-IPADDR`, `CRITICAL-DUPLICATE-IPADDR` |
+| `arp.total.entries.count` |  | Total number of ARP table entries | `WARNING-TOTAL-ENTRIES`, `CRITICAL-TOTAL-ENTRIES` |
+| `arp.duplicate.macaddr.count` |  | Number of duplicate MAC addresses in ARP table | `WARNING-DUPLICATE-MACADDR`, `CRITICAL-DUPLICATE-MACADDR` |
+| `arp.duplicate.ipaddr.count` |  | Number of duplicate IP addresses in ARP table | `WARNING-DUPLICATE-IPADDR`, `CRITICAL-DUPLICATE-IPADDR` |
 
 </div>
 
@@ -862,7 +862,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `configuration.running.ahead.since.seconds` | `s` |  | `WARNING-CONFIG-RUNNING-AHEAD`, `CRITICAL-CONFIG-RUNNING-AHEAD` |
+| `configuration.running.ahead.since.seconds` | `s` | Time the running configuration is ahead of saved | `WARNING-CONFIG-RUNNING-AHEAD`, `CRITICAL-CONFIG-RUNNING-AHEAD` |
 
 </div>
 
@@ -903,12 +903,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.5s.percentage` | `%` | %% (5s) | `WARNING-AVERAGE-5s`, `CRITICAL-AVERAGE-5s` |
-| `cpu.utilization.1m.percentage` | `%` | %% (1m) | `WARNING-AVERAGE-1M`, `CRITICAL-AVERAGE-1M` |
-| `cpu.utilization.5m.percentage` | `%` | %% (5m) | `WARNING-AVERAGE-5M`, `CRITICAL-AVERAGE-5M` |
-| `core.cpu.utilization.5s.percentage` | `%` | %% (5s) | `WARNING-CORE-5s`, `CRITICAL-CORE-5s` |
-| `core.cpu.utilization.1m.percentage` | `%` | %% (1m) | `WARNING-CORE-1M`, `CRITICAL-CORE-1M` |
-| `core.cpu.utilization.5m.percentage` | `%` | %% (5m) | `WARNING-CORE-5M`, `CRITICAL-CORE-5M` |
+| `cpu.utilization.5s.percentage` | `%` | Average CPU usage over 5 seconds | `WARNING-AVERAGE-5s`, `CRITICAL-AVERAGE-5s` |
+| `cpu.utilization.1m.percentage` | `%` | Average CPU usage over 1 minute | `WARNING-AVERAGE-1M`, `CRITICAL-AVERAGE-1M` |
+| `cpu.utilization.5m.percentage` | `%` | Average CPU usage over 5 minutes | `WARNING-AVERAGE-5M`, `CRITICAL-AVERAGE-5M` |
+| `core.cpu.utilization.5s.percentage` | `%` | CPU usage of the core over 5 seconds | `WARNING-CORE-5s`, `CRITICAL-CORE-5s` |
+| `core.cpu.utilization.1m.percentage` | `%` | CPU usage of the core over 1 minute | `WARNING-CORE-1M`, `CRITICAL-CORE-1M` |
+| `core.cpu.utilization.5m.percentage` | `%` | CPU usage of the core over 5 minutes | `WARNING-CORE-5M`, `CRITICAL-CORE-5M` |
 
 </div>
 
@@ -968,9 +968,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `core.cpu.load.1m.count` |  | (1m) | `WARNING-CORE-LOAD-1M`, `CRITICAL-CORE-LOAD-1M` |
-| `core.cpu.load.5m.count` |  | (5m) | `WARNING-CORE-LOAD-5M`, `CRITICAL-CORE-LOAD-5M` |
-| `core.cpu.load.15m.count` |  | (15m) | `WARNING-CORE-LOAD-15M`, `CRITICAL-CORE-LOAD-15M` |
+| `core.cpu.load.1m.count` |  | CPU load average over 1 minute | `WARNING-CORE-LOAD-1M`, `CRITICAL-CORE-LOAD-1M` |
+| `core.cpu.load.5m.count` |  | CPU load average over 5 minutes | `WARNING-CORE-LOAD-5M`, `CRITICAL-CORE-LOAD-5M` |
+| `core.cpu.load.15m.count` |  | CPU load average over 15 minutes | `WARNING-CORE-LOAD-15M`, `CRITICAL-CORE-LOAD-15M` |
 
 </div>
 
@@ -1002,7 +1002,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.percentage` | `%` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -1037,9 +1037,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.flash.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `memory.flash.free.bytes` | `B` |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `memory.flash.usage.percentage` | `%` | Used :  %% | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `memory.flash.usage.bytes` | `B` | Used flash memory | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `memory.flash.free.bytes` | `B` | Free flash memory | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `memory.flash.usage.percentage` | `%` | Used flash memory in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
 
 </div>
 
@@ -1082,12 +1082,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `qos.interface.classmap.traffic.bitspersecond` | `b/s` |  | `WARNING-INT-CMAP-TRAFFIC`, `CRITICAL-INT-CMAP-TRAFFIC` |
-| `qos.interface.classmap.drop.bitspersecond` | `b/s` | drop:  /s | `WARNING-INT-CMAP-DROP`, `CRITICAL-INT-CMAP-DROP` |
-| `qos.classmap.traffic.bitspersecond` | `b/s` | traffic:  /s | `WARNING-CMAP-TRAFFIC`, `CRITICAL-CMAP-TRAFFIC` |
-| `qos.classmap.drop.bitspersecond` | `b/s` | drop:  /s | `WARNING-CMAP-DROP`, `CRITICAL-CMAP-DROP` |
-| `qos.traffic.bitspersecond` | `b/s` | total traffic:  /s | `WARNING-TOTAL-TRAFFIC`, `CRITICAL-TOTAL-TRAFFIC` |
-| `qos.drop.bitspersecond` | `b/s` | total drop:  /s | `WARNING-TOTAL-DROP`, `CRITICAL-TOTAL-DROP` |
+| `qos.interface.classmap.traffic.bitspersecond` | `b/s` | Traffic of the class map on the interface | `WARNING-INT-CMAP-TRAFFIC`, `CRITICAL-INT-CMAP-TRAFFIC` |
+| `qos.interface.classmap.drop.bitspersecond` | `b/s` | Dropped traffic of the class map on the interface | `WARNING-INT-CMAP-DROP`, `CRITICAL-INT-CMAP-DROP` |
+| `qos.classmap.traffic.bitspersecond` | `b/s` | Traffic of the class map | `WARNING-CMAP-TRAFFIC`, `CRITICAL-CMAP-TRAFFIC` |
+| `qos.classmap.drop.bitspersecond` | `b/s` | Dropped traffic of the class map | `WARNING-CMAP-DROP`, `CRITICAL-CMAP-DROP` |
+| `qos.traffic.bitspersecond` | `b/s` | Total QoS traffic | `WARNING-TOTAL-TRAFFIC`, `CRITICAL-TOTAL-TRAFFIC` |
+| `qos.drop.bitspersecond` | `b/s` | Total dropped QoS traffic | `WARNING-TOTAL-DROP`, `CRITICAL-TOTAL-DROP` |
 
 </div>
 
@@ -1119,7 +1119,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -1150,7 +1150,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -1211,7 +1211,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.percentage` | `%` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -1263,17 +1263,17 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `waiting` |  | waiting | `WARNING-WAITING`, `CRITICAL-WAITING` |
-| `progressing` |  | progressing | `WARNING-PROGRESSING`, `CRITICAL-PROGRESSING` |
-| `added` |  | added | `WARNING-ADDED`, `CRITICAL-ADDED` |
-| `ready` |  | ready | `WARNING-READY`, `CRITICAL-READY` |
-| `sdm_mismatch` |  | SDM mismatch | `WARNING-SDM-MISMATCH`, `CRITICAL-SDM-MISMATCH` |
-| `version_mismatch` |  | version mismatch | `WARNING-VERSION-MISMATCH`, `CRITICAL-VERSION-MISMATCH` |
-| `feature_mismatch` |  | feature mismatch | `WARNING-FEATURE-MISMATCH`, `CRITICAL-FEATURE-MISMATCH` |
-| `new_master_init` |  | new master init | `WARNING-NEW-MASTER-INIT`, `CRITICAL-NEW-MASTER-INIT` |
-| `provisioned` |  | provisioned | `WARNING-PROVISIONED`, `CRITICAL-PROVISIONED` |
-| `invalid` |  | invalid | `WARNING-INVALID`, `CRITICAL-INVALID` |
-| `removed` |  | removed | `WARNING-REMOVED`, `CRITICAL-REMOVED` |
+| `waiting` |  | Number of waiting mails | `WARNING-WAITING`, `CRITICAL-WAITING` |
+| `progressing` |  | Stack member in progressing state | `WARNING-PROGRESSING`, `CRITICAL-PROGRESSING` |
+| `added` |  | Number of units added to the stack | `WARNING-ADDED`, `CRITICAL-ADDED` |
+| `ready` |  | Stack members in ready state | `WARNING-READY`, `CRITICAL-READY` |
+| `sdm_mismatch` |  | Stack members with SDM template mismatch | `WARNING-SDM-MISMATCH`, `CRITICAL-SDM-MISMATCH` |
+| `version_mismatch` |  | Number of stack members with version mismatch | `WARNING-VERSION-MISMATCH`, `CRITICAL-VERSION-MISMATCH` |
+| `feature_mismatch` |  | Number of stack members with feature mismatch | `WARNING-FEATURE-MISMATCH`, `CRITICAL-FEATURE-MISMATCH` |
+| `new_master_init` |  | Stack master initialization state | `WARNING-NEW-MASTER-INIT`, `CRITICAL-NEW-MASTER-INIT` |
+| `provisioned` |  | Provisioned stack members | `WARNING-PROVISIONED`, `CRITICAL-PROVISIONED` |
+| `invalid` |  | Number of invalid members | `WARNING-INVALID`, `CRITICAL-INVALID` |
+| `removed` |  | Removed stack members | `WARNING-REMOVED`, `CRITICAL-REMOVED` |
 
 </div>
 
@@ -1341,11 +1341,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vpc.host.links.up.count` |  | host links up | `WARNINGHOST-LINKS-UP`, `CRITICAL-LINKS-UP` |
-| `vpc.host.links.down.count` |  | host links down | `WARNINGHOST-LINKS-DOWN`, `CRITICAL-LINKS-DOWN` |
-| `vpc.host.links.downstar.count` |  | host links downstar | `WARNINGHOST-LINKS-DOWNSTAR`, `CRITICAL-LINKS-DOWNSTAR` |
-| `vpc.keepalive.messages.sent.count` |  | messages sent | `WARNINGKEEPALIVE-MESSAGES-SENT`, `CRITICAL-MESSAGES-SENT` |
-| `vpc.keepalive.messages.received.count` |  | messages received | `WARNINGKEEPALIVE-MESSAGES-RECEIVED`, `CRITICAL-MESSAGES-RECEIVED` |
+| `vpc.host.links.up.count` |  | Host links up | `WARNINGHOST-LINKS-UP`, `CRITICAL-LINKS-UP` |
+| `vpc.host.links.down.count` |  | Host links down | `WARNINGHOST-LINKS-DOWN`, `CRITICAL-LINKS-DOWN` |
+| `vpc.host.links.downstar.count` |  | Host links in down-star state | `WARNINGHOST-LINKS-DOWNSTAR`, `CRITICAL-LINKS-DOWNSTAR` |
+| `vpc.keepalive.messages.sent.count` |  | Keepalive messages sent | `WARNINGKEEPALIVE-MESSAGES-SENT`, `CRITICAL-MESSAGES-SENT` |
+| `vpc.keepalive.messages.received.count` |  | Keepalive messages received | `WARNINGKEEPALIVE-MESSAGES-RECEIVED`, `CRITICAL-MESSAGES-RECEIVED` |
 
 </div>
 
@@ -1397,17 +1397,17 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `waiting` |  | waiting | `WARNING-WAITING`, `CRITICAL-WAITING` |
-| `progressing` |  | progressing | `WARNING-PROGRESSING`, `CRITICAL-PROGRESSING` |
-| `added` |  | added | `WARNING-ADDED`, `CRITICAL-ADDED` |
-| `ready` |  | ready | `WARNING-READY`, `CRITICAL-READY` |
-| `sdm_mismatch` |  | SDM mismatch | `WARNING-SDM-MISMATCH`, `CRITICAL-SDM-MISMATCH` |
-| `version_mismatch` |  | version mismatch | `WARNING-VERSION-MISMATCH`, `CRITICAL-VERSION-MISMATCH` |
-| `feature_mismatch` |  | feature mismatch | `WARNING-FEATURE-MISMATCH`, `CRITICAL-FEATURE-MISMATCH` |
-| `new_master_init` |  | new master init | `WARNING-NEW-MASTER-INIT`, `CRITICAL-NEW-MASTER-INIT` |
-| `provisioned` |  | provisioned | `WARNING-PROVISIONED`, `CRITICAL-PROVISIONED` |
-| `invalid` |  | invalid | `WARNING-INVALID`, `CRITICAL-INVALID` |
-| `removed` |  | removed | `WARNING-REMOVED`, `CRITICAL-REMOVED` |
+| `waiting` |  | Number of waiting mails | `WARNING-WAITING`, `CRITICAL-WAITING` |
+| `progressing` |  | Stack member in progressing state | `WARNING-PROGRESSING`, `CRITICAL-PROGRESSING` |
+| `added` |  | Number of units added to the stack | `WARNING-ADDED`, `CRITICAL-ADDED` |
+| `ready` |  | Stack members in ready state | `WARNING-READY`, `CRITICAL-READY` |
+| `sdm_mismatch` |  | Stack members with SDM template mismatch | `WARNING-SDM-MISMATCH`, `CRITICAL-SDM-MISMATCH` |
+| `version_mismatch` |  | Number of stack members with version mismatch | `WARNING-VERSION-MISMATCH`, `CRITICAL-VERSION-MISMATCH` |
+| `feature_mismatch` |  | Number of stack members with feature mismatch | `WARNING-FEATURE-MISMATCH`, `CRITICAL-FEATURE-MISMATCH` |
+| `new_master_init` |  | Stack master initialization state | `WARNING-NEW-MASTER-INIT`, `CRITICAL-NEW-MASTER-INIT` |
+| `provisioned` |  | Provisioned stack members | `WARNING-PROVISIONED`, `CRITICAL-PROVISIONED` |
+| `invalid` |  | Number of invalid members | `WARNING-INVALID`, `CRITICAL-INVALID` |
+| `removed` |  | Removed stack members | `WARNING-REMOVED`, `CRITICAL-REMOVED` |
 
 </div>
 
@@ -1463,15 +1463,15 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aaa_servers.total.count` |  | total servers | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
-| `aaa_server.authentication.requests.persecond` | `/s` | requests: /s | `WARNING-AUTH-REQ`, `CRITICAL-AUTH-REQ` |
-| `aaa_server.authentication.requests.timeout.count` |  | requests timeout | `WARNING-AUTH-REQ-TIMEOUT`, `CRITICAL-AUTH-REQ-TIMEOUT` |
-| `aaa_server.authentication.transactions.succeeded.persecond` | `/s` | transactions succeeded: /s | `WARNING-AUTH-TRANS-SUCC`, `CRITICAL-AUTH-TRANS-SUCC` |
-| `aaa_server.authentication.roundtrip.time.milliseconds` | `ms` | round trip time:  ms | `WARNING-AUTH-ROUNDTRIP`, `CRITICAL-AUTH-ROUNDTRIP` |
-| `aaa_server.accounting.requests.persecond` | `/s` | requests: /s | `WARNING-ACC-REQUESTS`, `CRITICAL-ACC-REQUESTS` |
-| `aaa_server.accounting.requests.timeout.count` |  | requests timeout | `WARNING-ACC-REQUESTS-TIMEOUT`, `CRITICAL-ACC-REQUESTS-TIMEOUT` |
-| `aaa_server.accounting.transactions.succeeded.persecond` | `/s` | transactions succeeded: /s | `WARNING-ACC-TRANS-SUCC`, `CRITICAL-ACC-TRANS-SUCC` |
-| `aaa_server.accounting.roundtrip.time.milliseconds` | `ms` | round trip time:  ms | `WARNING-ACC-ROUNDTRIP`, `CRITICAL-ACC-ROUNDTRIP` |
+| `aaa_servers.total.count` |  | Total number of AAA servers | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `aaa_server.authentication.requests.persecond` | `/s` | Authentication requests rate | `WARNING-AUTH-REQ`, `CRITICAL-AUTH-REQ` |
+| `aaa_server.authentication.requests.timeout.count` |  | Number of authentication request timeouts | `WARNING-AUTH-REQ-TIMEOUT`, `CRITICAL-AUTH-REQ-TIMEOUT` |
+| `aaa_server.authentication.transactions.succeeded.persecond` | `/s` | Successful authentication transactions rate | `WARNING-AUTH-TRANS-SUCC`, `CRITICAL-AUTH-TRANS-SUCC` |
+| `aaa_server.authentication.roundtrip.time.milliseconds` | `ms` | Authentication round-trip time | `WARNING-AUTH-ROUNDTRIP`, `CRITICAL-AUTH-ROUNDTRIP` |
+| `aaa_server.accounting.requests.persecond` | `/s` | Accounting requests rate | `WARNING-ACC-REQUESTS`, `CRITICAL-ACC-REQUESTS` |
+| `aaa_server.accounting.requests.timeout.count` |  | Number of accounting request timeouts | `WARNING-ACC-REQUESTS-TIMEOUT`, `CRITICAL-ACC-REQUESTS-TIMEOUT` |
+| `aaa_server.accounting.transactions.succeeded.persecond` | `/s` | Successful accounting transactions rate | `WARNING-ACC-TRANS-SUCC`, `CRITICAL-ACC-TRANS-SUCC` |
+| `aaa_server.accounting.roundtrip.time.milliseconds` | `ms` | Accounting round-trip time | `WARNING-ACC-ROUNDTRIP`, `CRITICAL-ACC-ROUNDTRIP` |
 
 </div>
 
@@ -1513,10 +1513,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `bgp.peers.detected.count` |  | detected | `WARNING-PEERS-DETECTED`, `CRITICAL-PEERS-DETECTED` |
-| `bgp.peer.update.last.seconds` | `s` | last update:  s | `WARNING-PEER-UPDATE-LAST`, `CRITICAL-PEER-UPDATE-LAST` |
-| `bgp.peer.prefixes.accepted.count` |  | prefixes accepted | `WARNING-PEER-PREFIXES-ACCEPTED`, `CRITICAL-PEER-PREFIXES-ACCEPTED` |
-| `bgp.peer.prefixes.denied.count` |  | prefixes denied | `WARNING-PREFIXES-DENIED`, `CRITICAL-PREFIXES-DENIED` |
+| `bgp.peers.detected.count` |  | Number of detected BGP peers | `WARNING-PEERS-DETECTED`, `CRITICAL-PEERS-DETECTED` |
+| `bgp.peer.update.last.seconds` | `s` | Time since the last BGP update | `WARNING-PEER-UPDATE-LAST`, `CRITICAL-PEER-UPDATE-LAST` |
+| `bgp.peer.prefixes.accepted.count` |  | Number of prefixes accepted from the peer | `WARNING-PEER-PREFIXES-ACCEPTED`, `CRITICAL-PEER-PREFIXES-ACCEPTED` |
+| `bgp.peer.prefixes.denied.count` |  | Number of prefixes denied from the peer | `WARNING-PREFIXES-DENIED`, `CRITICAL-PREFIXES-DENIED` |
 
 </div>
 
@@ -1590,31 +1590,31 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `interface.traffic.in.limit.bitspersecond` | `b/s` | Traffic In Limit :  /s |  |
-| `interface.traffic.out.limit.bitspersecond` | `b/s` | Traffic Out Limit :  /s |  |
-| `interface.packets.in.crc.count` |  |  | `WARNING-CRC-IN`, `CRITICAL-CRC-IN` |
-| `interface.packets.in.fcserror.count` |  |  | `WARNING-IN-FCSERROR`, `CRITICAL-IN-FCSERROR` |
-| `interface.wait.out.count` |  | Fc Out Wait | `WARNING-OUT-FC-WAIT`, `CRITICAL-OUT-FC-WAIT` |
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `interface.traffic.in.limit.bitspersecond` | `b/s` | Inbound traffic limit of the interface |  |
+| `interface.traffic.out.limit.bitspersecond` | `b/s` | Outbound traffic limit of the interface |  |
+| `interface.packets.in.crc.count` |  | Inbound packets with CRC errors | `WARNING-CRC-IN`, `CRITICAL-CRC-IN` |
+| `interface.packets.in.fcserror.count` |  | Inbound packets with FCS errors | `WARNING-IN-FCSERROR`, `CRITICAL-IN-FCSERROR` |
+| `interface.wait.out.count` |  | Outbound Fibre Channel wait count | `WARNING-OUT-FC-WAIT`, `CRITICAL-OUT-FC-WAIT` |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 
@@ -1673,21 +1673,21 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `completion_time` |  | Completion Time | `WARNING-COMPLETION-TIME`, `CRITICAL-COMPLETION-TIME` |
-| `number_over_thresholds` |  | Number Over Thresholds | `WARNING-NUMBER-OVER-THRESHOLDS`, `CRITICAL-NUMBER-OVER-THRESHOLDS` |
-| `average_delay_sd` | `ms` | Average Delay SD :  ms | `WARNING-AVG-DELAY-SD`, `CRITICAL-AVG-DELAY-SD` |
-| `average_delay_ds` | `ms` | Average Delay DS :  ms | `WARNING-AVG-DELAY-DS`, `CRITICAL-AVG-DELAY-DS` |
-| `packet_loss_ratio` | `%` | Packet Loss Ratio :  %% | `WARNING-PACKET-LOSS-RATIO`, `CRITICAL-PACKET-LOSS-RATIO` |
-| `prct_jitter_per_packet_positive_jitter` |  | Percentage of Packets that had Positive Jitter | `WARNING-PERC-PACKETS-POSITIVE-JITTER`, `CRITICAL-PERC-PACKETS-POSITIVE-JITTER` |
-| `average_jitter_per_packet_positive_jitter` |  | Average Jitter per Packet that had Positive Jitter | `WARNING-AVG-JITTER-PER-PACKET-POSITIVE-JITTER`, `CRITICAL-AVG-JITTER-PER-PACKET-POSITIVE-JITTER` |
-| `prct_jitter_per_packet_negative_jitter` |  | Percentage of Packets that had Negative Jitter | `WARNING-PERC-PACKETS-NEGATIVE-JITTER`, `CRITICAL-PERC-PACKETS-NEGATIVE-JITTER` |
-| `average_jitter_per_packet_negative_jitter` |  | Average Jitter per Packet that had Negative Jitter | `WARNING-AVG-JITTER-PER-PACKET-NEGATIVE-JITTER`, `CRITICAL-AVG-JITTER-PER-PACKET-NEGATIVE-JITTER` |
-| `average_jitter` | `ms` | Average Jitter :  ms | `WARNING-AVG-JITTER`, `CRITICAL-AVG-JITTER` |
-| `rtt_standard_deviation` | `ms` | Round-Trip Time Standard Deviation :  ms | `WARNING-RTT-STANDARD-DEVIATION`, `CRITICAL-RTT-STANDARD-DEVIATION` |
-| `delay_src2dest_stdev` | `ms` | One-Way Delay Source to Destination Standard Deviation :  ms | `WARNING-DELAY-SOURCE2DEST-STANDARD-DEV`, `CRITICAL-DELAY-SOURCE2DEST-STANDARD-DEV` |
-| `delay_dest2src_stdev` | `ms` | One-Way Delay Destination to Source Standard Deviation :  ms | `WARNING-DELAY-DEST2DSOURCE-STANDARD-DEV`, `CRITICAL-DELAY-DEST2DSOURCE-STANDARD-DEV` |
-| `jitter_src2dest_stdev` | `ms` | One-Way Jitter Source to Destination Standard Deviation :  ms | `WARNING-JITTER-SOURCE2DEST-STANDARD-DEV`, `CRITICAL-JITTER-SOURCE2DEST-STANDARD-DEV` |
-| `jitter_dest2src_stdev` | `ms` | One-Way Jitter Destination to Source Standard Deviation :  ms | `WARNING-JITTER-DEST2SOURCE-STANDARD-DEV`, `CRITICAL-JITTER-DEST2SOURCE-STANDARD-DEV` |
+| `completion_time` |  | Completion time of the IP SLA operation | `WARNING-COMPLETION-TIME`, `CRITICAL-COMPLETION-TIME` |
+| `number_over_thresholds` |  | Number of measurements over thresholds | `WARNING-NUMBER-OVER-THRESHOLDS`, `CRITICAL-NUMBER-OVER-THRESHOLDS` |
+| `average_delay_sd` | `ms` | Average one-way delay source to destination | `WARNING-AVG-DELAY-SD`, `CRITICAL-AVG-DELAY-SD` |
+| `average_delay_ds` | `ms` | Average one-way delay destination to source | `WARNING-AVG-DELAY-DS`, `CRITICAL-AVG-DELAY-DS` |
+| `packet_loss_ratio` | `%` | Packet loss ratio | `WARNING-PACKET-LOSS-RATIO`, `CRITICAL-PACKET-LOSS-RATIO` |
+| `prct_jitter_per_packet_positive_jitter` |  | Percentage of packets with positive jitter | `WARNING-PERC-PACKETS-POSITIVE-JITTER`, `CRITICAL-PERC-PACKETS-POSITIVE-JITTER` |
+| `average_jitter_per_packet_positive_jitter` |  | Average positive jitter per packet | `WARNING-AVG-JITTER-PER-PACKET-POSITIVE-JITTER`, `CRITICAL-AVG-JITTER-PER-PACKET-POSITIVE-JITTER` |
+| `prct_jitter_per_packet_negative_jitter` |  | Percentage of packets with negative jitter | `WARNING-PERC-PACKETS-NEGATIVE-JITTER`, `CRITICAL-PERC-PACKETS-NEGATIVE-JITTER` |
+| `average_jitter_per_packet_negative_jitter` |  | Average negative jitter per packet | `WARNING-AVG-JITTER-PER-PACKET-NEGATIVE-JITTER`, `CRITICAL-AVG-JITTER-PER-PACKET-NEGATIVE-JITTER` |
+| `average_jitter` | `ms` | Average jitter | `WARNING-AVG-JITTER`, `CRITICAL-AVG-JITTER` |
+| `rtt_standard_deviation` | `ms` | Standard deviation of round-trip time | `WARNING-RTT-STANDARD-DEVIATION`, `CRITICAL-RTT-STANDARD-DEVIATION` |
+| `delay_src2dest_stdev` | `ms` | Standard deviation of one-way delay, source to destination | `WARNING-DELAY-SOURCE2DEST-STANDARD-DEV`, `CRITICAL-DELAY-SOURCE2DEST-STANDARD-DEV` |
+| `delay_dest2src_stdev` | `ms` | Standard deviation of one-way delay, destination to source | `WARNING-DELAY-DEST2DSOURCE-STANDARD-DEV`, `CRITICAL-DELAY-DEST2DSOURCE-STANDARD-DEV` |
+| `jitter_src2dest_stdev` | `ms` | One-way jitter standard deviation, source to destination | `WARNING-JITTER-SOURCE2DEST-STANDARD-DEV`, `CRITICAL-JITTER-SOURCE2DEST-STANDARD-DEV` |
+| `jitter_dest2src_stdev` | `ms` | One-way jitter standard deviation, destination to source | `WARNING-JITTER-DEST2SOURCE-STANDARD-DEV`, `CRITICAL-JITTER-DEST2SOURCE-STANDARD-DEV` |
 
 </div>
 
@@ -1723,10 +1723,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `calls.active.1m.average.count` |  | (1m) | `WARNING-ACTIVE-1M`, `CRITICAL-ACTIVE-1M` |
-| `calls.active.5m.average.count` |  | (5m) | `WARNING-ACTIVE-5M`, `CRITICAL-ACTIVE-5M` |
-| `calls.active.15m.average.count` |  | (15m) | `WARNING-ACTIVE-15M`, `CRITICAL-ACTIVE-15M` |
-| `connection.calls.active.count` |  | active calls | `WARNING-CONNECTION-CALLS`, `CRITICAL-CONNECTION-CALLS` |
+| `calls.active.1m.average.count` |  | Average active calls over 1 minute | `WARNING-ACTIVE-1M`, `CRITICAL-ACTIVE-1M` |
+| `calls.active.5m.average.count` |  | Average active calls over 5 minutes | `WARNING-ACTIVE-5M`, `CRITICAL-ACTIVE-5M` |
+| `calls.active.15m.average.count` |  | Average active calls over 15 minutes | `WARNING-ACTIVE-15M`, `CRITICAL-ACTIVE-15M` |
+| `connection.calls.active.count` |  | Number of active calls | `WARNING-CONNECTION-CALLS`, `CRITICAL-CONNECTION-CALLS` |
 
 </div>
 
@@ -1758,8 +1758,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vss.members.total.count` |  | total members | `WARNING-MEMBERS-TOTAL`, `CRITICAL-MEMBERS-TOTAL` |
-| `vsl.ports.operational.count` |  | operational ports | `WARNING-VSL-PORTS-OPERATIONAL`, `CRITICAL-VSL-PORTS-OPERATIONAL` |
+| `vss.members.total.count` |  | Total number of VSS members | `WARNING-MEMBERS-TOTAL`, `CRITICAL-MEMBERS-TOTAL` |
+| `vsl.ports.operational.count` |  | Number of operational VSL ports | `WARNING-VSL-PORTS-OPERATIONAL`, `CRITICAL-VSL-PORTS-OPERATIONAL` |
 
 </div>
 
@@ -1794,10 +1794,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `modem.temperature.celsius` | `C` | memory used | `WARNING-TEMPERATURE`, `CRITICAL-TEMPERATURE` |
-| `modem.radio.rssi.dbm` | `dBm` | received signal strength:  dBm |  |
-| `modem.traffic.in.bitspersecond` | `b/s` | traffic in: /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `modem.traffic.out.bitspersecond` | `b/s` | traffic out: /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `modem.temperature.celsius` | `C` | Modem temperature | `WARNING-TEMPERATURE`, `CRITICAL-TEMPERATURE` |
+| `modem.radio.rssi.dbm` | `dBm` | Received signal strength (RSSI) of the modem |  |
+| `modem.traffic.in.bitspersecond` | `b/s` | Inbound modem traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `modem.traffic.out.bitspersecond` | `b/s` | Outbound modem traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 

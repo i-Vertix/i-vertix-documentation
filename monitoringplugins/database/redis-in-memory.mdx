@@ -338,10 +338,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `clients.connected.count` |  | connected | `WARNING-CONNECTED-CLIENTS`, `CRITICAL-CONNECTED-CLIENTS` |
-| `clients.blocked.count` |  | blocked | `WARNING-BLOCKED-CLIENTS`, `CRITICAL-BLOCKED-CLIENTS` |
-| `clients.longest_output_list.count` |  | longest output list | `WARNING-CLIENT-LONGEST-OUTPUT-LIST`, `CRITICAL-CLIENT-LONGEST-OUTPUT-LIST` |
-| `clients.biggest_input_buffer.count` |  | client biggest input buffer | `WARNING-CLIENT-BIGGEST-INPUT-BUF`, `CRITICAL-CLIENT-BIGGEST-INPUT-BUF` |
+| `clients.connected.count` |  | Number of connected clients | `WARNING-CONNECTED-CLIENTS`, `CRITICAL-CONNECTED-CLIENTS` |
+| `clients.blocked.count` |  | Number of blocked clients | `WARNING-BLOCKED-CLIENTS`, `CRITICAL-BLOCKED-CLIENTS` |
+| `clients.longest_output_list.count` |  | Longest client output list | `WARNING-CLIENT-LONGEST-OUTPUT-LIST`, `CRITICAL-CLIENT-LONGEST-OUTPUT-LIST` |
+| `clients.biggest_input_buffer.count` |  | Biggest client input buffer | `WARNING-CLIENT-BIGGEST-INPUT-BUF`, `CRITICAL-CLIENT-BIGGEST-INPUT-BUF` |
 
 </div>
 
@@ -373,8 +373,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `commands.processed.count` |  |  | `WARNING-PROCESSED-COMMANDS`, `CRITICAL-PROCESSED-COMMANDS` |
-| `commands.processed.persecond` | `/s` | /s | `WARNING-OPS-PER-SEC`, `CRITICAL-OPS-PER-SEC` |
+| `commands.processed.count` |  | Number of processed commands | `WARNING-PROCESSED-COMMANDS`, `CRITICAL-PROCESSED-COMMANDS` |
+| `commands.processed.persecond` | `/s` | Rate of processed commands | `WARNING-OPS-PER-SEC`, `CRITICAL-OPS-PER-SEC` |
 
 </div>
 
@@ -410,10 +410,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connections.received.count` |  | received | `WARNING-RECEIVED-CONNECTIONS`, `CRITICAL-RECEIVED-CONNECTIONS` |
-| `connections.rejected.count` |  | rejected | `WARNING-REJECTED-CONNECTIONS`, `CRITICAL-REJECTED-CONNECTIONS` |
-| `network.traffic.in.bitspersecond` | `b/s` | traffic in:  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `network.traffic.out.bitspersecond` | `b/s` | traffic out:  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `connections.received.count` |  | Number of received connections | `WARNING-RECEIVED-CONNECTIONS`, `CRITICAL-RECEIVED-CONNECTIONS` |
+| `connections.rejected.count` |  | Number of rejected connections | `WARNING-REJECTED-CONNECTIONS`, `CRITICAL-REJECTED-CONNECTIONS` |
+| `network.traffic.in.bitspersecond` | `b/s` | Inbound network traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `network.traffic.out.bitspersecond` | `b/s` | Outbound network traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 
@@ -449,10 +449,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.system.usage.percentage` | `%` | system:  %% | `WARNING-SYS`, `CRITICAL-SYS` |
-| `cpu.user.usage.percentage` | `%` | user:  %% | `WARNING-USER`, `CRITICAL-USER` |
-| `cpu.system.children.usage.percentage` | `%` | system children:  %% | `WARNING-SYS-CHILDREN`, `CRITICAL-SYS-CHILDREN` |
-| `cpu.user.children.usage.percentage` | `%` | user children:  %% | `WARNING-USER-CHILDREN`, `CRITICAL-USER-CHILDREN` |
+| `cpu.system.usage.percentage` | `%` | System CPU usage | `WARNING-SYS`, `CRITICAL-SYS` |
+| `cpu.user.usage.percentage` | `%` | User CPU usage | `WARNING-USER`, `CRITICAL-USER` |
+| `cpu.system.children.usage.percentage` | `%` | System CPU used by child processes | `WARNING-SYS-CHILDREN`, `CRITICAL-SYS-CHILDREN` |
+| `cpu.user.children.usage.percentage` | `%` | User CPU used by child processes | `WARNING-USER-CHILDREN`, `CRITICAL-USER-CHILDREN` |
 
 </div>
 
@@ -501,16 +501,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.bytes` | `B` |  | `WARNING-USED`, `CRITICAL-USED` |
-| `memory.rss.usage.bytes` | `B` |  | `WARNING-RSS`, `CRITICAL-RSS` |
-| `memory.peak.usage.bytes` | `B` |  | `WARNING-PEAK`, `CRITICAL-PEAK` |
-| `memory.overhead.usage.bytes` | `B` |  | `WARNING-OVERHEAD`, `CRITICAL-OVERHEAD` |
-| `memory.startup.usage.bytes` | `B` |  | `WARNING-STARTUP`, `CRITICAL-STARTUP` |
-| `memory.dataset.usage.bytes` | `B` |  | `WARNING-DATASET`, `CRITICAL-DATASET` |
-| `memory.lua.usage.bytes` | `B` |  | `WARNING-LUA`, `CRITICAL-LUA` |
-| `memory.fragmentation.ratio.count` |  | fragmentation ratio | `WARNING-FRAGMENTATION-RATIO`, `CRITICAL-FRAGMENTATION-RATIO` |
-| `memory.defragmentation.running.count` |  | defragmentation running | `WARNING-DEFRAG-RUNNING`, `CRITICAL-DEFRAG-RUNNING` |
-| `memory.lazy_pending_objects.count` |  | lazyfree pending objects | `WARNING-LAZYFREE-PENDING-OBJECTS`, `CRITICAL-LAZYFREE-PENDING-OBJECTS` |
+| `memory.usage.bytes` | `B` | Used memory | `WARNING-USED`, `CRITICAL-USED` |
+| `memory.rss.usage.bytes` | `B` | Resident set size memory (RSS) | `WARNING-RSS`, `CRITICAL-RSS` |
+| `memory.peak.usage.bytes` | `B` | Peak memory usage | `WARNING-PEAK`, `CRITICAL-PEAK` |
+| `memory.overhead.usage.bytes` | `B` | Memory used for internal overhead | `WARNING-OVERHEAD`, `CRITICAL-OVERHEAD` |
+| `memory.startup.usage.bytes` | `B` | Memory used at startup | `WARNING-STARTUP`, `CRITICAL-STARTUP` |
+| `memory.dataset.usage.bytes` | `B` | Memory used by the dataset | `WARNING-DATASET`, `CRITICAL-DATASET` |
+| `memory.lua.usage.bytes` | `B` | Memory used by Lua scripts | `WARNING-LUA`, `CRITICAL-LUA` |
+| `memory.fragmentation.ratio.count` |  | Memory fragmentation ratio | `WARNING-FRAGMENTATION-RATIO`, `CRITICAL-FRAGMENTATION-RATIO` |
+| `memory.defragmentation.running.count` |  | Memory defragmentation running (1 = yes) | `WARNING-DEFRAG-RUNNING`, `CRITICAL-DEFRAG-RUNNING` |
+| `memory.lazy_pending_objects.count` |  | Objects pending lazy free | `WARNING-LAZYFREE-PENDING-OBJECTS`, `CRITICAL-LAZYFREE-PENDING-OBJECTS` |
 
 </div>
 
@@ -550,11 +550,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rdb.changes.since_last_save.count` |  | number of changes since the last dump | `WARNING-CHANGES`, `CRITICAL-CHANGES` |
-| `rdb.last_successful_save.seconds` | `s` | time since last successful save | `WARNING-LAST-SAVE`, `CRITICAL-LAST-SAVE` |
-| `rdb.last_save.size.bytes` | `B` | size of last save | `WARNING-SAVE-SIZE`, `CRITICAL-SAVE-SIZE` |
-| `rdb.last_save.duration.seconds` | `s` | duration of last save:  s | `WARNING-LAST-SAVE-DURATION`, `CRITICAL-LAST-SAVE-DURATION` |
-| `rdb.current_save.duration.seconds` | `s` | duration of current save:  s | `WARNING-CURRENT-SAVE-DURATION`, `CRITICAL-CURRENT-SAVE-DURATION` |
+| `rdb.changes.since_last_save.count` |  | Changes since the last RDB save | `WARNING-CHANGES`, `CRITICAL-CHANGES` |
+| `rdb.last_successful_save.seconds` | `s` | Time since last successful RDB save | `WARNING-LAST-SAVE`, `CRITICAL-LAST-SAVE` |
+| `rdb.last_save.size.bytes` | `B` | Size of the last RDB save | `WARNING-SAVE-SIZE`, `CRITICAL-SAVE-SIZE` |
+| `rdb.last_save.duration.seconds` | `s` | Duration of the last RDB save | `WARNING-LAST-SAVE-DURATION`, `CRITICAL-LAST-SAVE-DURATION` |
+| `rdb.current_save.duration.seconds` | `s` | Duration of the current RDB save | `WARNING-CURRENT-SAVE-DURATION`, `CRITICAL-CURRENT-SAVE-DURATION` |
 
 </div>
 
@@ -585,7 +585,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -624,10 +624,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `clients.connected.count` |  | connected | `WARNING-CONNECTED-CLIENTS`, `CRITICAL-CONNECTED-CLIENTS` |
-| `clients.blocked.count` |  | blocked | `WARNING-BLOCKED-CLIENTS`, `CRITICAL-BLOCKED-CLIENTS` |
-| `clients.longest_output_list.count` |  | longest output list | `WARNING-CLIENT-LONGEST-OUTPUT-LIST`, `CRITICAL-CLIENT-LONGEST-OUTPUT-LIST` |
-| `clients.biggest_input_buffer.count` |  | client biggest input buffer | `WARNING-CLIENT-BIGGEST-INPUT-BUF`, `CRITICAL-CLIENT-BIGGEST-INPUT-BUF` |
+| `clients.connected.count` |  | Number of connected clients | `WARNING-CONNECTED-CLIENTS`, `CRITICAL-CONNECTED-CLIENTS` |
+| `clients.blocked.count` |  | Number of blocked clients | `WARNING-BLOCKED-CLIENTS`, `CRITICAL-BLOCKED-CLIENTS` |
+| `clients.longest_output_list.count` |  | Longest client output list | `WARNING-CLIENT-LONGEST-OUTPUT-LIST`, `CRITICAL-CLIENT-LONGEST-OUTPUT-LIST` |
+| `clients.biggest_input_buffer.count` |  | Biggest client input buffer | `WARNING-CLIENT-BIGGEST-INPUT-BUF`, `CRITICAL-CLIENT-BIGGEST-INPUT-BUF` |
 
 </div>
 
@@ -659,8 +659,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `commands.processed.count` |  |  | `WARNING-PROCESSED-COMMANDS`, `CRITICAL-PROCESSED-COMMANDS` |
-| `commands.processed.persecond` | `/s` | /s | `WARNING-OPS-PER-SEC`, `CRITICAL-OPS-PER-SEC` |
+| `commands.processed.count` |  | Number of processed commands | `WARNING-PROCESSED-COMMANDS`, `CRITICAL-PROCESSED-COMMANDS` |
+| `commands.processed.persecond` | `/s` | Rate of processed commands | `WARNING-OPS-PER-SEC`, `CRITICAL-OPS-PER-SEC` |
 
 </div>
 
@@ -696,10 +696,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connections.received.count` |  | received | `WARNING-RECEIVED-CONNECTIONS`, `CRITICAL-RECEIVED-CONNECTIONS` |
-| `connections.rejected.count` |  | rejected | `WARNING-REJECTED-CONNECTIONS`, `CRITICAL-REJECTED-CONNECTIONS` |
-| `network.traffic.in.bitspersecond` | `b/s` | traffic in:  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `network.traffic.out.bitspersecond` | `b/s` | traffic out:  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `connections.received.count` |  | Number of received connections | `WARNING-RECEIVED-CONNECTIONS`, `CRITICAL-RECEIVED-CONNECTIONS` |
+| `connections.rejected.count` |  | Number of rejected connections | `WARNING-REJECTED-CONNECTIONS`, `CRITICAL-REJECTED-CONNECTIONS` |
+| `network.traffic.in.bitspersecond` | `b/s` | Inbound network traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `network.traffic.out.bitspersecond` | `b/s` | Outbound network traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 
@@ -735,10 +735,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.system.usage.percentage` | `%` | system:  %% | `WARNING-SYS`, `CRITICAL-SYS` |
-| `cpu.user.usage.percentage` | `%` | user:  %% | `WARNING-USER`, `CRITICAL-USER` |
-| `cpu.system.children.usage.percentage` | `%` | system children:  %% | `WARNING-SYS-CHILDREN`, `CRITICAL-SYS-CHILDREN` |
-| `cpu.user.children.usage.percentage` | `%` | user children:  %% | `WARNING-USER-CHILDREN`, `CRITICAL-USER-CHILDREN` |
+| `cpu.system.usage.percentage` | `%` | System CPU usage | `WARNING-SYS`, `CRITICAL-SYS` |
+| `cpu.user.usage.percentage` | `%` | User CPU usage | `WARNING-USER`, `CRITICAL-USER` |
+| `cpu.system.children.usage.percentage` | `%` | System CPU used by child processes | `WARNING-SYS-CHILDREN`, `CRITICAL-SYS-CHILDREN` |
+| `cpu.user.children.usage.percentage` | `%` | User CPU used by child processes | `WARNING-USER-CHILDREN`, `CRITICAL-USER-CHILDREN` |
 
 </div>
 
@@ -787,16 +787,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.bytes` | `B` |  | `WARNING-USED`, `CRITICAL-USED` |
-| `memory.rss.usage.bytes` | `B` |  | `WARNING-RSS`, `CRITICAL-RSS` |
-| `memory.peak.usage.bytes` | `B` |  | `WARNING-PEAK`, `CRITICAL-PEAK` |
-| `memory.overhead.usage.bytes` | `B` |  | `WARNING-OVERHEAD`, `CRITICAL-OVERHEAD` |
-| `memory.startup.usage.bytes` | `B` |  | `WARNING-STARTUP`, `CRITICAL-STARTUP` |
-| `memory.dataset.usage.bytes` | `B` |  | `WARNING-DATASET`, `CRITICAL-DATASET` |
-| `memory.lua.usage.bytes` | `B` |  | `WARNING-LUA`, `CRITICAL-LUA` |
-| `memory.fragmentation.ratio.count` |  | fragmentation ratio | `WARNING-FRAGMENTATION-RATIO`, `CRITICAL-FRAGMENTATION-RATIO` |
-| `memory.defragmentation.running.count` |  | defragmentation running | `WARNING-DEFRAG-RUNNING`, `CRITICAL-DEFRAG-RUNNING` |
-| `memory.lazy_pending_objects.count` |  | lazyfree pending objects | `WARNING-LAZYFREE-PENDING-OBJECTS`, `CRITICAL-LAZYFREE-PENDING-OBJECTS` |
+| `memory.usage.bytes` | `B` | Used memory | `WARNING-USED`, `CRITICAL-USED` |
+| `memory.rss.usage.bytes` | `B` | Resident set size memory (RSS) | `WARNING-RSS`, `CRITICAL-RSS` |
+| `memory.peak.usage.bytes` | `B` | Peak memory usage | `WARNING-PEAK`, `CRITICAL-PEAK` |
+| `memory.overhead.usage.bytes` | `B` | Memory used for internal overhead | `WARNING-OVERHEAD`, `CRITICAL-OVERHEAD` |
+| `memory.startup.usage.bytes` | `B` | Memory used at startup | `WARNING-STARTUP`, `CRITICAL-STARTUP` |
+| `memory.dataset.usage.bytes` | `B` | Memory used by the dataset | `WARNING-DATASET`, `CRITICAL-DATASET` |
+| `memory.lua.usage.bytes` | `B` | Memory used by Lua scripts | `WARNING-LUA`, `CRITICAL-LUA` |
+| `memory.fragmentation.ratio.count` |  | Memory fragmentation ratio | `WARNING-FRAGMENTATION-RATIO`, `CRITICAL-FRAGMENTATION-RATIO` |
+| `memory.defragmentation.running.count` |  | Memory defragmentation running (1 = yes) | `WARNING-DEFRAG-RUNNING`, `CRITICAL-DEFRAG-RUNNING` |
+| `memory.lazy_pending_objects.count` |  | Objects pending lazy free | `WARNING-LAZYFREE-PENDING-OBJECTS`, `CRITICAL-LAZYFREE-PENDING-OBJECTS` |
 
 </div>
 
@@ -836,11 +836,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rdb.changes.since_last_save.count` |  | number of changes since the last dump | `WARNING-CHANGES`, `CRITICAL-CHANGES` |
-| `rdb.last_successful_save.seconds` | `s` | time since last successful save | `WARNING-LAST-SAVE`, `CRITICAL-LAST-SAVE` |
-| `rdb.last_save.size.bytes` | `B` | size of last save | `WARNING-SAVE-SIZE`, `CRITICAL-SAVE-SIZE` |
-| `rdb.last_save.duration.seconds` | `s` | duration of last save:  s | `WARNING-LAST-SAVE-DURATION`, `CRITICAL-LAST-SAVE-DURATION` |
-| `rdb.current_save.duration.seconds` | `s` | duration of current save:  s | `WARNING-CURRENT-SAVE-DURATION`, `CRITICAL-CURRENT-SAVE-DURATION` |
+| `rdb.changes.since_last_save.count` |  | Changes since the last RDB save | `WARNING-CHANGES`, `CRITICAL-CHANGES` |
+| `rdb.last_successful_save.seconds` | `s` | Time since last successful RDB save | `WARNING-LAST-SAVE`, `CRITICAL-LAST-SAVE` |
+| `rdb.last_save.size.bytes` | `B` | Size of the last RDB save | `WARNING-SAVE-SIZE`, `CRITICAL-SAVE-SIZE` |
+| `rdb.last_save.duration.seconds` | `s` | Duration of the last RDB save | `WARNING-LAST-SAVE-DURATION`, `CRITICAL-LAST-SAVE-DURATION` |
+| `rdb.current_save.duration.seconds` | `s` | Duration of the current RDB save | `WARNING-CURRENT-SAVE-DURATION`, `CRITICAL-CURRENT-SAVE-DURATION` |
 
 </div>
 
@@ -880,12 +880,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `replication.slaves.connected.count` |  | number of connected slaves | `WARNING-CONNECTED-SLAVES`, `CRITICAL-CONNECTED-SLAVES` |
-| `replication.master.offset.count` |  | master replication offset | `WARNING-MASTER-REPL-OFFSET`, `CRITICAL-MASTER-REPL-OFFSET` |
-| `replication.master.last_interaction.seconds` | `s` | last interaction with master:  s | `WARNING-MASTER-LAST-IO`, `CRITICAL-MASTER-LAST-IO` |
-| `replication.slave.offset.count` |  | slave replication offset:  s |  |
-| `replication.slave.priority.count` |  | slave replication priority | `WARNING-SLAVE-PRIORITY`, `CRITICAL-SLAVE-PRIORITY` |
-| `replication.slave.readonly.count` |  | slave readonly | `WARNING-SLAVE-READ-ONLY`, `CRITICAL-SLAVE-READ-ONLY` |
+| `replication.slaves.connected.count` |  | Number of connected replicas | `WARNING-CONNECTED-SLAVES`, `CRITICAL-CONNECTED-SLAVES` |
+| `replication.master.offset.count` |  | Master replication offset | `WARNING-MASTER-REPL-OFFSET`, `CRITICAL-MASTER-REPL-OFFSET` |
+| `replication.master.last_interaction.seconds` | `s` | Time since last contact with master | `WARNING-MASTER-LAST-IO`, `CRITICAL-MASTER-LAST-IO` |
+| `replication.slave.offset.count` |  | Replica replication offset |  |
+| `replication.slave.priority.count` |  | Replica priority | `WARNING-SLAVE-PRIORITY`, `CRITICAL-SLAVE-PRIORITY` |
+| `replication.slave.readonly.count` |  | Replica read-only flag | `WARNING-SLAVE-READ-ONLY`, `CRITICAL-SLAVE-READ-ONLY` |
 
 </div>
 
@@ -925,12 +925,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `replication.slaves.connected.count` |  | number of connected slaves | `WARNING-CONNECTED-SLAVES`, `CRITICAL-CONNECTED-SLAVES` |
-| `replication.master.offset.count` |  | master replication offset | `WARNING-MASTER-REPL-OFFSET`, `CRITICAL-MASTER-REPL-OFFSET` |
-| `replication.master.last_interaction.seconds` | `s` | last interaction with master:  s | `WARNING-MASTER-LAST-IO`, `CRITICAL-MASTER-LAST-IO` |
-| `replication.slave.offset.count` |  | slave replication offset:  s |  |
-| `replication.slave.priority.count` |  | slave replication priority | `WARNING-SLAVE-PRIORITY`, `CRITICAL-SLAVE-PRIORITY` |
-| `replication.slave.readonly.count` |  | slave readonly | `WARNING-SLAVE-READ-ONLY`, `CRITICAL-SLAVE-READ-ONLY` |
+| `replication.slaves.connected.count` |  | Number of connected replicas | `WARNING-CONNECTED-SLAVES`, `CRITICAL-CONNECTED-SLAVES` |
+| `replication.master.offset.count` |  | Master replication offset | `WARNING-MASTER-REPL-OFFSET`, `CRITICAL-MASTER-REPL-OFFSET` |
+| `replication.master.last_interaction.seconds` | `s` | Time since last contact with master | `WARNING-MASTER-LAST-IO`, `CRITICAL-MASTER-LAST-IO` |
+| `replication.slave.offset.count` |  | Replica replication offset |  |
+| `replication.slave.priority.count` |  | Replica priority | `WARNING-SLAVE-PRIORITY`, `CRITICAL-SLAVE-PRIORITY` |
+| `replication.slave.readonly.count` |  | Replica read-only flag | `WARNING-SLAVE-READ-ONLY`, `CRITICAL-SLAVE-READ-ONLY` |
 
 </div>
 

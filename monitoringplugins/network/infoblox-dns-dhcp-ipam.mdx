@@ -151,7 +151,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `subnet.addresses.usage.percentage` | `%` | used:  %% | `WARNING-SUBNET-USED`, `CRITICAL-SUBNET-USED` |
+| `subnet.addresses.usage.percentage` | `%` | Used addresses in the subnet in percent | `WARNING-SUBNET-USED`, `CRITICAL-SUBNET-USED` |
 
 </div>
 
@@ -206,12 +206,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `dns.queries.persecond` | `/s` | query rate: /s | `WARNING-TOTAL-QUERY-RATE`, `CRITICAL-TOTAL-QUERY-RATE` |
-| `dns.hits.percentage` | `%` | hit ratio:  %% | `WARNING-TOTAL-HIT-RATIO`, `CRITICAL-TOTAL-HIT-RATIO` |
-| `zone.responses.succeeded.count` |  | success responses | `WARNING-SUCCESS-COUNT`, `CRITICAL-SUCCESS-COUNT` |
-| `zone.referrals.count` |  | referrals | `WARNING-REFERRAL-COUNT`, `CRITICAL-REFERRAL-COUNT` |
-| `zone.queries.nxrrset.count` |  | non-existent record | `WARNING-NXRRSET-COUNT`, `CRITICAL-NXRRSET-COUNT` |
-| `zone.queries.failed.count` |  | failed queries | `WARNING-FAILURE-COUNT`, `CRITICAL-FAILURE-COUNT` |
+| `dns.queries.persecond` | `/s` | DNS query rate | `WARNING-TOTAL-QUERY-RATE`, `CRITICAL-TOTAL-QUERY-RATE` |
+| `dns.hits.percentage` | `%` | DNS cache hit ratio | `WARNING-TOTAL-HIT-RATIO`, `CRITICAL-TOTAL-HIT-RATIO` |
+| `zone.responses.succeeded.count` |  | Number of successful responses | `WARNING-SUCCESS-COUNT`, `CRITICAL-SUCCESS-COUNT` |
+| `zone.referrals.count` |  | Number of referrals | `WARNING-REFERRAL-COUNT`, `CRITICAL-REFERRAL-COUNT` |
+| `zone.queries.nxrrset.count` |  | Queries for non-existent records | `WARNING-NXRRSET-COUNT`, `CRITICAL-NXRRSET-COUNT` |
+| `zone.queries.failed.count` |  | Number of failed queries | `WARNING-FAILURE-COUNT`, `CRITICAL-FAILURE-COUNT` |
 
 </div>
 
@@ -276,11 +276,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | cpu load:  %% | `WARNING-CPU-LOAD`, `CRITICAL-CPU-LOAD` |
-| `memory.usage.percentage` | `%` | memory used:  %% | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
-| `swap.usage.percentage` | `%` | swap used:  %% | `WARNING-SWAP-USAGE`, `CRITICAL-SWAP-USAGE` |
-| `system.cpu1.temperature.celsius` | `C` | cpu1 temperature:  C | `WARNING-CPU1-TEMPERATURE`, `CRITICAL-CPU1-TEMPERATURE` |
-| `system.cpu2.temperature.celsius` | `C` | cpu2 temperature:  C | `WARNING-CPU2-TEMPERATURE`, `CRITICAL-CPU2-TEMPERATURE` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING-CPU-LOAD`, `CRITICAL-CPU-LOAD` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
+| `swap.usage.percentage` | `%` | Used swap space in percent | `WARNING-SWAP-USAGE`, `CRITICAL-SWAP-USAGE` |
+| `system.cpu1.temperature.celsius` | `C` | Temperature of CPU 1 | `WARNING-CPU1-TEMPERATURE`, `CRITICAL-CPU1-TEMPERATURE` |
+| `system.cpu2.temperature.celsius` | `C` | Temperature of CPU 2 | `WARNING-CPU2-TEMPERATURE`, `CRITICAL-CPU2-TEMPERATURE` |
 
 </div>
 
@@ -311,7 +311,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -342,7 +342,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -394,26 +394,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 

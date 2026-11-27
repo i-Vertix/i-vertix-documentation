@@ -195,7 +195,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -251,7 +251,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -325,26 +325,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 
@@ -389,13 +389,13 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `virtual_volumes.quotas.detected.count` |  | detected | `WARNING-VVQ-DETECTED`, `CRITICAL-VVQ-DETECTED` |
-| `virtual_volume.quota.usage.bytes` | `B` |  | `WARNING-VVQ-USAGE`, `CRITICAL-VVQ-USAGE` |
-| `virtual_volume.quota.free.bytes` | `B` |  | `WARNING-VVQ-USAGE-FREE`, `CRITICAL-VVQ-USAGE-FREE` |
-| `virtual_volume.quota.usage.percentage` | `%` |  | `WARNING-VVQ-USAGE-PRCT`, `CRITICAL-VVQ-USAGE-PRCT` |
-| `virtual_volume.quota.files.count` |  |  | `WARNING-VVQ-FILES`, `CRITICAL-VVQ-FILES` |
-| `virtual_volume.quota.files.free.count` |  |  | `WARNING-VVQ-FILES-FREE`, `CRITICAL-VVQ-FILES-FREE` |
-| `virtual_volume.quota.files.percentage` | `%` |  | `WARNING-VVQ-FILES-PRCT`, `CRITICAL-VVQ-FILES-PRCT` |
+| `virtual_volumes.quotas.detected.count` |  | Number of detected quotas | `WARNING-VVQ-DETECTED`, `CRITICAL-VVQ-DETECTED` |
+| `virtual_volume.quota.usage.bytes` | `B` | Used quota space | `WARNING-VVQ-USAGE`, `CRITICAL-VVQ-USAGE` |
+| `virtual_volume.quota.free.bytes` | `B` | Free quota space | `WARNING-VVQ-USAGE-FREE`, `CRITICAL-VVQ-USAGE-FREE` |
+| `virtual_volume.quota.usage.percentage` | `%` | Used quota space in percent | `WARNING-VVQ-USAGE-PRCT`, `CRITICAL-VVQ-USAGE-PRCT` |
+| `virtual_volume.quota.files.count` |  | Number of files in the quota | `WARNING-VVQ-FILES`, `CRITICAL-VVQ-FILES` |
+| `virtual_volume.quota.files.free.count` |  | Remaining number of files in the quota | `WARNING-VVQ-FILES-FREE`, `CRITICAL-VVQ-FILES-FREE` |
+| `virtual_volume.quota.files.percentage` | `%` | Used file quota in percent | `WARNING-VVQ-FILES-PRCT`, `CRITICAL-VVQ-FILES-PRCT` |
 
 </div>
 

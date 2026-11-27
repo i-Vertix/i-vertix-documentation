@@ -135,7 +135,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -167,7 +167,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `alerts.current.count` |  | current alerts | `WARNING-ALERTS-CURRENT`, `CRITICAL-ALERTS-CURRENT` |
+| `alerts.current.count` |  | Number of current alerts | `WARNING-ALERTS-CURRENT`, `CRITICAL-ALERTS-CURRENT` |
 
 </div>
 
@@ -199,7 +199,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `filesystems.cleaning.execution.last` |  | cleaning last execution | `WARNING-LAST-CLEANING-EXECUTION`, `CRITICAL-LAST-CLEANING-EXECUTION` |
+| `filesystems.cleaning.execution.last` |  | Time since last cleaning run | `WARNING-LAST-CLEANING-EXECUTION`, `CRITICAL-LAST-CLEANING-EXECUTION` |
 
 </div>
 
@@ -240,12 +240,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `filesystems.detected.count` |  | detected | `WARNING-FS-DETECTED`, `CRITICAL-FS-DETECTED` |
-| `filesystem.space.usage.bytes` | `B` |  | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `filesystem.space.free.bytes` | `B` |  | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
-| `filesystem.space.usage.percentage` | `%` |  | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
-| `filesystem.precompression.space.usage.bytes` | `B` | space precompression used | `WARNING-SPACE-PRECOMPRESSION-USAGE`, `CRITICAL-SPACE-PRECOMPRESSION-USAGE` |
-| `filesystem.space.cleanable.bytes` | `B` | space cleanable | `WARNING-SPACE-CLEANABLE`, `CRITICAL-SPACE-CLEANABLE` |
+| `filesystems.detected.count` |  | Number of filesystems found | `WARNING-FS-DETECTED`, `CRITICAL-FS-DETECTED` |
+| `filesystem.space.usage.bytes` | `B` | Used filesystem space | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `filesystem.space.free.bytes` | `B` | Free filesystem space | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
+| `filesystem.space.usage.percentage` | `%` | Used filesystem space in percent | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `filesystem.precompression.space.usage.bytes` | `B` | Used space before compression | `WARNING-SPACE-PRECOMPRESSION-USAGE`, `CRITICAL-SPACE-PRECOMPRESSION-USAGE` |
+| `filesystem.space.cleanable.bytes` | `B` | Cleanable space | `WARNING-SPACE-CLEANABLE`, `CRITICAL-SPACE-CLEANABLE` |
 
 </div>
 
@@ -318,26 +318,26 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 
@@ -374,10 +374,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `mtrees.detected.count` |  | detected | `WARNING-MTREES-DETECTED`, `CRITICAL-MTREES-DETECTED` |
-| `mtree.precompression.space.usage.bytes` | `B` | space precompression used | `WARNING-SPACE-PRECOMPRESSION-USAGE`, `CRITICAL-SPACE-PRECOMPRESSION-USAGE` |
-| `mtree.daily.precompression.data.written.bytes` | `B` | precompression |  |
-| `mtree.daily.postcompression.data.written.bytes` | `B` | postcompression |  |
+| `mtrees.detected.count` |  | Number of detected MTrees | `WARNING-MTREES-DETECTED`, `CRITICAL-MTREES-DETECTED` |
+| `mtree.precompression.space.usage.bytes` | `B` | Used space before compression | `WARNING-SPACE-PRECOMPRESSION-USAGE`, `CRITICAL-SPACE-PRECOMPRESSION-USAGE` |
+| `mtree.daily.precompression.data.written.bytes` | `B` | Data written per day before compression |  |
+| `mtree.daily.postcompression.data.written.bytes` | `B` | Data written per day after compression |  |
 
 </div>
 
@@ -450,9 +450,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `replications.detected.count` |  | detected | `WARNING-REPL-DETECTED`, `CRITICAL-REPL-DETECTED` |
-| `replication.precompression.data.remaining.bytes` | `B` | precompression data remaining | `WARNING-PRECOMPRESSION-DATA-REMAINING`, `CRITICAL-PRECOMPRESSION-DATA-REMAINING` |
-| `replication.last.insync.days` | `d` |  |  |
+| `replications.detected.count` |  | Number of detected replications | `WARNING-REPL-DETECTED`, `CRITICAL-REPL-DETECTED` |
+| `replication.precompression.data.remaining.bytes` | `B` | Pre-compression data remaining to replicate | `WARNING-PRECOMPRESSION-DATA-REMAINING`, `CRITICAL-PRECOMPRESSION-DATA-REMAINING` |
+| `replication.last.insync.days` | `d` | Days since last replication in sync |  |
 
 </div>
 
@@ -483,7 +483,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

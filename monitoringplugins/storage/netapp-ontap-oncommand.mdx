@@ -215,8 +215,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `used` | `B` |  |  |
-| `snapshot` | `B` | Snapshot | `WARNING-SNAPSHOT`, `CRITICAL-SNAPSHOT` |
+| `used` | `B` | Used space or memory |  |
+| `snapshot` | `B` | Space used by snapshots | `WARNING-SNAPSHOT`, `CRITICAL-SNAPSHOT` |
 
 </div>
 
@@ -249,8 +249,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total_throughput` | `B/s` | Total throughput:  /s | `WARNING-TOTAL-THROUGHPUT`, `CRITICAL-TOTAL-THROUGHPUT` |
-| `total_ops` | `ops/s` | Total IOPS:  ops/s | `WARNING-TOTAL-OPS`, `CRITICAL-TOTAL-OPS` |
+| `total_throughput` | `B/s` | Total throughput | `WARNING-TOTAL-THROUGHPUT`, `CRITICAL-TOTAL-THROUGHPUT` |
+| `total_ops` | `ops/s` | Total I/O operations | `WARNING-TOTAL-OPS`, `CRITICAL-TOTAL-OPS` |
 
 </div>
 
@@ -304,8 +304,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `max_node_utilization` | `%` | Node utilization:  %% | `WARNING-MAX-NODE-UTILIZATION`, `CRITICAL-MAX-NODE-UTILIZATION` |
-| `max_aggregate_utilization` | `%` | Aggregate utilization:  %% | `WARNING-MAX-AGGREGATE-UTILIZATION`, `CRITICAL-MAX-AGGREGATE-UTILIZATION` |
+| `max_node_utilization` | `%` | Highest node utilization | `WARNING-MAX-NODE-UTILIZATION`, `CRITICAL-MAX-NODE-UTILIZATION` |
+| `max_aggregate_utilization` | `%` | Highest aggregate utilization | `WARNING-MAX-AGGREGATE-UTILIZATION`, `CRITICAL-MAX-AGGREGATE-UTILIZATION` |
 
 </div>
 
@@ -339,8 +339,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `failed` |  | Failed disks | `WARNING-FAILED`, `CRITICAL-FAILED` |
-| `pre_failed` |  | Pre-failed disks | `WARNING-PRE-FAILED`, `CRITICAL-PRE-FAILED` |
+| `failed` |  | Number of failed disks | `WARNING-FAILED`, `CRITICAL-FAILED` |
+| `pre_failed` |  | Number of pre-failed disks | `WARNING-PRE-FAILED`, `CRITICAL-PRE-FAILED` |
 
 </div>
 
@@ -376,9 +376,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `spare` |  | Spare disks | `WARNING-SPARE`, `CRITICAL-SPARE` |
-| `zeroed` |  | Zeroed disks | `WARNING-ZEROED`, `CRITICAL-ZEROED` |
-| `not_zeroed` |  | Not zeroed disks | `WARNING-NOT-ZEROED`, `CRITICAL-NOT-ZEROED` |
+| `spare` |  | Number of spare disks | `WARNING-SPARE`, `CRITICAL-SPARE` |
+| `zeroed` |  | Number of zeroed disks | `WARNING-ZEROED`, `CRITICAL-ZEROED` |
+| `not_zeroed` |  | Number of disks not zeroed | `WARNING-NOT-ZEROED`, `CRITICAL-NOT-ZEROED` |
 
 </div>
 
@@ -441,12 +441,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aligned` |  | Luns aligned | `WARNING-ALIGNED`, `CRITICAL-ALIGNED` |
-| `misaligned` |  | Luns misaligned | `WARNING-MISALIGNED`, `CRITICAL-MISALIGNED` |
-| `possibly_misaligned` |  | Luns possibly misaligned | `WARNING-POSSIBLY-MISALIGNED`, `CRITICAL-POSSIBLY-MISALIGNED` |
-| `indeterminate` |  | Luns indeterminate | `WARNING-INDETERMINATE`, `CRITICAL-INDETERMINATE` |
-| `partial_writes` |  | Luns partial writes | `WARNING-POTENTIAL-WRITES`, `CRITICAL-POTENTIAL-WRITES` |
-| `not_mapped` |  | Luns not mapped | `WARNING-NOT-MAPPED`, `CRITICAL-NOT-MAPPED` |
+| `aligned` |  | Number of aligned LUNs | `WARNING-ALIGNED`, `CRITICAL-ALIGNED` |
+| `misaligned` |  | Number of misaligned LUNs | `WARNING-MISALIGNED`, `CRITICAL-MISALIGNED` |
+| `possibly_misaligned` |  | Number of possibly misaligned LUNs | `WARNING-POSSIBLY-MISALIGNED`, `CRITICAL-POSSIBLY-MISALIGNED` |
+| `indeterminate` |  | Number of LUNs with indeterminate alignment | `WARNING-INDETERMINATE`, `CRITICAL-INDETERMINATE` |
+| `partial_writes` |  | Number of LUNs with partial writes | `WARNING-POTENTIAL-WRITES`, `CRITICAL-POTENTIAL-WRITES` |
+| `not_mapped` |  | Number of LUNs not mapped | `WARNING-NOT-MAPPED`, `CRITICAL-NOT-MAPPED` |
 
 </div>
 
@@ -483,10 +483,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `online` |  | Luns online | `WARNING-ONLINE`, `CRITICAL-ONLINE` |
-| `not_online` |  | Luns not online | `WARNING-NOT-ONLINE`, `CRITICAL-NOT-ONLINE` |
-| `mapped` |  | Luns mapped | `WARNING-MAPPED`, `CRITICAL-MAPPED` |
-| `not_mapped` |  | Luns not mapped | `WARNING-NOT-MAPPED`, `CRITICAL-NOT-MAPPED` |
+| `online` |  | Number of LUNs online | `WARNING-ONLINE`, `CRITICAL-ONLINE` |
+| `not_online` |  | Number of LUNs not online | `WARNING-NOT-ONLINE`, `CRITICAL-NOT-ONLINE` |
+| `mapped` |  | Number of mapped LUNs | `WARNING-MAPPED`, `CRITICAL-MAPPED` |
+| `not_mapped` |  | Number of LUNs not mapped | `WARNING-NOT-MAPPED`, `CRITICAL-NOT-MAPPED` |
 
 </div>
 
@@ -518,7 +518,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `used` | `B` |  |  |
+| `used` | `B` | Used space or memory |  |
 
 </div>
 
@@ -576,8 +576,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `failed_fans` |  | failed fan(s) | `WARNING-FAILED-FANS`, `CRITICAL-FAILED-FANS` |
-| `failed_psu` |  | failed psu |  |
+| `failed_fans` |  | Number of failed fans | `WARNING-FAILED-FANS`, `CRITICAL-FAILED-FANS` |
+| `failed_psu` |  | Number of failed power supplies |  |
 
 </div>
 
@@ -655,9 +655,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `last_transfer_duration` | `s` | Last transfer duration:  s | `WARNING-LAST-TRANSFER-DURATION`, `CRITICAL-LAST-TRANSFER-DURATION` |
-| `last_transfer_size` | `B` | Last transfer size | `WARNING-LAST-TRANSFER-SIZE`, `CRITICAL-LAST-TRANSFER-SIZE` |
-| `lag_time` | `s` | Lag time:  s | `WARNING-LAG-TIME`, `CRITICAL-LAG-TIME` |
+| `last_transfer_duration` | `s` | Duration of the last transfer | `WARNING-LAST-TRANSFER-DURATION`, `CRITICAL-LAST-TRANSFER-DURATION` |
+| `last_transfer_size` | `B` | Size of the last transfer | `WARNING-LAST-TRANSFER-SIZE`, `CRITICAL-LAST-TRANSFER-SIZE` |
+| `lag_time` | `s` | Replication lag time | `WARNING-LAG-TIME`, `CRITICAL-LAG-TIME` |
 
 </div>
 
@@ -722,20 +722,20 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `volume.space.usage.bytes` | `B` |  | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `volume.space.free.bytes` | `B` |  | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
-| `volume.space.usage.percentage` | `%` |  | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
-| `volume.inodes.usage.percentage` | `%` | inodes used  %% | `WARNING-INODES-USAGE-PRCT`, `CRITICAL-INODES-USAGE-PRCT` |
-| `volume.space.compression.saved.percentage` | `%` | compression space saved  %% | `WARNING-COMPRESSION-SAVED-PRCT`, `CRITICAL-COMPRESSION-SAVED-PRCT` |
-| `volume.space.deduplication.saved.percentage` | `%` | deduplication space saved  %% | `WARNING-DEDUPLICATION-SAVED-PRCT`, `CRITICAL-DEDUPLICATION-SAVED-PRCT` |
-| `volume.snapshots.reserve.usage.percentage` | `%` | snapshots reserve used  %% | `WARNING-SNAPSHOT-RESERVE-USAGE-PRCT`, `CRITICAL-SNAPSHOT-RESERVE-USAGE-PRCT` |
-| `volume.io.read.usage.iops` |  | read | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
-| `volume.io.write.usage.iops` |  | write | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
-| `volume.io.other.usage.iops` |  | other | `WARNING-OTHER-IOPS`, `CRITICAL-OTHER-IOPS` |
-| `volume.io.average.latency.milliseconds` | `ms` | average  ms |  |
-| `volume.io.read.latency.milliseconds` | `ms` | read  ms | `WARNING-READ-LATENCY`, `CRITICAL-READ-LATENCY` |
-| `volume.io.write.latency.milliseconds` | `ms` | write  ms | `WARNING-WRITE-LATENCY`, `CRITICAL-WRITE-LATENCY` |
-| `volume.io.other.latency.milliseconds` | `ms` | other  ms | `WARNING-OTHER-LATENCY`, `CRITICAL-OTHER-LATENCY` |
+| `volume.space.usage.bytes` | `B` | Used space of the volume | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `volume.space.free.bytes` | `B` | Free space of the volume | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
+| `volume.space.usage.percentage` | `%` | Used space of the volume in percent | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `volume.inodes.usage.percentage` | `%` | Used inodes in percent | `WARNING-INODES-USAGE-PRCT`, `CRITICAL-INODES-USAGE-PRCT` |
+| `volume.space.compression.saved.percentage` | `%` | Space saved by compression in percent | `WARNING-COMPRESSION-SAVED-PRCT`, `CRITICAL-COMPRESSION-SAVED-PRCT` |
+| `volume.space.deduplication.saved.percentage` | `%` | Space saved by deduplication in percent | `WARNING-DEDUPLICATION-SAVED-PRCT`, `CRITICAL-DEDUPLICATION-SAVED-PRCT` |
+| `volume.snapshots.reserve.usage.percentage` | `%` | Used snapshot reserve in percent | `WARNING-SNAPSHOT-RESERVE-USAGE-PRCT`, `CRITICAL-SNAPSHOT-RESERVE-USAGE-PRCT` |
+| `volume.io.read.usage.iops` |  | Read IOPS | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
+| `volume.io.write.usage.iops` |  | Write IOPS | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
+| `volume.io.other.usage.iops` |  | IOPS of other operations | `WARNING-OTHER-IOPS`, `CRITICAL-OTHER-IOPS` |
+| `volume.io.average.latency.milliseconds` | `ms` | Average I/O latency |  |
+| `volume.io.read.latency.milliseconds` | `ms` | Read latency | `WARNING-READ-LATENCY`, `CRITICAL-READ-LATENCY` |
+| `volume.io.write.latency.milliseconds` | `ms` | Write latency | `WARNING-WRITE-LATENCY`, `CRITICAL-WRITE-LATENCY` |
+| `volume.io.other.latency.milliseconds` | `ms` | Latency of other I/O operations | `WARNING-OTHER-LATENCY`, `CRITICAL-OTHER-LATENCY` |
 
 </div>
 
@@ -766,7 +766,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

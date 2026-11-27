@@ -283,9 +283,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqldatabase.connection.blocked.count` |  | Blocked by firewall |  |
-| `sqldatabase.connection.failed.count` |  | Connection failed | `WARNING-CONNECTION-FAILED`, `CRITICAL-CONNECTION-FAILED` |
-| `sqldatabase.connection.successful.count` |  | Connection successful | `WARNING-CONNECTION-SUCCESSFUL`, `CRITICAL-CONNECTION-SUCCESSFUL` |
+| `sqldatabase.connection.blocked.count` |  | Connections blocked by firewall |  |
+| `sqldatabase.connection.failed.count` |  | Failed connections | `WARNING-CONNECTION-FAILED`, `CRITICAL-CONNECTION-FAILED` |
+| `sqldatabase.connection.successful.count` |  | Successful connections | `WARNING-CONNECTION-SUCCESSFUL`, `CRITICAL-CONNECTION-SUCCESSFUL` |
 
 </div>
 
@@ -304,8 +304,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Macro | Default value | Description |
 |-------|---------------|-------------|
-| `WARNING-USAGE-PERCENTAGE` | `80` | Warning threshold for CPU used percent (%) |
-| `CRITICAL-USAGE-PERCENTAGE` | `90` | Critical threshold for CPU used percent (%) |
+| `WARNING-USAGE-PERCENTAGE` | `80` | Warning threshold for CPU usage of the database (%) |
+| `CRITICAL-USAGE-PERCENTAGE` | `90` | Critical threshold for CPU usage of the database (%) |
 | `AGGREGATION` | `maximum` | Define how the data must be aggregated. Available aggregations: 'minimum', 'maximum', 'average', 'total' and 'count'. Can be called multiple times. |
 | `EXTRAOPTS` |  | Additional options appended to the plugin command line (service level). |
 
@@ -317,7 +317,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqldatabase.cpu.usage.percentage` | `%` | CPU used percent | `WARNING-USAGE-PERCENTAGE`, `CRITICAL-USAGE-PERCENTAGE` |
+| `sqldatabase.cpu.usage.percentage` | `%` | CPU usage of the database | `WARNING-USAGE-PERCENTAGE`, `CRITICAL-USAGE-PERCENTAGE` |
 
 </div>
 
@@ -349,7 +349,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqldatabase.deadlocks.count` |  | Deadlocks | `WARNING-DEADLOCKS`, `CRITICAL-DEADLOCKS` |
+| `sqldatabase.deadlocks.count` |  | Number of deadlocks | `WARNING-DEADLOCKS`, `CRITICAL-DEADLOCKS` |
 
 </div>
 
@@ -404,7 +404,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqldatabase.memory.usage.percentage` | `%` | Memory used percent | `WARNING-USAGE-PERCENTAGE`, `CRITICAL-USAGE-PERCENTAGE` |
+| `sqldatabase.memory.usage.percentage` | `%` | Memory usage of the database | `WARNING-USAGE-PERCENTAGE`, `CRITICAL-USAGE-PERCENTAGE` |
 
 </div>
 
@@ -436,7 +436,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqldatabase.sessions.count` |  | Sessions | `WARNING-SESSIONS`, `CRITICAL-SESSIONS` |
+| `sqldatabase.sessions.count` |  | Number of sessions | `WARNING-SESSIONS`, `CRITICAL-SESSIONS` |
 
 </div>
 
@@ -470,8 +470,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqldatabase.storage.space.usage.bytes` | `B` | Storage used | `WARNING-USAGE-BYTES`, `CRITICAL-USAGE-BYTES` |
-| `sqldatabase.storage.space.usage.percentage` | `%` | Storage used percent | `WARNING-USAGE-PERCENT`, `CRITICAL-USAGE-PERCENT` |
+| `sqldatabase.storage.space.usage.bytes` | `B` | Used storage space | `WARNING-USAGE-BYTES`, `CRITICAL-USAGE-BYTES` |
+| `sqldatabase.storage.space.usage.percentage` | `%` | Used storage space in percent | `WARNING-USAGE-PERCENT`, `CRITICAL-USAGE-PERCENT` |
 
 </div>
 
@@ -503,7 +503,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqldatabase.workers.count` |  | Workers | `WARNING-WORKERS`, `CRITICAL-WORKERS` |
+| `sqldatabase.workers.count` |  | Number of workers | `WARNING-WORKERS`, `CRITICAL-WORKERS` |
 
 </div>
 
@@ -534,7 +534,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -571,8 +571,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqldatabase.serverless.app.cpu.percentage` | `%` | App CPU percent | `WARNING-APP-CPU`, `CRITICAL-APP-CPU` |
-| `sqldatabase.serverless.app.memory.percentage` | `%` | App Memory percent | `WARNING-APP-MEMORY`, `CRITICAL-APP-MEMORY` |
+| `sqldatabase.serverless.app.cpu.percentage` | `%` | Application CPU usage | `WARNING-APP-CPU`, `CRITICAL-APP-CPU` |
+| `sqldatabase.serverless.app.memory.percentage` | `%` | Application memory usage | `WARNING-APP-MEMORY`, `CRITICAL-APP-MEMORY` |
 
 </div>
 

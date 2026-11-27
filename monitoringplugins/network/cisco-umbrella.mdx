@@ -181,17 +181,17 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.user.utilization.percentage` | `%` | User  %% | `WARNING-USER`, `CRITICAL-USER` |
-| `cpu.nice.utilization.percentage` | `%` | Nice  %% | `WARNING-NICE`, `CRITICAL-NICE` |
-| `cpu.system.utilization.percentage` | `%` | System  %% | `WARNING-SYSTEM`, `CRITICAL-SYSTEM` |
-| `cpu.idle.utilization.percentage` | `%` | Idle  %% | `WARNING-IDLE`, `CRITICAL-IDLE` |
-| `cpu.wait.utilization.percentage` | `%` | Wait  %% | `WARNING-WAIT`, `CRITICAL-WAIT` |
-| `cpu.kernel.utilization.percentage` | `%` | Kernel  %% | `WARNING-KERNEL`, `CRITICAL-KERNEL` |
-| `cpu.interrupt.utilization.percentage` | `%` | Interrupt  %% | `WARNING-INTERRUPT`, `CRITICAL-INTERRUPT` |
-| `cpu.softirq.utilization.percentage` | `%` | Soft Irq  %% | `WARNING-SOFTIRQ`, `CRITICAL-SOFTIRQ` |
-| `cpu.steal.utilization.percentage` | `%` | Steal  %% | `WARNING-STEAL`, `CRITICAL-STEAL` |
-| `cpu.guest.utilization.percentage` | `%` | Guest  %% | `WARNING-GUEST`, `CRITICAL-GUEST` |
-| `cpu.guestnice.utilization.percentage` | `%` | Guest Nice  %% | `WARNING-GUESTNICE`, `CRITICAL-GUESTNICE` |
+| `cpu.user.utilization.percentage` | `%` | CPU time spent on user processes | `WARNING-USER`, `CRITICAL-USER` |
+| `cpu.nice.utilization.percentage` | `%` | CPU time spent on niced processes | `WARNING-NICE`, `CRITICAL-NICE` |
+| `cpu.system.utilization.percentage` | `%` | CPU time spent on system tasks | `WARNING-SYSTEM`, `CRITICAL-SYSTEM` |
+| `cpu.idle.utilization.percentage` | `%` | Idle CPU time | `WARNING-IDLE`, `CRITICAL-IDLE` |
+| `cpu.wait.utilization.percentage` | `%` | CPU time spent waiting for I/O | `WARNING-WAIT`, `CRITICAL-WAIT` |
+| `cpu.kernel.utilization.percentage` | `%` | CPU time spent in kernel mode | `WARNING-KERNEL`, `CRITICAL-KERNEL` |
+| `cpu.interrupt.utilization.percentage` | `%` | CPU time spent on hardware interrupts | `WARNING-INTERRUPT`, `CRITICAL-INTERRUPT` |
+| `cpu.softirq.utilization.percentage` | `%` | CPU time spent on soft interrupts | `WARNING-SOFTIRQ`, `CRITICAL-SOFTIRQ` |
+| `cpu.steal.utilization.percentage` | `%` | CPU time stolen by other virtual machines | `WARNING-STEAL`, `CRITICAL-STEAL` |
+| `cpu.guest.utilization.percentage` | `%` | CPU time spent running guests | `WARNING-GUEST`, `CRITICAL-GUEST` |
+| `cpu.guestnice.utilization.percentage` | `%` | CPU time spent running niced guests | `WARNING-GUESTNICE`, `CRITICAL-GUESTNICE` |
 
 </div>
 
@@ -222,12 +222,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `load.1m.average.count` |  |  | `WARNING`, `CRITICAL` |
-| `load.5m.average.count` |  |  | `WARNING`, `CRITICAL` |
-| `load.15m.average.count` |  |  | `WARNING`, `CRITICAL` |
-| `load.1m.count` |  |  |  |
-| `load.5m.count` |  |  |  |
-| `load.15m.count` |  |  |  |
+| `load.1m.average.count` |  | Average system load over 1 minute | `WARNING`, `CRITICAL` |
+| `load.5m.average.count` |  | Average system load over 5 minutes | `WARNING`, `CRITICAL` |
+| `load.15m.average.count` |  | Average system load over 15 minutes | `WARNING`, `CRITICAL` |
+| `load.1m.count` |  | System load over 1 minute |  |
+| `load.5m.count` |  | System load over 5 minutes |  |
+| `load.15m.count` |  | System load over 15 minutes |  |
 
 </div>
 
@@ -274,15 +274,15 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `memory.free.bytes` | `B` |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `memory.usage.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
-| `memory.buffer.bytes` | `B` | Buffer | `WARNING-BUFFER`, `CRITICAL-BUFFER` |
-| `memory.cached.bytes` | `B` | Cached | `WARNING-CACHED`, `CRITICAL-CACHED` |
-| `memory.shared.bytes` | `B` | Shared | `WARNING-SHARED`, `CRITICAL-SHARED` |
-| `swap.usage.bytes` | `B` |  | `WARNING-SWAP`, `CRITICAL-SWAP` |
-| `swap.free.bytes` | `B` |  | `WARNING-SWAP-FREE`, `CRITICAL-SWAP-FREE` |
-| `swap.usage.percentage` | `%` | Swap Used :  %% | `WARNING-SWAP-PRCT`, `CRITICAL-SWAP-PRCT` |
+| `memory.usage.bytes` | `B` | Used memory | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `memory.free.bytes` | `B` | Free memory | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `memory.buffer.bytes` | `B` | Memory used for buffers | `WARNING-BUFFER`, `CRITICAL-BUFFER` |
+| `memory.cached.bytes` | `B` | Memory used for cache | `WARNING-CACHED`, `CRITICAL-CACHED` |
+| `memory.shared.bytes` | `B` | Shared memory | `WARNING-SHARED`, `CRITICAL-SHARED` |
+| `swap.usage.bytes` | `B` | Used swap space | `WARNING-SWAP`, `CRITICAL-SWAP` |
+| `swap.free.bytes` | `B` | Free swap space | `WARNING-SWAP-FREE`, `CRITICAL-SWAP-FREE` |
+| `swap.usage.percentage` | `%` | Used swap space in percent | `WARNING-SWAP-PRCT`, `CRITICAL-SWAP-PRCT` |
 
 </div>
 
@@ -315,8 +315,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `dns.query.last.5m.persecond.count` |  | /s (5m) | `WARNING-5M`, `CRITICAL-5M` |
-| `dns.query.last.15m.persecond.count` |  | /s (15m) | `WARNING-15M`, `CRITICAL-15M` |
+| `dns.query.last.5m.persecond.count` |  | DNS queries per second over 5 minutes | `WARNING-5M`, `CRITICAL-5M` |
+| `dns.query.last.15m.persecond.count` |  | DNS queries per second over 15 minutes | `WARNING-15M`, `CRITICAL-15M` |
 
 </div>
 
@@ -347,7 +347,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.utilization.percentage` | `%` | Storage usage:  %% | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.utilization.percentage` | `%` | Storage usage in percent | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -378,7 +378,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -409,7 +409,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

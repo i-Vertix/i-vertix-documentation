@@ -5,6 +5,7 @@
     info['option_help']     {'warning-cpu-usage': 'Warning threshold for CPU percent', ...}
     info['metrics']         [{'name', 'unit', 'description', 'label'}]
 """
+import json
 import os
 import re
 
@@ -21,6 +22,28 @@ ICMP_METRICS = [
     {'name': 'rtmax', 'unit': 'ms', 'description': 'Maximum round-trip time'},
     {'name': 'rtmin', 'unit': 'ms', 'description': 'Minimum round-trip time'},
 ]
+# user-facing metric descriptions (metric name -> text, or {"default": text, "<service template name, lower case>": text})
+_DESCRIPTIONS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'metric-descriptions.json')
+METRIC_DESCRIPTIONS = {}
+if os.path.exists(_DESCRIPTIONS_FILE):
+    with open(_DESCRIPTIONS_FILE, encoding='utf-8') as _f:
+        METRIC_DESCRIPTIONS = json.load(_f)
+
+
+def metric_description(name, template=None):
+    """Description of a metric from metric-descriptions.json (template specific entry first); None if missing."""
+    entry = METRIC_DESCRIPTIONS.get(name)
+    if isinstance(entry, dict):
+        return entry.get((template or '').lower()) or entry.get('default')
+    return entry
+
+
+def clean_output(text):
+    """Plugin output template as a fallback description: "Used :  %%" -> "Used", "traffic in:  /s" -> "Traffic in"."""
+    text = re.sub(r'%%|%[-+ 0-9.]*[a-z]', '', text or '')
+    text = re.sub(r'\s+', ' ', text).strip(' :-=')
+    text = re.sub(r'\s*(?:/s|[KMGT]?i?B|b/s|ms|s|V|A|W|C|iops)$', '', text).strip(' :-=')
+    return text[:1].upper() + text[1:]
 
 
 def _read(path):
@@ -377,7 +400,8 @@ def plugin_info(src, command_line):
         # monitoring-plugins check_icmp (Ping-LAN): fixed perfdata, -w/-c thresholds apply to rta and pl
         for m in re.finditer(r"(?<![\w-])-([wc])\s+['\"]?\$_(HOST|SERVICE)([A-Za-z0-9_.-]+)\$", command_line):
             info['macro_options'].setdefault(m.group(2) + m.group(3), m.group(1))
-        info['metrics'] = [dict(m, label=None) for m in ICMP_METRICS]
+        info['metrics'] = [dict(m, label=None, description=metric_description(m['name']) or m['description'])
+                           for m in ICMP_METRICS]
         return info
     plugin = re.search(r'--plugin=([\w:]+)', command_line)
     mode = re.search(r'--mode=([\w-]+)', command_line)
@@ -428,6 +452,7 @@ def plugin_info(src, command_line):
                     x['unit'] = unit_from_nlabel(x['name'])
                 if not x['description'] and x['name'].startswith('system.uptime.'):
                     x['description'] = 'Uptime'  # uptime modes build their output in a closure
+                x['description'] = metric_description(x['name']) or clean_output(x['description'])
                 metrics.append(x)
     info['metrics'] = metrics
     return info
@@ -444,6 +469,8 @@ def option_description(info, option):
         kind, label = m.groups()
         metric = next((x for x in info['metrics'] if x['label'] == label), None)
         what = metric['description'] if metric and metric['description'] else label
+        if what[:2] != what[:2].upper():
+            what = what[:1].lower() + what[1:]  # "Used swap space" -> "...threshold for used swap space"; keeps "CPU ..."
         unit = f" ({metric['unit']})" if metric and metric['unit'] else ''
         for key in (f'{kind}-*', f'{kind}-[*]', f'{kind}-[counter]'):
             if key in help_:

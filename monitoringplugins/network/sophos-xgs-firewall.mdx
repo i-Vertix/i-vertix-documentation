@@ -220,7 +220,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `license.expires` |  | expires in | `WARNING-EXPIRES`, `CRITICAL-EXPIRES` |
+| `license.expires` |  | Time until the license expires | `WARNING-EXPIRES`, `CRITICAL-EXPIRES` |
 
 </div>
 
@@ -284,12 +284,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `live_users` |  | live users | `WARNING-LIVE-USERS`, `CRITICAL-LIVE-USERS` |
-| `http_hits` |  | http hits | `WARNING-HTTP-HITS`, `CRITICAL-HTTP-HITS` |
-| `ftp_hits` |  | ftp hits | `WARNING-FTP-HITS`, `CRITICAL-FTP-HITS` |
-| `pop3_hits` |  | pop3 hits | `WARNING-POP3-HITS`, `CRITICAL-POP3-HITS` |
-| `imap_hits` |  | imap hits | `WARNING-IMAP-HITS`, `CRITICAL-IMAP-HITS` |
-| `smtp_hits` |  | smtp hits | `WARNING-SMTP-HITS`, `CRITICAL-SMTP-HITS` |
+| `live_users` |  | Number of live users | `WARNING-LIVE-USERS`, `CRITICAL-LIVE-USERS` |
+| `http_hits` |  | Number of HTTP hits | `WARNING-HTTP-HITS`, `CRITICAL-HTTP-HITS` |
+| `ftp_hits` |  | Number of FTP hits | `WARNING-FTP-HITS`, `CRITICAL-FTP-HITS` |
+| `pop3_hits` |  | Number of POP3 requests | `WARNING-POP3-HITS`, `CRITICAL-POP3-HITS` |
+| `imap_hits` |  | Number of IMAP hits | `WARNING-IMAP-HITS`, `CRITICAL-IMAP-HITS` |
+| `smtp_hits` |  | Number of SMTP hits | `WARNING-SMTP-HITS`, `CRITICAL-SMTP-HITS` |
 
 </div>
 
@@ -341,7 +341,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `used` | `B` |  |  |
+| `used` | `B` | Used space or memory |  |
 
 </div>
 
@@ -384,10 +384,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vpn.total.count` |  | total | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
-| `vpn.inactive.count` |  | inactive | `WARNING-TOTAL-INACTIVE`, `CRITICAL-TOTAL-INACTIVE` |
-| `vpn.active.count` |  | active | `WARNING-TOTAL-ACTIVE`, `CRITICAL-TOTAL-ACTIVE` |
-| `vpn.partiallyactive.count` |  | partially active | `WARNING-PARTIALLY-ACTIVE`, `CRITICAL-PARTIALLY-ACTIVE` |
+| `vpn.total.count` |  | Total number of VPNs | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `vpn.inactive.count` |  | Number of inactive VPNs | `WARNING-TOTAL-INACTIVE`, `CRITICAL-TOTAL-INACTIVE` |
+| `vpn.active.count` |  | Number of active VPNs | `WARNING-TOTAL-ACTIVE`, `CRITICAL-TOTAL-ACTIVE` |
+| `vpn.partiallyactive.count` |  | Number of partially active VPNs | `WARNING-PARTIALLY-ACTIVE`, `CRITICAL-PARTIALLY-ACTIVE` |
 
 </div>
 
@@ -423,9 +423,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `arp.total.entries.count` |  | total entries | `WARNING-TOTAL-ENTRIES`, `CRITICAL-TOTAL-ENTRIES` |
-| `arp.duplicate.macaddr.count` |  | duplicate mac address | `WARNING-DUPLICATE-MACADDR`, `CRITICAL-DUPLICATE-MACADDR` |
-| `arp.duplicate.ipaddr.count` |  | duplicate ip address | `WARNING-DUPLICATE-IPADDR`, `CRITICAL-DUPLICATE-IPADDR` |
+| `arp.total.entries.count` |  | Total number of ARP table entries | `WARNING-TOTAL-ENTRIES`, `CRITICAL-TOTAL-ENTRIES` |
+| `arp.duplicate.macaddr.count` |  | Number of duplicate MAC addresses in ARP table | `WARNING-DUPLICATE-MACADDR`, `CRITICAL-DUPLICATE-MACADDR` |
+| `arp.duplicate.ipaddr.count` |  | Number of duplicate IP addresses in ARP table | `WARNING-DUPLICATE-IPADDR`, `CRITICAL-DUPLICATE-IPADDR` |
 
 </div>
 
@@ -457,8 +457,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | %% | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
-| `core.cpu.utilization.percentage` | `%` | usage :  %% | `WARNING-CORE`, `CRITICAL-CORE` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
+| `core.cpu.utilization.percentage` | `%` | CPU usage of the core | `WARNING-CORE`, `CRITICAL-CORE` |
 
 </div>
 
@@ -489,7 +489,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -520,7 +520,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -593,26 +593,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 

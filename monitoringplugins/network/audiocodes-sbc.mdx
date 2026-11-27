@@ -138,9 +138,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.voip.utilization.percentage` | `%` | CPU VoIp usage:  %% | `WARNING-VOIP`, `CRITICAL-VOIP` |
-| `cpu.data.utilization.percentage` | `%` | CPU data usage:  %% | `WARNING-DATA`, `CRITICAL-DATA` |
-| `core.cpu.utilization.percentage` | `%` | average usage is: %% | `WARNING-CORE-CPU-UTIL`, `CRITICAL-CORE-CPU-UTIL` |
+| `cpu.voip.utilization.percentage` | `%` | CPU usage for VoIP processing | `WARNING-VOIP`, `CRITICAL-VOIP` |
+| `cpu.data.utilization.percentage` | `%` | CPU usage for data processing | `WARNING-DATA`, `CRITICAL-DATA` |
+| `core.cpu.utilization.percentage` | `%` | CPU usage of the core | `WARNING-CORE-CPU-UTIL`, `CRITICAL-CORE-CPU-UTIL` |
 
 </div>
 
@@ -198,9 +198,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.voip.usage.percentage` | `%` | VoIp usage:  %% | `WARNING-VOIP`, `CRITICAL-VOIP` |
-| `memory.data.usage.percentage` | `%` | data usage:  %% | `WARNING-DATA`, `CRITICAL-DATA` |
-| `memory.system.usage.percentage` | `%` | system usage:  %% | `WARNING-SYSTEM`, `CRITICAL-SYSTEM` |
+| `memory.voip.usage.percentage` | `%` | VoIP memory usage | `WARNING-VOIP`, `CRITICAL-VOIP` |
+| `memory.data.usage.percentage` | `%` | Data memory usage | `WARNING-DATA`, `CRITICAL-DATA` |
+| `memory.system.usage.percentage` | `%` | System memory usage | `WARNING-SYSTEM`, `CRITICAL-SYSTEM` |
 
 </div>
 
@@ -244,14 +244,14 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sbc.calls.duration.average.seconds` | `s` | average duration:  s | `WARNING-SBC-CALLS-DURATION-AVG`, `CRITICAL-SBC-CALLS-DURATION-AVG` |
-| `sbc.calls.active.inbound.count` |  | active inbound | `WARNING-SBC-CALLS-ACTIVE-INBOUND`, `CRITICAL-SBC-CALLS-ACTIVE-INBOUND` |
-| `sbc.calls.active.outbound.count` |  | active outbound | `WARNING-SBC-CALLS-ACTIVE-OUTBOUND`, `CRITICAL-SBC-CALLS-ACTIVE-OUTBOUND` |
-| `sbc.calls.established.inbound.count` |  | established inbound | `WARNING-SBC-CALLS-ESTABLISHED-INBOUND`, `CRITICAL-SBC-CALLS-ESTABLISHED-INBOUND` |
-| `sbc.calls.established.outbound.count` |  | established outbound | `WARNING-SBC-CALLS-ESTABLISHED-OUTBOUND`, `CRITICAL-SBC-CALLS-ESTABLISHED-OUTBOUND` |
-| `sbc.calls.notestablished.inbound.failed.count` |  | not established inbound failed | `WARNING-SBC-CALLS-NOTESTABLISHED-INBOUND-FAILED`, `CRITICAL-SBC-CALLS-NOTESTABLISHED-INBOUND-FAILED` |
-| `sbc.calls.notestablished.outbound.failed.count` |  | not established outbound failed |  |
-| `sbc.sessions.active.count` |  | active sessions | `WARNING-SBC-SESSIONS-ACTIVE`, `CRITICAL-SBC-SESSIONS-ACTIVE` |
+| `sbc.calls.duration.average.seconds` | `s` | Average call duration | `WARNING-SBC-CALLS-DURATION-AVG`, `CRITICAL-SBC-CALLS-DURATION-AVG` |
+| `sbc.calls.active.inbound.count` |  | Active inbound calls | `WARNING-SBC-CALLS-ACTIVE-INBOUND`, `CRITICAL-SBC-CALLS-ACTIVE-INBOUND` |
+| `sbc.calls.active.outbound.count` |  | Active outbound calls | `WARNING-SBC-CALLS-ACTIVE-OUTBOUND`, `CRITICAL-SBC-CALLS-ACTIVE-OUTBOUND` |
+| `sbc.calls.established.inbound.count` |  | Established inbound calls | `WARNING-SBC-CALLS-ESTABLISHED-INBOUND`, `CRITICAL-SBC-CALLS-ESTABLISHED-INBOUND` |
+| `sbc.calls.established.outbound.count` |  | Established outbound calls | `WARNING-SBC-CALLS-ESTABLISHED-OUTBOUND`, `CRITICAL-SBC-CALLS-ESTABLISHED-OUTBOUND` |
+| `sbc.calls.notestablished.inbound.failed.count` |  | Failed inbound calls not established | `WARNING-SBC-CALLS-NOTESTABLISHED-INBOUND-FAILED`, `CRITICAL-SBC-CALLS-NOTESTABLISHED-INBOUND-FAILED` |
+| `sbc.calls.notestablished.outbound.failed.count` |  | Failed outbound calls not established |  |
+| `sbc.sessions.active.count` |  | Number of active sessions | `WARNING-SBC-SESSIONS-ACTIVE`, `CRITICAL-SBC-SESSIONS-ACTIVE` |
 
 </div>
 
@@ -282,7 +282,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -313,7 +313,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -365,26 +365,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 
@@ -421,9 +421,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `trunk.calls.average.count` |  | average calls | `WARNING-AVG-CALLS`, `CRITICAL-AVG-CALLS` |
-| `trunk.calls.max.count` |  | max calls | `WARNING-MAX-CALLS`, `CRITICAL-MAX-CALLS` |
-| `trunk.calls.total.count` |  | count calls | `WARNING-COUNT-CALLS`, `CRITICAL-COUNT-CALLS` |
+| `trunk.calls.average.count` |  | Average number of calls | `WARNING-AVG-CALLS`, `CRITICAL-AVG-CALLS` |
+| `trunk.calls.max.count` |  | Maximum number of calls | `WARNING-MAX-CALLS`, `CRITICAL-MAX-CALLS` |
+| `trunk.calls.total.count` |  | Total number of calls | `WARNING-COUNT-CALLS`, `CRITICAL-COUNT-CALLS` |
 
 </div>
 

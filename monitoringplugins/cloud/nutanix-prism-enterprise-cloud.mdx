@@ -134,9 +134,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cluster.storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `cluster.average.io.latency.microseconds` | `µs` | Average Latency :  µs | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
-| `cluster.operations.iops` | `iops` | IOPs | `WARNING-IOPS`, `CRITICAL-IOPS` |
+| `cluster.storage.space.usage.bytes` | `B` | Used storage space of the cluster | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `cluster.average.io.latency.microseconds` | `µs` | Average I/O latency of the cluster | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
+| `cluster.operations.iops` | `iops` | IOPS of the cluster | `WARNING-IOPS`, `CRITICAL-IOPS` |
 
 </div>
 
@@ -173,9 +173,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `container.storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `container.average.io.latency.microseconds` | `µs` | Average Latency :  µs | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
-| `container.operations.iops` | `iops` | IOPs | `WARNING-IOPS`, `CRITICAL-IOPS` |
+| `container.storage.space.usage.bytes` | `B` | Used storage space of the container | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `container.average.io.latency.microseconds` | `µs` | Average I/O latency of the container | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
+| `container.operations.iops` | `iops` | IOPS of the container | `WARNING-IOPS`, `CRITICAL-IOPS` |
 
 </div>
 
@@ -217,9 +217,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `disk.storage.inodes.usage.percentage` | `%` | inodes used:  %% | `WARNING-INODES`, `CRITICAL-INODES` |
-| `disk.average.io.latency.milliseconds` | `ms` | average latency:  ms | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
-| `disk.operations.iops` | `iops` | IOPs | `WARNING-IOPS`, `CRITICAL-IOPS` |
+| `disk.storage.inodes.usage.percentage` | `%` | Used inodes in percent | `WARNING-INODES`, `CRITICAL-INODES` |
+| `disk.average.io.latency.milliseconds` | `ms` | Average disk I/O latency | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
+| `disk.operations.iops` | `iops` | Disk operations | `WARNING-IOPS`, `CRITICAL-IOPS` |
 
 </div>
 
@@ -261,12 +261,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `hypervisor.cpu.utilization.percentage` | `%` | CPU Usage :  %% | `WARNING-CPU`, `CRITICAL-CPU` |
-| `hypervisor.memory.usage.bytes` | `B` |  | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
-| `hypervisor.average.io.latency.microseconds` | `µs` | Average Latency :  µs | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
-| `hypervisor.read.usage.iops` | `iops` | Read IOPs | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
-| `hypervisor.write.usage.iops` | `iops` | Write IOPs | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
-| `hypervisor.vm.count` |  | VM Count | `WARNING-VM-COUNT`, `CRITICAL-VM-COUNT` |
+| `hypervisor.cpu.utilization.percentage` | `%` | CPU usage of the hypervisor | `WARNING-CPU`, `CRITICAL-CPU` |
+| `hypervisor.memory.usage.bytes` | `B` | Memory used by the hypervisor | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
+| `hypervisor.average.io.latency.microseconds` | `µs` | Average I/O latency of the hypervisor | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
+| `hypervisor.read.usage.iops` | `iops` | Read IOPS of the hypervisor | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
+| `hypervisor.write.usage.iops` | `iops` | Write IOPS of the hypervisor | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
+| `hypervisor.vm.count` |  | Number of VMs on the hypervisor | `WARNING-VM-COUNT`, `CRITICAL-VM-COUNT` |
 
 </div>
 
@@ -303,9 +303,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storagepool.storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `storagepool.average.io.latency.microseconds` | `µs` | Average Latency :  µs | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
-| `storagepool.operations.iops` | `iops` | IOPs | `WARNING-IOPS`, `CRITICAL-IOPS` |
+| `storagepool.storage.space.usage.bytes` | `B` | Used space of the storage pool | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storagepool.average.io.latency.microseconds` | `µs` | Average I/O latency of the storage pool | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
+| `storagepool.operations.iops` | `iops` | IOPS of the storage pool | `WARNING-IOPS`, `CRITICAL-IOPS` |
 
 </div>
 
@@ -349,13 +349,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.cpu.utilization.percentage` | `%` | CPU Usage :  %% | `WARNING-CPU`, `CRITICAL-CPU` |
-| `vm.memory.usage.bytes` | `B` |  | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
-| `vm.average.io.latency.microseconds` | `µs` | Average Latency :  µs | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
-| `vm.read.usage.iops` | `iops` | Read IOPs | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
-| `vm.write.usage.iops` | `iops` | Write IOPs | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
-| `vm.traffic.in.bitspersecond` | `b/s` | Traffic In :  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `vm.traffic.out.bitspersecond` | `b/s` | Traffic Out :  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `vm.cpu.utilization.percentage` | `%` | CPU usage of the VM in percent | `WARNING-CPU`, `CRITICAL-CPU` |
+| `vm.memory.usage.bytes` | `B` | Used memory of the VM | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
+| `vm.average.io.latency.microseconds` | `µs` | Average I/O latency of the VM | `WARNING-AVG-LATENCY`, `CRITICAL-AVG-LATENCY` |
+| `vm.read.usage.iops` | `iops` | Read IOPS of the VM | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
+| `vm.write.usage.iops` | `iops` | Write IOPS of the VM | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
+| `vm.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the VM | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `vm.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the VM | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 
@@ -386,7 +386,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -417,7 +417,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

@@ -123,11 +123,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `ec2.cpu.utilization.percentage` | `%` | CPU Utilization | `WARNING-CPU-UTILIZATION`, `CRITICAL-CPU-UTILIZATION` |
-| `ec2.cpu.credit.balance.count` |  | CPU Credit Balance | `WARNING-CPU-CREDIT-BALANCE`, `CRITICAL-CPU-CREDIT-BALANCE` |
-| `ec2.cpu.credit.usage.count` |  | CPU Credit Usage | `WARNING-CPU-CREDIT-USAGE`, `CRITICAL-CPU-CREDIT-USAGE` |
-| `ec2.cpu.credit.surplus.balance.count` |  | CPU Surplus Credit Balance | `WARNING-CPU-SURPLUS-CREDIT-BALANCE`, `CRITICAL-CPU-SURPLUS-CREDIT-BALANCE` |
-| `ec2.cpu.credit.surplus.charged.count` |  | CPU Surplus Credit Charged | `WARNING-CPU-SURPLUS-CREDIT-CHARGED`, `CRITICAL-CPU-SURPLUS-CREDIT-CHARGED` |
+| `ec2.cpu.utilization.percentage` | `%` | CPU utilization of the instance | `WARNING-CPU-UTILIZATION`, `CRITICAL-CPU-UTILIZATION` |
+| `ec2.cpu.credit.balance.count` |  | CPU credit balance | `WARNING-CPU-CREDIT-BALANCE`, `CRITICAL-CPU-CREDIT-BALANCE` |
+| `ec2.cpu.credit.usage.count` |  | CPU credits used | `WARNING-CPU-CREDIT-USAGE`, `CRITICAL-CPU-CREDIT-USAGE` |
+| `ec2.cpu.credit.surplus.balance.count` |  | CPU surplus credit balance | `WARNING-CPU-SURPLUS-CREDIT-BALANCE`, `CRITICAL-CPU-SURPLUS-CREDIT-BALANCE` |
+| `ec2.cpu.credit.surplus.charged.count` |  | CPU surplus credits charged | `WARNING-CPU-SURPLUS-CREDIT-CHARGED`, `CRITICAL-CPU-SURPLUS-CREDIT-CHARGED` |
 
 </div>
 
@@ -172,13 +172,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `ec2.disk.bytes.read.bytespersecond` | `B/s` | Disk Read Bytes | `WARNING-DISK-BYTES-READ`, `CRITICAL-DISK-BYTES-READ` |
-| `ec2.disk.bytes.write.bytespersecond` | `B/s` | Disk Write Bytes | `WARNING-DISK-BYTES-WRITE`, `CRITICAL-DISK-BYTES-WRITE` |
-| `ec2.disk.ops.read.persecond` | `ops/s` | Disk Read Ops | `WARNING-DISK-OPS-READ`, `CRITICAL-DISK-OPS-READ` |
-| `ec2.disk.ops.write.persecond` | `ops/s` | Disk Write Ops | `WARNING-DISK-OPS-WRITE`, `CRITICAL-DISK-OPS-WRITE` |
-| `ec2.ebs.bytes.write.bytespersecond` | `B/s` | EBS Write Bytes | `WARNING-EBS-BYTES-WRITE`, `CRITICAL-EBS-BYTES-WRITE` |
-| `ec2.ebs.ops.read.persecond` | `ops/s` | EBS Read Ops | `WARNING-EBS-OPS-READ`, `CRITICAL-EBS-OPS-READ` |
-| `ec2.ebs.ops.write.persecond` | `ops/s` | EBS Write Ops | `WARNING-EBS-OPS-WRITE`, `CRITICAL-EBS-OPS-WRITE` |
+| `ec2.disk.bytes.read.bytespersecond` | `B/s` | Disk read throughput of the instance | `WARNING-DISK-BYTES-READ`, `CRITICAL-DISK-BYTES-READ` |
+| `ec2.disk.bytes.write.bytespersecond` | `B/s` | Disk write throughput of the instance | `WARNING-DISK-BYTES-WRITE`, `CRITICAL-DISK-BYTES-WRITE` |
+| `ec2.disk.ops.read.persecond` | `ops/s` | Disk read operations of the instance | `WARNING-DISK-OPS-READ`, `CRITICAL-DISK-OPS-READ` |
+| `ec2.disk.ops.write.persecond` | `ops/s` | Disk write operations of the instance | `WARNING-DISK-OPS-WRITE`, `CRITICAL-DISK-OPS-WRITE` |
+| `ec2.ebs.bytes.write.bytespersecond` | `B/s` | EBS write throughput | `WARNING-EBS-BYTES-WRITE`, `CRITICAL-EBS-BYTES-WRITE` |
+| `ec2.ebs.ops.read.persecond` | `ops/s` | EBS read operations | `WARNING-EBS-OPS-READ`, `CRITICAL-EBS-OPS-READ` |
+| `ec2.ebs.ops.write.persecond` | `ops/s` | EBS write operations | `WARNING-EBS-OPS-WRITE`, `CRITICAL-EBS-OPS-WRITE` |
 
 </div>
 
@@ -215,10 +215,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `ec2.network.in.bytespersecond` | `B/s` | Network In | `WARNING-NETWORK-IN`, `CRITICAL-NETWORK-IN` |
-| `ec2.network.out.bytespersecond` | `B/s` | Network Out | `WARNING-NETWORK-OUT`, `CRITICAL-NETWORK-OUT` |
-| `ec2.network.packets.in.persecond` | `packets/s` | Network Packets In | `WARNING-PACKETS-IN`, `CRITICAL-PACKETS-IN` |
-| `ec2.network.packets.out.persecond` | `packets/s` | Network Packets Out | `WARNING-PACKETS-OUT`, `CRITICAL-PACKETS-OUT` |
+| `ec2.network.in.bytespersecond` | `B/s` | Inbound network traffic of the instance | `WARNING-NETWORK-IN`, `CRITICAL-NETWORK-IN` |
+| `ec2.network.out.bytespersecond` | `B/s` | Outbound network traffic of the instance | `WARNING-NETWORK-OUT`, `CRITICAL-NETWORK-OUT` |
+| `ec2.network.packets.in.persecond` | `packets/s` | Inbound network packets of the instance | `WARNING-PACKETS-IN`, `CRITICAL-PACKETS-IN` |
+| `ec2.network.packets.out.persecond` | `packets/s` | Outbound network packets of the instance | `WARNING-PACKETS-OUT`, `CRITICAL-PACKETS-OUT` |
 
 </div>
 
@@ -269,7 +269,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

@@ -150,7 +150,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu` | `%` | Usage :  %% | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `cpu` | `%` | CPU usage | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -183,7 +183,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `hardware.entity.temperature.celsius` | `C` |  |  |
+| `hardware.entity.temperature.celsius` | `C` | Temperature of the hardware entity |  |
 
 </div>
 
@@ -213,7 +213,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `used` | `B` |  |  |
+| `used` | `B` | Used space or memory |  |
 
 </div>
 
@@ -245,7 +245,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -276,7 +276,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -316,9 +316,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `active_prefixes` |  | Active Prefixes | `WARNING-ACTIVE-PREFIXES`, `CRITICAL-ACTIVE-PREFIXES` |
-| `sent_prefixes` |  | Sent Prefixes | `WARNING-SENT-PREFIXES`, `CRITICAL-SENT-PREFIXES` |
-| `received_prefixes` |  | Received Prefixes | `WARNING-RECEIVED-PREFIXES`, `CRITICAL-RECEIVED-PREFIXES` |
+| `active_prefixes` |  | Number of active prefixes | `WARNING-ACTIVE-PREFIXES`, `CRITICAL-ACTIVE-PREFIXES` |
+| `sent_prefixes` |  | Number of sent prefixes | `WARNING-SENT-PREFIXES`, `CRITICAL-SENT-PREFIXES` |
+| `received_prefixes` |  | Number of received prefixes | `WARNING-RECEIVED-PREFIXES`, `CRITICAL-RECEIVED-PREFIXES` |
 
 </div>
 
@@ -368,26 +368,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s | `WARNING-SPEED`, `CRITICAL-SPEED` |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface | `WARNING-SPEED`, `CRITICAL-SPEED` |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 
@@ -422,8 +422,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total_int_inservice` |  | Total Interfaces InServices | `WARNING-TOTAL-INT-INSERVICE`, `CRITICAL-TOTAL-INT-INSERVICE` |
-| `total_int_outservice` |  | Total Interfaces OutOfServices | `WARNING-TOTAL-INT-OUTSERVICE`, `CRITICAL-TOTAL-INT-OUTSERVICE` |
+| `total_int_inservice` |  | Interfaces in service | `WARNING-TOTAL-INT-INSERVICE`, `CRITICAL-TOTAL-INT-INSERVICE` |
+| `total_int_outservice` |  | Interfaces out of service | `WARNING-TOTAL-INT-OUTSERVICE`, `CRITICAL-TOTAL-INT-OUTSERVICE` |
 
 </div>
 
@@ -467,12 +467,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vrtr_total_tunnel` |  | Total | `WARNING-VRTR-TUNNEL-TOTAL`, `CRITICAL-VRTR-TUNNEL-TOTAL` |
-| `vrtr_tunnel_active_sessions` |  | Active Sessions | `WARNING-VRTR-TUNNEL-ACTIVE-SESSIONS`, `CRITICAL-VRTR-TUNNEL-ACTIVE-SESSIONS` |
-| `vrtr_tunnel_total_sessions` |  | Total Sessions | `WARNING-VRTR-TUNNEL-TOTAL-SESSIONS`, `CRITICAL-VRTR-TUNNEL-TOTAL-SESSIONS` |
-| `peer_total_tunnel` |  | Total | `WARNING-PEER-TUNNEL-TOTAL`, `CRITICAL-PEER-TUNNEL-TOTAL` |
-| `peer_tunnel_active_sessions` |  | Active Sessions | `WARNING-PEER-TUNNEL-ACTIVE-SESSIONS`, `CRITICAL-PEER-TUNNEL-ACTIVE-SESSIONS` |
-| `peer_tunnel_total_sessions` |  | Total Sessions | `WARNING-PEER-TUNNEL-TOTAL-SESSIONS`, `CRITICAL-PEER-TUNNEL-TOTAL-SESSIONS` |
+| `vrtr_total_tunnel` |  | Total number of tunnels | `WARNING-VRTR-TUNNEL-TOTAL`, `CRITICAL-VRTR-TUNNEL-TOTAL` |
+| `vrtr_tunnel_active_sessions` |  | Number of active tunnel sessions | `WARNING-VRTR-TUNNEL-ACTIVE-SESSIONS`, `CRITICAL-VRTR-TUNNEL-ACTIVE-SESSIONS` |
+| `vrtr_tunnel_total_sessions` |  | Total number of tunnel sessions | `WARNING-VRTR-TUNNEL-TOTAL-SESSIONS`, `CRITICAL-VRTR-TUNNEL-TOTAL-SESSIONS` |
+| `peer_total_tunnel` |  | Total number of tunnels of the peer | `WARNING-PEER-TUNNEL-TOTAL`, `CRITICAL-PEER-TUNNEL-TOTAL` |
+| `peer_tunnel_active_sessions` |  | Active sessions of the peer tunnels | `WARNING-PEER-TUNNEL-ACTIVE-SESSIONS`, `CRITICAL-PEER-TUNNEL-ACTIVE-SESSIONS` |
+| `peer_tunnel_total_sessions` |  | Total sessions of the peer tunnels | `WARNING-PEER-TUNNEL-TOTAL-SESSIONS`, `CRITICAL-PEER-TUNNEL-TOTAL-SESSIONS` |
 
 </div>
 
@@ -511,10 +511,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `ipv4_active_sessions` |  | IPv4 Active Sessions | `WARNING-IPV4-ACTIVE-SESSIONS`, `CRITICAL-IPV4-ACTIVE-SESSIONS` |
-| `ipv4_active_link_adj` |  | IPv4 Active Link Adjacencies | `WARNING-IPV4-ACTIVE-LINK-ADJ`, `CRITICAL-IPV4-ACTIVE-LINK-ADJ` |
-| `ipv4_active_target_adj` |  | IPv4 Active Target Adjacencies | `WARNING-IPV4-ACTIVE-TARGET-ADJ`, `CRITICAL-IPV4-ACTIVE-TARGET-ADJ` |
-| `ipv4_oper_down_events` |  | IPv4 Oper Down Events | `WARNING-IPV4-OPER-DOWN-EVENTS`, `CRITICAL-IPV4-OPER-DOWN-EVENTS` |
+| `ipv4_active_sessions` |  | Active IPv4 sessions | `WARNING-IPV4-ACTIVE-SESSIONS`, `CRITICAL-IPV4-ACTIVE-SESSIONS` |
+| `ipv4_active_link_adj` |  | Active IPv4 link adjacencies | `WARNING-IPV4-ACTIVE-LINK-ADJ`, `CRITICAL-IPV4-ACTIVE-LINK-ADJ` |
+| `ipv4_active_target_adj` |  | Active IPv4 target adjacencies | `WARNING-IPV4-ACTIVE-TARGET-ADJ`, `CRITICAL-IPV4-ACTIVE-TARGET-ADJ` |
+| `ipv4_oper_down_events` |  | IPv4 operational down events | `WARNING-IPV4-OPER-DOWN-EVENTS`, `CRITICAL-IPV4-OPER-DOWN-EVENTS` |
 
 </div>
 
@@ -553,10 +553,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `traffic_in_below_cir` | `b/s` | Traffic In Below CIR :  /s | `WARNING-TRAFFIC-IN-BELOW-CIR`, `CRITICAL-TRAFFIC-IN-BELOW-CIR` |
-| `traffic_in_above_cir` | `b/s` | Traffic In Above CIR :  /s | `WARNING-TRAFFIC-IN-ABOVE-CIR`, `CRITICAL-TRAFFIC-IN-ABOVE-CIR` |
-| `traffic_out_below_cir` | `b/s` | Traffic Out Below CIR :  /s | `WARNING-TRAFFIC-OUT-BELOW-CIR`, `CRITICAL-TRAFFIC-OUT-BELOW-CIR` |
-| `traffic_out_above_cir` | `b/s` | Traffic Out Above CIR :  /s | `WARNING-TRAFFIC-OUT-ABOVE-CIR`, `CRITICAL-TRAFFIC-OUT-ABOVE-CIR` |
+| `traffic_in_below_cir` | `b/s` | Inbound traffic below CIR | `WARNING-TRAFFIC-IN-BELOW-CIR`, `CRITICAL-TRAFFIC-IN-BELOW-CIR` |
+| `traffic_in_above_cir` | `b/s` | Inbound traffic above CIR | `WARNING-TRAFFIC-IN-ABOVE-CIR`, `CRITICAL-TRAFFIC-IN-ABOVE-CIR` |
+| `traffic_out_below_cir` | `b/s` | Outbound traffic below CIR | `WARNING-TRAFFIC-OUT-BELOW-CIR`, `CRITICAL-TRAFFIC-OUT-BELOW-CIR` |
+| `traffic_out_above_cir` | `b/s` | Outbound traffic above CIR | `WARNING-TRAFFIC-OUT-ABOVE-CIR`, `CRITICAL-TRAFFIC-OUT-ABOVE-CIR` |
 
 </div>
 

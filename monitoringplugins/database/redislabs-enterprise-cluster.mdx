@@ -124,14 +124,14 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu_system` | `%` | Cpu system:  %% | `WARNING-CPU-SYSTEM`, `CRITICAL-CPU-SYSTEM` |
-| `cpu_user` | `%` | Cpu user:  %% | `WARNING-CPU-USER`, `CRITICAL-CPU-USER` |
-| `flash_iops` | `ops/s` | Flash IOPS:  ops/s | `WARNING-FLASH-IOPS`, `CRITICAL-FLASH-IOPS` |
-| `flash_throughput` | `B/s` | Flash throughput:  /s | `WARNING-FLASH-THROUGHPUT`, `CRITICAL-FLASH-THROUGHPUT` |
-| `connections` |  | Connections | `WARNING-CONNECTIONS`, `CRITICAL-CONNECTIONS` |
-| `requests` | `ops/s` | Requests rate:  ops/s | `WARNING-REQUESTS`, `CRITICAL-REQUESTS` |
-| `traffic_in` | `b/s` | Traffic In:  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `traffic_out` | `b/s` | Traffic Out:  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `cpu_system` | `%` | CPU usage by system processes | `WARNING-CPU-SYSTEM`, `CRITICAL-CPU-SYSTEM` |
+| `cpu_user` | `%` | CPU usage by user processes | `WARNING-CPU-USER`, `CRITICAL-CPU-USER` |
+| `flash_iops` | `ops/s` | Flash IOPS | `WARNING-FLASH-IOPS`, `CRITICAL-FLASH-IOPS` |
+| `flash_throughput` | `B/s` | Flash throughput | `WARNING-FLASH-THROUGHPUT`, `CRITICAL-FLASH-THROUGHPUT` |
+| `connections` |  | Number of connections | `WARNING-CONNECTIONS`, `CRITICAL-CONNECTIONS` |
+| `requests` | `ops/s` | Request rate | `WARNING-REQUESTS`, `CRITICAL-REQUESTS` |
+| `traffic_in` | `b/s` | Inbound traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `traffic_out` | `b/s` | Outbound traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 
@@ -200,24 +200,24 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total_cpu_user` | `%` |  | `WARNING-TOTAL-CPU`, `CRITICAL-TOTAL-CPU` |
-| `fork_cpu_user` | `%` |  | `WARNING-FORK-CPU`, `CRITICAL-FORK-CPU` |
-| `main_thread_cpu_user` | `%` |  | `WARNING-MAIN-THREAD-CPU`, `CRITICAL-MAIN-THREAD-CPU` |
+| `total_cpu_user` | `%` | Total CPU usage by user processes | `WARNING-TOTAL-CPU`, `CRITICAL-TOTAL-CPU` |
+| `fork_cpu_user` | `%` | User CPU usage of fork processes | `WARNING-FORK-CPU`, `CRITICAL-FORK-CPU` |
+| `main_thread_cpu_user` | `%` | User CPU usage of the main thread | `WARNING-MAIN-THREAD-CPU`, `CRITICAL-MAIN-THREAD-CPU` |
 | `mem_frag_ratio` |  | Memory fragmentation ratio | `WARNING-MEM-FRAG-RATIO`, `CRITICAL-MEM-FRAG-RATIO` |
-| `connections` |  | Connections | `WARNING-CONNECTIONS`, `CRITICAL-CONNECTIONS` |
-| `total_hits` | `ops/s` |  | `WARNING-TOTAL-RATES`, `CRITICAL-TOTAL-RATES` |
-| `latency` | `ms` | Average latency:  ms | `WARNING-LATENCY`, `CRITICAL-LATENCY` |
-| `other_req` | `ops/s` |  | `WARNING-OTHER-RATES`, `CRITICAL-OTHER-RATES` |
-| `other_latency` | `ms` | Other latency:  ms | `WARNING-OTHER-LATENCY`, `CRITICAL-OTHER-LATENCY` |
-| `keys` |  | Total keys | `WARNING-KEYS`, `CRITICAL-KEYS` |
-| `evicted_objects` | `evictions/sec` | Evicted objects rate:  evictions/sec | `WARNING-EVICTED-OBJECTS`, `CRITICAL-EVICTED-OBJECTS` |
-| `expired_objects` | `expirations/sec` | Expired objects rate:  expirations/sec | `WARNING-EXPIRED-OBJECTS`, `CRITICAL-EXPIRED-OBJECTS` |
-| `read_hits` | `ops/s` |  | `WARNING-READ-RATES`, `CRITICAL-READ-RATES` |
-| `read_latency` | `ms` | Read latency:  ms | `WARNING-READ-LATENCY`, `CRITICAL-READ-LATENCY` |
-| `write_hits` | `ops/s` |  | `WARNING-WRITE-RATES`, `CRITICAL-WRITE-RATES` |
-| `write_latency` | `ms` | Write latency:  ms | `WARNING-WRITE-LATENCY`, `CRITICAL-WRITE-LATENCY` |
-| `traffic_in` | `b/s` | Traffic In:  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `traffic_out` | `b/s` | Traffic Out:  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `connections` |  | Number of connections | `WARNING-CONNECTIONS`, `CRITICAL-CONNECTIONS` |
+| `total_hits` | `ops/s` | Total number of hits | `WARNING-TOTAL-RATES`, `CRITICAL-TOTAL-RATES` |
+| `latency` | `ms` | Average latency | `WARNING-LATENCY`, `CRITICAL-LATENCY` |
+| `other_req` | `ops/s` | Rate of other requests | `WARNING-OTHER-RATES`, `CRITICAL-OTHER-RATES` |
+| `other_latency` | `ms` | Latency of other operations | `WARNING-OTHER-LATENCY`, `CRITICAL-OTHER-LATENCY` |
+| `keys` |  | Total number of keys | `WARNING-KEYS`, `CRITICAL-KEYS` |
+| `evicted_objects` | `evictions/sec` | Rate of evicted objects | `WARNING-EVICTED-OBJECTS`, `CRITICAL-EVICTED-OBJECTS` |
+| `expired_objects` | `expirations/sec` | Rate of expired objects | `WARNING-EXPIRED-OBJECTS`, `CRITICAL-EXPIRED-OBJECTS` |
+| `read_hits` | `ops/s` | Read hits rate | `WARNING-READ-RATES`, `CRITICAL-READ-RATES` |
+| `read_latency` | `ms` | Read latency | `WARNING-READ-LATENCY`, `CRITICAL-READ-LATENCY` |
+| `write_hits` | `ops/s` | Number of write hits | `WARNING-WRITE-RATES`, `CRITICAL-WRITE-RATES` |
+| `write_latency` | `ms` | Write latency | `WARNING-WRITE-LATENCY`, `CRITICAL-WRITE-LATENCY` |
+| `traffic_in` | `b/s` | Inbound traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `traffic_out` | `b/s` | Outbound traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 
@@ -277,16 +277,16 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `shard_count` |  | Shard count | `WARNING-SHARD-COUNT`, `CRITICAL-SHARD-COUNT` |
-| `uptime` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
-| `cpu_system` | `%` | Cpu system:  %% | `WARNING-CPU-SYSTEM`, `CRITICAL-CPU-SYSTEM` |
-| `cpu_user` | `%` | Cpu user:  %% | `WARNING-CPU-USER`, `CRITICAL-CPU-USER` |
-| `flash_iops` | `ops/s` | Flash IOPS:  ops/s | `WARNING-FLASH-IOPS`, `CRITICAL-FLASH-IOPS` |
-| `flash_throughput` | `B/s` | Flash throughput:  /s | `WARNING-FLASH-THROUGHPUT`, `CRITICAL-FLASH-THROUGHPUT` |
-| `connections` |  | Connections | `WARNING-CONNECTIONS`, `CRITICAL-CONNECTIONS` |
-| `requests` | `ops/s` | Requests rate:  ops/s | `WARNING-REQUESTS`, `CRITICAL-REQUESTS` |
-| `traffic_in` | `b/s` | Traffic In:  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `traffic_out` | `b/s` | Traffic Out:  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `shard_count` |  | Number of shards | `WARNING-SHARD-COUNT`, `CRITICAL-SHARD-COUNT` |
+| `uptime` | `s` | Time since start | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `cpu_system` | `%` | CPU usage by system processes | `WARNING-CPU-SYSTEM`, `CRITICAL-CPU-SYSTEM` |
+| `cpu_user` | `%` | CPU usage by user processes | `WARNING-CPU-USER`, `CRITICAL-CPU-USER` |
+| `flash_iops` | `ops/s` | Flash IOPS | `WARNING-FLASH-IOPS`, `CRITICAL-FLASH-IOPS` |
+| `flash_throughput` | `B/s` | Flash throughput | `WARNING-FLASH-THROUGHPUT`, `CRITICAL-FLASH-THROUGHPUT` |
+| `connections` |  | Number of connections | `WARNING-CONNECTIONS`, `CRITICAL-CONNECTIONS` |
+| `requests` | `ops/s` | Request rate | `WARNING-REQUESTS`, `CRITICAL-REQUESTS` |
+| `traffic_in` | `b/s` | Inbound traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `traffic_out` | `b/s` | Outbound traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 
@@ -347,22 +347,22 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total_cpu_user` | `%` |  | `WARNING-TOTAL-CPU`, `CRITICAL-TOTAL-CPU` |
-| `fork_cpu_user` | `%` |  | `WARNING-FORK-CPU`, `CRITICAL-FORK-CPU` |
-| `main_thread_cpu_user` | `%` |  | `WARNING-MAIN-THREAD-CPU`, `CRITICAL-MAIN-THREAD-CPU` |
-| `memory` | `B` | Memory used | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
+| `total_cpu_user` | `%` | Total CPU usage by user processes | `WARNING-TOTAL-CPU`, `CRITICAL-TOTAL-CPU` |
+| `fork_cpu_user` | `%` | User CPU usage of fork processes | `WARNING-FORK-CPU`, `CRITICAL-FORK-CPU` |
+| `main_thread_cpu_user` | `%` | User CPU usage of the main thread | `WARNING-MAIN-THREAD-CPU`, `CRITICAL-MAIN-THREAD-CPU` |
+| `memory` | `B` | Memory used by the shard | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
 | `mem_frag_ratio` |  | Memory fragmentation ratio | `WARNING-MEM-FRAG-RATIO`, `CRITICAL-MEM-FRAG-RATIO` |
-| `connected_clients` |  | Connected clients | `WARNING-CONNECTED-CLIENTS`, `CRITICAL-CONNECTED-CLIENTS` |
-| `blocked_clients` |  | Blocked clients | `WARNING-BLOCKED-CLIENTS`, `CRITICAL-BLOCKED-CLIENTS` |
-| `requests` | `ops/s` | Requests rate:  ops/s |  |
-| `keys` |  | Total keys | `WARNING-KEYS`, `CRITICAL-KEYS` |
-| `volatile_keys` |  | Volatile keys |  |
-| `evicted_objects` | `evictions/sec` | Evicted objects rate:  evictions/sec | `WARNING-EVICTED-OBJECTS`, `CRITICAL-EVICTED-OBJECTS` |
-| `expired_objects` | `expirations/sec` | Expired objects rate:  expirations/sec | `WARNING-EXPIRED-OBJECTS`, `CRITICAL-EXPIRED-OBJECTS` |
-| `read_hits` | `ops/s` |  | `WARNING-READ-RATES`, `CRITICAL-READ-RATES` |
-| `write_hits` | `ops/s` |  | `WARNING-WRITE-RATES`, `CRITICAL-WRITE-RATES` |
-| `rdb_changes_since_last_save` |  | Rdb changes since last save | `WARNING-RDB-CHANGES-SINCE-LAST-SAVE`, `CRITICAL-RDB-CHANGES-SINCE-LAST-SAVE` |
-| `last_save_time` | `s` | Last same time | `WARNING-LAST-SAVE-TIME`, `CRITICAL-LAST-SAVE-TIME` |
+| `connected_clients` |  | Number of connected clients | `WARNING-CONNECTED-CLIENTS`, `CRITICAL-CONNECTED-CLIENTS` |
+| `blocked_clients` |  | Number of blocked clients | `WARNING-BLOCKED-CLIENTS`, `CRITICAL-BLOCKED-CLIENTS` |
+| `requests` | `ops/s` | Request rate |  |
+| `keys` |  | Total number of keys | `WARNING-KEYS`, `CRITICAL-KEYS` |
+| `volatile_keys` |  | Number of keys with expiration |  |
+| `evicted_objects` | `evictions/sec` | Rate of evicted objects | `WARNING-EVICTED-OBJECTS`, `CRITICAL-EVICTED-OBJECTS` |
+| `expired_objects` | `expirations/sec` | Rate of expired objects | `WARNING-EXPIRED-OBJECTS`, `CRITICAL-EXPIRED-OBJECTS` |
+| `read_hits` | `ops/s` | Read hits rate | `WARNING-READ-RATES`, `CRITICAL-READ-RATES` |
+| `write_hits` | `ops/s` | Number of write hits | `WARNING-WRITE-RATES`, `CRITICAL-WRITE-RATES` |
+| `rdb_changes_since_last_save` |  | Changes since the last RDB save | `WARNING-RDB-CHANGES-SINCE-LAST-SAVE`, `CRITICAL-RDB-CHANGES-SINCE-LAST-SAVE` |
+| `last_save_time` | `s` | Time since the last save | `WARNING-LAST-SAVE-TIME`, `CRITICAL-LAST-SAVE-TIME` |
 
 </div>
 
@@ -393,7 +393,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

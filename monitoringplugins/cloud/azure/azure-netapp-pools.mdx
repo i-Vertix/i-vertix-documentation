@@ -152,12 +152,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aznetappaccount.pool.allocated.size.bytes` | `B` | Provisioned pool size |  |
-| `aznetappaccount.pool.allocated.used.size.bytes` | `B` | Pool allocated used size |  |
-| `aznetappaccount.pool.consumed.size.bytes` | `B` | Pool consumed size |  |
-| `aznetappaccount.pool.snapshot.size.bytes` | `B` | Pool snapshot size |  |
-| `aznetappaccount.pool.allocated.throughput.bytespersecond` | `B/s` | Pool allocated throughput |  |
-| `aznetappaccount.pool.provisioned.throughput.bytespersecond` | `B/s` | Pool provisioned throughput |  |
+| `aznetappaccount.pool.allocated.size.bytes` | `B` | Provisioned size of the pool |  |
+| `aznetappaccount.pool.allocated.used.size.bytes` | `B` | Used part of the allocated pool size |  |
+| `aznetappaccount.pool.consumed.size.bytes` | `B` | Consumed size of the pool |  |
+| `aznetappaccount.pool.snapshot.size.bytes` | `B` | Snapshot size of the pool |  |
+| `aznetappaccount.pool.allocated.throughput.bytespersecond` | `B/s` | Allocated throughput of the pool |  |
+| `aznetappaccount.pool.provisioned.throughput.bytespersecond` | `B/s` | Provisioned throughput of the pool |  |
 
 </div>
 
@@ -188,7 +188,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -251,20 +251,20 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aznetappaccount.volume.allocated.size.bytes` | `B` | Volume allocated size | `WARNING-ALLOCATED-SIZE`, `CRIITICAL-ALLOCATED-SIZE` |
-| `aznetappaccount.volume.logical.used.size.bytes` | `B` | Volume logical size | `WARNING-LOGICAL-USED-SIZE`, `CRIITICAL-LOGICAL-USED-SIZE` |
-| `aznetappaccount.volume.snapshot.size.bytes` | `B` | Volume snapshot size | `WARNING-SNAPSHOT-SIZE`, `CRIITICAL-SNAPSHOT-SIZE` |
-| `aznetappaccount.volume.consumed.size.percentage` | `%` | Volume consumed size | `WARNING-CONSUMED-SIZE`, `CRIITICAL-CONSUMED-SIZE` |
-| `aznetappaccount.volume.inodes.used.percentage` | `%` | Volume Inodes size | `WARNING-INODES-USED-PRECENT`, `CRIITICAL-INODES-USED-PRECENT` |
-| `aznetappaccount.volume.read.iops` | `iops` | Volume read iops | `WARNING-READ-IOPS`, `CRIITICAL-READ-IOPS` |
-| `aznetappaccount.volume.write.iops` | `iops` | Volume write iops | `WARNING-WRITE-IOPS`, `CRIITICAL-WRITE-IOPS` |
-| `aznetappaccount.volume.total.iops` | `iops` | Volume total iops | `WARNING-TOTAL-IOPS`, `CRIITICAL-TOTAL-IOPS` |
-| `aznetappaccount.volume.throughput.read.bytespersecond` | `B/s` | Volume read throughput | `WARNING-READ-THROUGHPUT`, `CRIITICAL-READ-THROUGHPUT` |
-| `aznetappaccount.volume.throughput.write.bytespersecond` | `B/s` | Volume write throughput | `WARNING-WRITE-THROUGHPUT`, `CRIITICAL-WRITE-THROUGHPUT` |
-| `aznetappaccount.volume.throughput.total.bytespersecond` | `B/s` | Volume total throughput | `WARNING-TOTAL-THROUGHPUT`, `CRIITICAL-TOTAL-THROUGHPUT` |
-| `aznetappaccount.volume.latency.read.milliseconds` | `ms` | Average Read Latency | `WARNING-READ-LATENCY`, `CRIITICAL-READ-LATENCY` |
-| `aznetappaccount.volume.latency.write.milliseconds` | `ms` | Average Write Latency | `WARNING-WRITE-LATENCY`, `CRIITICAL-WRITE-LATENCY` |
-| `aznetappaccount.volume.throughput.limit` |  | Throughout Limit Reached | `WARNING-THROUGHPUT-LIMIT-REACHED`, `CRIITICAL-THROUGHPUT-LIMIT-REACHED` |
+| `aznetappaccount.volume.allocated.size.bytes` | `B` | Allocated size of the volume | `WARNING-ALLOCATED-SIZE`, `CRIITICAL-ALLOCATED-SIZE` |
+| `aznetappaccount.volume.logical.used.size.bytes` | `B` | Logical used size of the volume | `WARNING-LOGICAL-USED-SIZE`, `CRIITICAL-LOGICAL-USED-SIZE` |
+| `aznetappaccount.volume.snapshot.size.bytes` | `B` | Snapshot size of the volume | `WARNING-SNAPSHOT-SIZE`, `CRIITICAL-SNAPSHOT-SIZE` |
+| `aznetappaccount.volume.consumed.size.percentage` | `%` | Consumed volume size in percent | `WARNING-CONSUMED-SIZE`, `CRIITICAL-CONSUMED-SIZE` |
+| `aznetappaccount.volume.inodes.used.percentage` | `%` | Used inodes of the volume in percent | `WARNING-INODES-USED-PRECENT`, `CRIITICAL-INODES-USED-PRECENT` |
+| `aznetappaccount.volume.read.iops` | `iops` | Read IOPS of the volume | `WARNING-READ-IOPS`, `CRIITICAL-READ-IOPS` |
+| `aznetappaccount.volume.write.iops` | `iops` | Write IOPS of the volume | `WARNING-WRITE-IOPS`, `CRIITICAL-WRITE-IOPS` |
+| `aznetappaccount.volume.total.iops` | `iops` | Total IOPS of the volume | `WARNING-TOTAL-IOPS`, `CRIITICAL-TOTAL-IOPS` |
+| `aznetappaccount.volume.throughput.read.bytespersecond` | `B/s` | Read throughput of the volume | `WARNING-READ-THROUGHPUT`, `CRIITICAL-READ-THROUGHPUT` |
+| `aznetappaccount.volume.throughput.write.bytespersecond` | `B/s` | Write throughput of the volume | `WARNING-WRITE-THROUGHPUT`, `CRIITICAL-WRITE-THROUGHPUT` |
+| `aznetappaccount.volume.throughput.total.bytespersecond` | `B/s` | Total throughput of the volume | `WARNING-TOTAL-THROUGHPUT`, `CRIITICAL-TOTAL-THROUGHPUT` |
+| `aznetappaccount.volume.latency.read.milliseconds` | `ms` | Average read latency of the volume | `WARNING-READ-LATENCY`, `CRIITICAL-READ-LATENCY` |
+| `aznetappaccount.volume.latency.write.milliseconds` | `ms` | Average write latency of the volume | `WARNING-WRITE-LATENCY`, `CRIITICAL-WRITE-LATENCY` |
+| `aznetappaccount.volume.throughput.limit` |  | Throughput limit reached | `WARNING-THROUGHPUT-LIMIT-REACHED`, `CRIITICAL-THROUGHPUT-LIMIT-REACHED` |
 
 </div>
 

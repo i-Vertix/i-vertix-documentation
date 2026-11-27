@@ -190,14 +190,14 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cluster.vsan.backend.read.usage.iops` | `iops` | read IOPS | `WARNING-READ-USAGE`, `CRITICAL-READ-USAGE` |
-| `cluster.vsan.backend.write.usage.iops` | `iops` | write IOPS | `WARNING-WRITE-USAGE`, `CRITICAL-WRITE-USAGE` |
-| `cluster.vsan.backend.congestions.count` |  | congestions | `WARNING-CONGESTIONS`, `CRITICAL-CONGESTIONS` |
-| `cluster.vsan.backend.outstanding.io.count` |  | outstanding IO | `WARNING-OUTSTANDING-IO`, `CRITICAL-OUTSTANDING-IO` |
-| `cluster.vsan.backend.throughput.read.bytespersecond` | `B/s` | read throughput:  /s | `WARNING-THROUGHPUT-READ`, `CRITICAL-THROUGHPUT-READ` |
-| `cluster.vsan.backend.throughput.write.bytespersecond` | `B/s` | write throughput:  /s | `WARNING-THROUGHPUT-WRITE`, `CRITICAL-THROUGHPUT-WRITE` |
-| `cluster.vsan.backend.latency.read.microseconds` | `µs` | read latency:  µs | `WARNING-BACKEND-LATENCY-READ`, `CRITICAL-BACKEND-LATENCY-READ` |
-| `cluster.vsan.backend.latency.write.microseconds` | `µs` | write latency:  µs | `WARNING-BACKEND-LATENCY-WRITE`, `CRITICAL-BACKEND-LATENCY-WRITE` |
+| `cluster.vsan.backend.read.usage.iops` | `iops` | vSAN backend read IOPS | `WARNING-READ-USAGE`, `CRITICAL-READ-USAGE` |
+| `cluster.vsan.backend.write.usage.iops` | `iops` | vSAN backend write IOPS | `WARNING-WRITE-USAGE`, `CRITICAL-WRITE-USAGE` |
+| `cluster.vsan.backend.congestions.count` |  | Number of vSAN backend congestions | `WARNING-CONGESTIONS`, `CRITICAL-CONGESTIONS` |
+| `cluster.vsan.backend.outstanding.io.count` |  | Number of outstanding vSAN backend I/Os | `WARNING-OUTSTANDING-IO`, `CRITICAL-OUTSTANDING-IO` |
+| `cluster.vsan.backend.throughput.read.bytespersecond` | `B/s` | vSAN backend read throughput | `WARNING-THROUGHPUT-READ`, `CRITICAL-THROUGHPUT-READ` |
+| `cluster.vsan.backend.throughput.write.bytespersecond` | `B/s` | vSAN backend write throughput | `WARNING-THROUGHPUT-WRITE`, `CRITICAL-THROUGHPUT-WRITE` |
+| `cluster.vsan.backend.latency.read.microseconds` | `µs` | vSAN backend read latency | `WARNING-BACKEND-LATENCY-READ`, `CRITICAL-BACKEND-LATENCY-READ` |
+| `cluster.vsan.backend.latency.write.microseconds` | `µs` | vSAN backend write latency | `WARNING-BACKEND-LATENCY-WRITE`, `CRITICAL-BACKEND-LATENCY-WRITE` |
 
 </div>
 
@@ -234,8 +234,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datacenter.alarms.warning.current.count` |  | warning alarm(s) found(s) | `WARNING-TOTAL-ALARM-WARNING`, `CRITICAL-TOTAL-ALARM-WARNING` |
-| `datacenter.alarms.critical.current.count` |  | critical alarm(s) found(s) | `WARNING-TOTAL-ALARM-CRITICAL`, `CRITICAL-TOTAL-ALARM-CRITICAL` |
+| `datacenter.alarms.warning.current.count` |  | Number of warning datacenter alarms | `WARNING-TOTAL-ALARM-WARNING`, `CRITICAL-TOTAL-ALARM-WARNING` |
+| `datacenter.alarms.critical.current.count` |  | Number of critical datacenter alarms | `WARNING-TOTAL-ALARM-CRITICAL`, `CRITICAL-TOTAL-ALARM-CRITICAL` |
 
 </div>
 
@@ -271,8 +271,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datastore.snapshots.usage.bytes` | `B` | total snapshots [size =  ] | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
-| `datastore.snapshot.usage.bytes` | `B` | [size =  ] | `WARNING-SNAPSHOT`, `CRITICAL-SNAPSHOT` |
+| `datastore.snapshots.usage.bytes` | `B` | Total size of all snapshots | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `datastore.snapshot.usage.bytes` | `B` | Size of a single snapshot | `WARNING-SNAPSHOT`, `CRITICAL-SNAPSHOT` |
 
 </div>
 
@@ -315,11 +315,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `licenses.total.count` |  | Number of licenses | `WARNING-TOTAL-LICENSES`, `CRITICAL-TOTAL-LICENSES` |
-| `license.usage.count` |  |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `license.free.count` |  |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `license.usage.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
-| `license.expires` |  |  | `WARNING-EXPIRES`, `CRITICAL-EXPIRES` |
+| `licenses.total.count` |  | Total number of licenses | `WARNING-TOTAL-LICENSES`, `CRITICAL-TOTAL-LICENSES` |
+| `license.usage.count` |  | Number of used licenses | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `license.free.count` |  | Number of free licenses | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `license.usage.percentage` | `%` | Used licenses in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `license.expires` |  | Time until the license expires | `WARNING-EXPIRES`, `CRITICAL-EXPIRES` |
 
 </div>
 
@@ -351,8 +351,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.snapshots.warning.current.count` |  |  |  |
-| `vm.snapshots.critical.current.count` |  |  |  |
+| `vm.snapshots.warning.current.count` |  | Snapshots older than the warning age |  |
+| `vm.snapshots.critical.current.count` |  | Snapshots older than the critical age |  |
 
 </div>
 
@@ -384,7 +384,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connector.requests.total.count` |  | Total  requests | `WARNING-TOTAL-REQUESTS`, `CRITICAL-TOTAL-REQUESTS` |
+| `connector.requests.total.count` |  | Total number of requests | `WARNING-TOTAL-REQUESTS`, `CRITICAL-TOTAL-REQUESTS` |
 
 </div>
 
@@ -416,9 +416,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.tools.notupdated.current.count` |  |  |  |
-| `vm.tools.notrunning.current.count` |  |  |  |
-| `vm.tools.notinstalled.current.count` |  |  |  |
+| `vm.tools.notupdated.current.count` |  | VMs with outdated VMware Tools |  |
+| `vm.tools.notrunning.current.count` |  | VMs with VMware Tools not running |  |
+| `vm.tools.notinstalled.current.count` |  | VMs without VMware Tools installed |  |
 
 </div>
 
@@ -452,9 +452,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cluster.operations.svmotion.current.count` |  | SVMotion | `WARNING-SVMOTION`, `CRITICAL-SVMOTION` |
-| `cluster.operations.vmotion.current.count` |  | VMotion | `WARNING-VMOTION`, `CRITICAL-VMOTION` |
-| `cluster.operations.clone.current.count` |  | Clone | `WARNING-CLONE`, `CRITICAL-CLONE` |
+| `cluster.operations.svmotion.current.count` |  | Number of running Storage vMotion operations | `WARNING-SVMOTION`, `CRITICAL-SVMOTION` |
+| `cluster.operations.vmotion.current.count` |  | Number of running vMotion operations | `WARNING-VMOTION`, `CRITICAL-VMOTION` |
+| `cluster.operations.clone.current.count` |  | Number of running clone operations | `WARNING-CLONE`, `CRITICAL-CLONE` |
 
 </div>
 
@@ -485,7 +485,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

@@ -113,10 +113,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `hosts.antivirus.installed.count` |  |  | `WARNING-PROGRESS`, `CRITICAL-PROGRESS` |
-| `hosts.antivirus.install.failed.count` |  | failed remote installation(s) | `WARNING-FAILED`, `CRITICAL-FAILED` |
-| `hosts.expiring.licence.count` |  |  | `WARNING-EXPIRING`, `CRITICAL-EXPIRING` |
-| `hosts.expired.licence.count` |  |  | `WARNING-EXPIRED`, `CRITICAL-EXPIRED` |
+| `hosts.antivirus.installed.count` |  | Hosts with completed installation | `WARNING-PROGRESS`, `CRITICAL-PROGRESS` |
+| `hosts.antivirus.install.failed.count` |  | Hosts with failed remote installation | `WARNING-FAILED`, `CRITICAL-FAILED` |
+| `hosts.expiring.licence.count` |  | Hosts with a license about to expire | `WARNING-EXPIRING`, `CRITICAL-EXPIRING` |
+| `hosts.expired.licence.count` |  | Hosts with an expired license | `WARNING-EXPIRED`, `CRITICAL-EXPIRED` |
 
 </div>
 
@@ -148,7 +148,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `events.critical.count` |  | critical event(s) | `WARNING-EVENTS`, `CRITICAL-EVENTS` |
+| `events.critical.count` |  | Number of critical events | `WARNING-EVENTS`, `CRITICAL-EVENTS` |
 
 </div>
 
@@ -180,7 +180,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `hosts.unscanned.count` |  | hosts(s) has not been scanned lately | `WARNING-NOT-SCANNED`, `CRITICAL-NOT-SCANNED` |
+| `hosts.unscanned.count` |  | Hosts not scanned recently | `WARNING-NOT-SCANNED`, `CRITICAL-NOT-SCANNED` |
 
 </div>
 
@@ -218,10 +218,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `hosts.new.count` |  | new host(s) found | `WARNING-NEW-HOSTS`, `CRITICAL-NEW-HOSTS` |
-| `groups.total.count` |  | group(s) on the server | `WARNING-GROUPS`, `CRITICAL-GROUPS` |
-| `hosts.notconnected.count` |  | host(s) has not connected for a long time | `WARNING-NOT-CONNECTED-LONG-TIME`, `CRITICAL-NOT-CONNECTED-LONG-TIME` |
-| `hosts.uncontrolled.count` |  | host(s) are not controlled | `WARNING-NOT-CONTROLLED`, `CRITICAL-NOT-CONTROLLED` |
+| `hosts.new.count` |  | Number of newly found hosts | `WARNING-NEW-HOSTS`, `CRITICAL-NEW-HOSTS` |
+| `groups.total.count` |  | Total number of groups | `WARNING-GROUPS`, `CRITICAL-GROUPS` |
+| `hosts.notconnected.count` |  | Hosts not connected for a long time | `WARNING-NOT-CONNECTED-LONG-TIME`, `CRITICAL-NOT-CONNECTED-LONG-TIME` |
+| `hosts.uncontrolled.count` |  | Number of uncontrolled hosts | `WARNING-NOT-CONTROLLED`, `CRITICAL-NOT-CONTROLLED` |
 
 </div>
 
@@ -261,11 +261,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `protection.hosts.antivirus.notrunning.count` |  | host(s) without running antivirus | `WARNING-NO-ANTIVIRUS`, `CRITICAL-NO-ANTIVIRUS` |
-| `protection.hosts.realtime.notrunning.count` |  | hosts(s) without running real time protection | `WARNING-NO-REAL-TIME`, `CRITICAL-NO-REAL-TIME` |
-| `protection.hosts.realtime.unacceptable.level.count` |  | host(s) with not acceptable level of real time protection | `WARNING-NOT-ACCEPTABLE-LEVEL`, `CRITICAL-NOT-ACCEPTABLE-LEVEL` |
-| `protection.hosts.uncured.objects.count` |  | host(s) with not cured objects | `WARNING-NOT-CURED-OBJECTS`, `CRITICAL-NOT-CURED-OBJECTS` |
-| `protection.hosts.toomanythreats.count` |  | host(s) with too many threats | `WARNING-TOO-MANY-THREATS`, `CRITICAL-TOO-MANY-THREATS` |
+| `protection.hosts.antivirus.notrunning.count` |  | Hosts without running antivirus | `WARNING-NO-ANTIVIRUS`, `CRITICAL-NO-ANTIVIRUS` |
+| `protection.hosts.realtime.notrunning.count` |  | Hosts without real-time protection running | `WARNING-NO-REAL-TIME`, `CRITICAL-NO-REAL-TIME` |
+| `protection.hosts.realtime.unacceptable.level.count` |  | Hosts with unacceptable real-time protection level | `WARNING-NOT-ACCEPTABLE-LEVEL`, `CRITICAL-NOT-ACCEPTABLE-LEVEL` |
+| `protection.hosts.uncured.objects.count` |  | Hosts with uncured objects | `WARNING-NOT-CURED-OBJECTS`, `CRITICAL-NOT-CURED-OBJECTS` |
+| `protection.hosts.toomanythreats.count` |  | Hosts with too many threats | `WARNING-TOO-MANY-THREATS`, `CRITICAL-TOO-MANY-THREATS` |
 
 </div>
 
@@ -299,8 +299,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `update.server.freshness.seconds` | `s` |  | `WARNING-LAST-SERVER-UPDATE`, `CRITICAL-LAST-SERVER-UPDATE` |
-| `update.hosts.outdated.count` |  | host(s) not up to date | `WARNING-NOT-UPDATED`, `CRITICAL-NOT-UPDATED` |
+| `update.server.freshness.seconds` | `s` | Age of the latest update on the server | `WARNING-LAST-SERVER-UPDATE`, `CRITICAL-LAST-SERVER-UPDATE` |
+| `update.hosts.outdated.count` |  | Hosts with outdated updates | `WARNING-NOT-UPDATED`, `CRITICAL-NOT-UPDATED` |
 
 </div>
 
@@ -331,7 +331,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

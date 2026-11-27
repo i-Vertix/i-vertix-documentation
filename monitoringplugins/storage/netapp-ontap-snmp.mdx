@@ -177,7 +177,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -230,7 +230,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cache_age` | `m` |  |  |
+| `cache_age` | `m` | Age of the cache |  |
 
 </div>
 
@@ -280,17 +280,17 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.cp.timer.operations.count` |  | CP timer | `WARNING-TIMER`, `CRITICAL-TIMER` |
-| `storage.cp.snapshot.operations.count` |  | CP snapshot | `WARNING-SNAPSHOT`, `CRITICAL-SNAPSHOT` |
-| `storage.cp.lowerwatermark.operations.count` |  | CP low water mark | `WARNING-LOWERWATER`, `CRITICAL-LOWERWATER` |
-| `storage.cp.highwatermark.operations.count` |  | CP high water mark | `WARNING-HIGHWATER`, `CRITICAL-HIGHWATER` |
-| `storage.cp.logfull.operations.count` |  | CP nv-log full | `WARNING-LOGFULL`, `CRITICAL-LOGFULL` |
-| `storage.cp.back2back.operations.count` |  | CP back-to-back | `WARNING-BACK`, `CRITICAL-BACK` |
-| `storage.cp.flushunlog.operations.count` |  | CP flush unlogged write data | `WARNING-FLUSH`, `CRITICAL-FLUSH` |
-| `storage.cp.syncrequests.operations.count` |  | CP sync requests | `WARNING-SYNC`, `CRITICAL-SYNC` |
-| `storage.cp.lowvirtualbuffers.operations.count` |  | CP low virtual buffers | `WARNING-LOWVBUF`, `CRITICAL-LOWVBUF` |
-| `storage.cp.deferred.operations.count` |  | CP deferred | `WARNING-DEFERRED`, `CRITICAL-DEFERRED` |
-| `storage.cp.lowdatavecs.operations.count` |  | CP low datavecs | `WARNING-LOWDATAVECS`, `CRITICAL-LOWDATAVECS` |
+| `storage.cp.timer.operations.count` |  | Timer consistency points | `WARNING-TIMER`, `CRITICAL-TIMER` |
+| `storage.cp.snapshot.operations.count` |  | Snapshot consistency points | `WARNING-SNAPSHOT`, `CRITICAL-SNAPSHOT` |
+| `storage.cp.lowerwatermark.operations.count` |  | Low water mark consistency points | `WARNING-LOWERWATER`, `CRITICAL-LOWERWATER` |
+| `storage.cp.highwatermark.operations.count` |  | High water mark consistency points | `WARNING-HIGHWATER`, `CRITICAL-HIGHWATER` |
+| `storage.cp.logfull.operations.count` |  | NV log full consistency points | `WARNING-LOGFULL`, `CRITICAL-LOGFULL` |
+| `storage.cp.back2back.operations.count` |  | Back-to-back consistency points | `WARNING-BACK`, `CRITICAL-BACK` |
+| `storage.cp.flushunlog.operations.count` |  | Consistency points flushing unlogged write data | `WARNING-FLUSH`, `CRITICAL-FLUSH` |
+| `storage.cp.syncrequests.operations.count` |  | Sync request consistency points | `WARNING-SYNC`, `CRITICAL-SYNC` |
+| `storage.cp.lowvirtualbuffers.operations.count` |  | Low virtual buffers consistency points | `WARNING-LOWVBUF`, `CRITICAL-LOWVBUF` |
+| `storage.cp.deferred.operations.count` |  | Deferred consistency points | `WARNING-DEFERRED`, `CRITICAL-DEFERRED` |
+| `storage.cp.lowdatavecs.operations.count` |  | Low datavecs consistency points | `WARNING-LOWDATAVECS`, `CRITICAL-LOWDATAVECS` |
 
 </div>
 
@@ -320,7 +320,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpuload` | `%` |  | `WARNING`, `CRITICAL` |
+| `cpuload` | `%` | CPU load | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -339,7 +339,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `failed` |  |  |  |
+| `failed` |  | Number of failed disks |  |
 
 </div>
 
@@ -408,9 +408,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `inodes` | `%` | Inodes Used :  %% | `WARNING-INODES`, `CRITICAL-INODES` |
-| `compresssaved` | `%` | Compress Saved :  %% | `WARNING-COMPRESSSAVED`, `CRITICAL-COMPRESSSAVED` |
-| `dedupsaved` | `%` | Dedupe Saved :  %% | `WARNING-DEDUPSAVED`, `CRITICAL-DEDUPSAVED` |
+| `inodes` | `%` | Used inodes in percent | `WARNING-INODES`, `CRITICAL-INODES` |
+| `compresssaved` | `%` | Space saved by compression | `WARNING-COMPRESSSAVED`, `CRITICAL-COMPRESSSAVED` |
+| `dedupsaved` | `%` | Space saved by deduplication in percent | `WARNING-DEDUPSAVED`, `CRITICAL-DEDUPSAVED` |
 
 </div>
 
@@ -442,8 +442,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.io.read.usage.bytespersecond` | `B/s` | Read I/O :  /s | `WARNING-READ`, `CRITICAL-READ` |
-| `storage.io.write.usage.bytespersecond` | `B/s` | Write I/O :  /s | `WARNING-WRITE`, `CRITICAL-WRITE` |
+| `storage.io.read.usage.bytespersecond` | `B/s` | Read I/O rate | `WARNING-READ`, `CRITICAL-READ` |
+| `storage.io.write.usage.bytespersecond` | `B/s` | Write I/O rate | `WARNING-WRITE`, `CRITICAL-WRITE` |
 
 </div>
 
@@ -473,7 +473,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sessions` |  |  | `WARNING`, `CRITICAL` |
+| `sessions` |  | Number of active sessions | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -556,9 +556,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `quota.space.usage.bytes` | `B` |  | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `quota.space.free.bytes` | `B` |  | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
-| `quota.space.usage.percentage` | `%` |  | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `quota.space.usage.bytes` | `B` | Used space of the quota | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `quota.space.free.bytes` | `B` | Free space of the quota | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
+| `quota.space.usage.percentage` | `%` | Used space of the quota in percent | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
 
 </div>
 
@@ -590,8 +590,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.cifs.calls.persecond` | `/s` | CIFS :  calls/s | `WARNING-CIFS`, `CRITICAL-CIFS` |
-| `storage.nfs.calls.persecond` | `/s` | NFS :  calls/s | `WARNING-NFS`, `CRITICAL-NFS` |
+| `storage.cifs.calls.persecond` | `/s` | CIFS call rate | `WARNING-CIFS`, `CRITICAL-CIFS` |
+| `storage.nfs.calls.persecond` | `/s` | NFS call rate | `WARNING-NFS`, `CRITICAL-NFS` |
 
 </div>
 
@@ -667,7 +667,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `lag` | `s` | lag:  seconds | `WARNING-LAG`, `CRITICAL-LAG` |
+| `lag` | `s` | Replication lag | `WARNING-LAG`, `CRITICAL-LAG` |
 
 </div>
 
@@ -698,7 +698,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `snapshots` |  |  |  |
+| `snapshots` |  | Number of snapshots |  |
 
 </div>
 
@@ -735,10 +735,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `lag` | `s` | lag :  seconds | `WARNING-LAG`, `CRITICAL-LAG` |
-| `transfer_traffic` | `B/s` | transfer traffic :  /s | `WARNING-TRANSFER-TRAFFIC`, `CRITICAL-TRANSFER-TRAFFIC` |
-| `transfer_succeed` |  | transfer succeed | `WARNING-TRANSFER-SUCCEDED`, `CRITICAL-TRANSFER-SUCCEDED` |
-| `transfer_failed` |  | transfer failed | `WARNING-TRANSFER-FAILED`, `CRITICAL-TRANSFER-FAILED` |
+| `lag` | `s` | Replication lag | `WARNING-LAG`, `CRITICAL-LAG` |
+| `transfer_traffic` | `B/s` | Transfer traffic of the relationship | `WARNING-TRANSFER-TRAFFIC`, `CRITICAL-TRANSFER-TRAFFIC` |
+| `transfer_succeed` |  | Number of successful transfers | `WARNING-TRANSFER-SUCCEDED`, `CRITICAL-TRANSFER-SUCCEDED` |
+| `transfer_failed` |  | Number of failed transfers | `WARNING-TRANSFER-FAILED`, `CRITICAL-TRANSFER-FAILED` |
 
 </div>
 
@@ -778,7 +778,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `failed` |  | Failed |  |
+| `failed` |  | Number of failed items |  |
 
 </div>
 
@@ -809,7 +809,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -859,10 +859,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `node.cpu.utilization.percentage` | `%` | cpu utilization: %% | `WARNING-CPU-UTILIZATION`, `CRITICAL-CPU-UTILIZATION` |
-| `node.hardware.fans.failed.count` |  | number of fans failed | `WARNING-FAN-FAILED`, `CRITICAL-FAN-FAILED` |
-| `node.hardware.power_supplies.failed.count` |  | number of power supplies failed | `WARNING-PSU-FAILED`, `CRITICAL-PSU-FAILED` |
-| `node.hardware.temperatures.over_range.count` |  | number of temperatures over range | `WARNING-TEMPERATURE-OVERRANGE`, `CRITICAL-TEMPERATURE-OVERRANGE` |
+| `node.cpu.utilization.percentage` | `%` | CPU usage of the node | `WARNING-CPU-UTILIZATION`, `CRITICAL-CPU-UTILIZATION` |
+| `node.hardware.fans.failed.count` |  | Number of failed fans | `WARNING-FAN-FAILED`, `CRITICAL-FAN-FAILED` |
+| `node.hardware.power_supplies.failed.count` |  | Number of failed power supplies | `WARNING-PSU-FAILED`, `CRITICAL-PSU-FAILED` |
+| `node.hardware.temperatures.over_range.count` |  | Number of temperature sensors out of range | `WARNING-TEMPERATURE-OVERRANGE`, `CRITICAL-TEMPERATURE-OVERRANGE` |
 
 </div>
 
@@ -902,10 +902,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `plexes.online.count` |  | online | `WARNING-TOTAL-ONLINE`, `CRITICAL-TOTAL-ONLINE` |
-| `plexes.offline.count` |  | offline | `WARNING-TOTAL-OFFLINE`, `CRITICAL-TOTAL-OFFLINE` |
-| `plexes.resyncing.count` |  | resyncing | `WARNING-TOTAL-RESYNCING`, `CRITICAL-TOTAL-RESYNCING` |
-| `plex.resyncing.percentage` | `%` | resyncing:  %% | `WARNING-RESYNCING`, `CRITICAL-RESYNCING` |
+| `plexes.online.count` |  | Number of online plexes | `WARNING-TOTAL-ONLINE`, `CRITICAL-TOTAL-ONLINE` |
+| `plexes.offline.count` |  | Number of offline plexes | `WARNING-TOTAL-OFFLINE`, `CRITICAL-TOTAL-OFFLINE` |
+| `plexes.resyncing.count` |  | Number of resynchronizing plexes | `WARNING-TOTAL-RESYNCING`, `CRITICAL-TOTAL-RESYNCING` |
+| `plex.resyncing.percentage` | `%` | Plex resynchronization progress | `WARNING-RESYNCING`, `CRITICAL-RESYNCING` |
 
 </div>
 

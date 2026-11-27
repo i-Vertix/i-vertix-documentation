@@ -117,18 +117,18 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `bucketsizebytes_standardstorage_minimum` | `B` | BucketSizeBytes |  |
-| `bucketsizebytes_standardiastorage_minimum` | `B` | BucketSizeBytes |  |
-| `bucketsizebytes_reducedredundancystorage_minimum` | `B` | BucketSizeBytes |  |
-| `bucketsizebytes_standardstorage_maximum` | `B` | BucketSizeBytes |  |
-| `bucketsizebytes_standardiastorage_maximum` | `B` | BucketSizeBytes |  |
-| `bucketsizebytes_reducedredundancystorage_maximum` | `B` | BucketSizeBytes |  |
-| `bucketsizebytes_standardstorage_average` | `B` | BucketSizeBytes | `WARNING-BUCKETSIZE-STANDARDSTORAGE`, `CRITICAL-BUCKETSIZE-STANDARDSTORAGE` |
-| `bucketsizebytes_standardiastorage_average` | `B` | BucketSizeBytes | `WARNING-BUCKETSIZE-STANDARDIASTORAGE`, `CRITICAL-BUCKETSIZE-STANDARDIASTORAGE` |
-| `bucketsizebytes_reducedredundancystorage_average` | `B` | BucketSizeBytes | `WARNING-BUCKETSIZE-REDUCEDREDUNDANCYSTORAGE`, `CRITICAL-BUCKETSIZE-REDUCEDREDUNDANCYSTORAGE` |
-| `bucketsizebytes_standardstorage_sum` | `B` | BucketSizeBytes |  |
-| `bucketsizebytes_standardiastorage_sum` | `B` | BucketSizeBytes |  |
-| `bucketsizebytes_reducedredundancystorage_sum` | `B` | BucketSizeBytes |  |
+| `bucketsizebytes_standardstorage_minimum` | `B` | Minimum bucket size in standard storage |  |
+| `bucketsizebytes_standardiastorage_minimum` | `B` | Minimum bucket size in standard-IA storage |  |
+| `bucketsizebytes_reducedredundancystorage_minimum` | `B` | Minimum bucket size in reduced redundancy storage |  |
+| `bucketsizebytes_standardstorage_maximum` | `B` | Maximum bucket size in standard storage |  |
+| `bucketsizebytes_standardiastorage_maximum` | `B` | Maximum bucket size in standard-IA storage |  |
+| `bucketsizebytes_reducedredundancystorage_maximum` | `B` | Maximum bucket size in reduced redundancy storage |  |
+| `bucketsizebytes_standardstorage_average` | `B` | Average bucket size in standard storage | `WARNING-BUCKETSIZE-STANDARDSTORAGE`, `CRITICAL-BUCKETSIZE-STANDARDSTORAGE` |
+| `bucketsizebytes_standardiastorage_average` | `B` | Average bucket size in standard-IA storage | `WARNING-BUCKETSIZE-STANDARDIASTORAGE`, `CRITICAL-BUCKETSIZE-STANDARDIASTORAGE` |
+| `bucketsizebytes_reducedredundancystorage_average` | `B` | Average bucket size in reduced redundancy storage | `WARNING-BUCKETSIZE-REDUCEDREDUNDANCYSTORAGE`, `CRITICAL-BUCKETSIZE-REDUCEDREDUNDANCYSTORAGE` |
+| `bucketsizebytes_standardstorage_sum` | `B` | Total bucket size in standard storage |  |
+| `bucketsizebytes_standardiastorage_sum` | `B` | Total bucket size in standard-IA storage |  |
+| `bucketsizebytes_reducedredundancystorage_sum` | `B` | Total bucket size in reduced redundancy storage |  |
 
 </div>
 
@@ -158,10 +158,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `numberofobjects_minimum` | `objects` | NumberOfObjects:  objects |  |
-| `numberofobjects_maximum` | `objects` | NumberOfObjects:  objects |  |
-| `numberofobjects_average` | `objects` | NumberOfObjects:  objects | `WARNING-NUMBEROFOBJECTS-AVERAGE`, `CRITICAL-NUMBEROFOBJECTS-AVERAGE` |
-| `numberofobjects_sum` | `objects` | NumberOfObjects:  objects |  |
+| `numberofobjects_minimum` | `objects` | Minimum number of objects |  |
+| `numberofobjects_maximum` | `objects` | Maximum number of objects |  |
+| `numberofobjects_average` | `objects` | Average number of objects | `WARNING-NUMBEROFOBJECTS-AVERAGE`, `CRITICAL-NUMBEROFOBJECTS-AVERAGE` |
+| `numberofobjects_sum` | `objects` | Total number of objects |  |
 
 </div>
 
@@ -204,34 +204,34 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `allrequests_minimum` | `requests` | AllRequests:  requests |  |
-| `getrequests_minimum` | `requests` | GetRequests:  requests |  |
-| `putrequests_minimum` | `requests` | PutRequests:  requests |  |
-| `deleterequests_minimum` | `requests` | DeleteRequests:  requests |  |
-| `headrequests_minimum` | `requests` | HeadRequests:  requests |  |
-| `postrequests_minimum` | `requests` | PostRequests:  requests |  |
-| `listrequests_minimum` | `requests` | ListRequests:  requests |  |
-| `allrequests_maximum` | `requests` | AllRequests:  requests |  |
-| `getrequests_maximum` | `requests` | GetRequests:  requests |  |
-| `putrequests_maximum` | `requests` | PutRequests:  requests |  |
-| `deleterequests_maximum` | `requests` | DeleteRequests:  requests |  |
-| `headrequests_maximum` | `requests` | HeadRequests:  requests |  |
-| `postrequests_maximum` | `requests` | PostRequests:  requests |  |
-| `listrequests_maximum` | `requests` | ListRequests:  requests |  |
-| `allrequests_average` | `requests` | AllRequests:  requests |  |
-| `getrequests_average` | `requests` | GetRequests:  requests |  |
-| `putrequests_average` | `requests` | PutRequests:  requests |  |
-| `deleterequests_average` | `requests` | DeleteRequests:  requests |  |
-| `headrequests_average` | `requests` | HeadRequests:  requests |  |
-| `postrequests_average` | `requests` | PostRequests:  requests |  |
-| `listrequests_average` | `requests` | ListRequests:  requests |  |
-| `allrequests_sum` | `requests` | AllRequests:  requests | `WARNING-ALLREQUESTS-SUM`, `CRITICAL-ALLREQUESTS-SUM` |
-| `getrequests_sum` | `requests` | GetRequests:  requests | `WARNING-GETREQUESTS-SUM`, `CRITICAL-GETREQUESTS-SUM` |
-| `putrequests_sum` | `requests` | PutRequests:  requests | `WARNING-PUTREQUESTS-SUM`, `CRITICAL-PUTREQUESTS-SUM` |
-| `deleterequests_sum` | `requests` | DeleteRequests:  requests | `WARNING-DELETEREQUESTS-SUM`, `CRITICAL-DELETEREQUESTS-SUM` |
-| `headrequests_sum` | `requests` | HeadRequests:  requests | `WARNING-HEADREQUESTS-SUM`, `CRITICAL-HEADREQUESTS-SUM` |
-| `postrequests_sum` | `requests` | PostRequests:  requests | `WARNING-POSTREQUESTS-SUM`, `CRITICAL-POSTREQUESTS-SUM` |
-| `listrequests_sum` | `requests` | ListRequests:  requests | `WARNING-LISTREQUESTS-SUM`, `CRITICAL-LISTREQUESTS-SUM` |
+| `allrequests_minimum` | `requests` | Minimum number of requests |  |
+| `getrequests_minimum` | `requests` | Minimum number of GET requests |  |
+| `putrequests_minimum` | `requests` | Minimum number of PUT requests |  |
+| `deleterequests_minimum` | `requests` | Minimum number of delete requests |  |
+| `headrequests_minimum` | `requests` | Minimum number of HEAD requests |  |
+| `postrequests_minimum` | `requests` | Minimum number of POST requests |  |
+| `listrequests_minimum` | `requests` | Minimum number of list requests |  |
+| `allrequests_maximum` | `requests` | Maximum number of requests |  |
+| `getrequests_maximum` | `requests` | Maximum number of GET requests |  |
+| `putrequests_maximum` | `requests` | Maximum number of PUT requests |  |
+| `deleterequests_maximum` | `requests` | Maximum number of delete requests |  |
+| `headrequests_maximum` | `requests` | Maximum number of HEAD requests |  |
+| `postrequests_maximum` | `requests` | Maximum number of POST requests |  |
+| `listrequests_maximum` | `requests` | Maximum number of list requests |  |
+| `allrequests_average` | `requests` | Average number of requests |  |
+| `getrequests_average` | `requests` | Average number of GET requests |  |
+| `putrequests_average` | `requests` | Average number of PUT requests |  |
+| `deleterequests_average` | `requests` | Average number of delete requests |  |
+| `headrequests_average` | `requests` | Average number of HEAD requests |  |
+| `postrequests_average` | `requests` | Average number of POST requests |  |
+| `listrequests_average` | `requests` | Average number of list requests |  |
+| `allrequests_sum` | `requests` | Total number of requests | `WARNING-ALLREQUESTS-SUM`, `CRITICAL-ALLREQUESTS-SUM` |
+| `getrequests_sum` | `requests` | Total number of GET requests | `WARNING-GETREQUESTS-SUM`, `CRITICAL-GETREQUESTS-SUM` |
+| `putrequests_sum` | `requests` | Total number of PUT requests | `WARNING-PUTREQUESTS-SUM`, `CRITICAL-PUTREQUESTS-SUM` |
+| `deleterequests_sum` | `requests` | Total number of delete requests | `WARNING-DELETEREQUESTS-SUM`, `CRITICAL-DELETEREQUESTS-SUM` |
+| `headrequests_sum` | `requests` | Total number of HEAD requests | `WARNING-HEADREQUESTS-SUM`, `CRITICAL-HEADREQUESTS-SUM` |
+| `postrequests_sum` | `requests` | Total number of POST requests | `WARNING-POSTREQUESTS-SUM`, `CRITICAL-POSTREQUESTS-SUM` |
+| `listrequests_sum` | `requests` | Total number of list requests | `WARNING-LISTREQUESTS-SUM`, `CRITICAL-LISTREQUESTS-SUM` |
 
 </div>
 
@@ -262,7 +262,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

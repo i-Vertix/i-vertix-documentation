@@ -133,9 +133,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `class.loaded.current.count` |  | current | `WARNING-CURRENT`, `CRITICAL-CURRENT` |
-| `class.loaded.count` |  | loaded | `WARNING-LOADED`, `CRITICAL-LOADED` |
-| `class.unloaded.count` |  | unloaded | `WARNING-UNLOADED`, `CRITICAL-UNLOADED` |
+| `class.loaded.current.count` |  | Number of currently loaded classes | `WARNING-CURRENT`, `CRITICAL-CURRENT` |
+| `class.loaded.count` |  | Total number of loaded classes | `WARNING-LOADED`, `CRITICAL-LOADED` |
+| `class.unloaded.count` |  | Number of unloaded classes | `WARNING-UNLOADED`, `CRITICAL-UNLOADED` |
 
 </div>
 
@@ -176,9 +176,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `request_count` |  | Request Count | `WARNING-REQUEST-COUNT`, `CRITICAL-REQUEST-COUNT` |
-| `traffic_in` | `b/s` | Traffic In :  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `traffic_out` | `b/s` | Traffic Out :  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `request_count` |  | Number of requests | `WARNING-REQUEST-COUNT`, `CRITICAL-REQUEST-COUNT` |
+| `traffic_in` | `b/s` | Inbound traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `traffic_out` | `b/s` | Outbound traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 
@@ -210,8 +210,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.cpu.load.percentage` | `%` | system cpu load: %% | `WARNING-SYSTEM`, `CRITICAL-SYSTEM` |
-| `process.cpu.load.percentage` | `%` | process cpu load: %% | `WARNING-PROCESS`, `CRITICAL-PROCESS` |
+| `system.cpu.load.percentage` | `%` | CPU load of the whole system | `WARNING-SYSTEM`, `CRITICAL-SYSTEM` |
+| `process.cpu.load.percentage` | `%` | CPU load of the monitored process | `WARNING-PROCESS`, `CRITICAL-PROCESS` |
 
 </div>
 
@@ -270,9 +270,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `fd.opened.usage.count` |  |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `fd.opened.free.count` |  |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `fd.opened.usage.percentage` | `%` | Used :  %% | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `fd.opened.usage.count` |  | Open file descriptors | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `fd.opened.free.count` |  | Free file descriptors | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `fd.opened.usage.percentage` | `%` | Used file descriptors in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
 
 </div>
 
@@ -306,8 +306,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `gc.collection.time.elapsed.milliseconds` | `ms` | collection time:  ms | `WARNING-TIME`, `CRITICAL-TIME` |
-| `gc.collection.count` |  | collection count | `WARNING-COUNT`, `CRITICAL-COUNT` |
+| `gc.collection.time.elapsed.milliseconds` | `ms` | Time spent in garbage collection | `WARNING-TIME`, `CRITICAL-TIME` |
+| `gc.collection.count` |  | Number of garbage collections | `WARNING-COUNT`, `CRITICAL-COUNT` |
 
 </div>
 
@@ -337,7 +337,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.load.1m.count` |  | System load average:  (1m) | `WARNING-LOAD1`, `CRITICAL-LOAD1` |
+| `system.load.1m.count` |  | Average system load over 1 minute | `WARNING-LOAD1`, `CRITICAL-LOAD1` |
 
 </div>
 
@@ -370,8 +370,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.heap.usage.bytes` | `B` |  | `WARNING-HEAP`, `CRITICAL-HEAP` |
-| `memory.nonheap.usage.bytes` | `B` |  | `WARNING-NONHEAP`, `CRITICAL-NONHEAP` |
+| `memory.heap.usage.bytes` | `B` | Used JVM heap memory | `WARNING-HEAP`, `CRITICAL-HEAP` |
+| `memory.nonheap.usage.bytes` | `B` | Used JVM non-heap memory | `WARNING-NONHEAP`, `CRITICAL-NONHEAP` |
 
 </div>
 
@@ -410,11 +410,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.eden.usage.bytes` | `B` |  | `WARNING-EDEN`, `CRITICAL-EDEN` |
-| `memory.tenured.usage.bytes` | `B` |  | `WARNING-TENURED`, `CRITICAL-TENURED` |
-| `memory.survivor.usage.bytes` | `B` |  | `WARNING-SURVIVOR`, `CRITICAL-SURVIVOR` |
-| `memory.permanent.usage.bytes` | `B` |  | `WARNING-PERMANENT`, `CRITICAL-PERMANENT` |
-| `memory.code.usage.bytes` | `B` |  | `WARNING-CODE`, `CRITICAL-CODE` |
+| `memory.eden.usage.bytes` | `B` | Used JVM Eden space memory | `WARNING-EDEN`, `CRITICAL-EDEN` |
+| `memory.tenured.usage.bytes` | `B` | Used JVM tenured generation memory | `WARNING-TENURED`, `CRITICAL-TENURED` |
+| `memory.survivor.usage.bytes` | `B` | Used JVM survivor space memory | `WARNING-SURVIVOR`, `CRITICAL-SURVIVOR` |
+| `memory.permanent.usage.bytes` | `B` | Used JVM permanent generation memory | `WARNING-PERMANENT`, `CRITICAL-PERMANENT` |
+| `memory.code.usage.bytes` | `B` | Used JVM code cache memory | `WARNING-CODE`, `CRITICAL-CODE` |
 
 </div>
 
@@ -448,9 +448,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `threads.active.count` |  | active | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
-| `threads.started.count` |  | started | `WARNING-STARTED`, `CRITICAL-STARTED` |
-| `threads.daemon.count` |  | daemon | `WARNING-DAEMON`, `CRITICAL-DAEMON` |
+| `threads.active.count` |  | Number of active threads | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
+| `threads.started.count` |  | Number of started threads | `WARNING-STARTED`, `CRITICAL-STARTED` |
+| `threads.daemon.count` |  | Number of daemon threads | `WARNING-DAEMON`, `CRITICAL-DAEMON` |
 
 </div>
 
@@ -485,7 +485,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sessions_count` |  | Sessions Count | `WARNING-SESSIONS-COUNT`, `CRITICAL-SESSIONS-COUNT` |
+| `sessions_count` |  | Number of sessions | `WARNING-SESSIONS-COUNT`, `CRITICAL-SESSIONS-COUNT` |
 
 </div>
 
@@ -516,7 +516,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

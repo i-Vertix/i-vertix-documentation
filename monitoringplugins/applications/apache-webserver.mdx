@@ -102,7 +102,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpuload` | `%` |  | `WARNING`, `CRITICAL` |
+| `cpuload` | `%` | CPU load | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -136,11 +136,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `apache.bytes.persecond` | `B` | BytesPerSec |  |
-| `apache.access.persecond` | `/s` | AccessPerSec |  |
-| `apache.request.average.persecond` | `/s` | RequestPerSec |  |
-| `apache.bytes.average.perrequest` | `B` | BytesPerRequest |  |
-| `apache.bytes.average.persecond` | `B` |  |  |
+| `apache.bytes.persecond` | `B` | Bytes served per second |  |
+| `apache.access.persecond` | `/s` | Accesses per second |  |
+| `apache.request.average.persecond` | `/s` | Average requests per second |  |
+| `apache.bytes.average.perrequest` | `B` | Average bytes per request |  |
+| `apache.bytes.average.persecond` | `B` | Average bytes served per second |  |
 
 </div>
 
@@ -193,18 +193,18 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `apache.slot.busy.count` |  |  | `WARNING-BUSY`, `CRITICAL-BUSY` |
-| `apache.slot.free.count` |  |  | `WARNING-FREE`, `CRITICAL-FREE` |
-| `apache.slot.waiting.count` |  |  | `WARNING-WAITING`, `CRITICAL-WAITING` |
-| `apache.slot.starting.count` |  |  | `WARNING-STARTING`, `CRITICAL-STARTING` |
-| `apache.slot.reading.count` |  |  | `WARNING-READING`, `CRITICAL-READING` |
-| `apache.slot.sending.count` |  |  | `WARNING-SENDING`, `CRITICAL-SENDING` |
-| `apache.slot.keepalive.count` |  |  | `WARNING-KEEPALIVE`, `CRITICAL-KEEPALIVE` |
-| `apache.slot.dnslookup.count` |  |  | `WARNING-DNS-LOOKUP`, `CRITICAL-DNS-LOOKUP` |
-| `apache.slot.closing.count` |  |  | `WARNING-CLOSING`, `CRITICAL-CLOSING` |
-| `apache.slot.logging.count` |  |  | `WARNING-LOGGING`, `CRITICAL-LOGGING` |
-| `apache.slot.gracefullyfinishing.count` |  |  |  |
-| `apache.slot.idlecleanupworker.count` |  |  | `WARNING-IDLE-CLEANUP-WORKER`, `CRITICAL-IDLE-CLEANUP-WORKER` |
+| `apache.slot.busy.count` |  | Number of busy worker slots | `WARNING-BUSY`, `CRITICAL-BUSY` |
+| `apache.slot.free.count` |  | Number of free worker slots | `WARNING-FREE`, `CRITICAL-FREE` |
+| `apache.slot.waiting.count` |  | Number of slots waiting for connections | `WARNING-WAITING`, `CRITICAL-WAITING` |
+| `apache.slot.starting.count` |  | Number of slots starting up | `WARNING-STARTING`, `CRITICAL-STARTING` |
+| `apache.slot.reading.count` |  | Number of slots reading requests | `WARNING-READING`, `CRITICAL-READING` |
+| `apache.slot.sending.count` |  | Number of slots sending replies | `WARNING-SENDING`, `CRITICAL-SENDING` |
+| `apache.slot.keepalive.count` |  | Number of slots in keepalive state | `WARNING-KEEPALIVE`, `CRITICAL-KEEPALIVE` |
+| `apache.slot.dnslookup.count` |  | Number of slots doing a DNS lookup | `WARNING-DNS-LOOKUP`, `CRITICAL-DNS-LOOKUP` |
+| `apache.slot.closing.count` |  | Number of slots closing connections | `WARNING-CLOSING`, `CRITICAL-CLOSING` |
+| `apache.slot.logging.count` |  | Number of slots writing logs | `WARNING-LOGGING`, `CRITICAL-LOGGING` |
+| `apache.slot.gracefullyfinishing.count` |  | Number of slots finishing gracefully |  |
+| `apache.slot.idlecleanupworker.count` |  | Number of idle workers in cleanup | `WARNING-IDLE-CLEANUP-WORKER`, `CRITICAL-IDLE-CLEANUP-WORKER` |
 
 </div>
 
@@ -234,8 +234,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `idle_workers` |  |  |  |
-| `busy_workers` |  |  |  |
+| `idle_workers` |  | Number of idle workers |  |
+| `busy_workers` |  | Number of busy Apache workers |  |
 
 </div>
 
@@ -268,7 +268,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `time` | `s` |  | `WARNING`, `CRITICAL` |
+| `time` | `s` | Response time | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -299,7 +299,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

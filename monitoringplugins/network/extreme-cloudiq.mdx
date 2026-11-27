@@ -206,7 +206,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | %% | `WARNING`, `CRITICAL` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -238,7 +238,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.utilization.percentage` | `%` | %% | `WARNING`, `CRITICAL` |
+| `memory.utilization.percentage` | `%` | Memory utilization in percent | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -272,7 +272,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `active.clients.count` |  | Active clients | `WARNING-ACTIVE-CLIENTS`, `CRITICAL-ACTIVE-CLIENTS` |
+| `active.clients.count` |  | Number of active clients | `WARNING-ACTIVE-CLIENTS`, `CRITICAL-ACTIVE-CLIENTS` |
 
 </div>
 
@@ -304,7 +304,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime |  |
+| `system.uptime.seconds` | `s` | System uptime |  |
 
 </div>
 
@@ -354,16 +354,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `tx.bytes` | `B` |  | `WARNING-TX-BYTES`, `CRITICAL-TX-BYTES` |
-| `rx.bytes` | `B` |  | `WARNING-RX-BYTES`, `CRITICAL-RX-BYTES` |
-| `tx.utilization.percent` | `%` | TX utilization %% | `WARNING-TX-UTILIZATION`, `CRITICAL-TX-UTILIZATION` |
-| `rx.utilization.percent` | `%` | RX utilization %% | `WARNING-RX-UTILIZATION`, `CRITICAL-RX-UTILIZATION` |
-| `ssid.count` |  | SSID count | `WARNING-SSID-COUNT`, `CRITICAL-SSID-COUNT` |
-| `client.count` |  | Clients | `WARNING-CLIENT-COUNT`, `CRITICAL-CLIENT-COUNT` |
-| `neighbor.client.count` |  | Neighbor clients | `WARNING-NEIGHBOR-CLIENT-COUNT`, `CRITICAL-NEIGHBOR-CLIENT-COUNT` |
-| `channel.count` |  | Channels | `WARNING-CHANNEL-COUNT`, `CRITICAL-CHANNEL-COUNT` |
-| `channel.utilization.percent` | `%` | Channel utilization %% | `WARNING-CHANNEL-UTILIZATION`, `CRITICAL-CHANNEL-UTILIZATION` |
-| `crc.error.frame.count` |  | CRC error frames | `WARNING-CRC-ERROR-FRAME-COUNT`, `CRITICAL-CRC-ERROR-FRAME-COUNT` |
+| `tx.bytes` | `B` | Transmitted data | `WARNING-TX-BYTES`, `CRITICAL-TX-BYTES` |
+| `rx.bytes` | `B` | Received bytes | `WARNING-RX-BYTES`, `CRITICAL-RX-BYTES` |
+| `tx.utilization.percent` | `%` | Transmit utilization | `WARNING-TX-UTILIZATION`, `CRITICAL-TX-UTILIZATION` |
+| `rx.utilization.percent` | `%` | Receive utilization in percent | `WARNING-RX-UTILIZATION`, `CRITICAL-RX-UTILIZATION` |
+| `ssid.count` |  | Number of SSIDs | `WARNING-SSID-COUNT`, `CRITICAL-SSID-COUNT` |
+| `client.count` |  | Number of connected clients | `WARNING-CLIENT-COUNT`, `CRITICAL-CLIENT-COUNT` |
+| `neighbor.client.count` |  | Number of neighbor clients | `WARNING-NEIGHBOR-CLIENT-COUNT`, `CRITICAL-NEIGHBOR-CLIENT-COUNT` |
+| `channel.count` |  | Number of WiFi channels | `WARNING-CHANNEL-COUNT`, `CRITICAL-CHANNEL-COUNT` |
+| `channel.utilization.percent` | `%` | WiFi channel utilization | `WARNING-CHANNEL-UTILIZATION`, `CRITICAL-CHANNEL-UTILIZATION` |
+| `crc.error.frame.count` |  | Number of frames with CRC errors | `WARNING-CRC-ERROR-FRAME-COUNT`, `CRITICAL-CRC-ERROR-FRAME-COUNT` |
 
 </div>
 
@@ -394,7 +394,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -435,10 +435,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `overall.score` |  | overall score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
+| `overall.score` |  | Overall health score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
 | `wifi.health.score` |  | WiFi health score | `WARNING-WIFI-HEALTH-SCORE`, `CRITICAL-WIFI-HEALTH-SCORE` |
-| `network.health.score` |  | network health score | `WARNING-NETWORK-HEALTH-SCORE`, `CRITICAL-NETWORK-HEALTH-SCORE` |
-| `application.health.score` |  | overall score | `WARNING-APPLICATION-HEALTH-SCORE`, `CRITICAL-APPLICATION-HEALTH-SCORE` |
+| `network.health.score` |  | Network health score | `WARNING-NETWORK-HEALTH-SCORE`, `CRITICAL-NETWORK-HEALTH-SCORE` |
+| `application.health.score` |  | Overall application health score | `WARNING-APPLICATION-HEALTH-SCORE`, `CRITICAL-APPLICATION-HEALTH-SCORE` |
 
 </div>
 
@@ -476,10 +476,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `overall.score` |  | overall score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
-| `device.availability.score` |  | device availability score | `WARNING-DEVICE-AVAILABILITY-SCORE`, `CRITICAL-DEVICE-AVAILABILITY-SCORE` |
-| `device.hardware.health.score` |  | device hardware health score | `WARNING-DEVICE-HARDWARE-HEALTH-SCORE`, `CRITICAL-DEVICE-HARDWARE-HEALTH-SCORE` |
-| `configfirmware.score` |  | config and firmware score | `WARNING-CONFIG-AND-FIRMWARE-SCORE`, `CRITICAL-CONFIG-AND-FIRMWARE-SCORE` |
+| `overall.score` |  | Overall health score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
+| `device.availability.score` |  | Device availability score | `WARNING-DEVICE-AVAILABILITY-SCORE`, `CRITICAL-DEVICE-AVAILABILITY-SCORE` |
+| `device.hardware.health.score` |  | Device hardware health score | `WARNING-DEVICE-HARDWARE-HEALTH-SCORE`, `CRITICAL-DEVICE-HARDWARE-HEALTH-SCORE` |
+| `configfirmware.score` |  | Configuration and firmware score | `WARNING-CONFIG-AND-FIRMWARE-SCORE`, `CRITICAL-CONFIG-AND-FIRMWARE-SCORE` |
 
 </div>
 
@@ -517,10 +517,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `overall.score` |  | overall score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
-| `internet.availability.score` |  | internet availability score | `WARNING-INTERNET-AVAILABILITY-SCORE`, `CRITICAL-INTERNET-AVAILABILITY-SCORE` |
-| `internet.performance` | `ms` | internet performance:  ms | `WARNING-INTERNET-PERFORMANCE`, `CRITICAL-INTERNET-PERFORMANCE` |
-| `network.usage` | `B` |  | `WARNING-NETWORK-USAGE`, `CRITICAL-NETWORK-USAGE` |
+| `overall.score` |  | Overall health score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
+| `internet.availability.score` |  | Internet availability score | `WARNING-INTERNET-AVAILABILITY-SCORE`, `CRITICAL-INTERNET-AVAILABILITY-SCORE` |
+| `internet.performance` | `ms` | Internet performance | `WARNING-INTERNET-PERFORMANCE`, `CRITICAL-INTERNET-PERFORMANCE` |
+| `network.usage` | `B` | Network usage | `WARNING-NETWORK-USAGE`, `CRITICAL-NETWORK-USAGE` |
 
 </div>
 
@@ -554,8 +554,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `overall.score` |  | overall score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
-| `network.service.score` |  | network service score | `WARNING-NETWORK-SERVICE-SCORE`, `CRITICAL-NETWORK-SERVICE-SCORE` |
+| `overall.score` |  | Overall health score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
+| `network.service.score` |  | Network service score | `WARNING-NETWORK-SERVICE-SCORE`, `CRITICAL-NETWORK-SERVICE-SCORE` |
 
 </div>
 
@@ -593,10 +593,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `overall.score` |  | overall score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
-| `snr.score` |  | Signal to noise radio score | `WARNING-SNR-SCORE`, `CRITICAL-SNR-SCORE` |
-| `channel.utilization.score` |  | channel utilization score | `WARNING-CHANNEL-UTILIZATION-SCORE`, `CRITICAL-CHANNEL-UTILIZATION-SCORE` |
-| `association.radio.score` |  | association per radio score | `WARNING-ASSOCIATION-RADIO-SCORE`, `CRITICAL-ASSOCIATION-RADIO-SCORE` |
+| `overall.score` |  | Overall health score | `WARNING-OVERALL-SCORE`, `CRITICAL-OVERALL-SCORE` |
+| `snr.score` |  | Signal-to-noise ratio score | `WARNING-SNR-SCORE`, `CRITICAL-SNR-SCORE` |
+| `channel.utilization.score` |  | WiFi channel utilization score | `WARNING-CHANNEL-UTILIZATION-SCORE`, `CRITICAL-CHANNEL-UTILIZATION-SCORE` |
+| `association.radio.score` |  | Client association score per radio | `WARNING-ASSOCIATION-RADIO-SCORE`, `CRITICAL-ASSOCIATION-RADIO-SCORE` |
 
 </div>
 

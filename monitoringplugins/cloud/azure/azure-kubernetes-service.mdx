@@ -130,8 +130,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aks.node.allocatable.cpu.cores` |  | Allocatable CPU Cores | `WARNING-ALLOCATABLE-CPU-CORES`, `CRITICAL-ALLOCATABLE-CPU-CORES` |
-| `aks.node.allocatable.memory.bytes` | `B` | Allocatable Memory Bytes | `WARNING-ALLOCATABLE-MEMORY-BYTES`, `CRITICAL-ALLOCATABLE-MEMORY-BYTES` |
+| `aks.node.allocatable.cpu.cores` |  | Allocatable CPU cores of the node | `WARNING-ALLOCATABLE-CPU-CORES`, `CRITICAL-ALLOCATABLE-CPU-CORES` |
+| `aks.node.allocatable.memory.bytes` | `B` | Allocatable memory of the node | `WARNING-ALLOCATABLE-MEMORY-BYTES`, `CRITICAL-ALLOCATABLE-MEMORY-BYTES` |
 
 </div>
 
@@ -162,7 +162,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aks.node.cpu.utilization.percentage` | `%` | CPU percent | `WARNING-CPU-USAGE`, `CRITICAL-CPU-USAGE` |
+| `aks.node.cpu.utilization.percentage` | `%` | CPU usage of the node | `WARNING-CPU-USAGE`, `CRITICAL-CPU-USAGE` |
 
 </div>
 
@@ -222,10 +222,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aks.node.memory.rss.bytes` | `B` | memory RSS Usage | `WARNING-MEMORY-RSS-USAGE`, `CRITICAL-MEMORY-RSS-USAGE` |
-| `aks.node.memory.rss.percentage` | `%` | Memory RSS Percent | `WARNING-MEMORY-RSS-PERCENT`, `CRITICAL-MEMORY-RSS-PERCENT` |
-| `aks.node.memory.working.set.bytes` | `B` | memory Usage | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
-| `aks.node.memory.working.set.percentage` | `%` | Memory Percent | `WARNING-MEMORY-PERCENT`, `CRITICAL-MEMORY-PERCENT` |
+| `aks.node.memory.rss.bytes` | `B` | RSS memory used by the node | `WARNING-MEMORY-RSS-USAGE`, `CRITICAL-MEMORY-RSS-USAGE` |
+| `aks.node.memory.rss.percentage` | `%` | RSS memory used in percent | `WARNING-MEMORY-RSS-PERCENT`, `CRITICAL-MEMORY-RSS-PERCENT` |
+| `aks.node.memory.working.set.bytes` | `B` | Working set memory used by the node | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
+| `aks.node.memory.working.set.percentage` | `%` | Working set memory used in percent | `WARNING-MEMORY-PERCENT`, `CRITICAL-MEMORY-PERCENT` |
 
 </div>
 
@@ -258,8 +258,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aks.node.disk.usage.bytes` | `B` | Storage Used | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
-| `aks.node.disk.usage.percentage` | `%` | Storage Percent | `WARNING-STORAGE-PERCENT`, `CRITICAL-STORAGE-PERCENT` |
+| `aks.node.disk.usage.bytes` | `B` | Used disk space of the node | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
+| `aks.node.disk.usage.percentage` | `%` | Used disk space of the node in percent | `WARNING-STORAGE-PERCENT`, `CRITICAL-STORAGE-PERCENT` |
 
 </div>
 
@@ -292,8 +292,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aks.node.traffic.out.bytes` | `B` | Network Out | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `aks.node.traffic.in.bytes` | `B` | Network In | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `aks.node.traffic.out.bytes` | `B` | Outbound network traffic of the node | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `aks.node.traffic.in.bytes` | `B` | Inbound network traffic of the node | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
 
 </div>
 
@@ -324,7 +324,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `aks.cluster.autoscaler.unschedulable.pods.count` |  | Cluster Autoscaler Unschedulable Pods | `WARNING-UNSCHEDULABLE-PODS`, `CRITICAL-UNSCHEDULABLE-PODS` |
+| `aks.cluster.autoscaler.unschedulable.pods.count` |  | Number of pods the autoscaler cannot schedule | `WARNING-UNSCHEDULABLE-PODS`, `CRITICAL-UNSCHEDULABLE-PODS` |
 
 </div>
 
@@ -355,7 +355,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

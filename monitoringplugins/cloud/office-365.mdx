@@ -451,7 +451,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azure.ad.directory.usage.count` |  |  |  |
+| `azure.ad.directory.usage.count` |  | Number of directory objects used |  |
 
 </div>
 
@@ -482,7 +482,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -531,14 +531,14 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `exchange.users.emails.sent.total.count` |  | Send Count | `WARNING-TOTAL-SEND-COUNT`, `CRITICAL-TOTAL-SEND-COUNT` |
-| `exchange.users.emails.received.total.count` |  | Receive Count | `WARNING-TOTAL-RECEIVE-COUNT`, `CRITICAL-TOTAL-RECEIVE-COUNT` |
-| `exchange.users.emails.read.total.count` |  | Read Count | `WARNING-TOTAL-READ-COUNT`, `CRITICAL-TOTAL-READ-COUNT` |
-| `exchange.users.emails.sent.count` |  | Send Count | `WARNING-SEND-COUNT`, `CRITICAL-SEND-COUNT` |
-| `exchange.users.emails.received.count` |  | Receive Count | `WARNING-RECEIVE-COUNT`, `CRITICAL-RECEIVE-COUNT` |
-| `exchange.users.emails.read.count` |  | Read Count | `WARNING-READ-COUNT`, `CRITICAL-READ-COUNT` |
-| `perfdate` |  |  |  |
-| `exchange.users.active.count` | `users` |  |  |
+| `exchange.users.emails.sent.total.count` |  | Total number of emails sent | `WARNING-TOTAL-SEND-COUNT`, `CRITICAL-TOTAL-SEND-COUNT` |
+| `exchange.users.emails.received.total.count` |  | Total number of emails received | `WARNING-TOTAL-RECEIVE-COUNT`, `CRITICAL-TOTAL-RECEIVE-COUNT` |
+| `exchange.users.emails.read.total.count` |  | Total number of emails read | `WARNING-TOTAL-READ-COUNT`, `CRITICAL-TOTAL-READ-COUNT` |
+| `exchange.users.emails.sent.count` |  | Number of emails sent | `WARNING-SEND-COUNT`, `CRITICAL-SEND-COUNT` |
+| `exchange.users.emails.received.count` |  | Number of emails received | `WARNING-RECEIVE-COUNT`, `CRITICAL-RECEIVE-COUNT` |
+| `exchange.users.emails.read.count` |  | Number of emails read | `WARNING-READ-COUNT`, `CRITICAL-READ-COUNT` |
+| `perfdate` |  | Date of the report |  |
+| `exchange.users.active.count` | `users` | Number of active email users |  |
 
 </div>
 
@@ -578,11 +578,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `exchange.mailboxes.active.usage.total.bytes` | `B` | Usage (active mailboxes) | `WARNING-TOTAL-USAGE-ACTIVE`, `CRITICAL-TOTAL-USAGE-ACTIVE` |
-| `exchange.mailboxes.inactive.usage.total.bytes` | `B` | Usage (inactive mailboxes) | `WARNING-TOTAL-USAGE-INACTIVE`, `CRITICAL-TOTAL-USAGE-INACTIVE` |
-| `exchange.mailboxes.items.count` |  | Items |  |
-| `perfdate` |  |  |  |
-| `exchange.mailboxes.active.count` | `mailboxes` |  |  |
+| `exchange.mailboxes.active.usage.total.bytes` | `B` | Storage used by active mailboxes | `WARNING-TOTAL-USAGE-ACTIVE`, `CRITICAL-TOTAL-USAGE-ACTIVE` |
+| `exchange.mailboxes.inactive.usage.total.bytes` | `B` | Storage used by inactive mailboxes | `WARNING-TOTAL-USAGE-INACTIVE`, `CRITICAL-TOTAL-USAGE-INACTIVE` |
+| `exchange.mailboxes.items.count` |  | Number of mailbox items |  |
+| `perfdate` |  | Date of the report |  |
+| `exchange.mailboxes.active.count` | `mailboxes` | Number of active mailboxes |  |
 
 </div>
 
@@ -633,15 +633,15 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `onedrive.sites.active.usage.total.bytes` | `B` | Usage (active sites) | `WARNING-TOTAL-USAGE-ACTIVE`, `CRITICAL-TOTAL-USAGE-ACTIVE` |
-| `onedrive.sites.inactive.usage.total.bytes` | `B` | Usage (inactive sites) | `WARNING-TOTAL-USAGE-INACTIVE`, `CRITICAL-TOTAL-USAGE-INACTIVE` |
-| `onedrive.sites.active.files.total.count` |  | File Count (active sites) | `WARNING-TOTAL-FILE-COUNT-ACTIVE`, `CRITICAL-TOTAL-FILE-COUNT-ACTIVE` |
-| `onedrive.sites.inactive.files.total.count` |  | File Count (inactive sites) | `WARNING-TOTAL-FILE-COUNT-INACTIVE`, `CRITICAL-TOTAL-FILE-COUNT-INACTIVE` |
-| `onedrive.sites.files.active.total.count` |  | Active File Count (active sites) | `WARNING-TOTAL-ACTIVE-FILE-COUNT`, `CRITICAL-TOTAL-ACTIVE-FILE-COUNT` |
-| `onedrive.sites.files.count` |  | File Count | `WARNING-FILE-COUNT`, `CRITICAL-FILE-COUNT` |
-| `onedrive.sites.files.active.count` |  | Active File Count | `WARNING-ACTIVE-FILE-COUNT`, `CRITICAL-ACTIVE-FILE-COUNT` |
-| `perfdate` |  |  |  |
-| `onedrive.sites.active.count` | `sites` |  |  |
+| `onedrive.sites.active.usage.total.bytes` | `B` | Storage used by active sites | `WARNING-TOTAL-USAGE-ACTIVE`, `CRITICAL-TOTAL-USAGE-ACTIVE` |
+| `onedrive.sites.inactive.usage.total.bytes` | `B` | Storage used by inactive sites | `WARNING-TOTAL-USAGE-INACTIVE`, `CRITICAL-TOTAL-USAGE-INACTIVE` |
+| `onedrive.sites.active.files.total.count` |  | Number of files on active sites | `WARNING-TOTAL-FILE-COUNT-ACTIVE`, `CRITICAL-TOTAL-FILE-COUNT-ACTIVE` |
+| `onedrive.sites.inactive.files.total.count` |  | Number of files on inactive sites | `WARNING-TOTAL-FILE-COUNT-INACTIVE`, `CRITICAL-TOTAL-FILE-COUNT-INACTIVE` |
+| `onedrive.sites.files.active.total.count` |  | Number of active files on active sites | `WARNING-TOTAL-ACTIVE-FILE-COUNT`, `CRITICAL-TOTAL-ACTIVE-FILE-COUNT` |
+| `onedrive.sites.files.count` |  | Number of files | `WARNING-FILE-COUNT`, `CRITICAL-FILE-COUNT` |
+| `onedrive.sites.files.active.count` |  | Number of active files | `WARNING-ACTIVE-FILE-COUNT`, `CRITICAL-ACTIVE-FILE-COUNT` |
+| `perfdate` |  | Date of the report |  |
+| `onedrive.sites.active.count` | `sites` | Number of active OneDrive sites |  |
 
 </div>
 
@@ -691,16 +691,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `onedrive.users.files.viewed.total.count` |  | Viewed or Edited File Count | `WARNING-TOTAL-VIEWED-EDITED-FILE`, `CRITICAL-TOTAL-VIEWED-EDITED-FILE` |
-| `onedrive.users.files.synced.total.count` |  | Synced File Count | `WARNING-TOTAL-SYNCED-FILE`, `CRITICAL-TOTAL-SYNCED-FILE` |
-| `onedrive.users.files.shared.internally.total.count` |  | Shared Internally File Count | `WARNING-TOTAL-SHARED-INT-FILE`, `CRITICAL-TOTAL-SHARED-INT-FILE` |
-| `onedrive.users.files.shared.externally.total.count` |  | Shared Externally File Count | `WARNING-TOTAL-SHARED-EXT-FILE`, `CRITICAL-TOTAL-SHARED-EXT-FILE` |
-| `onedrive.users.files.viewed.count` |  | Viewed or Edited File Count | `WARNING-VIEWED-EDITED-FILE`, `CRITICAL-VIEWED-EDITED-FILE` |
-| `onedrive.users.files.synced.count` |  | Synced File Count | `WARNING-SYNCED-FILE`, `CRITICAL-SYNCED-FILE` |
-| `onedrive.users.files.shared.internally.count` |  | Shared Internally File Count | `WARNING-SHARED-INT-FILE`, `CRITICAL-SHARED-INT-FILE` |
-| `onedrive.users.files.shared.externally.count` |  | Shared Externally File Count | `WARNING-SHARED-EXT-FILE`, `CRITICAL-SHARED-EXT-FILE` |
-| `perfdate` |  |  |  |
-| `onedrive.users.active.count` | `users` |  |  |
+| `onedrive.users.files.viewed.total.count` |  | Total number of files viewed or edited | `WARNING-TOTAL-VIEWED-EDITED-FILE`, `CRITICAL-TOTAL-VIEWED-EDITED-FILE` |
+| `onedrive.users.files.synced.total.count` |  | Total number of synced files | `WARNING-TOTAL-SYNCED-FILE`, `CRITICAL-TOTAL-SYNCED-FILE` |
+| `onedrive.users.files.shared.internally.total.count` |  | Total number of files shared internally | `WARNING-TOTAL-SHARED-INT-FILE`, `CRITICAL-TOTAL-SHARED-INT-FILE` |
+| `onedrive.users.files.shared.externally.total.count` |  | Total number of files shared externally | `WARNING-TOTAL-SHARED-EXT-FILE`, `CRITICAL-TOTAL-SHARED-EXT-FILE` |
+| `onedrive.users.files.viewed.count` |  | Number of files viewed or edited | `WARNING-VIEWED-EDITED-FILE`, `CRITICAL-VIEWED-EDITED-FILE` |
+| `onedrive.users.files.synced.count` |  | Number of synced files | `WARNING-SYNCED-FILE`, `CRITICAL-SYNCED-FILE` |
+| `onedrive.users.files.shared.internally.count` |  | Number of files shared internally | `WARNING-SHARED-INT-FILE`, `CRITICAL-SHARED-INT-FILE` |
+| `onedrive.users.files.shared.externally.count` |  | Number of files shared externally | `WARNING-SHARED-EXT-FILE`, `CRITICAL-SHARED-EXT-FILE` |
+| `perfdate` |  | Date of the report |  |
+| `onedrive.users.active.count` | `users` | Number of active OneDrive users |  |
 
 </div>
 
@@ -762,9 +762,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `subscription.usage.count` |  |  | `WARNING-SUBSCRIPTION-USAGE`, `CRITICAL-SUBSCRIPTION-USAGE` |
-| `subscription.free.count` |  |  | `WARNING-SUBSCRIPTION-USAGE-FREE`, `CRITICAL-SUBSCRIPTION-USAGE-FREE` |
-| `subscription.usage.percentage` | `%` |  | `WARNING-SUBSCRIPTION-USAGE-PRCT`, `CRITICAL-SUBSCRIPTION-USAGE-PRCT` |
+| `subscription.usage.count` |  | Used licenses of the subscription | `WARNING-SUBSCRIPTION-USAGE`, `CRITICAL-SUBSCRIPTION-USAGE` |
+| `subscription.free.count` |  | Free licenses of the subscription | `WARNING-SUBSCRIPTION-USAGE-FREE`, `CRITICAL-SUBSCRIPTION-USAGE-FREE` |
+| `subscription.usage.percentage` | `%` | Used licenses of the subscription in percent | `WARNING-SUBSCRIPTION-USAGE-PRCT`, `CRITICAL-SUBSCRIPTION-USAGE-PRCT` |
 
 </div>
 
@@ -818,19 +818,19 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sharepoint.sites.active.usage.total.bytes` | `B` | Usage (active sites) | `WARNING-TOTAL-USAGE-ACTIVE`, `CRITICAL-TOTAL-USAGE-ACTIVE` |
-| `sharepoint.sites.inactive.usage.total.bytes` | `B` | Usage (inactive sites) | `WARNING-TOTAL-USAGE-INACTIVE`, `CRITICAL-TOTAL-USAGE-INACTIVE` |
-| `sharepoint.sites.active.files.total.count` |  | File Count (active sites) | `WARNING-TOTAL-FILE-COUNT-ACTIVE`, `CRITICAL-TOTAL-FILE-COUNT-ACTIVE` |
-| `sharepoint.sites.inactive.files.total.count` |  | File Count (inactive sites) | `WARNING-TOTAL-FILE-COUNT-INACTIVE`, `CRITICAL-TOTAL-FILE-COUNT-INACTIVE` |
-| `sharepoint.sites.files.active.total.count` |  | Active File Count (active sites) | `WARNING-TOTAL-ACTIVE-FILE-COUNT`, `CRITICAL-TOTAL-ACTIVE-FILE-COUNT` |
-| `sharepoint.sites.pages.visited.total.count` |  | Visited Page Count (active sites) |  |
-| `sharepoint.sites.pages.viewed.total.count` |  | Page View Count (active sites) |  |
-| `sharepoint.sites.files.count` |  | File Count | `WARNING-FILE-COUNT`, `CRITICAL-FILE-COUNT` |
-| `sharepoint.sites.files.active.count` |  | Active File Count | `WARNING-ACTIVE-FILE-COUNT`, `CRITICAL-ACTIVE-FILE-COUNT` |
-| `sharepoint.sites.pages.visited.count` |  | Visited Page Count | `WARNING-VISITED-PAGE-COUNT`, `CRITICAL-VISITED-PAGE-COUNT` |
-| `sharepoint.sites.pages.viewed.count` |  | Page View Count | `WARNING-PAGE-VIEW-COUNT`, `CRITICAL-PAGE-VIEW-COUNT` |
-| `perfdate` |  |  |  |
-| `sharepoint.sites.active.count` | `sites` |  |  |
+| `sharepoint.sites.active.usage.total.bytes` | `B` | Total storage used by active sites | `WARNING-TOTAL-USAGE-ACTIVE`, `CRITICAL-TOTAL-USAGE-ACTIVE` |
+| `sharepoint.sites.inactive.usage.total.bytes` | `B` | Total storage used by inactive sites | `WARNING-TOTAL-USAGE-INACTIVE`, `CRITICAL-TOTAL-USAGE-INACTIVE` |
+| `sharepoint.sites.active.files.total.count` |  | Total files on active sites | `WARNING-TOTAL-FILE-COUNT-ACTIVE`, `CRITICAL-TOTAL-FILE-COUNT-ACTIVE` |
+| `sharepoint.sites.inactive.files.total.count` |  | Total files on inactive sites | `WARNING-TOTAL-FILE-COUNT-INACTIVE`, `CRITICAL-TOTAL-FILE-COUNT-INACTIVE` |
+| `sharepoint.sites.files.active.total.count` |  | Total active files on active sites | `WARNING-TOTAL-ACTIVE-FILE-COUNT`, `CRITICAL-TOTAL-ACTIVE-FILE-COUNT` |
+| `sharepoint.sites.pages.visited.total.count` |  | Total visited pages on active sites |  |
+| `sharepoint.sites.pages.viewed.total.count` |  | Total page views on active sites |  |
+| `sharepoint.sites.files.count` |  | Number of files | `WARNING-FILE-COUNT`, `CRITICAL-FILE-COUNT` |
+| `sharepoint.sites.files.active.count` |  | Number of active files | `WARNING-ACTIVE-FILE-COUNT`, `CRITICAL-ACTIVE-FILE-COUNT` |
+| `sharepoint.sites.pages.visited.count` |  | Number of visited pages | `WARNING-VISITED-PAGE-COUNT`, `CRITICAL-VISITED-PAGE-COUNT` |
+| `sharepoint.sites.pages.viewed.count` |  | Number of page views | `WARNING-PAGE-VIEW-COUNT`, `CRITICAL-PAGE-VIEW-COUNT` |
+| `perfdate` |  | Date of the report |  |
+| `sharepoint.sites.active.count` | `sites` | Number of active SharePoint sites |  |
 
 </div>
 
@@ -884,18 +884,18 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sharepoint.users.files.viewed.total.count` |  | Viewed or Edited File Count | `WARNING-TOTAL-VIEWED-EDITED-FILE`, `CRITICAL-TOTAL-VIEWED-EDITED-FILE` |
-| `sharepoint.users.files.synced.total.count` |  | Synced File Count | `WARNING-TOTAL-SYNCED-FILE`, `CRITICAL-TOTAL-SYNCED-FILE` |
-| `sharepoint.users.files.shared.internally.total.count` |  | Shared Internally File Count | `WARNING-TOTAL-SHARED-INT-FILE`, `CRITICAL-TOTAL-SHARED-INT-FILE` |
-| `sharepoint.users.files.shared.externally.total.count` |  | Shared Externally File Count | `WARNING-TOTAL-SHARED-EXT-FILE`, `CRITICAL-TOTAL-SHARED-EXT-FILE` |
-| `sharepoint.users.pages.visited.total.count` |  | Visited Page Count (active sites) | `WARNING-TOTAL-VISITED-PAGE-FILE`, `CRITICAL-TOTAL-VISITED-PAGE-FILE` |
-| `sharepoint.users.files.viewed.count` |  | Viewed or Edited File Count | `WARNING-VIEWED-EDITED-FILE`, `CRITICAL-VIEWED-EDITED-FILE` |
-| `sharepoint.users.files.synced.count` |  | Synced File Count | `WARNING-SYNCED-FILE`, `CRITICAL-SYNCED-FILE` |
-| `sharepoint.users.files.shared.internally.count` |  | Shared Internally File Count | `WARNING-SHARED-INT-FILE`, `CRITICAL-SHARED-INT-FILE` |
-| `sharepoint.users.files.shared.externally.count` |  | Shared Externally File Count | `WARNING-SHARED-EXT-FILE`, `CRITICAL-SHARED-EXT-FILE` |
-| `sharepoint.users.pages.visited.count` |  | Visited Page Count | `WARNING-VISITED-PAGE-FILE`, `CRITICAL-VISITED-PAGE-FILE` |
-| `perfdate` |  |  |  |
-| `sharepoint.users.active.count` | `users` |  |  |
+| `sharepoint.users.files.viewed.total.count` |  | Total viewed or edited files | `WARNING-TOTAL-VIEWED-EDITED-FILE`, `CRITICAL-TOTAL-VIEWED-EDITED-FILE` |
+| `sharepoint.users.files.synced.total.count` |  | Total synced files | `WARNING-TOTAL-SYNCED-FILE`, `CRITICAL-TOTAL-SYNCED-FILE` |
+| `sharepoint.users.files.shared.internally.total.count` |  | Total files shared internally | `WARNING-TOTAL-SHARED-INT-FILE`, `CRITICAL-TOTAL-SHARED-INT-FILE` |
+| `sharepoint.users.files.shared.externally.total.count` |  | Total files shared externally | `WARNING-TOTAL-SHARED-EXT-FILE`, `CRITICAL-TOTAL-SHARED-EXT-FILE` |
+| `sharepoint.users.pages.visited.total.count` |  | Total visited pages | `WARNING-TOTAL-VISITED-PAGE-FILE`, `CRITICAL-TOTAL-VISITED-PAGE-FILE` |
+| `sharepoint.users.files.viewed.count` |  | Viewed or edited files | `WARNING-VIEWED-EDITED-FILE`, `CRITICAL-VIEWED-EDITED-FILE` |
+| `sharepoint.users.files.synced.count` |  | Synced files | `WARNING-SYNCED-FILE`, `CRITICAL-SYNCED-FILE` |
+| `sharepoint.users.files.shared.internally.count` |  | Files shared internally | `WARNING-SHARED-INT-FILE`, `CRITICAL-SHARED-INT-FILE` |
+| `sharepoint.users.files.shared.externally.count` |  | Files shared externally | `WARNING-SHARED-EXT-FILE`, `CRITICAL-SHARED-EXT-FILE` |
+| `sharepoint.users.pages.visited.count` |  | Visited pages | `WARNING-VISITED-PAGE-FILE`, `CRITICAL-VISITED-PAGE-FILE` |
+| `perfdate` |  | Date of the report |  |
+| `sharepoint.users.active.count` | `users` | Number of active SharePoint users |  |
 
 </div>
 
@@ -941,14 +941,14 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `teams.devices.windows.count` |  | Windows | `WARNING-WINDOWS`, `CRITICAL-WINDOWS` |
-| `teams.devices.mac.count` |  | Mac | `WARNING-MAC`, `CRITICAL-MAC` |
-| `teams.devices.web.count` |  | Web | `WARNING-WEB`, `CRITICAL-WEB` |
-| `teams.devices.ios.count` |  | iOS | `WARNING-IOS`, `CRITICAL-IOS` |
-| `teams.devices.android.count` |  | Android Phone | `WARNING-ANDROID-PHONE`, `CRITICAL-ANDROID-PHONE` |
-| `teams.devices.windowsphone.count` |  | Windows Phone | `WARNING-WINDOWS-PHONE`, `CRITICAL-WINDOWS-PHONE` |
-| `perfdate` |  |  |  |
-| `teams.devices.active.count` | `devices` |  |  |
+| `teams.devices.windows.count` |  | Teams users on Windows | `WARNING-WINDOWS`, `CRITICAL-WINDOWS` |
+| `teams.devices.mac.count` |  | Teams users on Mac | `WARNING-MAC`, `CRITICAL-MAC` |
+| `teams.devices.web.count` |  | Teams users on the web | `WARNING-WEB`, `CRITICAL-WEB` |
+| `teams.devices.ios.count` |  | Teams users on iOS | `WARNING-IOS`, `CRITICAL-IOS` |
+| `teams.devices.android.count` |  | Teams users on Android phones | `WARNING-ANDROID-PHONE`, `CRITICAL-ANDROID-PHONE` |
+| `teams.devices.windowsphone.count` |  | Teams users on Windows Phone | `WARNING-WINDOWS-PHONE`, `CRITICAL-WINDOWS-PHONE` |
+| `perfdate` |  | Date of the report |  |
+| `teams.devices.active.count` | `devices` | Number of active Teams devices |  |
 
 </div>
 
@@ -998,16 +998,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `teams.users.messages.team.total.count` |  | Team Chat Message Count | `WARNING-TOTAL-TEAM-CHAT`, `CRITICAL-TOTAL-TEAM-CHAT` |
-| `teams.users.messages.private.total.count` |  | Private Chat Message Count | `WARNING-TOTAL-PRIVATE-CHAT`, `CRITICAL-TOTAL-PRIVATE-CHAT` |
-| `teams.users.call.total.count` |  | Call Count | `WARNING-TOTAL-CALL`, `CRITICAL-TOTAL-CALL` |
-| `teams.users.meeting.total.count` |  | Meeting Count | `WARNING-TOTAL-MEETING`, `CRITICAL-TOTAL-MEETING` |
-| `teams.users.messages.team.count` |  | Team Chat Message Count | `WARNING-TEAM-CHAT`, `CRITICAL-TEAM-CHAT` |
-| `teams.users.messages.private.count` |  | Private Chat Message Count | `WARNING-PRIVATE-CHAT`, `CRITICAL-PRIVATE-CHAT` |
-| `teams.users.call.count` |  | Call Count | `WARNING-CALL`, `CRITICAL-CALL` |
-| `teams.users.meeting.count` |  | Meeting Count | `WARNING-MEETING`, `CRITICAL-MEETING` |
-| `perfdate` |  |  |  |
-| `teams.users.active.count` | `users` |  |  |
+| `teams.users.messages.team.total.count` |  | Total team chat messages | `WARNING-TOTAL-TEAM-CHAT`, `CRITICAL-TOTAL-TEAM-CHAT` |
+| `teams.users.messages.private.total.count` |  | Total private chat messages | `WARNING-TOTAL-PRIVATE-CHAT`, `CRITICAL-TOTAL-PRIVATE-CHAT` |
+| `teams.users.call.total.count` |  | Total number of calls | `WARNING-TOTAL-CALL`, `CRITICAL-TOTAL-CALL` |
+| `teams.users.meeting.total.count` |  | Total number of meetings | `WARNING-TOTAL-MEETING`, `CRITICAL-TOTAL-MEETING` |
+| `teams.users.messages.team.count` |  | Team chat messages | `WARNING-TEAM-CHAT`, `CRITICAL-TEAM-CHAT` |
+| `teams.users.messages.private.count` |  | Private chat messages | `WARNING-PRIVATE-CHAT`, `CRITICAL-PRIVATE-CHAT` |
+| `teams.users.call.count` |  | Number of calls | `WARNING-CALL`, `CRITICAL-CALL` |
+| `teams.users.meeting.count` |  | Number of meetings | `WARNING-MEETING`, `CRITICAL-MEETING` |
+| `perfdate` |  | Date of the report |  |
+| `teams.users.active.count` | `users` | Number of active Teams users |  |
 
 </div>
 
@@ -1045,8 +1045,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `application.password.expires` |  | expires in | `WARNING-PASSWORD-EXPIRES`, `CRITICAL-PASSWORD-EXPIRES` |
-| `application.key.expires` |  | expires in | `WARNING-KEY-EXPIRES`, `CRITICAL-KEY-EXPIRES` |
+| `application.password.expires` |  | Time until the application password expires | `WARNING-PASSWORD-EXPIRES`, `CRITICAL-PASSWORD-EXPIRES` |
+| `application.key.expires` |  | Time until the application key expires | `WARNING-KEY-EXPIRES`, `CRITICAL-KEY-EXPIRES` |
 
 </div>
 

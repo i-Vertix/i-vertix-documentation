@@ -136,10 +136,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `node.cpu.utilization.percentage` | `%` | cpu usage:  %% | `WARNING-CPU`, `CRITICAL-CPU` |
-| `node.memory.usage.bytes` | `B` |  |  |
-| `node.swap.usage.bytes` | `B` |  |  |
-| `node.filesystem.usage.bytes` | `B` |  |  |
+| `node.cpu.utilization.percentage` | `%` | CPU usage of the node | `WARNING-CPU`, `CRITICAL-CPU` |
+| `node.memory.usage.bytes` | `B` | Used memory of the node |  |
+| `node.swap.usage.bytes` | `B` | Used swap space of the node |  |
+| `node.filesystem.usage.bytes` | `B` | Used file system space of the node |  |
 
 </div>
 
@@ -175,7 +175,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.space.usage.bytes` | `B` |  |  |
+| `storage.space.usage.bytes` | `B` | Used storage space |  |
 
 </div>
 
@@ -237,13 +237,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.cpu.utilization.percentage` | `%` | cpu usage:  %% | `WARNING-CPU`, `CRITICAL-CPU` |
-| `vm.read.usage.iops` | `iops` | read iops | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
-| `vm.write.usage.iops` | `iops` | write iops | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
-| `vm.traffic.in.bitspersecond` | `b/s` | traffic in:  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `vm.traffic.out.bitspersecond` | `b/s` | traffic out:  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `vm.memory.usage.bytes` | `B` |  |  |
-| `vm.swap.usage.bytes` | `B` |  |  |
+| `vm.cpu.utilization.percentage` | `%` | CPU usage of the VM in percent | `WARNING-CPU`, `CRITICAL-CPU` |
+| `vm.read.usage.iops` | `iops` | Read IOPS of the VM | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
+| `vm.write.usage.iops` | `iops` | Write IOPS of the VM | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
+| `vm.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the VM | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `vm.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the VM | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `vm.memory.usage.bytes` | `B` | Used memory of the VM |  |
+| `vm.swap.usage.bytes` | `B` | Used swap space of the VM |  |
 
 </div>
 
@@ -274,7 +274,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

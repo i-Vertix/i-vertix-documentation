@@ -108,9 +108,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `alerts.total.count` |  | total | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
-| `alerts.acknowledged.current.count` |  | acknowledged | `WARNING-ACKNOWLEDGED`, `CRITICAL-ACKNOWLEDGED` |
-| `alerts.unacknowledged.current.count` |  | unacknowledged | `WARNING-UNACKNOWLEDGED`, `CRITICAL-UNACKNOWLEDGED` |
+| `alerts.total.count` |  | Total number of alerts | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `alerts.acknowledged.current.count` |  | Number of acknowledged alerts | `WARNING-ACKNOWLEDGED`, `CRITICAL-ACKNOWLEDGED` |
+| `alerts.unacknowledged.current.count` |  | Number of unacknowledged alerts | `WARNING-UNACKNOWLEDGED`, `CRITICAL-UNACKNOWLEDGED` |
 
 </div>
 
@@ -191,9 +191,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `endpoint.usage.count` |  |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `endpoint.free.count` |  |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `endpoint.usage.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `endpoint.usage.count` |  | Used endpoint registrations | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `endpoint.free.count` |  | Free endpoint registrations | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `endpoint.usage.percentage` | `%` | Used endpoint registrations in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
 
 </div>
 
@@ -244,16 +244,16 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `httproxy.connections.client.persecond` | `/s` | client: /s | `WARNING-CONNECTIONS-CLIENT`, `CRITICAL-CONNECTIONS-CLIENT` |
-| `httproxy.connections.server.persecond` | `/s` | server: /s | `WARNING-CONNECTIONS-SERVER`, `CRITICAL-CONNECTIONS-SERVER` |
-| `httproxy.requests.completed.persecond` | `/s` | completed: /s | `WARNING-REQUESTS-COMPLETED`, `CRITICAL-REQUESTS-COMPLETED` |
-| `httproxy.requests.get.persecond` | `/s` | get: /s | `WARNING-REQUESTS-GET`, `CRITICAL-REQUESTS-GET` |
-| `httproxy.requests.post.persecond` | `/s` | post: /s | `WARNING-REQUESTS-POST`, `CRITICAL-REQUESTS-POST` |
-| `httproxy.responses.1xx.persecond` | `/s` | 1xx: /s | `WARNING-RESPONSES-1XX`, `CRITICAL-RESPONSES-1XX` |
-| `httproxy.responses.2xx.persecond` | `/s` | 2xx: /s | `WARNING-RESPONSES-2XX`, `CRITICAL-RESPONSES-2XX` |
-| `httproxy.responses.3xx.persecond` | `/s` | 3xx: /s | `WARNING-RESPONSES-3XX`, `CRITICAL-RESPONSES-3XX` |
-| `httproxy.responses.4xx.persecond` | `/s` | 4xx: /s | `WARNING-RESPONSES-4XX`, `CRITICAL-RESPONSES-4XX` |
-| `httproxy.responses.5xx.persecond` | `/s` | 5xx: /s | `WARNING-RESPONSES-5XX`, `CRITICAL-RESPONSES-5XX` |
+| `httproxy.connections.client.persecond` | `/s` | Client connections of the HTTP proxy | `WARNING-CONNECTIONS-CLIENT`, `CRITICAL-CONNECTIONS-CLIENT` |
+| `httproxy.connections.server.persecond` | `/s` | Server connections of the HTTP proxy | `WARNING-CONNECTIONS-SERVER`, `CRITICAL-CONNECTIONS-SERVER` |
+| `httproxy.requests.completed.persecond` | `/s` | Completed HTTP proxy requests | `WARNING-REQUESTS-COMPLETED`, `CRITICAL-REQUESTS-COMPLETED` |
+| `httproxy.requests.get.persecond` | `/s` | HTTP proxy GET requests | `WARNING-REQUESTS-GET`, `CRITICAL-REQUESTS-GET` |
+| `httproxy.requests.post.persecond` | `/s` | HTTP proxy POST requests | `WARNING-REQUESTS-POST`, `CRITICAL-REQUESTS-POST` |
+| `httproxy.responses.1xx.persecond` | `/s` | HTTP proxy 1xx responses | `WARNING-RESPONSES-1XX`, `CRITICAL-RESPONSES-1XX` |
+| `httproxy.responses.2xx.persecond` | `/s` | HTTP proxy 2xx responses | `WARNING-RESPONSES-2XX`, `CRITICAL-RESPONSES-2XX` |
+| `httproxy.responses.3xx.persecond` | `/s` | HTTP proxy 3xx responses | `WARNING-RESPONSES-3XX`, `CRITICAL-RESPONSES-3XX` |
+| `httproxy.responses.4xx.persecond` | `/s` | HTTP proxy 4xx responses | `WARNING-RESPONSES-4XX`, `CRITICAL-RESPONSES-4XX` |
+| `httproxy.responses.5xx.persecond` | `/s` | HTTP proxy 5xx responses | `WARNING-RESPONSES-5XX`, `CRITICAL-RESPONSES-5XX` |
 
 </div>
 
@@ -297,11 +297,11 @@ These service templates are linked to the host template: the services are create
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
 | `zones.total.count` |  | Number of zones | `WARNING-ZONES-COUNT`, `CRITICAL-ZONES-COUNT` |
-| `zones.searches.total.persecond` | `/s` | total: /s | `WARNING-SEARCHES-TOTAL`, `CRITICAL-SEARCHES-TOTAL` |
-| `zones.searches.dropped.persecond` | `/s` | dropped: /s | `WARNING-SEARCHES-DROPPED`, `CRITICAL-SEARCHES-DROPPED` |
-| `zones.searches.maxsub.exceeded.count` |  | max sub exceeded | `WARNING-SEARCHES-MAXSUB-EXCEEDED`, `CRITICAL-SEARCHES-MAXSUB-EXCEEDED` |
-| `zones.searches.maxtargets.exceeded.count` |  | max targets exceeded | `WARNING-SEARCHES-MAXTARGETS-EXCEEDED`, `CRITICAL-SEARCHES-MAXTARGETS-EXCEEDED` |
-| `zone.calls.current.count` |  | current calls | `WARNING-ZONE-CALLS-CURRENT`, `CRITICAL-ZONE-CALLS-CURRENT` |
+| `zones.searches.total.persecond` | `/s` | Search rate | `WARNING-SEARCHES-TOTAL`, `CRITICAL-SEARCHES-TOTAL` |
+| `zones.searches.dropped.persecond` | `/s` | Dropped searches rate | `WARNING-SEARCHES-DROPPED`, `CRITICAL-SEARCHES-DROPPED` |
+| `zones.searches.maxsub.exceeded.count` |  | Searches exceeding max sub-searches | `WARNING-SEARCHES-MAXSUB-EXCEEDED`, `CRITICAL-SEARCHES-MAXSUB-EXCEEDED` |
+| `zones.searches.maxtargets.exceeded.count` |  | Searches exceeding max targets | `WARNING-SEARCHES-MAXTARGETS-EXCEEDED`, `CRITICAL-SEARCHES-MAXTARGETS-EXCEEDED` |
+| `zone.calls.current.count` |  | Current calls in the zone | `WARNING-ZONE-CALLS-CURRENT`, `CRITICAL-ZONE-CALLS-CURRENT` |
 
 </div>
 
@@ -332,7 +332,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

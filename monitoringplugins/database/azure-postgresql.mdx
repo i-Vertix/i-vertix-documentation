@@ -132,9 +132,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azpostgres.connections.active.count` |  | Active Connections | `WARNING-CONNECTIONS-ACTIVE`, `CRITICAL-CONNECTIONS-ACTIVE` |
-| `azpostgres.connections.failed.count` |  | Failed Connections | `WARNING-CONNECTIONS-FAILED`, `CRITICAL-CONNECTIONS-FAILED` |
-| `azpostgres.connections.aborted.count` |  | Aborted Connections |  |
+| `azpostgres.connections.active.count` |  | Number of active connections | `WARNING-CONNECTIONS-ACTIVE`, `CRITICAL-CONNECTIONS-ACTIVE` |
+| `azpostgres.connections.failed.count` |  | Number of failed connections | `WARNING-CONNECTIONS-FAILED`, `CRITICAL-CONNECTIONS-FAILED` |
+| `azpostgres.connections.aborted.count` |  | Number of aborted connections |  |
 
 </div>
 
@@ -166,7 +166,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azpostgresql.cpu.utilization.percentage` | `%` | CPU percent | `WARNING-CPU-USAGE`, `CRITICAL-CPU-USAGE` |
+| `azpostgresql.cpu.utilization.percentage` | `%` | CPU usage of the server | `WARNING-CPU-USAGE`, `CRITICAL-CPU-USAGE` |
 
 </div>
 
@@ -198,7 +198,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azpostgres.ioconsumption.usage.percentage` | `%` | IO Percent | `WARNING-IOCONSUMPTION-USAGE`, `CRITICAL-IOCONSUMPTION-USAGE` |
+| `azpostgres.ioconsumption.usage.percentage` | `%` | I/O consumption of the server | `WARNING-IOCONSUMPTION-USAGE`, `CRITICAL-IOCONSUMPTION-USAGE` |
 
 </div>
 
@@ -230,7 +230,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azpostgres.memory.usage.percentage` | `%` | Memory percent | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
+| `azpostgres.memory.usage.percentage` | `%` | Memory usage of the server | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
 
 </div>
 
@@ -262,7 +262,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azpostgres.replication.lag.seconds` | `s` | Replication Lag In Seconds | `WARNING-REPLICATION-LAG`, `CRITICAL-REPLICATION-LAG` |
+| `azpostgres.replication.lag.seconds` | `s` | Replication lag | `WARNING-REPLICATION-LAG`, `CRITICAL-REPLICATION-LAG` |
 
 </div>
 
@@ -300,10 +300,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azpostgres.storage.backup.usage.bytes` | `B` | Backup Storage used | `WARNING-STORAGE-BACKUP`, `CRITICAL-STORAGE-BACKUP` |
-| `azpostgres.storage.serverlog.usage.bytes` | `B` | Server Log storage used | `WARNING-SERVERLOG-USAGE`, `CRITICAL-SERVERLOG-USAGE` |
-| `azpostgres.storage.usage.percentage` | `%` | Storage Percent | `WARNING-STORAGE-PERCENT`, `CRITICAL-STORAGE-PERCENT` |
-| `azpostgres.storage.usage.bytes` | `B` | Storage Used | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
+| `azpostgres.storage.backup.usage.bytes` | `B` | Used backup storage | `WARNING-STORAGE-BACKUP`, `CRITICAL-STORAGE-BACKUP` |
+| `azpostgres.storage.serverlog.usage.bytes` | `B` | Used server log storage | `WARNING-SERVERLOG-USAGE`, `CRITICAL-SERVERLOG-USAGE` |
+| `azpostgres.storage.usage.percentage` | `%` | Used storage in percent | `WARNING-STORAGE-PERCENT`, `CRITICAL-STORAGE-PERCENT` |
+| `azpostgres.storage.usage.bytes` | `B` | Used storage | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
 
 </div>
 
@@ -337,8 +337,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azpostgres.traffic.out.bytes` | `B` | Network Out | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `azpostgres.traffic.in.bytes` | `B` | Network In | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `azpostgres.traffic.out.bytes` | `B` | Outbound network traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `azpostgres.traffic.in.bytes` | `B` | Inbound network traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
 
 </div>
 
@@ -369,7 +369,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

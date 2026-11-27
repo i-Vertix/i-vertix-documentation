@@ -648,8 +648,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.alarms.warning.current.count` |  | warning alarm(s) found(s) | `WARNING-TOTAL-ALARM-WARNING`, `CRITICAL-TOTAL-ALARM-WARNING` |
-| `host.alarms.critical.current.count` |  | critical alarm(s) found(s) | `WARNING-TOTAL-ALARM-CRITICAL`, `CRITICAL-TOTAL-ALARM-CRITICAL` |
+| `host.alarms.warning.current.count` |  | Number of warning host alarms | `WARNING-TOTAL-ALARM-WARNING`, `CRITICAL-TOTAL-ALARM-WARNING` |
+| `host.alarms.critical.current.count` |  | Number of critical host alarms | `WARNING-TOTAL-ALARM-CRITICAL`, `CRITICAL-TOTAL-ALARM-CRITICAL` |
 
 </div>
 
@@ -689,9 +689,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.vm.poweredon.current.count` |  | VM(s) poweredon | `WARNING-TOTAL-ON`, `CRITICAL-TOTAL-ON` |
-| `host.vm.poweredoff.current.count` |  | VM(s) poweredoff | `WARNING-TOTAL-OFF`, `CRITICAL-TOTAL-OFF` |
-| `host.vm.suspended.current.count` |  | VM(s) suspended | `WARNING-TOTAL-SUSPENDED`, `CRITICAL-TOTAL-SUSPENDED` |
+| `host.vm.poweredon.current.count` |  | Number of powered-on VMs on the host | `WARNING-TOTAL-ON`, `CRITICAL-TOTAL-ON` |
+| `host.vm.poweredoff.current.count` |  | Number of powered-off VMs on the host | `WARNING-TOTAL-OFF`, `CRITICAL-TOTAL-OFF` |
+| `host.vm.suspended.current.count` |  | Number of suspended VMs on the host | `WARNING-TOTAL-SUSPENDED`, `CRITICAL-TOTAL-SUSPENDED` |
 
 </div>
 
@@ -726,9 +726,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.cpu.utilization.percentage` | `%` | %% | `WARNING-TOTAL-CPU`, `CRITICAL-TOTAL-CPU` |
-| `host.cpu.utilization.mhz` | `MHz` | MHz | `WARNING-TOTAL-CPU-MHZ`, `CRITICAL-TOTAL-CPU-MHZ` |
-| `host.core.cpu.utilization.percentage` | `%` | usage | `WARNING-CPU`, `CRITICAL-CPU` |
+| `host.cpu.utilization.percentage` | `%` | CPU usage of the host | `WARNING-TOTAL-CPU`, `CRITICAL-TOTAL-CPU` |
+| `host.cpu.utilization.mhz` | `MHz` | CPU usage of the host in MHz | `WARNING-TOTAL-CPU-MHZ`, `CRITICAL-TOTAL-CPU-MHZ` |
+| `host.core.cpu.utilization.percentage` | `%` | CPU core usage of the host | `WARNING-CPU`, `CRITICAL-CPU` |
 
 </div>
 
@@ -772,13 +772,13 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.health.problems.current.count` |  | total health issue(s) found | `WARNING-TOTAL-PROBLEMS`, `CRITICAL-TOTAL-PROBLEMS` |
-| `host.health.yellow.current.count` |  | yellow health issue(s) found | `WARNING-PROBLEMS-YELLOW`, `CRITICAL-PROBLEMS-YELLOW` |
-| `host.health.red.current.count` |  | red health issue(s) found | `WARNING-PROBLEMS-RED`, `CRITICAL-PROBLEMS-RED` |
-| `host.sensor.temperature.celsius` | `C` | temperature:  C | `WARNING-SENSOR-TEMPERATURE`, `CRITICAL-SENSOR-TEMPERATURE` |
-| `host.sensor.fan.speed.rpm` | `rpm` | fan speed:  rpm | `WARNING-SENSOR-FAN`, `CRITICAL-SENSOR-FAN` |
-| `host.sensor.voltage.volt` | `V` | voltage:  V | `WARNING-SENSOR-VOLTAGE`, `CRITICAL-SENSOR-VOLTAGE` |
-| `host.sensor.power.watt` | `W` | power:  W | `WARNING-SENSOR-POWER`, `CRITICAL-SENSOR-POWER` |
+| `host.health.problems.current.count` |  | Total number of host health problems | `WARNING-TOTAL-PROBLEMS`, `CRITICAL-TOTAL-PROBLEMS` |
+| `host.health.yellow.current.count` |  | Number of yellow host health problems | `WARNING-PROBLEMS-YELLOW`, `CRITICAL-PROBLEMS-YELLOW` |
+| `host.health.red.current.count` |  | Number of red host health problems | `WARNING-PROBLEMS-RED`, `CRITICAL-PROBLEMS-RED` |
+| `host.sensor.temperature.celsius` | `C` | Temperature of the host sensor | `WARNING-SENSOR-TEMPERATURE`, `CRITICAL-SENSOR-TEMPERATURE` |
+| `host.sensor.fan.speed.rpm` | `rpm` | Fan speed of the host sensor | `WARNING-SENSOR-FAN`, `CRITICAL-SENSOR-FAN` |
+| `host.sensor.voltage.volt` | `V` | Voltage of the host sensor | `WARNING-SENSOR-VOLTAGE`, `CRITICAL-SENSOR-VOLTAGE` |
+| `host.sensor.power.watt` | `W` | Power consumption of the host sensor | `WARNING-SENSOR-POWER`, `CRITICAL-SENSOR-POWER` |
 
 </div>
 
@@ -833,9 +833,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.memory.usage.bytes` | `B` |  | `WARNING-CONSUMED-MEMORY`, `CRITICAL-CONSUMED-MEMORY` |
-| `host.memory.overhead.bytes` | `B` |  | `WARNING-OVERHEAD-MEMORY`, `CRITICAL-OVERHEAD-MEMORY` |
-| `host.memory.state.count` |  |  | `WARNING-STATE-MEMORY`, `CRITICAL-STATE-MEMORY` |
+| `host.memory.usage.bytes` | `B` | Memory used on the host | `WARNING-CONSUMED-MEMORY`, `CRITICAL-CONSUMED-MEMORY` |
+| `host.memory.overhead.bytes` | `B` | Memory overhead of the host | `WARNING-OVERHEAD-MEMORY`, `CRITICAL-OVERHEAD-MEMORY` |
+| `host.memory.state.count` |  | Memory state of the host | `WARNING-STATE-MEMORY`, `CRITICAL-STATE-MEMORY` |
 
 </div>
 
@@ -947,8 +947,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.swap.in.usage.bytespersecond` | `B/s` | Swap In:  /s | `WARNING-SWAP-IN`, `CRITICAL-SWAP-IN` |
-| `host.swap.out.usage.bytespersecond` | `B/s` | Swap Out:  /s | `WARNING-SWAP-OUT`, `CRITICAL-SWAP-OUT` |
+| `host.swap.in.usage.bytespersecond` | `B/s` | Swap-in rate of the host | `WARNING-SWAP-IN`, `CRITICAL-SWAP-IN` |
+| `host.swap.out.usage.bytespersecond` | `B/s` | Swap-out rate of the host | `WARNING-SWAP-OUT`, `CRITICAL-SWAP-OUT` |
 
 </div>
 
@@ -978,7 +978,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.time.offset.seconds` | `s` |  | `WARNING-TIME`, `CRITICAL-TIME` |
+| `host.time.offset.seconds` | `s` | Time offset of the host to the NTP reference | `WARNING-TIME`, `CRITICAL-TIME` |
 
 </div>
 
@@ -1008,7 +1008,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.uptime.offset.seconds` | `s` |  | `WARNING-TIME`, `CRITICAL-TIME` |
+| `host.uptime.offset.seconds` | `s` | Uptime of the host | `WARNING-TIME`, `CRITICAL-TIME` |
 
 </div>
 
@@ -1039,7 +1039,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -1075,8 +1075,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.datastore.latency.read.milliseconds` | `ms` | read :  ms | `WARNING-READ-LATENCY`, `CRITICAL-READ-LATENCY` |
-| `host.datastore.latency.write.milliseconds` | `ms` | write :  ms | `WARNING-WRITE-LATENCY`, `CRITICAL-WRITE-LATENCY` |
+| `host.datastore.latency.read.milliseconds` | `ms` | Datastore read latency of the host | `WARNING-READ-LATENCY`, `CRITICAL-READ-LATENCY` |
+| `host.datastore.latency.write.milliseconds` | `ms` | Datastore write latency of the host | `WARNING-WRITE-LATENCY`, `CRITICAL-WRITE-LATENCY` |
 
 </div>
 
@@ -1112,8 +1112,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datastore.snapshots.usage.bytes` | `B` | total snapshots [size =  ] | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
-| `datastore.snapshot.usage.bytes` | `B` | [size =  ] | `WARNING-SNAPSHOT`, `CRITICAL-SNAPSHOT` |
+| `datastore.snapshots.usage.bytes` | `B` | Total size of all snapshots | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `datastore.snapshot.usage.bytes` | `B` | Size of a single snapshot | `WARNING-SNAPSHOT`, `CRITICAL-SNAPSHOT` |
 
 </div>
 
@@ -1156,11 +1156,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `licenses.total.count` |  | Number of licenses | `WARNING-TOTAL-LICENSES`, `CRITICAL-TOTAL-LICENSES` |
-| `license.usage.count` |  |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `license.free.count` |  |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `license.usage.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
-| `license.expires` |  |  | `WARNING-EXPIRES`, `CRITICAL-EXPIRES` |
+| `licenses.total.count` |  | Total number of licenses | `WARNING-TOTAL-LICENSES`, `CRITICAL-TOTAL-LICENSES` |
+| `license.usage.count` |  | Number of used licenses | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `license.free.count` |  | Number of free licenses | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `license.usage.percentage` | `%` | Used licenses in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `license.expires` |  | Time until the license expires | `WARNING-EXPIRES`, `CRITICAL-EXPIRES` |
 
 </div>
 
@@ -1192,8 +1192,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.snapshots.warning.current.count` |  |  |  |
-| `vm.snapshots.critical.current.count` |  |  |  |
+| `vm.snapshots.warning.current.count` |  | Snapshots older than the warning age |  |
+| `vm.snapshots.critical.current.count` |  | Snapshots older than the critical age |  |
 
 </div>
 
@@ -1251,8 +1251,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datacenter.alarms.warning.current.count` |  | warning alarm(s) found(s) | `WARNING-TOTAL-ALARM-WARNING`, `CRITICAL-TOTAL-ALARM-WARNING` |
-| `datacenter.alarms.critical.current.count` |  | critical alarm(s) found(s) | `WARNING-TOTAL-ALARM-CRITICAL`, `CRITICAL-TOTAL-ALARM-CRITICAL` |
+| `datacenter.alarms.warning.current.count` |  | Number of warning datacenter alarms | `WARNING-TOTAL-ALARM-WARNING`, `CRITICAL-TOTAL-ALARM-WARNING` |
+| `datacenter.alarms.critical.current.count` |  | Number of critical datacenter alarms | `WARNING-TOTAL-ALARM-CRITICAL`, `CRITICAL-TOTAL-ALARM-CRITICAL` |
 
 </div>
 
@@ -1284,7 +1284,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connector.requests.total.count` |  | Total  requests | `WARNING-TOTAL-REQUESTS`, `CRITICAL-TOTAL-REQUESTS` |
+| `connector.requests.total.count` |  | Total number of requests | `WARNING-TOTAL-REQUESTS`, `CRITICAL-TOTAL-REQUESTS` |
 
 </div>
 
@@ -1316,9 +1316,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.tools.notupdated.current.count` |  |  |  |
-| `vm.tools.notrunning.current.count` |  |  |  |
-| `vm.tools.notinstalled.current.count` |  |  |  |
+| `vm.tools.notupdated.current.count` |  | VMs with outdated VMware Tools |  |
+| `vm.tools.notrunning.current.count` |  | VMs with VMware Tools not running |  |
+| `vm.tools.notinstalled.current.count` |  | VMs without VMware Tools installed |  |
 
 </div>
 
@@ -1352,9 +1352,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cluster.operations.svmotion.current.count` |  | SVMotion | `WARNING-SVMOTION`, `CRITICAL-SVMOTION` |
-| `cluster.operations.vmotion.current.count` |  | VMotion | `WARNING-VMOTION`, `CRITICAL-VMOTION` |
-| `cluster.operations.clone.current.count` |  | Clone | `WARNING-CLONE`, `CRITICAL-CLONE` |
+| `cluster.operations.svmotion.current.count` |  | Number of running Storage vMotion operations | `WARNING-SVMOTION`, `CRITICAL-SVMOTION` |
+| `cluster.operations.vmotion.current.count` |  | Number of running vMotion operations | `WARNING-VMOTION`, `CRITICAL-VMOTION` |
+| `cluster.operations.clone.current.count` |  | Number of running clone operations | `WARNING-CLONE`, `CRITICAL-CLONE` |
 
 </div>
 
@@ -1390,10 +1390,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.cpu.utilization.percentage` | `%` | %% | `WARNING-TOTAL-CPU`, `CRITICAL-TOTAL-CPU` |
-| `vm.cpu.utilization.mhz` | `MHz` | MHz | `WARNING-TOTAL-CPU-MHZ`, `CRITICAL-TOTAL-CPU-MHZ` |
-| `vm.cpu.ready.percentage` | `%` | ready  %% | `WARNING-CPU-READY`, `CRITICAL-CPU-READY` |
-| `vm.core.cpu.utilization.percentage` | `MHz` | usage :  MHz | `WARNING-CPU`, `CRITICAL-CPU` |
+| `vm.cpu.utilization.percentage` | `%` | CPU usage of the VM in percent | `WARNING-TOTAL-CPU`, `CRITICAL-TOTAL-CPU` |
+| `vm.cpu.utilization.mhz` | `MHz` | CPU usage of the VM | `WARNING-TOTAL-CPU-MHZ`, `CRITICAL-TOTAL-CPU-MHZ` |
+| `vm.cpu.ready.percentage` | `%` | CPU ready time of the VM | `WARNING-CPU-READY`, `CRITICAL-CPU-READY` |
+| `vm.core.cpu.utilization.percentage` | `MHz` | CPU usage of the VM cores | `WARNING-CPU`, `CRITICAL-CPU` |
 
 </div>
 
@@ -1428,9 +1428,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.datastore.latency.max.milliseconds` | `ms` | max total latency is  ms | `WARNING-MAX-LATENCY`, `CRITICAL-MAX-LATENCY` |
-| `vm.datastore.read.usage.iops` | `iops` | read iops | `WARNING-READ`, `CRITICAL-READ` |
-| `vm.datastore.write.usage.iops` | `iops` | write iops | `WARNING-WRITE`, `CRITICAL-WRITE` |
+| `vm.datastore.latency.max.milliseconds` | `ms` | Maximum datastore latency | `WARNING-MAX-LATENCY`, `CRITICAL-MAX-LATENCY` |
+| `vm.datastore.read.usage.iops` | `iops` | Datastore read IOPS | `WARNING-READ`, `CRITICAL-READ` |
+| `vm.datastore.write.usage.iops` | `iops` | Datastore write IOPS | `WARNING-WRITE`, `CRITICAL-WRITE` |
 
 </div>
 
@@ -1463,7 +1463,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.devices.connected.count` |  |  | `WARNING-TOTAL-DEVICE-CONNECTED`, `CRTICAL-TOTAL-DEVICE-CONNECTED` |
+| `vm.devices.connected.count` |  | Number of connected devices | `WARNING-TOTAL-DEVICE-CONNECTED`, `CRTICAL-TOTAL-DEVICE-CONNECTED` |
 
 </div>
 
@@ -1482,9 +1482,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.limit.cpu.alerts.count` |  |  |  |
-| `vm.limit.memory.alerts.count` |  |  |  |
-| `vm.limit.disk.alerts.count` |  |  |  |
+| `vm.limit.cpu.alerts.count` |  | Number of CPU limit alerts |  |
+| `vm.limit.memory.alerts.count` |  | Number of memory limit alerts |  |
+| `vm.limit.disk.alerts.count` |  | Number of disk limit alerts |  |
 
 </div>
 
@@ -1523,11 +1523,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.memory.consumed.usage.bytes` | `B` |  | `WARNING-CONSUMED`, `CRITICAL-CONSUMED` |
-| `vm.memory.active.usage.bytes` | `B` |  | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
-| `vm.memory.overhead.bytes` | `B` |  | `WARNING-OVERHEAD`, `CRITICAL-OVERHEAD` |
-| `vm.memory.ballooning.bytes` | `B` |  | `WARNING-BALLOONING`, `CRITICAL-BALLOONING` |
-| `vm.memory.shared.bytes` | `B` |  | `WARNING-SHARED`, `CRITICAL-SHARED` |
+| `vm.memory.consumed.usage.bytes` | `B` | Consumed memory of the VM | `WARNING-CONSUMED`, `CRITICAL-CONSUMED` |
+| `vm.memory.active.usage.bytes` | `B` | Actively used memory of the VM | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
+| `vm.memory.overhead.bytes` | `B` | Memory overhead of the VM | `WARNING-OVERHEAD`, `CRITICAL-OVERHEAD` |
+| `vm.memory.ballooning.bytes` | `B` | Ballooned memory of the VM | `WARNING-BALLOONING`, `CRITICAL-BALLOONING` |
+| `vm.memory.shared.bytes` | `B` | Shared memory of the VM | `WARNING-SHARED`, `CRITICAL-SHARED` |
 
 </div>
 
@@ -1559,10 +1559,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.traffic.in.bitsperseconds` | `b/s` | traffic in:  /s |  |
-| `vm.traffic.out.bitsperseconds` | `b/s` | traffic out:  /s |  |
-| `vm.interface.traffic.in.bitsperseconds` |  |  |  |
-| `vm.interface.traffic.out.bitsperseconds` |  |  |  |
+| `vm.traffic.in.bitsperseconds` | `b/s` | Total inbound traffic of the VM |  |
+| `vm.traffic.out.bitsperseconds` | `b/s` | Total outbound traffic of the VM |  |
+| `vm.interface.traffic.in.bitsperseconds` |  | Inbound traffic of the VM network interface |  |
+| `vm.interface.traffic.out.bitsperseconds` |  | Outbound traffic of the VM network interface |  |
 
 </div>
 
@@ -1615,8 +1615,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vm.swap.in.usage.bytespersecond` | `B/s` | Swap In:  /s | `WARNING-SWAP-IN`, `CRITICAL-SWAP-IN` |
-| `vm.swap.out.usage.bytespersecond` | `B/s` | Swap Out:  /s | `WARNING-SWAP-OUT`, `CRITICAL-SWAP-OUT` |
+| `vm.swap.in.usage.bytespersecond` | `B/s` | Swap-in rate of the VM | `WARNING-SWAP-IN`, `CRITICAL-SWAP-IN` |
+| `vm.swap.out.usage.bytespersecond` | `B/s` | Swap-out rate of the VM | `WARNING-SWAP-OUT`, `CRITICAL-SWAP-OUT` |
 
 </div>
 
@@ -1666,9 +1666,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datastore.vm.poweredon.current.count` |  | VM(s) poweredon | `WARNING-TOTAL-ON`, `CRITICAL-TOTAL-ON` |
-| `datastore.vm.poweredoff.current.count` |  | VM(s) poweredoff | `WARNING-TOTAL-OFF`, `CRITICAL-TOTAL-OFF` |
-| `datastore.vm.suspended.current.count` |  | VM(s) suspended | `WARNING-TOTAL-SUSPENDED`, `CRITICAL-TOTAL-SUSPENDED` |
+| `datastore.vm.poweredon.current.count` |  | Number of powered-on VMs | `WARNING-TOTAL-ON`, `CRITICAL-TOTAL-ON` |
+| `datastore.vm.poweredoff.current.count` |  | Number of powered-off VMs | `WARNING-TOTAL-OFF`, `CRITICAL-TOTAL-OFF` |
+| `datastore.vm.suspended.current.count` |  | Number of suspended VMs | `WARNING-TOTAL-SUSPENDED`, `CRITICAL-TOTAL-SUSPENDED` |
 
 </div>
 
@@ -1705,8 +1705,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datastore.read.usage.bytespersecond` | `B/s` | Total rate of reading data:  /s | `WARNING-TOTAL-READ`, `CRITICAL-TOTAL-READ` |
-| `datastore.write.usage.bytespersecond` | `B/s` | Total rate of writing data:  /s | `WARNING-TOTAL-WRITE`, `CRITICAL-TOTAL-WRITE` |
+| `datastore.read.usage.bytespersecond` | `B/s` | Datastore read throughput | `WARNING-TOTAL-READ`, `CRITICAL-TOTAL-READ` |
+| `datastore.write.usage.bytespersecond` | `B/s` | Datastore write throughput | `WARNING-TOTAL-WRITE`, `CRITICAL-TOTAL-WRITE` |
 
 </div>
 
@@ -1746,12 +1746,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datastores.read.usage.iops` | `iops` | read:  iops | `WARNING-READ-TOTAL`, `CRITICAL-READ-TOTAL` |
-| `datastores.write.usage.iops` | `iops` | write:  iops |  |
-| `datastore.read.usage.iops` | `iops` | read iops | `WARNING-READ`, `CRITICAL-READ` |
-| `datastore.write.usage.iops` | `iops` | write iops | `WARNING-WRITE`, `CRITICAL-WRITE` |
-| `datastore.vm.read.usage.iops` | `iops` | read iops | `WARNING-READ-VM`, `CRITICAL-READ-VM` |
-| `datastore.vm.write.usage.iops` | `iops` | write iops | `WARNING-WRITE-VM`, `CRITICAL-WRITE-VM` |
+| `datastores.read.usage.iops` | `iops` | Total read IOPS of all datastores | `WARNING-READ-TOTAL`, `CRITICAL-READ-TOTAL` |
+| `datastores.write.usage.iops` | `iops` | Total write IOPS of all datastores |  |
+| `datastore.read.usage.iops` | `iops` | Datastore read IOPS | `WARNING-READ`, `CRITICAL-READ` |
+| `datastore.write.usage.iops` | `iops` | Datastore write IOPS | `WARNING-WRITE`, `CRITICAL-WRITE` |
+| `datastore.vm.read.usage.iops` | `iops` | Read IOPS of the virtual machines | `WARNING-READ-VM`, `CRITICAL-READ-VM` |
+| `datastore.vm.write.usage.iops` | `iops` | Write IOPS of the virtual machines | `WARNING-WRITE-VM`, `CRITICAL-WRITE-VM` |
 
 </div>
 
@@ -1791,10 +1791,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datastore.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `datastore.space.free.bytes` | `B` |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `datastore.space.usage.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
-| `datastore.space.provisioned.bytes` | `B` |  | `WARNING-USAGE-PROVISIONED`, `CRITICAL-USAGE-PROVISIONED` |
+| `datastore.space.usage.bytes` | `B` | Used datastore space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `datastore.space.free.bytes` | `B` | Free datastore space | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `datastore.space.usage.percentage` | `%` | Used datastore space in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `datastore.space.provisioned.bytes` | `B` | Provisioned datastore space | `WARNING-USAGE-PROVISIONED`, `CRITICAL-USAGE-PROVISIONED` |
 
 </div>
 
@@ -1844,12 +1844,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `host.traffic.in.bitsperseconds` | `b/s` | host traffic in:  /s | `WARNING-HOST-TRAFFIC-IN`, `CRITICAL-HOST-TRAFFIC-IN` |
-| `host.traffic.out.bitsperseconds` | `b/s` | host traffic out:  /s | `WARNING-HOST-TRAFFIC-OUT`, `CRITICAL-HOST-TRAFFIC-OUT` |
-| `host.vswitch.traffic.in.bitsperseconds` | `b/s` | traffic in:  /s | `WARNING-VSWITCH-TRAFFIC-IN`, `CRITICAL-VSWITCH-TRAFFIC-IN` |
-| `host.vswitch.traffic.out.bitsperseconds` | `b/s` | traffic out:  /s | `WARNING-VSWITCH-TRAFFIC-OUT`, `CRITICAL-VSWITCH-TRAFFIC-OUT` |
-| `host.packets.in.dropped.percentage` | `%` |  | `WARNING-LINK-DROPPED-IN`, `CRITICAL-LINK-DROPPED-IN` |
-| `host.packets.out.dropped.percentage` | `%` |  | `WARNING-LINK-DROPPED-OUT`, `CRITICAL-LINK-DROPPED-OUT` |
+| `host.traffic.in.bitsperseconds` | `b/s` | Inbound traffic of the host | `WARNING-HOST-TRAFFIC-IN`, `CRITICAL-HOST-TRAFFIC-IN` |
+| `host.traffic.out.bitsperseconds` | `b/s` | Outbound traffic of the host | `WARNING-HOST-TRAFFIC-OUT`, `CRITICAL-HOST-TRAFFIC-OUT` |
+| `host.vswitch.traffic.in.bitsperseconds` | `b/s` | Inbound traffic of the virtual switch | `WARNING-VSWITCH-TRAFFIC-IN`, `CRITICAL-VSWITCH-TRAFFIC-IN` |
+| `host.vswitch.traffic.out.bitsperseconds` | `b/s` | Outbound traffic of the virtual switch | `WARNING-VSWITCH-TRAFFIC-OUT`, `CRITICAL-VSWITCH-TRAFFIC-OUT` |
+| `host.packets.in.dropped.percentage` | `%` | Dropped inbound packets of the host | `WARNING-LINK-DROPPED-IN`, `CRITICAL-LINK-DROPPED-IN` |
+| `host.packets.out.dropped.percentage` | `%` | Dropped outbound packets of the host | `WARNING-LINK-DROPPED-OUT`, `CRITICAL-LINK-DROPPED-OUT` |
 
 </div>
 

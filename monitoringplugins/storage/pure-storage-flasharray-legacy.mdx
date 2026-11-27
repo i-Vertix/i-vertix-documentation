@@ -148,10 +148,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `array.space.usage.bytes` | `B` |  | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `array.space.free.bytes` | `B` |  | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
-| `array.space.usage.percentage` | `%` |  | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
-| `array.data.reduction.count` |  | data reduction | `WARNING-DATA-REDUCTION`, `CRITICAL-DATA-REDUCTION` |
+| `array.space.usage.bytes` | `B` | Used space of the array | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `array.space.free.bytes` | `B` | Free space of the array | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
+| `array.space.usage.percentage` | `%` | Used space of the array in percent | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `array.data.reduction.count` |  | Data reduction ratio of the array | `WARNING-DATA-REDUCTION`, `CRITICAL-DATA-REDUCTION` |
 
 </div>
 
@@ -184,7 +184,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `hardware.entity.temperature.celsius` | `C` |  |  |
+| `hardware.entity.temperature.celsius` | `C` | Temperature of the hardware entity |  |
 
 </div>
 
@@ -224,11 +224,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `protection_group.progress.percentage` | `%` | progress:  %% | `WARNING-PROGRESS`, `CRITICAL-PROGRESS` |
-| `protection_group.creation.seconds` | `s` | creation time | `WARNING-CREATION`, `CRITICAL-CREATION` |
-| `protection_group.duration.seconds` | `s` | duration | `WARNING-DURATION`, `CRITICAL-DURATION` |
-| `protection_group.physical.written.bytes` | `B` | physical bytes written | `WARNING-PHYSICAL-BYTES-WRITTEN`, `CRITICAL-PHYSICAL-BYTES-WRITTEN` |
-| `protection_group.transferred.data.bytes` | `B` | data transferred | `WARNING-DATA-TRANSFERRED`, `CRITICAL-DATA-TRANSFERRED` |
+| `protection_group.progress.percentage` | `%` | Replication progress | `WARNING-PROGRESS`, `CRITICAL-PROGRESS` |
+| `protection_group.creation.seconds` | `s` | Creation time of the protection group snapshot | `WARNING-CREATION`, `CRITICAL-CREATION` |
+| `protection_group.duration.seconds` | `s` | Duration of the replication | `WARNING-DURATION`, `CRITICAL-DURATION` |
+| `protection_group.physical.written.bytes` | `B` | Physical bytes written by the replication | `WARNING-PHYSICAL-BYTES-WRITTEN`, `CRITICAL-PHYSICAL-BYTES-WRITTEN` |
+| `protection_group.transferred.data.bytes` | `B` | Data transferred by the replication | `WARNING-DATA-TRANSFERRED`, `CRITICAL-DATA-TRANSFERRED` |
 
 </div>
 
@@ -265,9 +265,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `volume.data.reduction.count` |  | data reduction | `WARNING-DATA-REDUCTION`, `CRITICAL-DATA-REDUCTION` |
-| `volume.total.reduction.count` |  | total reduction | `WARNING-TOTAL-REDUCTION`, `CRITICAL-TOTAL-REDUCTION` |
-| `volume.snapshots.usage.bytes` | `B` | snapshots |  |
+| `volume.data.reduction.count` |  | Data reduction ratio of the volume | `WARNING-DATA-REDUCTION`, `CRITICAL-DATA-REDUCTION` |
+| `volume.total.reduction.count` |  | Total data reduction ratio | `WARNING-TOTAL-REDUCTION`, `CRITICAL-TOTAL-REDUCTION` |
+| `volume.snapshots.usage.bytes` | `B` | Space used by snapshots |  |
 
 </div>
 
@@ -298,7 +298,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

@@ -130,10 +130,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azmysql.connections.active.count` |  | Active Connections | `WARNING-CONNECTIONS-ACTIVE`, `CRITICAL-CONNECTIONS-ACTIVE` |
-| `azmysql.connections.failed.count` |  | Failed Connections | `WARNING-CONNECTIONS-FAILED`, `CRITICAL-CONNECTIONS-FAILED` |
-| `azmysql.connections.aborted.count` |  | Aborted Connections | `WARNING-CONNECTIONS-ABORTED`, `CRITICAL-CONNECTIONS-ABORTED` |
-| `azmysql.connections.total.count` |  | Total Connections | `WARNING-CONNECTIONS-TOTAL`, `CRITICAL-CONNECTIONS-TOTAL` |
+| `azmysql.connections.active.count` |  | Number of active connections | `WARNING-CONNECTIONS-ACTIVE`, `CRITICAL-CONNECTIONS-ACTIVE` |
+| `azmysql.connections.failed.count` |  | Number of failed connections | `WARNING-CONNECTIONS-FAILED`, `CRITICAL-CONNECTIONS-FAILED` |
+| `azmysql.connections.aborted.count` |  | Number of aborted connections | `WARNING-CONNECTIONS-ABORTED`, `CRITICAL-CONNECTIONS-ABORTED` |
+| `azmysql.connections.total.count` |  | Total number of connections | `WARNING-CONNECTIONS-TOTAL`, `CRITICAL-CONNECTIONS-TOTAL` |
 
 </div>
 
@@ -165,7 +165,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azmysql.cpu.utilization.percentage` | `%` | CPU percent | `WARNING-CPU-USAGE`, `CRITICAL-CPU-USAGE` |
+| `azmysql.cpu.utilization.percentage` | `%` | CPU usage of the server | `WARNING-CPU-USAGE`, `CRITICAL-CPU-USAGE` |
 
 </div>
 
@@ -197,7 +197,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azmysql.ioconsumption.usage.percentage` | `%` | IO Percent | `WARNING-IOCONSUMPTION-USAGE`, `CRITICAL-IOCONSUMPTION-USAGE` |
+| `azmysql.ioconsumption.usage.percentage` | `%` | I/O consumption of the server | `WARNING-IOCONSUMPTION-USAGE`, `CRITICAL-IOCONSUMPTION-USAGE` |
 
 </div>
 
@@ -229,7 +229,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azmysql.memory.usage.percentage` | `%` | Memory percent | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
+| `azmysql.memory.usage.percentage` | `%` | Memory usage of the server | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
 
 </div>
 
@@ -261,7 +261,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azmysql.queries.count` |  | Queries | `WARNING-QUERIES`, `CRITICAL-QUERIES` |
+| `azmysql.queries.count` |  | Number of queries | `WARNING-QUERIES`, `CRITICAL-QUERIES` |
 
 </div>
 
@@ -295,8 +295,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azmysql.replication.lag.seconds` | `s` | Replication Lag In Seconds | `WARNING-REPLICATION-LAG`, `CRITICAL-REPLICATION-LAG` |
-| `azmysql.replication.lag.count` |  | Replication lag in seconds | `WARNING-REPLICATION-LAG-COUNT`, `CRITICAL-REPLICATION-LAG-COUNT` |
+| `azmysql.replication.lag.seconds` | `s` | Replication lag | `WARNING-REPLICATION-LAG`, `CRITICAL-REPLICATION-LAG` |
+| `azmysql.replication.lag.count` |  | Replication lag (count) | `WARNING-REPLICATION-LAG-COUNT`, `CRITICAL-REPLICATION-LAG-COUNT` |
 
 </div>
 
@@ -340,13 +340,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azmysql.storage.backup.usage.bytes` | `B` | Backup Storage used | `WARNING-STORAGE-BACKUP`, `CRITICAL-STORAGE-BACKUP` |
-| `azmysql.storage.serverlog.limit.bytes` | `B` | Server Log storage limit | `WARNING-SERVERLOG-LIMIT`, `CRITICAL-SERVERLOG-LIMIT` |
-| `azmysql.storage.serverlog.usage.percentage` | `%` | Server Log storage percent | `WARNING-SERVERLOG-PERCENT`, `CRITICAL-SERVERLOG-PERCENT` |
-| `azmysql.storage.serverlog.usage.bytes` | `B` | Server Log storage used | `WARNING-SERVERLOG-USAGE`, `CRITICAL-SERVERLOG-USAGE` |
-| `azmysql.storage.limit.bytes` | `B` | Storage Limit | `WARNING-STORAGE-LIMIT`, `CRITICAL-STORAGE-LIMIT` |
-| `azmysql.storage.usage.percentage` | `%` | Storage Percent | `WARNING-STORAGE-PERCENT`, `CRITICAL-STORAGE-PERCENT` |
-| `azmysql.storage.usage.bytes` | `B` | Storage Used | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
+| `azmysql.storage.backup.usage.bytes` | `B` | Used backup storage | `WARNING-STORAGE-BACKUP`, `CRITICAL-STORAGE-BACKUP` |
+| `azmysql.storage.serverlog.limit.bytes` | `B` | Server log storage limit | `WARNING-SERVERLOG-LIMIT`, `CRITICAL-SERVERLOG-LIMIT` |
+| `azmysql.storage.serverlog.usage.percentage` | `%` | Used server log storage in percent | `WARNING-SERVERLOG-PERCENT`, `CRITICAL-SERVERLOG-PERCENT` |
+| `azmysql.storage.serverlog.usage.bytes` | `B` | Used server log storage | `WARNING-SERVERLOG-USAGE`, `CRITICAL-SERVERLOG-USAGE` |
+| `azmysql.storage.limit.bytes` | `B` | Storage limit of the server | `WARNING-STORAGE-LIMIT`, `CRITICAL-STORAGE-LIMIT` |
+| `azmysql.storage.usage.percentage` | `%` | Used storage in percent | `WARNING-STORAGE-PERCENT`, `CRITICAL-STORAGE-PERCENT` |
+| `azmysql.storage.usage.bytes` | `B` | Used storage | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
 
 </div>
 
@@ -380,8 +380,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `azmysql.traffic.out.bytes` | `B` | Network Out | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `azmysql.traffic.in.bytes` | `B` | Network In | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `azmysql.traffic.out.bytes` | `B` | Outbound network traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `azmysql.traffic.in.bytes` | `B` | Inbound network traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
 
 </div>
 
@@ -412,7 +412,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

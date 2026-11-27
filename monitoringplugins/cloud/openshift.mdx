@@ -109,12 +109,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `clusteroperators.total.count` |  | Total: %\{total\} | `WARNING-OPERATORS-TOTAL`, `CRITICAL-OPERATORS-TOTAL` |
-| `clusteroperators.available.count` |  | Available: %\{available\} | `WARNING-OPERATORS-AVAILABLE`, `CRITICAL-OPERATORS-AVAILABLE` |
-| `clusteroperators.unavailable.count` |  | Unavailable: %\{unavailable\} | `WARNING-OPERATORS-UNAVAILABLE`, `CRITICAL-OPERATORS-UNAVAILABLE` |
-| `clusteroperators.degraded.count` |  | Degraded: %\{degraded\} | `WARNING-OPERATORS-DEGRADED`, `CRITICAL-OPERATORS-DEGRADED` |
-| `clusteroperators.progressing.count` |  | Progressing: %\{progressing\} | `WARNING-OPERATORS-PROGRESSING`, `CRITICAL-OPERATORS-PROGRESSING` |
-| `clusteroperators.notupgradeable.count` |  | Not upgradeable: %\{not_upgradeable\} | `WARNING-OPERATORS-NOT-UPGRADEABLE`, `CRITICAL-OPERATORS-NOT-UPGRADEABLE` |
+| `clusteroperators.total.count` |  | Total number of cluster operators | `WARNING-OPERATORS-TOTAL`, `CRITICAL-OPERATORS-TOTAL` |
+| `clusteroperators.available.count` |  | Number of available cluster operators | `WARNING-OPERATORS-AVAILABLE`, `CRITICAL-OPERATORS-AVAILABLE` |
+| `clusteroperators.unavailable.count` |  | Number of unavailable cluster operators | `WARNING-OPERATORS-UNAVAILABLE`, `CRITICAL-OPERATORS-UNAVAILABLE` |
+| `clusteroperators.degraded.count` |  | Number of degraded cluster operators | `WARNING-OPERATORS-DEGRADED`, `CRITICAL-OPERATORS-DEGRADED` |
+| `clusteroperators.progressing.count` |  | Number of progressing cluster operators | `WARNING-OPERATORS-PROGRESSING`, `CRITICAL-OPERATORS-PROGRESSING` |
+| `clusteroperators.notupgradeable.count` |  | Number of cluster operators not upgradeable | `WARNING-OPERATORS-NOT-UPGRADEABLE`, `CRITICAL-OPERATORS-NOT-UPGRADEABLE` |
 
 </div>
 
@@ -144,7 +144,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `clusterversion.status` |  | OpenShift %\{current_version\} [%\{channel\}] - %\{human_status\} | `WARNING-STATUS`, `CRITICAL-STATUS` |
+| `clusterversion.status` |  | Status of the OpenShift cluster version | `WARNING-STATUS`, `CRITICAL-STATUS` |
 
 </div>
 
@@ -185,10 +185,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `projects.total.count` |  | Total: %\{total\} |  |
-| `projects.active.count` |  | Active: %\{active\} |  |
-| `projects.terminating.count` |  | Terminating: %\{terminating\} |  |
-| `projects.noncompliant.count` |  | Non-compliant: %\{noncompliant\} | `WARNING-PROJECTS-NONCOMPLIANT`, `CRITICAL-PROJECTS-NONCOMPLIANT` |
+| `projects.total.count` |  | Total number of projects |  |
+| `projects.active.count` |  | Number of active projects |  |
+| `projects.terminating.count` |  | Number of projects being terminated |  |
+| `projects.noncompliant.count` |  | Number of non-compliant projects | `WARNING-PROJECTS-NONCOMPLIANT`, `CRITICAL-PROJECTS-NONCOMPLIANT` |
 
 </div>
 
@@ -247,15 +247,15 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `routes.total.count` |  | Total routes: %\{total\} | `WARNING-ROUTES-TOTAL`, `CRITICAL-ROUTES-TOTAL` |
-| `routes.admitted.count` |  | Routes admitted: %\{admitted\} | `WARNING-ROUTES-ADMITTED`, `CRITICAL-ROUTES-ADMITTED` |
-| `routes.not.admitted.count` |  | Routes not admitted: %\{not_admitted\} | `WARNING-ROUTES-NOT-ADMITTED`, `CRITICAL-ROUTES-NOT-ADMITTED` |
-| `routes.tls.count` |  | Routes with TLS: %\{tls\} | `WARNING-ROUTES-TLS`, `CRITICAL-ROUTES-TLS` |
-| `routes.not.tls.count` |  | Routes without TLS: %\{not_tls\} | `WARNING-ROUTES-NOT-TLS`, `CRITICAL-ROUTES-NOT-TLS` |
-| `hosts.exposed.count` |  | Hosts exposed | `WARNING-HOSTS-EXPOSED`, `CRITICAL-HOSTS-EXPOSED` |
-| `services.targeted.count` |  | Services targeted | `WARNING-SERVICES-TARGETED`, `CRITICAL-SERVICES-TARGETED` |
-| `namespace.routes.count` |  | Namespace %\{display\}: %\{count\} route(s) | `WARNING-ROUTES-PER-NAMESPACE`, `CRITICAL-ROUTES-PER-NAMESPACE` |
-| `routes.termination.count` |  | Termination %\{display\}: %\{count\} route(s) | `WARNING-TERMINATION-TYPE`, `CRITICAL-TERMINATION-TYPE` |
+| `routes.total.count` |  | Total number of routes | `WARNING-ROUTES-TOTAL`, `CRITICAL-ROUTES-TOTAL` |
+| `routes.admitted.count` |  | Number of admitted routes | `WARNING-ROUTES-ADMITTED`, `CRITICAL-ROUTES-ADMITTED` |
+| `routes.not.admitted.count` |  | Number of routes not admitted | `WARNING-ROUTES-NOT-ADMITTED`, `CRITICAL-ROUTES-NOT-ADMITTED` |
+| `routes.tls.count` |  | Number of routes with TLS | `WARNING-ROUTES-TLS`, `CRITICAL-ROUTES-TLS` |
+| `routes.not.tls.count` |  | Number of routes without TLS | `WARNING-ROUTES-NOT-TLS`, `CRITICAL-ROUTES-NOT-TLS` |
+| `hosts.exposed.count` |  | Number of exposed hosts | `WARNING-HOSTS-EXPOSED`, `CRITICAL-HOSTS-EXPOSED` |
+| `services.targeted.count` |  | Number of targeted services | `WARNING-SERVICES-TARGETED`, `CRITICAL-SERVICES-TARGETED` |
+| `namespace.routes.count` |  | Number of routes in the namespace | `WARNING-ROUTES-PER-NAMESPACE`, `CRITICAL-ROUTES-PER-NAMESPACE` |
+| `routes.termination.count` |  | Number of routes per termination type | `WARNING-TERMINATION-TYPE`, `CRITICAL-TERMINATION-TYPE` |
 
 </div>
 
@@ -286,7 +286,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

@@ -116,7 +116,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -187,23 +187,23 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `backend.queue.current.count` |  | current queue | `WARNING-BACKEND-CURRENT-QUEUE`, `CRITICAL-BACKEND-CURRENT-QUEUE` |
-| `backend.session.current.rate.countpersecond` |  | current session rate: /s | `WARNING-BACKEND-CURRENT-SESSION-RATE`, `CRITICAL-BACKEND-CURRENT-SESSION-RATE` |
-| `backend.session.max.rate.countpersecond` |  | max session rate: /s | `WARNING-BACKEND-MAX-SESSION-RATE`, `CRITICAL-BACKEND-MAX-SESSION-RATE` |
-| `backend.sessions.current.count` |  | current sessions | `WARNING-BACKEND-CURRENT-SESSIONS`, `CRITICAL-BACKEND-CURRENT-SESSIONS` |
-| `backend.sessions.total.count` |  | total sessions | `WARNING-BACKEND-TOTAL-SESSIONS`, `CRITICAL-BACKEND-TOTAL-SESSIONS` |
-| `backend.traffic.in.bitpersecond` | `b/s` | traffic in:  /s | `WARNING-BACKEND-TRAFFIC-IN`, `CRITICAL-BACKEND-TRAFFIC-IN` |
-| `backend.traffic.out.bitpersecond` | `b/s` | traffic out:  /s | `WARNING-BACKEND-TRAFFIC-OUT`, `CRITICAL-BACKEND-TRAFFIC-OUT` |
-| `backend.requests.denied.count` |  | denied requests | `WARNING-BACKEND-DENIED-REQUESTS`, `CRITICAL-BACKEND-DENIED-REQUESTS` |
-| `backend.responses.denied.count` |  | denied responses | `WARNING-BACKEND-DENIED-RESPONSES`, `CRITICAL-BACKEND-DENIED-RESPONSES` |
-| `backend.connections.error.count` |  | connection errors | `WARNING-BACKEND-CONNECTIONS-ERRORS`, `CRITICAL-BACKEND-CONNECTIONS-ERRORS` |
-| `backend.responses.error.count` |  | responses errors | `WARNING-BACKEND-RESPONSES-ERRORS`, `CRITICAL-BACKEND-RESPONSES-ERRORS` |
-| `server.sessions.current.count` |  | current sessions | `WARNING-SERVER-CURRENT-SESSIONS`, `CRITICAL-SERVER-CURRENT-SESSIONS` |
-| `server.session.current.rate.countpersecond` |  | current session rate: /s | `WARNING-SERVER-CURRENT-SESSION-RATE`, `CRITICAL-SERVER-CURRENT-SESSION-RATE` |
-| `server.session.max.rate.countpersecond` |  | max session rate: /s | `WARNING-SERVER-MAX-SESSION-RATE`, `CRITICAL-SERVER-MAX-SESSION-RATE` |
-| `server.responses.denied.count` |  | denied responses | `WARNING-SERVER-DENIED-RESPONSES`, `CRITICAL-SERVER-DENIED-RESPONSES` |
-| `server.connections.error.count` |  | connection errors | `WARNING-SERVER-CONNECTIONS-ERRORS`, `CRITICAL-SERVER-CONNECTIONS-ERRORS` |
-| `server.responses.error.count` |  | responses errors | `WARNING-SERVER-RESPONSES-ERRORS`, `CRITICAL-SERVER-RESPONSES-ERRORS` |
+| `backend.queue.current.count` |  | Number of requests currently queued | `WARNING-BACKEND-CURRENT-QUEUE`, `CRITICAL-BACKEND-CURRENT-QUEUE` |
+| `backend.session.current.rate.countpersecond` |  | Current session rate of the backend | `WARNING-BACKEND-CURRENT-SESSION-RATE`, `CRITICAL-BACKEND-CURRENT-SESSION-RATE` |
+| `backend.session.max.rate.countpersecond` |  | Maximum session rate of the backend | `WARNING-BACKEND-MAX-SESSION-RATE`, `CRITICAL-BACKEND-MAX-SESSION-RATE` |
+| `backend.sessions.current.count` |  | Number of current sessions | `WARNING-BACKEND-CURRENT-SESSIONS`, `CRITICAL-BACKEND-CURRENT-SESSIONS` |
+| `backend.sessions.total.count` |  | Total number of sessions | `WARNING-BACKEND-TOTAL-SESSIONS`, `CRITICAL-BACKEND-TOTAL-SESSIONS` |
+| `backend.traffic.in.bitpersecond` | `b/s` | Inbound traffic | `WARNING-BACKEND-TRAFFIC-IN`, `CRITICAL-BACKEND-TRAFFIC-IN` |
+| `backend.traffic.out.bitpersecond` | `b/s` | Outbound traffic | `WARNING-BACKEND-TRAFFIC-OUT`, `CRITICAL-BACKEND-TRAFFIC-OUT` |
+| `backend.requests.denied.count` |  | Number of denied requests | `WARNING-BACKEND-DENIED-REQUESTS`, `CRITICAL-BACKEND-DENIED-REQUESTS` |
+| `backend.responses.denied.count` |  | Denied responses of the backend | `WARNING-BACKEND-DENIED-RESPONSES`, `CRITICAL-BACKEND-DENIED-RESPONSES` |
+| `backend.connections.error.count` |  | Connection errors of the backend | `WARNING-BACKEND-CONNECTIONS-ERRORS`, `CRITICAL-BACKEND-CONNECTIONS-ERRORS` |
+| `backend.responses.error.count` |  | Number of response errors | `WARNING-BACKEND-RESPONSES-ERRORS`, `CRITICAL-BACKEND-RESPONSES-ERRORS` |
+| `server.sessions.current.count` |  | Current sessions | `WARNING-SERVER-CURRENT-SESSIONS`, `CRITICAL-SERVER-CURRENT-SESSIONS` |
+| `server.session.current.rate.countpersecond` |  | Current session rate of the server | `WARNING-SERVER-CURRENT-SESSION-RATE`, `CRITICAL-SERVER-CURRENT-SESSION-RATE` |
+| `server.session.max.rate.countpersecond` |  | Maximum session rate of the server | `WARNING-SERVER-MAX-SESSION-RATE`, `CRITICAL-SERVER-MAX-SESSION-RATE` |
+| `server.responses.denied.count` |  | Denied responses of the server | `WARNING-SERVER-DENIED-RESPONSES`, `CRITICAL-SERVER-DENIED-RESPONSES` |
+| `server.connections.error.count` |  | Connection errors of the server | `WARNING-SERVER-CONNECTIONS-ERRORS`, `CRITICAL-SERVER-CONNECTIONS-ERRORS` |
+| `server.responses.error.count` |  | Number of error responses | `WARNING-SERVER-RESPONSES-ERRORS`, `CRITICAL-SERVER-RESPONSES-ERRORS` |
 
 </div>
 
@@ -269,22 +269,22 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `frontend.session.current.rate.countpersecond` |  | current session rate: /s | `WARNING-FRONTEND-CURRENT-SESSION-RATE`, `CRITICAL-FRONTEND-CURRENT-SESSION-RATE` |
-| `frontend.session.max.rate.countpersecond` |  | max session rate: /s | `WARNING-FRONTEND-MAX-SESSION-RATE`, `CRITICAL-FRONTEND-MAX-SESSION-RATE` |
-| `frontend.sessions.current.count` |  | current sessions | `WARNING-FRONTEND-CURRENT-SESSIONS`, `CRITICAL-FRONTEND-CURRENT-SESSIONS` |
-| `frontend.sessions.total.count` |  | total sessions | `WARNING-FRONTEND-TOTAL-SESSIONS`, `CRITICAL-FRONTEND-TOTAL-SESSIONS` |
-| `frontend.sessions.maximum.count` |  | max sessions | `WARNING-FRONTEND-MAX-SESSIONS`, `CRITICAL-FRONTEND-MAX-SESSIONS` |
-| `frontend.traffic.in.bitpersecond` | `b/s` | traffic in:  /s | `WARNING-FRONTEND-TRAFFIC-IN`, `CRITICAL-FRONTEND-TRAFFIC-IN` |
-| `frontend.traffic.out.bitpersecond` | `b/s` | traffic out:  /s | `WARNING-FRONTEND-TRAFFIC-OUT`, `CRITICAL-FRONTEND-TRAFFIC-OUT` |
-| `frontend.requests.denied.count` |  | denied requests | `WARNING-FRONTEND-DENIED-REQUESTS`, `CRITICAL-FRONTEND-DENIED-REQUESTS` |
-| `frontend.responses.denied.count` |  | denied responses | `WARNING-FRONTEND-DENIED-RESPONSES`, `CRITICAL-FRONTEND-DENIED-RESPONSES` |
-| `frontend.requests.error.count` |  | error requests | `WARNING-FRONTEND-ERRORS-REQUESTS`, `CRITICAL-FRONTEND-ERRORS-REQUESTS` |
-| `listener.sessions.current.count` |  | current sessions | `WARNING-LISTENER-CURRENT-SESSIONS`, `CRITICAL-LISTENER-CURRENT-SESSIONS` |
-| `listener.requests.denied.count` |  | denied requests | `WARNING-LISTENER-DENIED-REQUESTS`, `CRITICAL-LISTENER-DENIED-REQUESTS` |
-| `listener.responses.denied.count` |  | denied responses | `WARNING-LISTENER-DENIED-RESPONSES`, `CRITICAL-LISTENER-DENIED-RESPONSES` |
-| `listener.requests.error.count` |  | error requests | `WARNING-LISTENER-ERRORS-REQUESTS`, `CRITICAL-LISTENER-ERRORS-REQUESTS` |
-| `listener.traffic.in.bitpersecond` | `b/s` | traffic in:  /s | `WARNING-LISTENER-TRAFFIC-IN`, `CRITICAL-LISTENER-TRAFFIC-IN` |
-| `listener.traffic.out.bitpersecond` | `b/s` | traffic out:  /s | `WARNING-LISTENER-TRAFFIC-OUT`, `CRITICAL-LISTENER-TRAFFIC-OUT` |
+| `frontend.session.current.rate.countpersecond` |  | Current session rate of the frontend | `WARNING-FRONTEND-CURRENT-SESSION-RATE`, `CRITICAL-FRONTEND-CURRENT-SESSION-RATE` |
+| `frontend.session.max.rate.countpersecond` |  | Maximum session rate of the frontend | `WARNING-FRONTEND-MAX-SESSION-RATE`, `CRITICAL-FRONTEND-MAX-SESSION-RATE` |
+| `frontend.sessions.current.count` |  | Current sessions on the frontend | `WARNING-FRONTEND-CURRENT-SESSIONS`, `CRITICAL-FRONTEND-CURRENT-SESSIONS` |
+| `frontend.sessions.total.count` |  | Total sessions on the frontend | `WARNING-FRONTEND-TOTAL-SESSIONS`, `CRITICAL-FRONTEND-TOTAL-SESSIONS` |
+| `frontend.sessions.maximum.count` |  | Maximum sessions on the frontend | `WARNING-FRONTEND-MAX-SESSIONS`, `CRITICAL-FRONTEND-MAX-SESSIONS` |
+| `frontend.traffic.in.bitpersecond` | `b/s` | Inbound traffic of the frontend | `WARNING-FRONTEND-TRAFFIC-IN`, `CRITICAL-FRONTEND-TRAFFIC-IN` |
+| `frontend.traffic.out.bitpersecond` | `b/s` | Outbound traffic of the frontend | `WARNING-FRONTEND-TRAFFIC-OUT`, `CRITICAL-FRONTEND-TRAFFIC-OUT` |
+| `frontend.requests.denied.count` |  | Denied requests on the frontend | `WARNING-FRONTEND-DENIED-REQUESTS`, `CRITICAL-FRONTEND-DENIED-REQUESTS` |
+| `frontend.responses.denied.count` |  | Denied responses on the frontend | `WARNING-FRONTEND-DENIED-RESPONSES`, `CRITICAL-FRONTEND-DENIED-RESPONSES` |
+| `frontend.requests.error.count` |  | Request errors on the frontend | `WARNING-FRONTEND-ERRORS-REQUESTS`, `CRITICAL-FRONTEND-ERRORS-REQUESTS` |
+| `listener.sessions.current.count` |  | Current sessions of the listener | `WARNING-LISTENER-CURRENT-SESSIONS`, `CRITICAL-LISTENER-CURRENT-SESSIONS` |
+| `listener.requests.denied.count` |  | Denied requests of the listener | `WARNING-LISTENER-DENIED-REQUESTS`, `CRITICAL-LISTENER-DENIED-REQUESTS` |
+| `listener.responses.denied.count` |  | Denied responses of the listener | `WARNING-LISTENER-DENIED-RESPONSES`, `CRITICAL-LISTENER-DENIED-RESPONSES` |
+| `listener.requests.error.count` |  | Requests with errors on the listener | `WARNING-LISTENER-ERRORS-REQUESTS`, `CRITICAL-LISTENER-ERRORS-REQUESTS` |
+| `listener.traffic.in.bitpersecond` | `b/s` | Inbound traffic of the listener | `WARNING-LISTENER-TRAFFIC-IN`, `CRITICAL-LISTENER-TRAFFIC-IN` |
+| `listener.traffic.out.bitpersecond` | `b/s` | Outbound traffic of the listener | `WARNING-LISTENER-TRAFFIC-OUT`, `CRITICAL-LISTENER-TRAFFIC-OUT` |
 
 </div>
 

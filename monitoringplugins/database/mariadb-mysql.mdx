@@ -133,7 +133,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connection.time.milliseconds` | `ms` |  | `WARNING`, `CRITICAL` |
+| `connection.time.milliseconds` | `ms` | Time to establish the connection | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -178,13 +178,13 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `databases.space.usage.bytes` | `B` | Used Space | `WARNING-TOTAL-USAGE`, `CRITICAL-TOTAL-USAGE` |
-| `databases.space.free.bytes` | `B` | Free Space | `WARNING-TOTAL-FREE`, `CRITICAL-TOTAL-FREE` |
-| `database.space.usage.bytes` | `B` | Used | `WARNING-DB-USAGE`, `CRITICAL-DB-USAGE` |
-| `database.space.free.bytes` | `B` | Free | `WARNING-DB-FREE`, `CRITICAL-DB-FREE` |
-| `table.space.usage.bytes` | `B` | Used | `WARNING-TABLE-USAGE`, `CRITICAL-TABLE-USAGE` |
-| `table.space.free.bytes` | `B` | Free | `WARNING-TABLE-FREE`, `CRITICAL-TABLE-FREE` |
-| `table.fragmentation.percentage` | `%` | Fragmentation:  %% | `WARNING-TABLE-FRAG`, `CRITICAL-TABLE-FRAG` |
+| `databases.space.usage.bytes` | `B` | Used space of all databases | `WARNING-TOTAL-USAGE`, `CRITICAL-TOTAL-USAGE` |
+| `databases.space.free.bytes` | `B` | Free space of all databases | `WARNING-TOTAL-FREE`, `CRITICAL-TOTAL-FREE` |
+| `database.space.usage.bytes` | `B` | Used database space | `WARNING-DB-USAGE`, `CRITICAL-DB-USAGE` |
+| `database.space.free.bytes` | `B` | Free database space | `WARNING-DB-FREE`, `CRITICAL-DB-FREE` |
+| `table.space.usage.bytes` | `B` | Used table space | `WARNING-TABLE-USAGE`, `CRITICAL-TABLE-USAGE` |
+| `table.space.free.bytes` | `B` | Free table space | `WARNING-TABLE-FREE`, `CRITICAL-TABLE-FREE` |
+| `table.fragmentation.percentage` | `%` | Table fragmentation | `WARNING-TABLE-FRAG`, `CRITICAL-TABLE-FRAG` |
 
 </div>
 
@@ -237,7 +237,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.longqueries.count` |  |  | `WARNING`, `CRITICAL` |
+| `database.longqueries.count` |  | Number of long-running queries | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -287,7 +287,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.open.files.count` |  |  |  |
+| `database.open.files.count` |  | Number of open database files |  |
 
 </div>
 
@@ -317,7 +317,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.open.tables.count` |  |  |  |
+| `database.open.tables.count` |  | Number of open database tables |  |
 
 </div>
 
@@ -381,7 +381,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `queries.total.persecond` | `/s` | Total | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `queries.total.persecond` | `/s` | Rate of executed queries | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
 
 </div>
 
@@ -411,7 +411,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.slowqueries.delta.count` |  |  | `WARNING`, `CRITICAL` |
+| `database.slowqueries.delta.count` |  | Number of new slow queries | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -445,9 +445,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `threads.connected.count` |  |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `threads.connected.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
-| `database.threads.connected.count` |  | threads connected | `WARNING-DB-THREATS-CONNECTED`, `CRITICAL-DB-THREATS-CONNECTED` |
+| `threads.connected.count` |  | Total number of connected threads | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `threads.connected.percentage` | `%` | Connected threads in percent of max connections | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `database.threads.connected.count` |  | Connected threads per database | `WARNING-DB-THREATS-CONNECTED`, `CRITICAL-DB-THREATS-CONNECTED` |
 
 </div>
 
@@ -477,7 +477,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.uptime.seconds` | `s` |  | `WARNING`, `CRITICAL` |
+| `database.uptime.seconds` | `s` | Uptime of the database | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -508,7 +508,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -542,7 +542,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `backup.time.last.execution.seconds` | `s` | last execution time | `WARNING-TIME-LAST-EXECUTION`, `CRITICAL-TIME-LAST-EXECUTION` |
+| `backup.time.last.execution.seconds` | `s` | Time since the last backup | `WARNING-TIME-LAST-EXECUTION`, `CRITICAL-TIME-LAST-EXECUTION` |
 
 </div>
 
@@ -621,8 +621,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `instance.slaves.running.count` |  | number of slave instances running | `WARNING-SLAVES-RUNNING`, `CRITICAL-SLAVES-RUNNING` |
-| `instance.slave.latency.seconds` | `s` | slave has  seconds latency behind master | `WARNING-SLAVE-LATENCY`, `CRITICAL-SLAVE-LATENCY` |
+| `instance.slaves.running.count` |  | Number of running slave instances | `WARNING-SLAVES-RUNNING`, `CRITICAL-SLAVES-RUNNING` |
+| `instance.slave.latency.seconds` | `s` | Replication delay behind the master | `WARNING-SLAVE-LATENCY`, `CRITICAL-SLAVE-LATENCY` |
 
 </div>
 
@@ -658,8 +658,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqlrequest.execution.time.seconds` | `s` | execution time:  second(s) | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
-| `value` |  |  |  |
+| `sqlrequest.execution.time.seconds` | `s` | Execution time of the SQL query | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
+| `value` |  | Received value |  |
 
 </div>
 

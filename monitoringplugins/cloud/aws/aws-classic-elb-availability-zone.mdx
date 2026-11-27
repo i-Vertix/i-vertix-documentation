@@ -101,23 +101,23 @@ These service templates are linked to the host template: the services are create
 | Macro | Default value | Description |
 |-------|---------------|-------------|
 | `STATISTIC` | `sum` | Set CloudWatch statistics (can be: 'minimum', 'maximum', 'average', 'sum'). |
-| `WARNING-HTTPCODE-BACKEND-3XX` | `0` | Warning threshold for HTTP 3XXs |
-| `WARNING-HTTPCODE-BACKEND-4XX` | `0` | Warning threshold for HTTP 4XXs |
-| `WARNING-HTTPCODE-BACKEND-5XX` | `0` | Warning threshold for HTTP 5XXs |
-| `WARNING-HTTPCODE-ELB-4XX` | `0` | Warning threshold for ELB HTTP 4XXs |
-| `WARNING-HTTPCODE-ELB-5XX` | `0` | Warning threshold for ELB HTTP 5XXs |
-| `WARNING-BACKENDCONNECTIONERRORS` | `0` | Warning threshold for Backend Connection Errors |
+| `WARNING-HTTPCODE-BACKEND-3XX` | `0` | Warning threshold for HTTP 3xx responses from backends |
+| `WARNING-HTTPCODE-BACKEND-4XX` | `0` | Warning threshold for HTTP 4xx responses from backends |
+| `WARNING-HTTPCODE-BACKEND-5XX` | `0` | Warning threshold for HTTP 5xx responses from backends |
+| `WARNING-HTTPCODE-ELB-4XX` | `0` | Warning threshold for HTTP 4xx responses from the load balancer |
+| `WARNING-HTTPCODE-ELB-5XX` | `0` | Warning threshold for HTTP 5xx responses from the load balancer |
+| `WARNING-BACKENDCONNECTIONERRORS` | `0` | Warning threshold for backend connection errors |
 | `PERIOD` |  | Set period in seconds. |
 | `TIMEFRAME` |  | Set timeframe in seconds. |
 | `FILTER-METRIC` |  | Filter metrics (can be: 'HTTPCode_Backend_2XX', 'HTTPCode_Backend_3XX', 'HTTPCode_Backend_4XX', 'HTTPCode_Backend_5XX', 'HTTPCode_ELB_4XX', 'HTTPCode_ELB_5XX', 'BackendConnectionErrors') (can be a regexp). |
-| `WARNING-HTTPCODE-BACKEND-2XX` |  | Warning threshold for HTTP 2XXs |
-| `CRITICAL-HTTPCODE-BACKEND-2XX` |  | Critical threshold for HTTP 2XXs |
-| `CRITICAL-HTTPCODE-BACKEND-3XX` |  | Critical threshold for HTTP 3XXs |
-| `CRITICAL-HTTPCODE-BACKEND-4XX` |  | Critical threshold for HTTP 4XXs |
-| `CRITICAL-HTTPCODE-BACKEND-5XX` |  | Critical threshold for HTTP 5XXs |
-| `CRITICAL-HTTPCODE-ELB-4XX` |  | Critical threshold for ELB HTTP 4XXs |
-| `CRITICAL-HTTPCODE-ELB-5XX` |  | Critical threshold for ELB HTTP 5XXs |
-| `CRITICAL-BACKENDCONNECTIONERRORS` |  | Critical threshold for Backend Connection Errors |
+| `WARNING-HTTPCODE-BACKEND-2XX` |  | Warning threshold for HTTP 2xx responses from backends |
+| `CRITICAL-HTTPCODE-BACKEND-2XX` |  | Critical threshold for HTTP 2xx responses from backends |
+| `CRITICAL-HTTPCODE-BACKEND-3XX` |  | Critical threshold for HTTP 3xx responses from backends |
+| `CRITICAL-HTTPCODE-BACKEND-4XX` |  | Critical threshold for HTTP 4xx responses from backends |
+| `CRITICAL-HTTPCODE-BACKEND-5XX` |  | Critical threshold for HTTP 5xx responses from backends |
+| `CRITICAL-HTTPCODE-ELB-4XX` |  | Critical threshold for HTTP 4xx responses from the load balancer |
+| `CRITICAL-HTTPCODE-ELB-5XX` |  | Critical threshold for HTTP 5xx responses from the load balancer |
+| `CRITICAL-BACKENDCONNECTIONERRORS` |  | Critical threshold for backend connection errors |
 
 </div>
 
@@ -127,13 +127,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `elb.httpcode.backend.2xx.count` |  | HTTP 2XXs | `WARNING-HTTPCODE-BACKEND-2XX`, `CRITICAL-HTTPCODE-BACKEND-2XX` |
-| `elb.httpcode.backend.3xx.count` |  | HTTP 3XXs | `WARNING-HTTPCODE-BACKEND-3XX`, `CRITICAL-HTTPCODE-BACKEND-3XX` |
-| `elb.httpcode.backend.4xx.count` |  | HTTP 4XXs | `WARNING-HTTPCODE-BACKEND-4XX`, `CRITICAL-HTTPCODE-BACKEND-4XX` |
-| `elb.httpcode.backend.5xx.count` |  | HTTP 5XXs | `WARNING-HTTPCODE-BACKEND-5XX`, `CRITICAL-HTTPCODE-BACKEND-5XX` |
-| `elb.httpcode.elb.4xx.count` |  | ELB HTTP 4XXs | `WARNING-HTTPCODE-ELB-4XX`, `CRITICAL-HTTPCODE-ELB-4XX` |
-| `elb.httpcode.elb.5xx.count` |  | ELB HTTP 5XXs | `WARNING-HTTPCODE-ELB-5XX`, `CRITICAL-HTTPCODE-ELB-5XX` |
-| `elb.backendconnectionerrors.count` |  | Backend Connection Errors | `WARNING-BACKENDCONNECTIONERRORS`, `CRITICAL-BACKENDCONNECTIONERRORS` |
+| `elb.httpcode.backend.2xx.count` |  | HTTP 2xx responses from backends | `WARNING-HTTPCODE-BACKEND-2XX`, `CRITICAL-HTTPCODE-BACKEND-2XX` |
+| `elb.httpcode.backend.3xx.count` |  | HTTP 3xx responses from backends | `WARNING-HTTPCODE-BACKEND-3XX`, `CRITICAL-HTTPCODE-BACKEND-3XX` |
+| `elb.httpcode.backend.4xx.count` |  | HTTP 4xx responses from backends | `WARNING-HTTPCODE-BACKEND-4XX`, `CRITICAL-HTTPCODE-BACKEND-4XX` |
+| `elb.httpcode.backend.5xx.count` |  | HTTP 5xx responses from backends | `WARNING-HTTPCODE-BACKEND-5XX`, `CRITICAL-HTTPCODE-BACKEND-5XX` |
+| `elb.httpcode.elb.4xx.count` |  | HTTP 4xx responses from the load balancer | `WARNING-HTTPCODE-ELB-4XX`, `CRITICAL-HTTPCODE-ELB-4XX` |
+| `elb.httpcode.elb.5xx.count` |  | HTTP 5xx responses from the load balancer | `WARNING-HTTPCODE-ELB-5XX`, `CRITICAL-HTTPCODE-ELB-5XX` |
+| `elb.backendconnectionerrors.count` |  | Backend connection errors | `WARNING-BACKENDCONNECTIONERRORS`, `CRITICAL-BACKENDCONNECTIONERRORS` |
 
 </div>
 
@@ -154,12 +154,12 @@ These service templates are linked to the host template: the services are create
 |-------|---------------|-------------|
 | `STATISTIC` | `average` | Set CloudWatch statistics (can be: 'minimum', 'maximum', 'average', 'sum'). |
 | `FILTER-METRIC` | `Latency` | Filter metrics (can be: 'RequestCount', 'Latency') (can be a regexp). |
-| `WARNING-LATENCY` | `100` | Warning threshold for Latency (s) |
-| `CRITICAL-LATENCY` | `500` | Critical threshold for Latency (s) |
+| `WARNING-LATENCY` | `100` | Warning threshold for latency of requests (s) |
+| `CRITICAL-LATENCY` | `500` | Critical threshold for latency of requests (s) |
 | `PERIOD` |  | Set period in seconds. |
 | `TIMEFRAME` |  | Set timeframe in seconds. |
-| `WARNING-REQUESTCOUNT` |  | Warning threshold for Requests |
-| `CRITICAL-REQUESTCOUNT` |  | Critical threshold for Requests |
+| `WARNING-REQUESTCOUNT` |  | Warning threshold for number of requests |
+| `CRITICAL-REQUESTCOUNT` |  | Critical threshold for number of requests |
 
 </div>
 
@@ -169,8 +169,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `elb.requestcount.count` |  | Requests | `WARNING-REQUESTCOUNT`, `CRITICAL-REQUESTCOUNT` |
-| `elb.latency.seconds` | `s` | Latency | `WARNING-LATENCY`, `CRITICAL-LATENCY` |
+| `elb.requestcount.count` |  | Number of requests | `WARNING-REQUESTCOUNT`, `CRITICAL-REQUESTCOUNT` |
+| `elb.latency.seconds` | `s` | Latency of requests | `WARNING-LATENCY`, `CRITICAL-LATENCY` |
 
 </div>
 
@@ -193,10 +193,10 @@ These service templates are linked to the host template: the services are create
 | `FILTER-METRIC` | `RequestCount` | Filter metrics (can be: 'RequestCount', 'Latency') (can be a regexp). |
 | `PERIOD` |  | Set period in seconds. |
 | `TIMEFRAME` |  | Set timeframe in seconds. |
-| `WARNING-REQUESTCOUNT` |  | Warning threshold for Requests |
-| `WARNING-LATENCY` |  | Warning threshold for Latency (s) |
-| `CRITICAL-REQUESTCOUNT` |  | Critical threshold for Requests |
-| `CRITICAL-LATENCY` |  | Critical threshold for Latency (s) |
+| `WARNING-REQUESTCOUNT` |  | Warning threshold for number of requests |
+| `WARNING-LATENCY` |  | Warning threshold for latency of requests (s) |
+| `CRITICAL-REQUESTCOUNT` |  | Critical threshold for number of requests |
+| `CRITICAL-LATENCY` |  | Critical threshold for latency of requests (s) |
 
 </div>
 
@@ -206,8 +206,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `elb.requestcount.count` |  | Requests | `WARNING-REQUESTCOUNT`, `CRITICAL-REQUESTCOUNT` |
-| `elb.latency.seconds` | `s` | Latency | `WARNING-LATENCY`, `CRITICAL-LATENCY` |
+| `elb.requestcount.count` |  | Number of requests | `WARNING-REQUESTCOUNT`, `CRITICAL-REQUESTCOUNT` |
+| `elb.latency.seconds` | `s` | Latency of requests | `WARNING-LATENCY`, `CRITICAL-LATENCY` |
 
 </div>
 
@@ -230,10 +230,10 @@ These service templates are linked to the host template: the services are create
 | `FILTER-METRIC` | `SpilloverCount` | Filter metrics (can be: 'SpilloverCount', 'SurgeQueueLength') (can be a regexp). |
 | `PERIOD` |  | Set period in seconds. |
 | `TIMEFRAME` |  | Set timeframe in seconds. |
-| `WARNING-SPILLOVERCOUNT` |  | Warning threshold for Spillover Count |
-| `WARNING-SURGEQUEUELENGTH` |  | Warning threshold for Surge Queue Length |
-| `CRITICAL-SPILLOVERCOUNT` |  | Critical threshold for Spillover Count |
-| `CRITICAL-SURGEQUEUELENGTH` |  | Critical threshold for Surge Queue Length |
+| `WARNING-SPILLOVERCOUNT` |  | Warning threshold for requests rejected by a full surge queue |
+| `WARNING-SURGEQUEUELENGTH` |  | Warning threshold for surge queue length |
+| `CRITICAL-SPILLOVERCOUNT` |  | Critical threshold for requests rejected by a full surge queue |
+| `CRITICAL-SURGEQUEUELENGTH` |  | Critical threshold for surge queue length |
 
 </div>
 
@@ -243,8 +243,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `elb.spillovercount.count` |  | Spillover Count | `WARNING-SPILLOVERCOUNT`, `CRITICAL-SPILLOVERCOUNT` |
-| `elb.surgequeuelength.count` |  | Surge Queue Length | `WARNING-SURGEQUEUELENGTH`, `CRITICAL-SURGEQUEUELENGTH` |
+| `elb.spillovercount.count` |  | Requests rejected by a full surge queue | `WARNING-SPILLOVERCOUNT`, `CRITICAL-SPILLOVERCOUNT` |
+| `elb.surgequeuelength.count` |  | Surge queue length | `WARNING-SURGEQUEUELENGTH`, `CRITICAL-SURGEQUEUELENGTH` |
 
 </div>
 
@@ -265,12 +265,12 @@ These service templates are linked to the host template: the services are create
 |-------|---------------|-------------|
 | `STATISTIC` | `maximum` | Set CloudWatch statistics (can be: 'minimum', 'maximum', 'average', 'sum'). |
 | `FILTER-METRIC` | `SurgeQueueLength` | Filter metrics (can be: 'SpilloverCount', 'SurgeQueueLength') (can be a regexp). |
-| `CRITICAL-SURGEQUEUELENGTH` | `25` | Critical threshold for Surge Queue Length |
+| `CRITICAL-SURGEQUEUELENGTH` | `25` | Critical threshold for surge queue length |
 | `PERIOD` |  | Set period in seconds. |
 | `TIMEFRAME` |  | Set timeframe in seconds. |
-| `WARNING-SPILLOVERCOUNT` |  | Warning threshold for Spillover Count |
-| `WARNING-SURGEQUEUELENGTH` |  | Warning threshold for Surge Queue Length |
-| `CRITICAL-SPILLOVERCOUNT` |  | Critical threshold for Spillover Count |
+| `WARNING-SPILLOVERCOUNT` |  | Warning threshold for requests rejected by a full surge queue |
+| `WARNING-SURGEQUEUELENGTH` |  | Warning threshold for surge queue length |
+| `CRITICAL-SPILLOVERCOUNT` |  | Critical threshold for requests rejected by a full surge queue |
 
 </div>
 
@@ -280,8 +280,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `elb.spillovercount.count` |  | Spillover Count | `WARNING-SPILLOVERCOUNT`, `CRITICAL-SPILLOVERCOUNT` |
-| `elb.surgequeuelength.count` |  | Surge Queue Length | `WARNING-SURGEQUEUELENGTH`, `CRITICAL-SURGEQUEUELENGTH` |
+| `elb.spillovercount.count` |  | Requests rejected by a full surge queue | `WARNING-SPILLOVERCOUNT`, `CRITICAL-SPILLOVERCOUNT` |
+| `elb.surgequeuelength.count` |  | Surge queue length | `WARNING-SURGEQUEUELENGTH`, `CRITICAL-SURGEQUEUELENGTH` |
 
 </div>
 
@@ -301,13 +301,13 @@ These service templates are linked to the host template: the services are create
 | Macro | Default value | Description |
 |-------|---------------|-------------|
 | `STATISTIC` | `average` | Set CloudWatch statistics (can be: 'minimum', 'maximum', 'average', 'sum'). |
-| `CRITICAL-UNHEALTHYHOSTCOUNT` | `0` | Critical threshold for Unhealthy Hosts |
+| `CRITICAL-UNHEALTHYHOSTCOUNT` | `0` | Critical threshold for number of unhealthy hosts |
 | `PERIOD` |  | Set period in seconds. |
 | `TIMEFRAME` |  | Set timeframe in seconds. |
 | `FILTER-METRIC` |  | Filter metrics (can be: 'HealthyHostCount', 'UnHealthyHostCount') (can be a regexp). |
-| `WARNING-HEALTHYHOSTCOUNT` |  | Warning threshold for Healthy Hosts |
-| `WARNING-UNHEALTHYHOSTCOUNT` |  | Warning threshold for Unhealthy Hosts |
-| `CRITICAL-HEALTHYHOSTCOUNT` |  | Critical threshold for Healthy Hosts |
+| `WARNING-HEALTHYHOSTCOUNT` |  | Warning threshold for number of healthy hosts |
+| `WARNING-UNHEALTHYHOSTCOUNT` |  | Warning threshold for number of unhealthy hosts |
+| `CRITICAL-HEALTHYHOSTCOUNT` |  | Critical threshold for number of healthy hosts |
 
 </div>
 
@@ -317,8 +317,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `elb.healthyhostcount.count` |  | Healthy Hosts | `WARNING-HEALTHYHOSTCOUNT`, `CRITICAL-HEALTHYHOSTCOUNT` |
-| `elb.unhealthyhostcount.count` |  | Unhealthy Hosts | `WARNING-UNHEALTHYHOSTCOUNT`, `CRITICAL-UNHEALTHYHOSTCOUNT` |
+| `elb.healthyhostcount.count` |  | Number of healthy hosts | `WARNING-HEALTHYHOSTCOUNT`, `CRITICAL-HEALTHYHOSTCOUNT` |
+| `elb.unhealthyhostcount.count` |  | Number of unhealthy hosts | `WARNING-UNHEALTHYHOSTCOUNT`, `CRITICAL-UNHEALTHYHOSTCOUNT` |
 
 </div>
 
@@ -349,7 +349,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

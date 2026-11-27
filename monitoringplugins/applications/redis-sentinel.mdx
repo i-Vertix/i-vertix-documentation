@@ -130,11 +130,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cluster.redis.slaves.detected.count` |  | detected slaves | `WARNING-SLAVES-DETECTED`, `CRITICAL-SLAVES-DETECTED` |
-| `cluster.redis.subjectively_down.count` |  | subjectively down instances | `WARNING-REDIS-SDOWN`, `CRITICAL-REDIS-SDOWN` |
-| `cluster.redis.objectively_down.count` |  | objectively down instances | `WARNING-REDIS-ODOWN`, `CRITICAL-REDIS-ODOWN` |
-| `cluster.redis.slave_replication_offset.stddev.count` |  | slave replication offset standard deviation | `WARNING-SLAVE-REPL-OFFSET-STDDEV`, `CRITICAL-SLAVE-REPL-OFFSET-STDDEV` |
-| `cluster.redis.ping_ok.latency.milliseconds` | `s` | last ok ping:  ms | `WARNING-REDIS-PING-OK-LATENCY`, `CRITICAL-REDIS-PING-OK-LATENCY` |
+| `cluster.redis.slaves.detected.count` |  | Number of detected Redis replicas | `WARNING-SLAVES-DETECTED`, `CRITICAL-SLAVES-DETECTED` |
+| `cluster.redis.subjectively_down.count` |  | Number of subjectively down Redis instances | `WARNING-REDIS-SDOWN`, `CRITICAL-REDIS-SDOWN` |
+| `cluster.redis.objectively_down.count` |  | Number of objectively down Redis instances | `WARNING-REDIS-ODOWN`, `CRITICAL-REDIS-ODOWN` |
+| `cluster.redis.slave_replication_offset.stddev.count` |  | Standard deviation of replica replication offsets | `WARNING-SLAVE-REPL-OFFSET-STDDEV`, `CRITICAL-SLAVE-REPL-OFFSET-STDDEV` |
+| `cluster.redis.ping_ok.latency.milliseconds` | `s` | Time since last successful Redis ping | `WARNING-REDIS-PING-OK-LATENCY`, `CRITICAL-REDIS-PING-OK-LATENCY` |
 
 </div>
 
@@ -176,10 +176,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cluster.sentinels.detected.count` |  | detected | `WARNING-SENTINELS-DETECTED`, `CRITICAL-SENTINELS-DETECTED` |
-| `cluster.sentinels.subjectively_down.count` |  | subjectively down | `WARNING-SENTINELS-SDOWN`, `CRITICAL-SENTINELS-SDOWN` |
-| `cluster.sentinels.objectively_down.count` |  | objectively down | `WARNING-SENTINELS-ODOWN`, `CRITICAL-SENTINELS-ODOWN` |
-| `cluster.sentinel.ping_ok.latency.milliseconds` | `s` | last ok ping:  ms | `WARNING-SENTINEL-PING-OK-LATENCY`, `CRITICAL-SENTINEL-PING-OK-LATENCY` |
+| `cluster.sentinels.detected.count` |  | Number of detected Sentinels | `WARNING-SENTINELS-DETECTED`, `CRITICAL-SENTINELS-DETECTED` |
+| `cluster.sentinels.subjectively_down.count` |  | Number of subjectively down Sentinels | `WARNING-SENTINELS-SDOWN`, `CRITICAL-SENTINELS-SDOWN` |
+| `cluster.sentinels.objectively_down.count` |  | Number of objectively down Sentinels | `WARNING-SENTINELS-ODOWN`, `CRITICAL-SENTINELS-ODOWN` |
+| `cluster.sentinel.ping_ok.latency.milliseconds` | `s` | Time since last successful Sentinel ping | `WARNING-SENTINEL-PING-OK-LATENCY`, `CRITICAL-SENTINEL-PING-OK-LATENCY` |
 
 </div>
 
@@ -210,7 +210,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

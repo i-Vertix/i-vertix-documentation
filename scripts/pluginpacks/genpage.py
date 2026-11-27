@@ -20,7 +20,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plugininfo import plugin_info, option_description  # noqa: E402
+from plugininfo import plugin_info, option_description, metric_description  # noqa: E402
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
@@ -169,6 +169,7 @@ class Page:
         commands = {c['name']: c for c in pack.get('commands', [])}
         self.command_lines = {name: c['command_line'] or '' for name, c in commands.items()}
         self.infos = {name: plugin_info(plugins_src, c['command_line']) for name, c in commands.items()}
+        self.undescribed = set()  # metrics without an entry in metric-descriptions.json
 
     def used(self, macro, scope, command_names):
         """True if one of the commands passes the macro (unknown commands count as using it)."""
@@ -204,9 +205,9 @@ class Page:
             rows.append(f"| `{bare(m['name'])}` | {default} | {desc} |")
         return nowrap_table(rows)
 
-    @staticmethod
-    def metric_table(info, macros):
-        """Metrics of the plugin mode, with the service macros that set their thresholds."""
+    def metric_table(self, info, macros, template):
+        """Metrics of the plugin mode, with the service macros that set their thresholds. Descriptions come from
+        metric-descriptions.json (template specific entry first), else from the plugin output template."""
         option_macro = {option: key[len('SERVICE'):] for key, option in info['macro_options'].items() if key.startswith('SERVICE')}
         defined = {bare(m['name']) for m in macros}
         rows = ['| Metric | Unit | Description | Threshold macros |', '|--------|------|-------------|------------------|']
@@ -214,7 +215,10 @@ class Page:
             options = m.get('threshold_options') or ([f'{kind}-{m["label"]}' for kind in ('warning', 'critical')] if m['label'] else [])
             thresholds = [option_macro.get(o) for o in options]
             thresholds = [f'`{t}`' for t in thresholds if t and t in defined]
-            rows.append(f"| `{m['name']}` | {code(m['unit'])} | {cell(m['description'])} | {', '.join(thresholds)} |")
+            desc = metric_description(m['name'], template)
+            if not desc:
+                self.undescribed.add(m['name'])
+            rows.append(f"| `{m['name']}` | {code(m['unit'])} | {cell(desc or m['description'])} | {', '.join(thresholds)} |")
         return nowrap_table(rows)
 
     def stpl_table(self, entries):
@@ -374,10 +378,13 @@ class Page:
             if s['macros']:
                 lines += ['#### Macros', '', self.macro_table(s['macros'], 'SERVICE', [cmd] if cmd else []), '']
             if cmd and self.infos.get(cmd) and self.infos[cmd]['metrics']:
-                lines += ['#### Metrics', '', self.metric_table(self.infos[cmd], s['macros']), '']
+                lines += ['#### Metrics', '', self.metric_table(self.infos[cmd], s['macros'], s['name']), '']
             lines += ['</details>', '']
 
         lines += self.changelog()
+        if self.undescribed:
+            print(f'warning: metrics without description in metric-descriptions.json: {", ".join(sorted(self.undescribed))}',
+                  file=sys.stderr)
         return '\n'.join(lines).rstrip() + '\n', len(order)
 
     OBJECT_LABELS = {'plugin_pack': 'Plugin pack', 'host_template': 'Host template',

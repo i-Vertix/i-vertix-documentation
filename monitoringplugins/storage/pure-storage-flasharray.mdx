@@ -173,22 +173,22 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `array.space.usage.bytes` | `B` |  | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `array.space.free.bytes` | `B` |  | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
-| `array.space.usage.percentage` | `%` |  | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
-| `array.data.reduction.count` |  | data reduction | `WARNING-DATA-REDUCTION`, `CRITICAL-DATA-REDUCTION` |
-| `array.io.read.usage.bytespersecond` | `B/s` | read bytes:  /s | `WARNING-READ-BYTES`, `CRITICAL-READ-BYTES` |
-| `array.io.read.usage.bytesperread` |  | bytes read | `WARNING-BYTES-PER-READ`, `CRITICAL-BYTES-PER-READ` |
-| `array.io.read.usage.readspersec` |  | read: /s | `WARNING-READS-PER-SEC`, `CRITICAL-READS-PER-SEC` |
-| `array.io.read.usage.serviceusecperreadop` |  | service usec read operation:  µs | `WARNING-SERVICE-USEC-PER-READ-OPERATION`, `CRITICAL-SERVICE-USEC-PER-READ-OPERATION` |
-| `array.io.read.usage.usecperreadop` |  | usec per read operation:  µs | `WARNING-USEC-PER-READ-OPERATION`, `CRITICAL-USEC-PER-READ-OPERATION` |
-| `array.io.read.usage.queueusecperreadop` |  | queue usec per read operation:  µs | `WARNING-QUEUE-USEC-PER-READ-OPERATION`, `CRITICAL-QUEUE-USEC-PER-READ-OPERATION` |
-| `array.io.write.usage.bytespersecond` | `B/s` | write bytes:  /s | `WARNING-WRITE-BYTES`, `CRITICAL-WRITE-BYTES` |
-| `array.io.write.usage.bytesperwrite` |  | bytes write | `WARNING-BYTES-PER-WRITE`, `CRITICAL-BYTES-PER-WRITE` |
-| `array.io.write.usage.writespersec` |  | write: /s | `WARNING-WRITES-PER-SEC`, `CRITICAL-WRITES-PER-SEC` |
-| `array.io.write.usage.serviceusecwriteop` |  | service usec read operation:  µs | `WARNING-SERVICE-USEC-PER-WRITE-OPERATION`, `CRITICAL-SERVICE-USEC-PER-WRITE-OPERATION` |
-| `array.io.write.usage.usecperwriteop` |  | usec per write operation:  µs | `WARNING-USEC-PER-WRITE-OPERATION`, `CRITICAL-USEC-PER-WRITE-OPERATION` |
-| `array.io.write.usage.queueusecperwriteop` |  | queue usec per write operation:  µs | `WARNING-QUEUE-USEC-PER-WRITE-OPERATION`, `CRITICAL-QUEUE-USEC-PER-WRITE-OPERATION` |
+| `array.space.usage.bytes` | `B` | Used space of the array | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `array.space.free.bytes` | `B` | Free space of the array | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
+| `array.space.usage.percentage` | `%` | Used space of the array in percent | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `array.data.reduction.count` |  | Data reduction ratio of the array | `WARNING-DATA-REDUCTION`, `CRITICAL-DATA-REDUCTION` |
+| `array.io.read.usage.bytespersecond` | `B/s` | Read throughput | `WARNING-READ-BYTES`, `CRITICAL-READ-BYTES` |
+| `array.io.read.usage.bytesperread` |  | Average bytes per read operation | `WARNING-BYTES-PER-READ`, `CRITICAL-BYTES-PER-READ` |
+| `array.io.read.usage.readspersec` |  | Read operations rate | `WARNING-READS-PER-SEC`, `CRITICAL-READS-PER-SEC` |
+| `array.io.read.usage.serviceusecperreadop` |  | Service time per read operation | `WARNING-SERVICE-USEC-PER-READ-OPERATION`, `CRITICAL-SERVICE-USEC-PER-READ-OPERATION` |
+| `array.io.read.usage.usecperreadop` |  | Latency per read operation | `WARNING-USEC-PER-READ-OPERATION`, `CRITICAL-USEC-PER-READ-OPERATION` |
+| `array.io.read.usage.queueusecperreadop` |  | Queue time per read operation | `WARNING-QUEUE-USEC-PER-READ-OPERATION`, `CRITICAL-QUEUE-USEC-PER-READ-OPERATION` |
+| `array.io.write.usage.bytespersecond` | `B/s` | Write throughput | `WARNING-WRITE-BYTES`, `CRITICAL-WRITE-BYTES` |
+| `array.io.write.usage.bytesperwrite` |  | Average bytes per write operation | `WARNING-BYTES-PER-WRITE`, `CRITICAL-BYTES-PER-WRITE` |
+| `array.io.write.usage.writespersec` |  | Write operations rate | `WARNING-WRITES-PER-SEC`, `CRITICAL-WRITES-PER-SEC` |
+| `array.io.write.usage.serviceusecwriteop` |  | Service time per write operation | `WARNING-SERVICE-USEC-PER-WRITE-OPERATION`, `CRITICAL-SERVICE-USEC-PER-WRITE-OPERATION` |
+| `array.io.write.usage.usecperwriteop` |  | Latency per write operation | `WARNING-USEC-PER-WRITE-OPERATION`, `CRITICAL-USEC-PER-WRITE-OPERATION` |
+| `array.io.write.usage.queueusecperwriteop` |  | Queue time per write operation | `WARNING-QUEUE-USEC-PER-WRITE-OPERATION`, `CRITICAL-QUEUE-USEC-PER-WRITE-OPERATION` |
 
 </div>
 
@@ -275,12 +275,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `volume.space.usage.bytes` | `B` |  | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `volume.space.free.bytes` | `B` |  | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
-| `volume.space.usage.percentage` | `%` |  | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
-| `volume.data.reduction.count` |  | data reduction | `WARNING-DATA-REDUCTION`, `CRITICAL-DATA-REDUCTION` |
-| `volume.io.read.usage.bytespersecond` | `B/s` | read:  /s |  |
-| `volume.io.write.usage.bytespersecond` | `B/s` | write:  /s |  |
+| `volume.space.usage.bytes` | `B` | Used space of the volume | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `volume.space.free.bytes` | `B` | Free space of the volume | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
+| `volume.space.usage.percentage` | `%` | Used space of the volume in percent | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `volume.data.reduction.count` |  | Data reduction ratio of the volume | `WARNING-DATA-REDUCTION`, `CRITICAL-DATA-REDUCTION` |
+| `volume.io.read.usage.bytespersecond` | `B/s` | Read throughput |  |
+| `volume.io.write.usage.bytespersecond` | `B/s` | Write throughput |  |
 
 </div>
 
@@ -311,7 +311,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

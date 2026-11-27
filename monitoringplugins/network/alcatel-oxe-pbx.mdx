@@ -116,8 +116,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | %% | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
-| `core.cpu.utilization.percentage` | `%` | usage :  %% | `WARNING-CORE`, `CRITICAL-CORE` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
+| `core.cpu.utilization.percentage` | `%` | CPU usage of the core | `WARNING-CORE`, `CRITICAL-CORE` |
 
 </div>
 
@@ -160,13 +160,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `domain.communications.external.current.count` |  |  | `WARNING-CAC-USAGE`, `CRITICAL-CAC-USAGE` |
-| `domain.communications.external.overrun.count` |  | conference overrun | `WARNING-CAC-OVERRUN`, `CRITICAL-CAC-OVERRUN` |
-| `domain.conference.circuits.current.count` |  |  | `WARNING-CONFERENCE-USAGE`, `CRITICAL-CONFERENCE-USAGE` |
-| `domain.conference.circuits.outoforder.count` |  | conference out of order | `WARNING-CONF-OUTOFORDER`, `CRITICAL-CONF-OUTOFORDER` |
-| `domain.compressors.current.count` |  |  | `WARNING-DSP-USAGE`, `CRITICAL-DSP-USAGE` |
-| `domain.compressors.outofservice.count` |  | compressor out of service | `WARNING-DSP-OUTOFSERVICE`, `CRITICAL-DSP-OUTOFSERVICE` |
-| `domain.compressors.overrun.count` |  | compressor overrun | `WARNING-DSP-OVERRUN`, `CRITICAL-DSP-OVERRUN` |
+| `domain.communications.external.current.count` |  | Current external communications of the domain | `WARNING-CAC-USAGE`, `CRITICAL-CAC-USAGE` |
+| `domain.communications.external.overrun.count` |  | External communications overrun (conference overrun) | `WARNING-CAC-OVERRUN`, `CRITICAL-CAC-OVERRUN` |
+| `domain.conference.circuits.current.count` |  | Conference circuits currently in use | `WARNING-CONFERENCE-USAGE`, `CRITICAL-CONFERENCE-USAGE` |
+| `domain.conference.circuits.outoforder.count` |  | Conference circuits out of order | `WARNING-CONF-OUTOFORDER`, `CRITICAL-CONF-OUTOFORDER` |
+| `domain.compressors.current.count` |  | Compressors currently in use | `WARNING-DSP-USAGE`, `CRITICAL-DSP-USAGE` |
+| `domain.compressors.outofservice.count` |  | Compressors out of service | `WARNING-DSP-OUTOFSERVICE`, `CRITICAL-DSP-OUTOFSERVICE` |
+| `domain.compressors.overrun.count` |  | Compressor overruns | `WARNING-DSP-OVERRUN`, `CRITICAL-DSP-OVERRUN` |
 
 </div>
 
@@ -206,15 +206,15 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `memory.free.bytes` | `B` |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `memory.usage.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
-| `memory.buffer.bytes` | `B` | Buffer | `WARNING-BUFFER`, `CRITICAL-BUFFER` |
-| `memory.cached.bytes` | `B` | Cached | `WARNING-CACHED`, `CRITICAL-CACHED` |
-| `memory.shared.bytes` | `B` | Shared | `WARNING-SHARED`, `CRITICAL-SHARED` |
-| `swap.usage.bytes` | `B` |  |  |
-| `swap.free.bytes` | `B` |  |  |
-| `swap.usage.percentage` | `%` | Swap Used :  %% |  |
+| `memory.usage.bytes` | `B` | Used memory | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `memory.free.bytes` | `B` | Free memory | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `memory.buffer.bytes` | `B` | Memory used for buffers | `WARNING-BUFFER`, `CRITICAL-BUFFER` |
+| `memory.cached.bytes` | `B` | Memory used for cache | `WARNING-CACHED`, `CRITICAL-CACHED` |
+| `memory.shared.bytes` | `B` | Shared memory | `WARNING-SHARED`, `CRITICAL-SHARED` |
+| `swap.usage.bytes` | `B` | Used swap space |  |
+| `swap.free.bytes` | `B` | Free swap space |  |
+| `swap.usage.percentage` | `%` | Used swap space in percent |  |
 
 </div>
 
@@ -286,9 +286,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.partitions.count` |  | Partitions count |  |
-| `storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `storage.access.count` |  |  | `WARNING-ACCESS`, `CRITICAL-ACCESS` |
+| `storage.partitions.count` |  | Number of partitions |  |
+| `storage.space.usage.bytes` | `B` | Used storage space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.access.count` |  | Number of storage accesses | `WARNING-ACCESS`, `CRITICAL-ACCESS` |
 
 </div>
 
@@ -322,9 +322,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `swap.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `swap.free.bytes` | `B` |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `swap.usage.percentage` | `%` | Used :  %% | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `swap.usage.bytes` | `B` | Used swap space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `swap.free.bytes` | `B` | Free swap space | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `swap.usage.percentage` | `%` | Used swap space in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
 
 </div>
 
@@ -360,8 +360,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `trunk.channels.usage.count` |  |  | `WARNING-CHANNEL-USAGE`, `CRITICAL-CHANNEL-USAGE` |
-| `trunk.channels.outofservice.count` |  | channels out of service | `WARNING-CHANNEL-OUTOFSERVICE`, `CRITICAL-CHANNEL-OUTOFSERVICE` |
+| `trunk.channels.usage.count` |  | Number of channels in use | `WARNING-CHANNEL-USAGE`, `CRITICAL-CHANNEL-USAGE` |
+| `trunk.channels.outofservice.count` |  | Channels out of service | `WARNING-CHANNEL-OUTOFSERVICE`, `CRITICAL-CHANNEL-OUTOFSERVICE` |
 
 </div>
 
@@ -392,7 +392,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -423,7 +423,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

@@ -154,21 +154,21 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `nodes.total.count` |  | Nodes | `WARNING-NODES-TOTAL`, `CRITICAL-NODES-TOTAL` |
-| `nodes.data.count` |  | Nodes Data | `WARNING-NODES-DATA`, `CRITICAL-NODES-DATA` |
-| `nodes.coordinating.count` |  | Nodes Coordinating | `WARNING-NODES-COORDINATING`, `CRITICAL-NODES-COORDINATING` |
-| `nodes.master.count` |  | Nodes Master | `WARNING-NODES-MASTER`, `CRITICAL-NODES-MASTER` |
-| `nodes.ingest.count` |  | Nodes Ingest | `WARNING-NODES-INGEST`, `CRITICAL-NODES-INGEST` |
-| `indices.total.count` |  | Indices | `WARNING-INDICES-TOTAL`, `CRITICAL-INDICES-TOTAL` |
-| `shards.total.count` |  | Shards | `WARNING-SHAREDS-TOTAL`, `CRITICAL-SHAREDS-TOTAL` |
-| `shards.active.count` |  | Shards Active | `WARNING-SHAREDS-ACTIVE-COUNT`, `CRITICAL-SHAREDS-ACTIVE-COUNT` |
-| `shards.active.percentage` | `%` | Shards Active: %% | `WARNING-SHAREDS-ACTIVE-PERC`, `CRITICAL-SHAREDS-ACTIVE-PERC` |
-| `shards.unassigned.count` |  | Shards Unassigned | `WARNING-SHAREDS-UNASSIGNED`, `CRITICAL-SHAREDS-UNASSIGNED` |
-| `shards.relocating.count` |  | Shards Relocating | `WARNING-SHAREDS-RELOCATING`, `CRITICAL-SHAREDS-RELOCATING` |
-| `shards.initializing.count` |  | Shards Initializing | `WARNING-SHAREDS-INITIALIZING`, `CRITICAL-SHAREDS-INITIALIZING` |
-| `tasks.pending.count` |  | Tasks Pending | `WARNING-TASKS-PENDING`, `CRITICAL-TASKS-PENDING` |
-| `documents.total.count` |  | Documents | `WARNING-DOCUMENTS-TOTAL`, `CRITICAL-DOCUMENTS-TOTAL` |
-| `data.size.bytes` | `B` | Data | `WARNING-DATA-SIZE`, `CRITICAL-DATA-SIZE` |
+| `nodes.total.count` |  | Total number of nodes | `WARNING-NODES-TOTAL`, `CRITICAL-NODES-TOTAL` |
+| `nodes.data.count` |  | Number of data nodes | `WARNING-NODES-DATA`, `CRITICAL-NODES-DATA` |
+| `nodes.coordinating.count` |  | Number of coordinating nodes | `WARNING-NODES-COORDINATING`, `CRITICAL-NODES-COORDINATING` |
+| `nodes.master.count` |  | Number of master nodes | `WARNING-NODES-MASTER`, `CRITICAL-NODES-MASTER` |
+| `nodes.ingest.count` |  | Number of ingest nodes | `WARNING-NODES-INGEST`, `CRITICAL-NODES-INGEST` |
+| `indices.total.count` |  | Total number of indices | `WARNING-INDICES-TOTAL`, `CRITICAL-INDICES-TOTAL` |
+| `shards.total.count` |  | Total number of shards | `WARNING-SHAREDS-TOTAL`, `CRITICAL-SHAREDS-TOTAL` |
+| `shards.active.count` |  | Number of active shards | `WARNING-SHAREDS-ACTIVE-COUNT`, `CRITICAL-SHAREDS-ACTIVE-COUNT` |
+| `shards.active.percentage` | `%` | Active shards in percent | `WARNING-SHAREDS-ACTIVE-PERC`, `CRITICAL-SHAREDS-ACTIVE-PERC` |
+| `shards.unassigned.count` |  | Number of unassigned shards | `WARNING-SHAREDS-UNASSIGNED`, `CRITICAL-SHAREDS-UNASSIGNED` |
+| `shards.relocating.count` |  | Number of relocating shards | `WARNING-SHAREDS-RELOCATING`, `CRITICAL-SHAREDS-RELOCATING` |
+| `shards.initializing.count` |  | Number of initializing shards | `WARNING-SHAREDS-INITIALIZING`, `CRITICAL-SHAREDS-INITIALIZING` |
+| `tasks.pending.count` |  | Number of pending tasks | `WARNING-TASKS-PENDING`, `CRITICAL-TASKS-PENDING` |
+| `documents.total.count` |  | Total number of documents | `WARNING-DOCUMENTS-TOTAL`, `CRITICAL-DOCUMENTS-TOTAL` |
+| `data.size.bytes` | `B` | Size of the data | `WARNING-DATA-SIZE`, `CRITICAL-DATA-SIZE` |
 
 </div>
 
@@ -209,11 +209,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `indice.documents.total.count` |  | Documents | `WARNING-DOCUMENTS-TOTAL`, `CRITICAL-DOCUMENTS-TOTAL` |
-| `indice.data.primaries.size.bytes` | `B` | Data Primaries | `WARNING-DATA-SIZE-PRIMARIES`, `CRITICAL-DATA-SIZE-PRIMARIES` |
-| `indice.data.total.size.bytes` | `B` | Data Total | `WARNING-DATA-SIZE-TOTAL`, `CRITICAL-DATA-SIZE-TOTAL` |
-| `shards.active.count` |  | Shards Active | `WARNING-SHAREDS-ACTIVE`, `CRITICAL-SHAREDS-ACTIVE` |
-| `shards.unassigned.count` |  | Shards Unassigned | `WARNING-SHAREDS-UNASSIGNED`, `CRITICAL-SHAREDS-UNASSIGNED` |
+| `indice.documents.total.count` |  | Number of documents in the index | `WARNING-DOCUMENTS-TOTAL`, `CRITICAL-DOCUMENTS-TOTAL` |
+| `indice.data.primaries.size.bytes` | `B` | Data size of the primary shards | `WARNING-DATA-SIZE-PRIMARIES`, `CRITICAL-DATA-SIZE-PRIMARIES` |
+| `indice.data.total.size.bytes` | `B` | Total data size of the index | `WARNING-DATA-SIZE-TOTAL`, `CRITICAL-DATA-SIZE-TOTAL` |
+| `shards.active.count` |  | Number of active shards | `WARNING-SHAREDS-ACTIVE`, `CRITICAL-SHAREDS-ACTIVE` |
+| `shards.unassigned.count` |  | Number of unassigned shards | `WARNING-SHAREDS-UNASSIGNED`, `CRITICAL-SHAREDS-UNASSIGNED` |
 
 </div>
 
@@ -272,11 +272,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `node.jvm.heap.usage.percentage` | `%` | JVM Heap: %% | `WARNING-JVM-HEAP`, `CRITICAL-JVM-HEAP` |
-| `node.jvm.heap.usage.bytes` | `B` | JVM Heap Bytes | `WARNING-JVM-HEAP-BYTES`, `CRITICAL-JVM-HEAP-BYTES` |
-| `node.disk.free.bytes` | `B` | Free Disk Space | `WARNING-DISK-FREE`, `CRITICAL-DISK-FREE` |
-| `node.documents.total.count` |  | Documents | `WARNING-DOCUMENTS-TOTAL`, `CRITICAL-DOCUMENTS-TOTAL` |
-| `node.data.size.bytes` | `B` | Data | `WARNING-DATA-SIZE`, `CRITICAL-DATA-SIZE` |
+| `node.jvm.heap.usage.percentage` | `%` | Used JVM heap memory of the node in percent | `WARNING-JVM-HEAP`, `CRITICAL-JVM-HEAP` |
+| `node.jvm.heap.usage.bytes` | `B` | Used JVM heap memory of the node | `WARNING-JVM-HEAP-BYTES`, `CRITICAL-JVM-HEAP-BYTES` |
+| `node.disk.free.bytes` | `B` | Free disk space on the node | `WARNING-DISK-FREE`, `CRITICAL-DISK-FREE` |
+| `node.documents.total.count` |  | Number of documents on the node | `WARNING-DOCUMENTS-TOTAL`, `CRITICAL-DOCUMENTS-TOTAL` |
+| `node.data.size.bytes` | `B` | Data size on the node | `WARNING-DATA-SIZE`, `CRITICAL-DATA-SIZE` |
 
 </div>
 
@@ -307,7 +307,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -346,7 +346,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `query.match.count` |  | Result count | `WARNING-COUNT`, `CRITICAL-COUNT` |
+| `query.match.count` |  | Number of results matching the query | `WARNING-COUNT`, `CRITICAL-COUNT` |
 
 </div>
 

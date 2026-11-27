@@ -189,8 +189,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | CPU(s) average usage is  %% | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
-| `core.cpu.utilization.percentage` | `%` | usage :  %% | `WARNING-CORE`, `CRITICAL-CORE` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
+| `core.cpu.utilization.percentage` | `%` | CPU usage of the core | `WARNING-CORE`, `CRITICAL-CORE` |
 
 </div>
 
@@ -238,8 +238,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `core.cpu.utilization.percentage` | `%` |  |  |
-| `cpu.utilization.percentage` | `%` |  |  |
+| `core.cpu.utilization.percentage` | `%` | CPU usage of the core |  |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores |  |
 
 </div>
 
@@ -281,12 +281,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `device.io.read.usage.bytespersecond` | `B/s` | read I/O :  /s | `WARNING-READ-USAGE`, `CRITICAL-READ-USAGE` |
-| `device.io.write.usage.bytespersecond` | `B/s` | write I/O :  /s | `WARNING-WRITE-USAGE`, `CRITICAL-WRITE-USAGE` |
-| `device.io.read.wait.milliseconds` | `ms` | read wait:  ms | `WARNING-READ-WAIT`, `CRITICAL-READ-WAIT` |
-| `device.io.write.wait.milliseconds` | `ms` | write wait:  ms | `WARNING-WRITE-WAIT`, `CRITICAL-WRITE-WAIT` |
-| `device.io.servicetime.count` |  | svctm |  |
-| `device.io.utils.percentage` | `%` | %tils:  %% | `WARNING-UTILS`, `CRITICAL-UTILS` |
+| `device.io.read.usage.bytespersecond` | `B/s` | Disk read throughput | `WARNING-READ-USAGE`, `CRITICAL-READ-USAGE` |
+| `device.io.write.usage.bytespersecond` | `B/s` | Disk write throughput | `WARNING-WRITE-USAGE`, `CRITICAL-WRITE-USAGE` |
+| `device.io.read.wait.milliseconds` | `ms` | Average wait time of read requests | `WARNING-READ-WAIT`, `CRITICAL-READ-WAIT` |
+| `device.io.write.wait.milliseconds` | `ms` | Average wait time of write requests | `WARNING-WRITE-WAIT`, `CRITICAL-WRITE-WAIT` |
+| `device.io.servicetime.count` |  | Average service time of I/O requests |  |
+| `device.io.utils.percentage` | `%` | Disk utilization | `WARNING-UTILS`, `CRITICAL-UTILS` |
 
 </div>
 
@@ -317,12 +317,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `avg_load1` |  |  | `WARNING`, `CRITICAL` |
-| `avg_load5` |  |  | `WARNING`, `CRITICAL` |
-| `avg_load15` |  |  | `WARNING`, `CRITICAL` |
-| `load1` |  |  |  |
-| `load5` |  |  |  |
-| `load15` |  |  |  |
+| `avg_load1` |  | Average load over 1 minute | `WARNING`, `CRITICAL` |
+| `avg_load5` |  | Average load over 5 minutes | `WARNING`, `CRITICAL` |
+| `avg_load15` |  | Average load over 15 minutes | `WARNING`, `CRITICAL` |
+| `load1` |  | System load over 1 minute |  |
+| `load5` |  | System load over 5 minutes |  |
+| `load15` |  | System load over 15 minutes |  |
 
 </div>
 
@@ -366,17 +366,17 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.bytes` | `B` |  | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
-| `memory.free.bytes` | `B` |  | `WARNING-MEMORY-USAGE-FREE`, `CRITICAL-MEMORY-USAGE-FREE` |
-| `memory.usage.percentage` | `%` |  | `WARNING-MEMORY-USAGE-PRCT`, `CRITICAL-MEMORY-USAGE-PRCT` |
-| `memory.available.bytes` | `B` |  | `WARNING-MEMORY-AVAILABLE`, `CRITICAL-MEMORY-AVAILABLE` |
-| `memory.available.percentage` | `%` |  | `WARNING-MEMORY-AVAILABLE-PRCT`, `CRITICAL-MEMORY-AVAILABLE-PRCT` |
-| `memory.buffer.bytes` | `B` | buffer | `WARNING-BUFFER`, `CRITICAL-BUFFER` |
-| `memory.cached.bytes` | `B` | cached | `WARNING-CACHED`, `CRITICAL-CACHED` |
-| `memory.slab.bytes` | `B` | slab | `WARNING-SLAB`, `CRITICAL-SLAB` |
-| `swap.usage.bytes` | `B` |  |  |
-| `swap.free.bytes` | `B` |  |  |
-| `swap.usage.percentage` | `%` |  |  |
+| `memory.usage.bytes` | `B` | Used memory | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
+| `memory.free.bytes` | `B` | Free memory | `WARNING-MEMORY-USAGE-FREE`, `CRITICAL-MEMORY-USAGE-FREE` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-MEMORY-USAGE-PRCT`, `CRITICAL-MEMORY-USAGE-PRCT` |
+| `memory.available.bytes` | `B` | Available memory | `WARNING-MEMORY-AVAILABLE`, `CRITICAL-MEMORY-AVAILABLE` |
+| `memory.available.percentage` | `%` | Available memory in percent | `WARNING-MEMORY-AVAILABLE-PRCT`, `CRITICAL-MEMORY-AVAILABLE-PRCT` |
+| `memory.buffer.bytes` | `B` | Memory used for buffers | `WARNING-BUFFER`, `CRITICAL-BUFFER` |
+| `memory.cached.bytes` | `B` | Memory used for cache | `WARNING-CACHED`, `CRITICAL-CACHED` |
+| `memory.slab.bytes` | `B` | Memory used by the kernel slab cache | `WARNING-SLAB`, `CRITICAL-SLAB` |
+| `swap.usage.bytes` | `B` | Used swap space |  |
+| `swap.free.bytes` | `B` | Free swap space |  |
+| `swap.usage.percentage` | `%` | Used swap space in percent |  |
 
 </div>
 
@@ -441,9 +441,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `peers.detected.count` |  | Number of ntp peers | `WARNING-PEERS`, `CRITICAL-PEERS` |
-| `peer.time.offset.milliseconds` | `ms` | offset:  ms | `WARNING-OFFSET`, `CRITICAL-OFFSET` |
-| `peer.stratum.count` |  | stratum | `WARNING-STRATUM`, `CRITICAL-STRATUM` |
+| `peers.detected.count` |  | Number of NTP peers | `WARNING-PEERS`, `CRITICAL-PEERS` |
+| `peer.time.offset.milliseconds` | `ms` | Time offset to the NTP peer | `WARNING-OFFSET`, `CRITICAL-OFFSET` |
+| `peer.stratum.count` |  | Stratum of the NTP peer | `WARNING-STRATUM`, `CRITICAL-STRATUM` |
 
 </div>
 
@@ -485,10 +485,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `interface.packets.in.discard.percentage` | `%` |  | `WARNING-IN-DISCARD`, `CRITICAL-IN-DISCARD` |
-| `interface.packets.out.discard.percentage` | `%` |  | `WARNING-OUT-DISCARD`, `CRITICAL-OUT-DISCARD` |
-| `interface.packets.in.error.percentage` | `%` |  | `WARNING-IN-ERROR`, `CRITICAL-IN-ERROR` |
-| `interface.packets.out.error.percentage` | `%` |  | `WARNING-OUT-ERROR`, `CRITICAL-OUT-ERROR` |
+| `interface.packets.in.discard.percentage` | `%` | Discarded inbound packets in percent | `WARNING-IN-DISCARD`, `CRITICAL-IN-DISCARD` |
+| `interface.packets.out.discard.percentage` | `%` | Discarded outbound packets in percent | `WARNING-OUT-DISCARD`, `CRITICAL-OUT-DISCARD` |
+| `interface.packets.in.error.percentage` | `%` | Inbound packets with errors in percent | `WARNING-IN-ERROR`, `CRITICAL-IN-ERROR` |
+| `interface.packets.out.error.percentage` | `%` | Outbound packets with errors in percent | `WARNING-OUT-ERROR`, `CRITICAL-OUT-ERROR` |
 
 </div>
 
@@ -528,12 +528,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.pgpin.usage.bytespersecond` | `B/s` | pgpgin :  /s | `WARNING-PGPGIN`, `CRITICAL-PGPGIN` |
-| `system.pgpgout.usage.bytespersecond` | `B/s` | pgpgout :  /s | `WARNING-PGPGOUT`, `CRITICAL-PGPGOUT` |
-| `system.pswpin.usage.bytespersecond` | `B/s` | pswpin :  /s | `WARNING-PSWPIN`, `CRITICAL-PSWPIN` |
-| `system.pswpout.usage.bytespersecond` | `B/s` | pswpout :  /s | `WARNING-PSWPOUT`, `CRITICAL-PSWPOUT` |
-| `system.pgfault.usage.bytespersecond` | `B/s` | pgfault :  /s | `WARNING-PGFAULT`, `CRITICAL-PGFAULT` |
-| `system.pgmajfault.usage.bytespersecond` | `B/s` | pgmajfault :  /s | `WARNING-PGMAJFAULT`, `CRITICAL-PGMAJFAULT` |
+| `system.pgpin.usage.bytespersecond` | `B/s` | Paged in rate | `WARNING-PGPGIN`, `CRITICAL-PGPGIN` |
+| `system.pgpgout.usage.bytespersecond` | `B/s` | Paged out rate | `WARNING-PGPGOUT`, `CRITICAL-PGPGOUT` |
+| `system.pswpin.usage.bytespersecond` | `B/s` | Swapped in rate | `WARNING-PSWPIN`, `CRITICAL-PSWPIN` |
+| `system.pswpout.usage.bytespersecond` | `B/s` | Swapped out rate | `WARNING-PSWPOUT`, `CRITICAL-PSWPOUT` |
+| `system.pgfault.usage.bytespersecond` | `B/s` | Page fault rate | `WARNING-PGFAULT`, `CRITICAL-PGFAULT` |
+| `system.pgmajfault.usage.bytespersecond` | `B/s` | Major page fault rate | `WARNING-PGMAJFAULT`, `CRITICAL-PGMAJFAULT` |
 
 </div>
 
@@ -602,9 +602,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `swap.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `swap.free.bytes` | `B` |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `swap.usage.percentage` | `%` | Swap used:  %% | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `swap.usage.bytes` | `B` | Used swap space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `swap.free.bytes` | `B` | Free swap space | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `swap.usage.percentage` | `%` | Used swap space in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
 
 </div>
 
@@ -644,8 +644,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-IN`, `CRITICAL-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-OUT`, `CRITICAL-OUT` |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-IN`, `CRITICAL-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-OUT`, `CRITICAL-OUT` |
 
 </div>
 
@@ -675,7 +675,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING`, `CRITICAL` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -706,7 +706,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -743,7 +743,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `ssh.response.time.seconds` | `s` | response time: s | `WARNING-TIME`, `CRITICAL-TIME` |
+| `ssh.response.time.seconds` | `s` | Response time of the SSH check | `WARNING-TIME`, `CRITICAL-TIME` |
 
 </div>
 
@@ -776,7 +776,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `command.exit.code.count` |  |  |  |
+| `command.exit.code.count` |  | Exit code of the command |  |
 
 </div>
 
@@ -807,7 +807,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `command.exit.code.count` |  |  |  |
+| `command.exit.code.count` |  | Exit code of the command |  |
 
 </div>
 
@@ -862,7 +862,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `file.mtime.last.seconds` | `s` |  | `WARNING`, `CRITICAL` |
+| `file.mtime.last.seconds` | `s` | Time since last file modification | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -897,8 +897,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `file.size.bytes` | `B` |  |  |
-| `files.size.bytes` | `B` |  |  |
+| `file.size.bytes` | `B` | File size |  |
+| `files.size.bytes` | `B` | Total size of files |  |
 
 </div>
 
@@ -933,7 +933,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.inodes.usage.percentage` | `%` | used:  %% | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.inodes.usage.percentage` | `%` | Used inodes in percent | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -977,13 +977,13 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `lv.detected.count` |  | number of direct LV detected | `WARNING-LV-DETECTED`, `CRITICAL-LV-DETECTED` |
-| `vg.detected.count` |  | number of direct VG detected | `WARNING-VG-DETECTED`, `CRITICAL-VG-DETECTED` |
-| `lv.data.usage.percentage` | `%` | data usage:  %% | `WARNING-LV-DATA-USAGE`, `CRITICAL-LV-DATA-USAGE` |
-| `lv.meta.usage.percentage` | `%` | meta usage:  %% | `WARNING-LV-META-USAGE`, `CRITICAL-LV-META-USAGE` |
-| `vg.space.usage.bytes` | `B` |  | `WARNING-VG-SPACE-USAGE`, `CRITICAL-VG-SPACE-USAGE` |
-| `vg.space.free.bytes` | `B` |  | `WARNING-VG-SPACE-USAGE-FREE`, `CRITICAL-VG-SPACE-USAGE-FREE` |
-| `vg.space.usage.percentage` | `%` |  | `WARNING-VG-SPACE-USAGE-PRCT`, `CRITICAL-VG-SPACE-USAGE-PRCT` |
+| `lv.detected.count` |  | Number of detected logical volumes | `WARNING-LV-DETECTED`, `CRITICAL-LV-DETECTED` |
+| `vg.detected.count` |  | Number of detected volume groups | `WARNING-VG-DETECTED`, `CRITICAL-VG-DETECTED` |
+| `lv.data.usage.percentage` | `%` | Data usage of the logical volume | `WARNING-LV-DATA-USAGE`, `CRITICAL-LV-DATA-USAGE` |
+| `lv.meta.usage.percentage` | `%` | Metadata usage of the logical volume | `WARNING-LV-META-USAGE`, `CRITICAL-LV-META-USAGE` |
+| `vg.space.usage.bytes` | `B` | Used space of the volume group | `WARNING-VG-SPACE-USAGE`, `CRITICAL-VG-SPACE-USAGE` |
+| `vg.space.free.bytes` | `B` | Free space of the volume group | `WARNING-VG-SPACE-USAGE-FREE`, `CRITICAL-VG-SPACE-USAGE-FREE` |
+| `vg.space.usage.percentage` | `%` | Used space of the volume group in percent | `WARNING-VG-SPACE-USAGE-PRCT`, `CRITICAL-VG-SPACE-USAGE-PRCT` |
 
 </div>
 
@@ -1016,7 +1016,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.files.open.count` |  | current open files | `WARNING-FILES-OPEN`, `CRITICAL-FILES-OPEN` |
+| `system.files.open.count` |  | Number of open files | `WARNING-FILES-OPEN`, `CRITICAL-FILES-OPEN` |
 
 </div>
 
@@ -1070,11 +1070,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `processes.total.count` |  | Number of current processes | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
-| `processes.memory.usage.bytes` | `B` | memory used | `WARNING-TOTAL-MEMORY-USAGE`, `CRITICAL-TOTAL-MEMORY-USAGE` |
-| `processes.cpu.utilization.percentage` | `%` | cpu usage:  %% | `WARNING-TOTAL-CPU-UTILIZATION`, `CRITICAL-TOTAL-CPU-UTILIZATION` |
-| `processes.disks.io.read.usage.bytespersecond` | `B/s` | disks read:  /s | `WARNING-TOTAL-DISKS-READ`, `CRITICAL-TOTAL-DISKS-READ` |
-| `processes.disks.io.write.usage.bytespersecond` | `B/s` | disks write:  /s | `WARNING-TOTAL-DISKS-WRITE`, `CRITICAL-TOTAL-DISKS-WRITE` |
+| `processes.total.count` |  | Total number of processes | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `processes.memory.usage.bytes` | `B` | Memory used by the processes | `WARNING-TOTAL-MEMORY-USAGE`, `CRITICAL-TOTAL-MEMORY-USAGE` |
+| `processes.cpu.utilization.percentage` | `%` | CPU usage of the processes | `WARNING-TOTAL-CPU-UTILIZATION`, `CRITICAL-TOTAL-CPU-UTILIZATION` |
+| `processes.disks.io.read.usage.bytespersecond` | `B/s` | Disk read rate of the processes | `WARNING-TOTAL-DISKS-READ`, `CRITICAL-TOTAL-DISKS-READ` |
+| `processes.disks.io.write.usage.bytespersecond` | `B/s` | Disk write rate of the processes | `WARNING-TOTAL-DISKS-WRITE`, `CRITICAL-TOTAL-DISKS-WRITE` |
 
 </div>
 
@@ -1132,11 +1132,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `processes.total.count` |  | Number of current processes | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
-| `processes.memory.usage.bytes` | `B` | memory used | `WARNING-TOTAL-MEMORY-USAGE`, `CRITICAL-TOTAL-MEMORY-USAGE` |
-| `processes.cpu.utilization.percentage` | `%` | cpu usage:  %% | `WARNING-TOTAL-CPU-UTILIZATION`, `CRITICAL-TOTAL-CPU-UTILIZATION` |
-| `processes.disks.io.read.usage.bytespersecond` | `B/s` | disks read:  /s | `WARNING-TOTAL-DISKS-READ`, `CRITICAL-TOTAL-DISKS-READ` |
-| `processes.disks.io.write.usage.bytespersecond` | `B/s` | disks write:  /s | `WARNING-TOTAL-DISKS-WRITE`, `CRITICAL-TOTAL-DISKS-WRITE` |
+| `processes.total.count` |  | Total number of processes | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `processes.memory.usage.bytes` | `B` | Memory used by the processes | `WARNING-TOTAL-MEMORY-USAGE`, `CRITICAL-TOTAL-MEMORY-USAGE` |
+| `processes.cpu.utilization.percentage` | `%` | CPU usage of the processes | `WARNING-TOTAL-CPU-UTILIZATION`, `CRITICAL-TOTAL-CPU-UTILIZATION` |
+| `processes.disks.io.read.usage.bytespersecond` | `B/s` | Disk read rate of the processes | `WARNING-TOTAL-DISKS-READ`, `CRITICAL-TOTAL-DISKS-READ` |
+| `processes.disks.io.write.usage.bytespersecond` | `B/s` | Disk write rate of the processes | `WARNING-TOTAL-DISKS-WRITE`, `CRITICAL-TOTAL-DISKS-WRITE` |
 
 </div>
 
@@ -1171,8 +1171,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `quota.data.usage.bytes` | `B` |  | `WARNING-DATA-USAGE`, `CRITICAL-DATA-USAGE` |
-| `quota.files.usage.count` |  |  | `WARNING-INODE-USAGE`, `CRITICAL-INODE-USAGE` |
+| `quota.data.usage.bytes` | `B` | Data used of the quota | `WARNING-DATA-USAGE`, `CRITICAL-DATA-USAGE` |
+| `quota.files.usage.count` |  | Files (inodes) used of the quota | `WARNING-INODE-USAGE`, `CRITICAL-INODE-USAGE` |
 
 </div>
 
@@ -1208,7 +1208,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.space.usage.bytes` | `B` | Used storage space | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -1244,7 +1244,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `journal.entries.count` |  | Journal entries | `WARNING-ENTRIES`, `CRITICAL-ENTRIES` |
+| `journal.entries.count` |  | Number of journal entries | `WARNING-ENTRIES`, `CRITICAL-ENTRIES` |
 
 </div>
 
@@ -1280,7 +1280,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `journal.entries.count` |  | Journal entries | `WARNING-ENTRIES`, `CRITICAL-ENTRIES` |
+| `journal.entries.count` |  | Number of journal entries | `WARNING-ENTRIES`, `CRITICAL-ENTRIES` |
 
 </div>
 
@@ -1316,7 +1316,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `journal.entries.count` |  | Journal entries | `WARNING-ENTRIES`, `CRITICAL-ENTRIES` |
+| `journal.entries.count` |  | Number of journal entries | `WARNING-ENTRIES`, `CRITICAL-ENTRIES` |
 
 </div>
 
@@ -1356,10 +1356,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `systemd.services.running.count` |  | Total Running | `WARNING-TOTAL-RUNNING`, `CRITICAL-TOTAL-RUNNING` |
-| `systemd.services.failed.count` |  | Total Failed | `WARNING-TOTAL-FAILED`, `CRITICAL-TOTAL-FAILED` |
-| `systemd.services.dead.count` |  | Total Dead | `WARNING-TOTAL-DEAD`, `CRITICAL-TOTAL-DEAD` |
-| `systemd.services.exited.count` |  | Total Exited | `WARNING-TOTAL-EXITED`, `CRITICAL-TOTAL-EXITED` |
+| `systemd.services.running.count` |  | Number of running services | `WARNING-TOTAL-RUNNING`, `CRITICAL-TOTAL-RUNNING` |
+| `systemd.services.failed.count` |  | Number of failed services | `WARNING-TOTAL-FAILED`, `CRITICAL-TOTAL-FAILED` |
+| `systemd.services.dead.count` |  | Number of dead services | `WARNING-TOTAL-DEAD`, `CRITICAL-TOTAL-DEAD` |
+| `systemd.services.exited.count` |  | Number of exited services | `WARNING-TOTAL-EXITED`, `CRITICAL-TOTAL-EXITED` |
 
 </div>
 

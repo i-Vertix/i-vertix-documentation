@@ -106,7 +106,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | Usage :  %% | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -162,10 +162,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `port.io.read.usage.iops` | `iops` | Read IOPS | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
-| `port.io.write.usage.iops` | `iops` | Write IOPS | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
-| `port.traffic.read.usage.bitspersecond` | `b/s` | Read Traffic :  /s | `WARNING-READ-TRAFFIC`, `CRITICAL-READ-TRAFFIC` |
-| `port.traffic.write.usage.bitspersecond` | `b/s` | Write Traffic :  /s | `WARNING-WRITE-TRAFFIC`, `CRITICAL-WRITE-TRAFFIC` |
+| `port.io.read.usage.iops` | `iops` | Read IOPS of the port | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
+| `port.io.write.usage.iops` | `iops` | Write IOPS of the port | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
+| `port.traffic.read.usage.bitspersecond` | `b/s` | Read traffic of the port | `WARNING-READ-TRAFFIC`, `CRITICAL-READ-TRAFFIC` |
+| `port.traffic.write.usage.bitspersecond` | `b/s` | Write traffic of the port | `WARNING-WRITE-TRAFFIC`, `CRITICAL-WRITE-TRAFFIC` |
 
 </div>
 
@@ -216,7 +216,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `raidgroup.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `raidgroup.space.usage.bytes` | `B` | Used space of the RAID group | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -267,14 +267,14 @@ These service templates are linked to the host template: the services are create
 |--------|------|-------------|------------------|
 | `volume.io.read.usage.iops` | `iops` | Read IOPS | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
 | `volume.io.write.usage.iops` | `iops` | Write IOPS | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
-| `volume.traffic.read.usage.bitspersecond` | `b/s` | Read Traffic :  /s | `WARNING-READ-TRAFFIC`, `CRITICAL-READ-TRAFFIC` |
-| `volume.traffic.write.usage.bitspersecond` | `b/s` | Write Traffic :  /s | `WARNING-WRITE-TRAFFIC`, `CRITICAL-WRITE-TRAFFIC` |
-| `volume.io.read.time.response.milliseconds` | `ms` | Read Response Time :  ms | `WARNING-READ-RESPONSE-TIME`, `CRITICAL-READ-RESPONSE-TIME` |
-| `volume.io.write.time.response.milliseconds` | `ms` | Write Response Time :  ms | `WARNING-WRITE-RESPONSE-TIME`, `CRITICAL-WRITE-RESPONSE-TIME` |
-| `volume.io.read.time.processing.milliseconds` | `ms` | Read Processing Time :  ms | `WARNING-READ-PROCESSING-TIME`, `CRITICAL-READ-PROCESSING-TIME` |
-| `volume.io.write.time.processing.milliseconds` | `ms` | Write Processing Time :  ms | `WARNING-WRITE-PROCESSING-TIME`, `CRITICAL-WRITE-PROCESSING-TIME` |
-| `volume.io.read.cache.hits.percentage` | `%` | Read Cache Hit Rate :  %% | `WARNING-READ-CACHE-HIT-RATE`, `CRITICAL-READ-CACHE-HIT-RATE` |
-| `volume.io.write.cache.hits.percentage` | `%` | Write Cache Hit Rate :  %% | `WARNING-WRITE-CACHE-HIT-RATE`, `CRITICAL-WRITE-CACHE-HIT-RATE` |
+| `volume.traffic.read.usage.bitspersecond` | `b/s` | Read traffic | `WARNING-READ-TRAFFIC`, `CRITICAL-READ-TRAFFIC` |
+| `volume.traffic.write.usage.bitspersecond` | `b/s` | Write traffic | `WARNING-WRITE-TRAFFIC`, `CRITICAL-WRITE-TRAFFIC` |
+| `volume.io.read.time.response.milliseconds` | `ms` | Read response time | `WARNING-READ-RESPONSE-TIME`, `CRITICAL-READ-RESPONSE-TIME` |
+| `volume.io.write.time.response.milliseconds` | `ms` | Write response time | `WARNING-WRITE-RESPONSE-TIME`, `CRITICAL-WRITE-RESPONSE-TIME` |
+| `volume.io.read.time.processing.milliseconds` | `ms` | Read processing time | `WARNING-READ-PROCESSING-TIME`, `CRITICAL-READ-PROCESSING-TIME` |
+| `volume.io.write.time.processing.milliseconds` | `ms` | Write processing time | `WARNING-WRITE-PROCESSING-TIME`, `CRITICAL-WRITE-PROCESSING-TIME` |
+| `volume.io.read.cache.hits.percentage` | `%` | Read cache hit rate | `WARNING-READ-CACHE-HIT-RATE`, `CRITICAL-READ-CACHE-HIT-RATE` |
+| `volume.io.write.cache.hits.percentage` | `%` | Write cache hit rate | `WARNING-WRITE-CACHE-HIT-RATE`, `CRITICAL-WRITE-CACHE-HIT-RATE` |
 
 </div>
 
@@ -305,7 +305,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

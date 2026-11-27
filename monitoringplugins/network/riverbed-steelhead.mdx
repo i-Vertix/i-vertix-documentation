@@ -151,10 +151,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `wan2lan_lan` | `B/s` | Wan2Lan on Lan:  /s | `WARNING-WAN2LAN-LAN`, `CRITICAL-WAN2LAN-LAN` |
-| `wan2lan_wan` | `B/s` | Wan2Lan on Wan:  /s | `WARNING-WAN2LAN-WAN`, `CRITICAL-WAN2LAN-WAN` |
-| `lan2wan_lan` | `B/s` | Lan2Wan on Lan:  /s | `WARNING-LAN2WAN-LAN`, `CRITICAL-LAN2WAN-LAN` |
-| `lan2wan_wan` | `B/s` | Lan2Wan on Wan:  /s | `WARNING-LAN2WAN-WAN`, `CRITICAL-LAN2WAN-WAN` |
+| `wan2lan_lan` | `B/s` | Wan2Lan traffic on the LAN side | `WARNING-WAN2LAN-LAN`, `CRITICAL-WAN2LAN-LAN` |
+| `wan2lan_wan` | `B/s` | Wan2Lan traffic on the WAN side | `WARNING-WAN2LAN-WAN`, `CRITICAL-WAN2LAN-WAN` |
+| `lan2wan_lan` | `B/s` | LAN to WAN throughput on the LAN side | `WARNING-LAN2WAN-LAN`, `CRITICAL-LAN2WAN-LAN` |
+| `lan2wan_wan` | `B/s` | LAN to WAN throughput on the WAN side | `WARNING-LAN2WAN-WAN`, `CRITICAL-LAN2WAN-WAN` |
 
 </div>
 
@@ -187,8 +187,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `traffic_in` | `B/s` | Traffic In (Wan2Lan):  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `traffic_out` | `B/s` | Traffic Out (Lan2Wan):  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `traffic_in` | `B/s` | Inbound traffic | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `traffic_out` | `B/s` | Outbound traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 
@@ -231,14 +231,14 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connections.total.count` |  | total | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
-| `connections.established.count` |  | established | `WARNING-ESTABLISHED`, `CRITICAL-ESTABLISHED` |
-| `connections.active.count` |  | active | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
-| `connections.optimized.count` |  |  | `WARNING-OPTIMIZED`, `CRITICAL-OPTIMIZED` |
-| `connections.optimized.percentage` | `%` |  |  |
-| `connections.passthrough.count` |  | passthrough | `WARNING-PASSTHROUGH`, `CRITICAL-PASSTHROUGH` |
-| `connections.half_opened.count` |  | half opened | `WARNING-HALF-OPENED`, `CRITICAL-HALF-OPENED` |
-| `connections.half_closed.count` |  | half closed | `WARNING-HALF-CLOSED`, `CRITICAL-HALF-CLOSED` |
+| `connections.total.count` |  | Total number of connections | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `connections.established.count` |  | Number of established connections | `WARNING-ESTABLISHED`, `CRITICAL-ESTABLISHED` |
+| `connections.active.count` |  | Number of active connections | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
+| `connections.optimized.count` |  | Number of optimized connections | `WARNING-OPTIMIZED`, `CRITICAL-OPTIMIZED` |
+| `connections.optimized.percentage` | `%` | Share of optimized connections |  |
+| `connections.passthrough.count` |  | Number of passthrough connections | `WARNING-PASSTHROUGH`, `CRITICAL-PASSTHROUGH` |
+| `connections.half_opened.count` |  | Number of half-opened connections | `WARNING-HALF-OPENED`, `CRITICAL-HALF-OPENED` |
+| `connections.half_closed.count` |  | Number of half-closed connections | `WARNING-HALF-CLOSED`, `CRITICAL-HALF-CLOSED` |
 
 </div>
 
@@ -270,8 +270,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | %% | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
-| `core.cpu.utilization.percentage` | `%` | usage :  %% | `WARNING-CORE`, `CRITICAL-CORE` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
+| `core.cpu.utilization.percentage` | `%` | CPU usage of the core | `WARNING-CORE`, `CRITICAL-CORE` |
 
 </div>
 
@@ -321,17 +321,17 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.user.utilization.percentage` | `%` | User  %% | `WARNING-USER`, `CRITICAL-USER` |
-| `cpu.nice.utilization.percentage` | `%` | Nice  %% | `WARNING-NICE`, `CRITICAL-NICE` |
-| `cpu.system.utilization.percentage` | `%` | System  %% | `WARNING-SYSTEM`, `CRITICAL-SYSTEM` |
-| `cpu.idle.utilization.percentage` | `%` | Idle  %% | `WARNING-IDLE`, `CRITICAL-IDLE` |
-| `cpu.wait.utilization.percentage` | `%` | Wait  %% | `WARNING-WAIT`, `CRITICAL-WAIT` |
-| `cpu.kernel.utilization.percentage` | `%` | Kernel  %% | `WARNING-KERNEL`, `CRITICAL-KERNEL` |
-| `cpu.interrupt.utilization.percentage` | `%` | Interrupt  %% | `WARNING-INTERRUPT`, `CRITICAL-INTERRUPT` |
-| `cpu.softirq.utilization.percentage` | `%` | Soft Irq  %% | `WARNING-SOFTIRQ`, `CRITICAL-SOFTIRQ` |
-| `cpu.steal.utilization.percentage` | `%` | Steal  %% | `WARNING-STEAL`, `CRITICAL-STEAL` |
-| `cpu.guest.utilization.percentage` | `%` | Guest  %% | `WARNING-GUEST`, `CRITICAL-GUEST` |
-| `cpu.guestnice.utilization.percentage` | `%` | Guest Nice  %% | `WARNING-GUESTNICE`, `CRITICAL-GUESTNICE` |
+| `cpu.user.utilization.percentage` | `%` | CPU time spent on user processes | `WARNING-USER`, `CRITICAL-USER` |
+| `cpu.nice.utilization.percentage` | `%` | CPU time spent on niced processes | `WARNING-NICE`, `CRITICAL-NICE` |
+| `cpu.system.utilization.percentage` | `%` | CPU time spent on system tasks | `WARNING-SYSTEM`, `CRITICAL-SYSTEM` |
+| `cpu.idle.utilization.percentage` | `%` | Idle CPU time | `WARNING-IDLE`, `CRITICAL-IDLE` |
+| `cpu.wait.utilization.percentage` | `%` | CPU time spent waiting for I/O | `WARNING-WAIT`, `CRITICAL-WAIT` |
+| `cpu.kernel.utilization.percentage` | `%` | CPU time spent in kernel mode | `WARNING-KERNEL`, `CRITICAL-KERNEL` |
+| `cpu.interrupt.utilization.percentage` | `%` | CPU time spent on hardware interrupts | `WARNING-INTERRUPT`, `CRITICAL-INTERRUPT` |
+| `cpu.softirq.utilization.percentage` | `%` | CPU time spent on soft interrupts | `WARNING-SOFTIRQ`, `CRITICAL-SOFTIRQ` |
+| `cpu.steal.utilization.percentage` | `%` | CPU time stolen by other virtual machines | `WARNING-STEAL`, `CRITICAL-STEAL` |
+| `cpu.guest.utilization.percentage` | `%` | CPU time spent running guests | `WARNING-GUEST`, `CRITICAL-GUEST` |
+| `cpu.guestnice.utilization.percentage` | `%` | CPU time spent running niced guests | `WARNING-GUESTNICE`, `CRITICAL-GUESTNICE` |
 
 </div>
 
@@ -365,9 +365,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `used` | `%` | Datastore Usage: %% | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `hits` | `hits/s` | Hits: /s | `WARNING-HITS`, `CRITICAL-HITS` |
-| `misses` | `misses/s` | Misses: /s | `WARNING-MISSES`, `CRITICAL-MISSES` |
+| `used` | `%` | Used space or memory | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `hits` | `hits/s` | Disk cache hit ratio | `WARNING-HITS`, `CRITICAL-HITS` |
+| `misses` | `misses/s` | Disk cache misses per second | `WARNING-MISSES`, `CRITICAL-MISSES` |
 
 </div>
 
@@ -404,10 +404,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.usage.percentage` | `%` | CPU Average: %% | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
-| `cpu.1m.usage.percentage` | `%` | Load 1 min | `WARNING-1MIN`, `CRITICAL-1MIN` |
-| `cpu.5m.usage.percentage` | `%` | Load 5 min | `WARNING-5MIN`, `CRITICAL-5MIN` |
-| `cpu.15m.usage.percentage` | `%` | Load 15 min | `WARNING-15MIN`, `CRITICAL-15MIN` |
+| `cpu.usage.percentage` | `%` | CPU usage | `WARNING-AVERAGE`, `CRITICAL-AVERAGE` |
+| `cpu.1m.usage.percentage` | `%` | CPU load over 1 minute | `WARNING-1MIN`, `CRITICAL-1MIN` |
+| `cpu.5m.usage.percentage` | `%` | CPU load over 5 minutes | `WARNING-5MIN`, `CRITICAL-5MIN` |
+| `cpu.15m.usage.percentage` | `%` | CPU load over 15 minutes | `WARNING-15MIN`, `CRITICAL-15MIN` |
 
 </div>
 
@@ -453,15 +453,15 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `memory.free.bytes` | `B` |  | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
-| `memory.usage.percentage` | `%` |  | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
-| `memory.buffer.bytes` | `B` | Buffer | `WARNING-BUFFER`, `CRITICAL-BUFFER` |
-| `memory.cached.bytes` | `B` | Cached | `WARNING-CACHED`, `CRITICAL-CACHED` |
-| `memory.shared.bytes` | `B` | Shared | `WARNING-SHARED`, `CRITICAL-SHARED` |
-| `swap.usage.bytes` | `B` |  | `WARNING-SWAP`, `CRITICAL-SWAP` |
-| `swap.free.bytes` | `B` |  | `WARNING-SWAP-FREE`, `CRITICAL-SWAP-FREE` |
-| `swap.usage.percentage` | `%` | Swap Used :  %% | `WARNING-SWAP-PRCT`, `CRITICAL-SWAP-PRCT` |
+| `memory.usage.bytes` | `B` | Used memory | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `memory.free.bytes` | `B` | Free memory | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `memory.buffer.bytes` | `B` | Memory used for buffers | `WARNING-BUFFER`, `CRITICAL-BUFFER` |
+| `memory.cached.bytes` | `B` | Memory used for cache | `WARNING-CACHED`, `CRITICAL-CACHED` |
+| `memory.shared.bytes` | `B` | Shared memory | `WARNING-SHARED`, `CRITICAL-SHARED` |
+| `swap.usage.bytes` | `B` | Used swap space | `WARNING-SWAP`, `CRITICAL-SWAP` |
+| `swap.free.bytes` | `B` | Free swap space | `WARNING-SWAP-FREE`, `CRITICAL-SWAP-FREE` |
+| `swap.usage.percentage` | `%` | Used swap space in percent | `WARNING-SWAP-PRCT`, `CRITICAL-SWAP-PRCT` |
 
 </div>
 
@@ -494,7 +494,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `uptime` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `uptime` | `s` | Time since start | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -529,9 +529,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.partitions.count` |  | Partitions count |  |
-| `storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `storage.access.count` |  |  | `WARNING-ACCESS`, `CRITICAL-ACCESS` |
+| `storage.partitions.count` |  | Number of partitions |  |
+| `storage.space.usage.bytes` | `B` | Used storage space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.access.count` |  | Number of storage accesses | `WARNING-ACCESS`, `CRITICAL-ACCESS` |
 
 </div>
 
@@ -561,7 +561,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `temperature` | `C` | Temperature:  C | `WARNING-TEMPERATURE`, `CRITICAL-TEMPERATURE` |
+| `temperature` | `C` | Temperature | `WARNING-TEMPERATURE`, `CRITICAL-TEMPERATURE` |
 
 </div>
 
@@ -594,7 +594,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -625,7 +625,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -677,26 +677,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 

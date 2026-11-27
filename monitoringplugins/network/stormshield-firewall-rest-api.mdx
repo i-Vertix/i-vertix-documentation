@@ -193,8 +193,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | CPU(s) average usage is:  %% | `WARNING-AVERGARE`, `CRITICAL-AVERGARE` |
-| `core.cpu.utilization.percentage` | `%` | usage:  %% | `WARNING-CORE`, `CRITICAL-CORE` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING-AVERGARE`, `CRITICAL-AVERGARE` |
+| `core.cpu.utilization.percentage` | `%` | CPU usage of the core | `WARNING-CORE`, `CRITICAL-CORE` |
 
 </div>
 
@@ -260,13 +260,13 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.protected_host.percentage` | `%` | protected host:  %% | `WARNING-HOST`, `CRITICAL-HOST` |
-| `memory.fragmented.percentage` | `%` | fragmented:  %% | `WARNING-FRAG`, `CRITICAL-FRAG` |
-| `memory.connections.percentage` | `%` | connections:  %% | `WARNING-CONN`, `CRITICAL-CONN` |
-| `memory.icmp.percentage` | `%` | icmp:  %% | `WARNING-ICMP`, `CRITICAL-ICMP` |
-| `memory.data_tracking.percentage` | `%` | data tracking:  %% | `WARNING-DTRACK`, `CRITICAL-DTRACK` |
-| `memory.dynamic.percentage` | `%` | dynamic:  %% | `WARNING-DYN`, `CRITICAL-DYN` |
-| `memory.ether_state.percentage` | `%` | ether state:  %% | `WARNING-ETHERSTATE`, `CRITICAL-ETHERSTATE` |
+| `memory.protected_host.percentage` | `%` | Memory used by protected host tracking | `WARNING-HOST`, `CRITICAL-HOST` |
+| `memory.fragmented.percentage` | `%` | Memory used by fragmented packets | `WARNING-FRAG`, `CRITICAL-FRAG` |
+| `memory.connections.percentage` | `%` | Memory used by connection tracking | `WARNING-CONN`, `CRITICAL-CONN` |
+| `memory.icmp.percentage` | `%` | Memory used by ICMP tracking | `WARNING-ICMP`, `CRITICAL-ICMP` |
+| `memory.data_tracking.percentage` | `%` | Memory used by data tracking | `WARNING-DTRACK`, `CRITICAL-DTRACK` |
+| `memory.dynamic.percentage` | `%` | Memory used by dynamic objects | `WARNING-DYN`, `CRITICAL-DYN` |
+| `memory.ether_state.percentage` | `%` | Memory used by Ethernet state tracking | `WARNING-ETHERSTATE`, `CRITICAL-ETHERSTATE` |
 
 </div>
 
@@ -297,7 +297,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime |  |
+| `system.uptime.seconds` | `s` | System uptime |  |
 
 </div>
 
@@ -328,7 +328,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -388,8 +388,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `members.detected.count` |  | members detected | `WARNING-MEMBERS-DETECTED`, `CRITICAL-MEMBERS-DETECTED` |
-| `member.quality.percentage` | `%` | quality: %% | `WARNING-MEMBER-QUALITY`, `CRITICAL-MEMBER-QUALITY` |
+| `members.detected.count` |  | Number of detected members | `WARNING-MEMBERS-DETECTED`, `CRITICAL-MEMBERS-DETECTED` |
+| `member.quality.percentage` | `%` | Quality of the member | `WARNING-MEMBER-QUALITY`, `CRITICAL-MEMBER-QUALITY` |
 
 </div>
 
@@ -430,10 +430,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.accepted.count` |  |  | `WARNING-PACKETS-ACCEPTED`, `CRITICAL-PACKETS-ACCEPTED` |
-| `interface.packets.blocked.count` |  |  | `WARNING-PACKETS-BLOCKED`, `CRITICAL-PACKETS-BLOCKED` |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.accepted.count` |  | Number of accepted packets | `WARNING-PACKETS-ACCEPTED`, `CRITICAL-PACKETS-ACCEPTED` |
+| `interface.packets.blocked.count` |  | Number of blocked packets | `WARNING-PACKETS-BLOCKED`, `CRITICAL-PACKETS-BLOCKED` |
 
 </div>
 
@@ -475,11 +475,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vpn.tunnels.total.count` |  | Total VPN tunnels | `WARNING-TUNNELS-TOTAL`, `CRITICAL-TUNNELS-TOTAL` |
-| `vpn.tunnel.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TUNNEL-TRAFFIC-IN`, `CRITICAL-TUNNEL-TRAFFIC-IN` |
-| `vpn.tunnel.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TUNNEL-TRAFFIC-OUT`, `CRITICAL-TUNNEL-TRAFFIC-OUT` |
-| `vpn.tunnel.packets.in.count` |  |  | `WARNING-TUNNEL-PACKETS-IN`, `CRITICAL-TUNNEL-PACKETS-IN` |
-| `vpn.tunnel.packets.out.count` |  |  | `WARNING-TUNNEL-PACKETS-OUT`, `CRITICAL-TUNNEL-PACKETS-OUT` |
+| `vpn.tunnels.total.count` |  | Total number of VPN tunnels | `WARNING-TUNNELS-TOTAL`, `CRITICAL-TUNNELS-TOTAL` |
+| `vpn.tunnel.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the tunnel | `WARNING-TUNNEL-TRAFFIC-IN`, `CRITICAL-TUNNEL-TRAFFIC-IN` |
+| `vpn.tunnel.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the tunnel | `WARNING-TUNNEL-TRAFFIC-OUT`, `CRITICAL-TUNNEL-TRAFFIC-OUT` |
+| `vpn.tunnel.packets.in.count` |  | Inbound packets of the tunnel | `WARNING-TUNNEL-PACKETS-IN`, `CRITICAL-TUNNEL-PACKETS-IN` |
+| `vpn.tunnel.packets.out.count` |  | Outbound packets of the tunnel | `WARNING-TUNNEL-PACKETS-OUT`, `CRITICAL-TUNNEL-PACKETS-OUT` |
 
 </div>
 

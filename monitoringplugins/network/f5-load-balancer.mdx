@@ -156,12 +156,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.sessions.created.count` |  | created sessions | `WARNING-SESSIONS-CREATED`, `CRITICAL-SESSIONS-CREATED` |
-| `system.sessions.active.count` |  | active sessions | `WARNING-SESSIONS-ACTIVE`, `CRITICAL-SESSIONS-ACTIVE` |
-| `system.sessions.pending.count` |  | pending sessions | `WARNING-SESSIONS-PENDING`, `CRITICAL-SESSIONS-PENDING` |
-| `accessprofile.sessions.created.count` |  | created sessions | `WARNING-AP-SESSIONS-CREATED`, `CRITICAL-AP-SESSIONS-CREATED` |
-| `accessprofile.sessions.active.count` |  | active sessions | `WARNING-AP-SESSIONS-ACTIVE`, `CRITICAL-AP-SESSIONS-ACTIVE` |
-| `accessprofile.sessions.pending.count` |  | pending sessions | `WARNING-AP-SESSIONS-PENDING`, `CRITICAL-AP-SESSIONS-PENDING` |
+| `system.sessions.created.count` |  | Number of created sessions | `WARNING-SESSIONS-CREATED`, `CRITICAL-SESSIONS-CREATED` |
+| `system.sessions.active.count` |  | Number of active sessions | `WARNING-SESSIONS-ACTIVE`, `CRITICAL-SESSIONS-ACTIVE` |
+| `system.sessions.pending.count` |  | Number of pending sessions | `WARNING-SESSIONS-PENDING`, `CRITICAL-SESSIONS-PENDING` |
+| `accessprofile.sessions.created.count` |  | Number of created access sessions | `WARNING-AP-SESSIONS-CREATED`, `CRITICAL-AP-SESSIONS-CREATED` |
+| `accessprofile.sessions.active.count` |  | Number of active access sessions | `WARNING-AP-SESSIONS-ACTIVE`, `CRITICAL-AP-SESSIONS-ACTIVE` |
+| `accessprofile.sessions.pending.count` |  | Number of pending access sessions | `WARNING-AP-SESSIONS-PENDING`, `CRITICAL-AP-SESSIONS-PENDING` |
 
 </div>
 
@@ -202,8 +202,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `certificates.count` |  | number of certificates | `WARNING-CERTIFICATE-COUNTS`, `CRITICAL-CERTIFICATE-COUNTS` |
-| `certificate.expires` |  |  | `WARNING-CERTIFICATE-EXPIRES`, `CRITICAL-CERTIFICATE-EXPIRES` |
+| `certificates.count` |  | Number of certificates | `WARNING-CERTIFICATE-COUNTS`, `CRITICAL-CERTIFICATE-COUNTS` |
+| `certificate.expires` |  | Time until the certificate expires | `WARNING-CERTIFICATE-EXPIRES`, `CRITICAL-CERTIFICATE-EXPIRES` |
 
 </div>
 
@@ -241,11 +241,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connections.client.current.count` |  | Current client connections | `WARNING-CLIENT`, `CRITICAL-CLIENT` |
-| `connections.client.ssl.current.count` |  | Current client SSL connections | `WARNING-CLIENT-SSL`, `CRITICAL-CLIENT-SSL` |
-| `connections.client.ssl.persecond` | `/s` | TPS client SSL connections | `WARNING-CLIENT-SSL-TPS`, `CRITICAL-CLIENT-SSL-TPS` |
-| `connections.server.current.count` |  | Current server connections | `WARNING-SERVER`, `CRITICAL-SERVER` |
-| `connections.server.ssl.current.count` |  | Current server SSL connections | `WARNING-SERVER-SSL`, `CRITICAL-SERVER-SSL` |
+| `connections.client.current.count` |  | Number of current client connections | `WARNING-CLIENT`, `CRITICAL-CLIENT` |
+| `connections.client.ssl.current.count` |  | Number of current client SSL connections | `WARNING-CLIENT-SSL`, `CRITICAL-CLIENT-SSL` |
+| `connections.client.ssl.persecond` | `/s` | Rate of client SSL connections | `WARNING-CLIENT-SSL-TPS`, `CRITICAL-CLIENT-SSL-TPS` |
+| `connections.server.current.count` |  | Number of current server connections | `WARNING-SERVER`, `CRITICAL-SERVER` |
+| `connections.server.ssl.current.count` |  | Number of current server SSL connections | `WARNING-SERVER-SSL`, `CRITICAL-SERVER-SSL` |
 
 </div>
 
@@ -280,21 +280,21 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `usage_5s` | `%` | CPU Usage 5sec :  %% | `WARNING-USAGE-5S`, `CRITICAL-USAGE-5S` |
-| `usage_1m` | `%` | CPU Usage 1min :  %% | `WARNING-USAGE-1M`, `CRITICAL-USAGE-1M` |
-| `usage_5m` | `%` | CPU Usage 5min :  %% | `WARNING-USAGE-5M`, `CRITICAL-USAGE-5M` |
-| `user_5s` | `%` | CPU User 5sec :  %% |  |
-| `user_1m` | `%` | CPU User 1min :  %% |  |
-| `user_5m` | `%` | CPU User 5min :  %% |  |
-| `iowait_5s` | `%` | CPU IO Wait 5sec :  %% |  |
-| `iowait_1m` | `%` | CPU IO Wait 1min :  %% |  |
-| `iowait_5m` | `%` | CPU IO Wait 5min :  %% |  |
-| `system_5s` | `%` | CPU System 5sec :  %% |  |
-| `system_1m` | `%` | CPU System 1min :  %% |  |
-| `system_5m` | `%` | CPU System 5min :  %% |  |
-| `idle_5s` | `%` | CPU Idle 5sec :  %% |  |
-| `idle_1m` | `%` | CPU Idle 1min :  %% |  |
-| `idle_5m` | `%` | CPU Idle 5min :  %% |  |
+| `usage_5s` | `%` | CPU usage over 5 seconds | `WARNING-USAGE-5S`, `CRITICAL-USAGE-5S` |
+| `usage_1m` | `%` | CPU usage over 1 minute | `WARNING-USAGE-1M`, `CRITICAL-USAGE-1M` |
+| `usage_5m` | `%` | CPU usage over 5 minutes | `WARNING-USAGE-5M`, `CRITICAL-USAGE-5M` |
+| `user_5s` | `%` | User CPU usage over 5 seconds |  |
+| `user_1m` | `%` | User CPU usage over 1 minute |  |
+| `user_5m` | `%` | User CPU usage over 5 minutes |  |
+| `iowait_5s` | `%` | CPU I/O wait over 5 seconds |  |
+| `iowait_1m` | `%` | CPU I/O wait over 1 minute |  |
+| `iowait_5m` | `%` | CPU I/O wait over 5 minutes |  |
+| `system_5s` | `%` | System CPU usage over 5 seconds |  |
+| `system_1m` | `%` | System CPU usage over 1 minute |  |
+| `system_5m` | `%` | System CPU usage over 5 minutes |  |
+| `idle_5s` | `%` | Idle CPU time over 5 seconds |  |
+| `idle_1m` | `%` | Idle CPU time over 1 minute |  |
+| `idle_5m` | `%` | Idle CPU time over 5 minutes |  |
 
 </div>
 
@@ -374,7 +374,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `node.connections.server.current.count` |  | current server connections | `WARNING-CURRENT-SERVER-CONNECTIONS`, `CRITICAL-CURRENT-SERVER-CONNECTIONS` |
+| `node.connections.server.current.count` |  | Current server connections of the node | `WARNING-CURRENT-SERVER-CONNECTIONS`, `CRITICAL-CURRENT-SERVER-CONNECTIONS` |
 
 </div>
 
@@ -414,9 +414,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `pool.connections.server.current.count` |  | current server connections | `WARNING-CURRENT-SERVER-CONNECTIONS`, `CRITICAL-CURRENT-SERVER-CONNECTIONS` |
-| `pool.members.active.count` |  | current active members | `WARNING-CURRENT-ACTIVE-MEMBERS`, `CRITICAL-CURRENT-ACTIVE-MEMBERS` |
-| `pool.members.total.count` |  | current total members | `WARNING-CURRENT-TOTAL-MEMBERS`, `CRITICAL-CURRENT-TOTAL-MEMBERS` |
+| `pool.connections.server.current.count` |  | Current server connections of the pool | `WARNING-CURRENT-SERVER-CONNECTIONS`, `CRITICAL-CURRENT-SERVER-CONNECTIONS` |
+| `pool.members.active.count` |  | Number of active pool members | `WARNING-CURRENT-ACTIVE-MEMBERS`, `CRITICAL-CURRENT-ACTIVE-MEMBERS` |
+| `pool.members.total.count` |  | Total number of pool members | `WARNING-CURRENT-TOTAL-MEMBERS`, `CRITICAL-CURRENT-TOTAL-MEMBERS` |
 
 </div>
 
@@ -459,13 +459,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `tmm.memory.usage.bytes` | `B` |  | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
-| `tmm.cpu.utilization.1m.percentage` | `%` | CPU Usage 1min :  %% | `WARNING-CPU-1M`, `CRITICAL-CPU-1M` |
-| `tmm.cpu.utilization.5m.percentage` | `%` | CPU Usage 5min :  %% | `WARNING-CPU-5M`, `CRITICAL-CPU-5M` |
-| `tmm.connections.client.curent.count` |  | Current Client Connections | `WARNING-CURRENT-CLIENT-CONNECTIONS`, `CRITICAL-CURRENT-CLIENT-CONNECTIONS` |
-| `tmm.connections.client.total.count` |  | Total Client Connections | `WARNING-TOTAL-CLIENT-CONNECTIONS`, `CRITICAL-TOTAL-CLIENT-CONNECTIONS` |
-| `tmm.connections.server.current.count` |  | Current Server Connections | `WARNING-CURRENT-SERVER-CONNECTIONS`, `CRITICAL-CURRENT-SERVER-CONNECTIONS` |
-| `tmm.connections.server.total.count` |  | Total Server Connections | `WARNING-TOTAL-SERVER-CONNECTIONS`, `CRITICAL-TOTAL-SERVER-CONNECTIONS` |
+| `tmm.memory.usage.bytes` | `B` | TMM memory usage | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
+| `tmm.cpu.utilization.1m.percentage` | `%` | TMM CPU usage over 1 minute | `WARNING-CPU-1M`, `CRITICAL-CPU-1M` |
+| `tmm.cpu.utilization.5m.percentage` | `%` | TMM CPU usage over 5 minutes | `WARNING-CPU-5M`, `CRITICAL-CPU-5M` |
+| `tmm.connections.client.curent.count` |  | Current client connections | `WARNING-CURRENT-CLIENT-CONNECTIONS`, `CRITICAL-CURRENT-CLIENT-CONNECTIONS` |
+| `tmm.connections.client.total.count` |  | Total client connections | `WARNING-TOTAL-CLIENT-CONNECTIONS`, `CRITICAL-TOTAL-CLIENT-CONNECTIONS` |
+| `tmm.connections.server.current.count` |  | Current server connections | `WARNING-CURRENT-SERVER-CONNECTIONS`, `CRITICAL-CURRENT-SERVER-CONNECTIONS` |
+| `tmm.connections.server.total.count` |  | Total server connections | `WARNING-TOTAL-SERVER-CONNECTIONS`, `CRITICAL-TOTAL-SERVER-CONNECTIONS` |
 
 </div>
 
@@ -514,13 +514,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `trunk.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `trunk.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `trunk.packets.in.error.percentage` | `%` |  | `WARNING-PACKETS-ERROR-IN`, `CRITICAL-PACKETS-ERROR-IN` |
-| `trunk.packets.out.error.percentage` | `%` |  | `WARNING-PACKETS-ERROR-OUT`, `CRITICAL-PACKETS-ERROR-OUT` |
-| `trunk.packets.in.dropped.percentage` | `%` |  | `WARNING-PACKETS-DROP-IN`, `CRITICAL-PACKETS-DROP-IN` |
-| `trunk.packets.out.dropped.percentage` | `%` |  | `WARNING-PACKETS-DROP-OUT`, `CRITICAL-PACKETS-DROP-OUT` |
-| `trunk.interfaces.total.count` |  | total interfaces |  |
+| `trunk.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the trunk | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `trunk.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the trunk | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `trunk.packets.in.error.percentage` | `%` | Inbound packets with errors in percent | `WARNING-PACKETS-ERROR-IN`, `CRITICAL-PACKETS-ERROR-IN` |
+| `trunk.packets.out.error.percentage` | `%` | Outbound packets with errors in percent | `WARNING-PACKETS-ERROR-OUT`, `CRITICAL-PACKETS-ERROR-OUT` |
+| `trunk.packets.in.dropped.percentage` | `%` | Dropped inbound packets in percent | `WARNING-PACKETS-DROP-IN`, `CRITICAL-PACKETS-DROP-IN` |
+| `trunk.packets.out.dropped.percentage` | `%` | Dropped outbound packets in percent | `WARNING-PACKETS-DROP-OUT`, `CRITICAL-PACKETS-DROP-OUT` |
+| `trunk.interfaces.total.count` |  | Total number of trunk interfaces |  |
 
 </div>
 
@@ -553,7 +553,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `virtualserver.connections.client.current.count` |  | current client connections | `WARNING-CURRENT-CLIENT-CONNECTIONS`, `CRITICAL-CURRENT-CLIENT-CONNECTIONS` |
+| `virtualserver.connections.client.current.count` |  | Current client connections | `WARNING-CURRENT-CLIENT-CONNECTIONS`, `CRITICAL-CURRENT-CLIENT-CONNECTIONS` |
 
 </div>
 
@@ -584,7 +584,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -615,7 +615,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

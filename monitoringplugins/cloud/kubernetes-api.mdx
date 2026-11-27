@@ -164,8 +164,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `events.type.warning.count` |  | warning |  |
-| `events.type.normal.count` |  | normal |  |
+| `events.type.warning.count` |  | Number of warning events |  |
+| `events.type.normal.count` |  | Number of normal events |  |
 
 </div>
 
@@ -198,7 +198,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cronjob.jobs.active.count` |  |  |  |
+| `cronjob.jobs.active.count` |  | Number of active cron jobs |  |
 
 </div>
 
@@ -233,13 +233,13 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `daemonset.pods.desired.count` |  |  |  |
-| `daemonset.pods.current.count` |  |  |  |
-| `daemonset.pods.available.count` |  |  |  |
-| `daemonset.pods.uptodate.count` |  |  |  |
-| `daemonset.pods.ready.count` |  |  |  |
-| `daemonset.pods.misscheduled.count` |  |  |  |
-| `daemonset.pods.unavailable.count` |  |  |  |
+| `daemonset.pods.desired.count` |  | Number of desired DaemonSet pods |  |
+| `daemonset.pods.current.count` |  | Number of current DaemonSet pods |  |
+| `daemonset.pods.available.count` |  | Number of available DaemonSet pods |  |
+| `daemonset.pods.uptodate.count` |  | Number of up-to-date DaemonSet pods |  |
+| `daemonset.pods.ready.count` |  | Number of ready DaemonSet pods |  |
+| `daemonset.pods.misscheduled.count` |  | Number of misscheduled DaemonSet pods |  |
+| `daemonset.pods.unavailable.count` |  | Number of unavailable DaemonSet pods |  |
 
 </div>
 
@@ -276,11 +276,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `deployment.replicas.desired.count` |  |  |  |
-| `deployment.replicas.current.count` |  |  |  |
-| `deployment.replicas.available.count` |  |  |  |
-| `deployment.replicas.ready.count` |  |  |  |
-| `deployment.replicas.uptodate.count` |  |  |  |
+| `deployment.replicas.desired.count` |  | Desired replicas of the deployment |  |
+| `deployment.replicas.current.count` |  | Current replicas of the deployment |  |
+| `deployment.replicas.available.count` |  | Available replicas of the deployment |  |
+| `deployment.replicas.ready.count` |  | Ready replicas of the deployment |  |
+| `deployment.replicas.uptodate.count` |  | Up-to-date replicas of the deployment |  |
 
 </div>
 
@@ -345,11 +345,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.requests.percentage` | `%` |  | `WARNING-CPU-REQUESTS`, `CRITICAL-CPU-REQUESTS` |
-| `cpu.limits.percentage` | `%` |  | `WARNING-CPU-LIMITS`, `CRITICAL-CPU-LIMITS` |
-| `memory.requests.percentage` | `%` |  | `WARNING-MEMORY-REQUESTS`, `CRITICAL-MEMORY-REQUESTS` |
-| `memory.limits.percentage` | `%` |  | `WARNING-MEMORY-LIMITS`, `CRITICAL-MEMORY-LIMITS` |
-| `pods.allocation.percentage` | `%` |  | `WARNING-ALLOCATED-PODS`, `CRITICAL-ALLOCATED-PODS` |
+| `cpu.requests.percentage` | `%` | CPU requests in percent | `WARNING-CPU-REQUESTS`, `CRITICAL-CPU-REQUESTS` |
+| `cpu.limits.percentage` | `%` | CPU limits in percent | `WARNING-CPU-LIMITS`, `CRITICAL-CPU-LIMITS` |
+| `memory.requests.percentage` | `%` | Memory requests in percent of node capacity | `WARNING-MEMORY-REQUESTS`, `CRITICAL-MEMORY-REQUESTS` |
+| `memory.limits.percentage` | `%` | Memory limits in percent of node capacity | `WARNING-MEMORY-LIMITS`, `CRITICAL-MEMORY-LIMITS` |
+| `pods.allocation.percentage` | `%` | Pod allocation in percent of node capacity | `WARNING-ALLOCATED-PODS`, `CRITICAL-ALLOCATED-PODS` |
 
 </div>
 
@@ -414,9 +414,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `restarts.total.count` |  | Restarts | `WARNING-TOTAL-RESTARTS-COUNT`, `CRITICAL-TOTAL-RESTARTS-COUNT` |
-| `containers.restarts.count` |  | Restarts | `WARNING-RESTARTS-COUNT`, `CRITICAL-RESTARTS-COUNT` |
-| `containers.ready.count` |  |  |  |
+| `restarts.total.count` |  | Total number of restarts | `WARNING-TOTAL-RESTARTS-COUNT`, `CRITICAL-TOTAL-RESTARTS-COUNT` |
+| `containers.restarts.count` |  | Number of container restarts | `WARNING-RESTARTS-COUNT`, `CRITICAL-RESTARTS-COUNT` |
+| `containers.ready.count` |  | Number of ready containers |  |
 
 </div>
 
@@ -449,9 +449,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `replicaset.replicas.desired.count` |  |  |  |
-| `replicaset.replicas.current.count` |  |  |  |
-| `replicaset.replicas.ready.count` |  |  |  |
+| `replicaset.replicas.desired.count` |  | Desired replicas of the replica set |  |
+| `replicaset.replicas.current.count` |  | Current replicas of the replica set |  |
+| `replicaset.replicas.ready.count` |  | Ready replicas of the replica set |  |
 
 </div>
 
@@ -484,9 +484,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `replicationcontroller.replicas.desired.count` |  |  |  |
-| `replicationcontroller.replicas.current.count` |  |  |  |
-| `replicationcontroller.replicas.ready.count` |  |  |  |
+| `replicationcontroller.replicas.desired.count` |  | Desired replicas of the controller |  |
+| `replicationcontroller.replicas.current.count` |  | Current replicas of the controller |  |
+| `replicationcontroller.replicas.ready.count` |  | Ready replicas of the controller |  |
 
 </div>
 
@@ -523,9 +523,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `resource.usage.percent` | `%` |  |  |
-| `resource.used` |  |  |  |
-| `resource.hard` |  |  |  |
+| `resource.usage.percent` | `%` | Resource usage in percent |  |
+| `resource.used` |  | Used amount of the resource |  |
+| `resource.hard` |  | Hard limit of the resource |  |
 
 </div>
 
@@ -558,10 +558,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `statefulset.replicas.desired.count` |  |  |  |
-| `statefulset.replicas.current.count` |  |  |  |
-| `statefulset.replicas.uptodate.count` |  |  |  |
-| `statefulset.replicas.ready.count` |  |  |  |
+| `statefulset.replicas.desired.count` |  | Desired replicas |  |
+| `statefulset.replicas.current.count` |  | Current replicas |  |
+| `statefulset.replicas.uptodate.count` |  | Up-to-date replicas |  |
+| `statefulset.replicas.ready.count` |  | Ready replicas |  |
 
 </div>
 
@@ -592,7 +592,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -635,10 +635,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `pod.cpu.usage.millicores` |  | CPU usage: %\{cpu_usage\|\} millicores | `WARNING-POD-CPU-USAGE`, `CRITICAL-POD-CPU-USAGE` |
-| `pod.cpu.usage.percentage` | `%` | CPU usage: %\{usage_prct\|\}%f requests | `WARNING-POD-CPU-PERCENTAGE`, `CRITICAL-POD-CPU-PERCENTAGE` |
-| `pod.memory.usage.bytes` | `B` | Memory usage: %\{memory_usage\|storage\} | `WARNING-POD-MEMORY-USAGE`, `CRITICAL-POD-MEMORY-USAGE` |
-| `pod.memory.usage.percentage` | `%` | Memory usage: %\{usage_prct\|\}%f requests | `WARNING-POD-MEMORY-PERCENTAGE`, `CRITICAL-POD-MEMORY-PERCENTAGE` |
+| `pod.cpu.usage.millicores` |  | CPU usage of the pod | `WARNING-POD-CPU-USAGE`, `CRITICAL-POD-CPU-USAGE` |
+| `pod.cpu.usage.percentage` | `%` | CPU usage of the pod in percent of its limit | `WARNING-POD-CPU-PERCENTAGE`, `CRITICAL-POD-CPU-PERCENTAGE` |
+| `pod.memory.usage.bytes` | `B` | Used memory of the pod | `WARNING-POD-MEMORY-USAGE`, `CRITICAL-POD-MEMORY-USAGE` |
+| `pod.memory.usage.percentage` | `%` | Used memory of the pod in percent of its limit | `WARNING-POD-MEMORY-PERCENTAGE`, `CRITICAL-POD-MEMORY-PERCENTAGE` |
 
 </div>
 

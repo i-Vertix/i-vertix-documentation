@@ -125,7 +125,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connection.time.milliseconds` | `ms` | Connection established in  ms | `WARNING-CONNECTION-TIME`, `CRITICAL-CONNECTION-TIME` |
+| `connection.time.milliseconds` | `ms` | Time to establish the connection | `WARNING-CONNECTION-TIME`, `CRITICAL-CONNECTION-TIME` |
 
 </div>
 
@@ -158,8 +158,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.measurements.count` |  | Measurements | `WARNING-MEASUREMENTS`, `CRITICAL-MEASUREMENTS` |
-| `database.series.count` |  | Series | `WARNING-SERIES`, `CRITICAL-SERIES` |
+| `database.measurements.count` |  | Number of measurements in the database | `WARNING-MEASUREMENTS`, `CRITICAL-MEASUREMENTS` |
+| `database.series.count` |  | Number of series in the database | `WARNING-SERIES`, `CRITICAL-SERIES` |
 
 </div>
 
@@ -207,16 +207,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `requests.query.count.persecond` | `/s` | Query Requests: /s | `WARNING-REQUESTS-QUERY-COUNT`, `CRITICAL-REQUESTS-QUERY-COUNT` |
-| `requests.write.count.persecond` | `/s` | Write Requests: /s | `WARNING-REQUESTS-WRITE-COUNT`, `CRITICAL-REQUESTS-WRITE-COUNT` |
-| `requests.ping.count.persecond` | `/s` | Ping Requests: /s | `WARNING-REQUESTS-PING-COUNT`, `CRITICAL-REQUESTS-PING-COUNT` |
-| `requests.status.count.persecond` | `/s` | Status Requests: /s | `WARNING-REQUESTS-STATUS-COUNT`, `CRITICAL-REQUESTS-STATUS-COUNT` |
-| `requests.active.count` |  | Active Requests | `WARNING-REQUESTS-ACTIVE`, `CRITICAL-REQUESTS-ACTIVE` |
-| `requests.write.active.count` |  | Active Write Requests | `WARNING-REQUESTS-WRITE-ACTIVE`, `CRITICAL-REQUESTS-WRITE-ACTIVE` |
-| `requests.response.data.bytes` | `B/s` | Response Data: /s | `WARNING-REQUESTS-RESPONSE-DATA`, `CRITICAL-REQUESTS-RESPONSE-DATA` |
-| `requests.write.data.bytes` | `B/s` | Write Data: /s | `WARNING-REQUESTS-WRITE-DATA`, `CRITICAL-REQUESTS-WRITE-DATA` |
-| `errors.server.persecond` | `/s` | Server Errors: /s | `WARNING-ERRORS-SERVER`, `CRITICAL-ERRORS-SERVER` |
-| `errors.client.persecond` | `/s` | Client Errors: /s | `WARNING-ERRORS-CLIENT`, `CRITICAL-ERRORS-CLIENT` |
+| `requests.query.count.persecond` | `/s` | Query request rate | `WARNING-REQUESTS-QUERY-COUNT`, `CRITICAL-REQUESTS-QUERY-COUNT` |
+| `requests.write.count.persecond` | `/s` | Write request rate | `WARNING-REQUESTS-WRITE-COUNT`, `CRITICAL-REQUESTS-WRITE-COUNT` |
+| `requests.ping.count.persecond` | `/s` | Ping request rate | `WARNING-REQUESTS-PING-COUNT`, `CRITICAL-REQUESTS-PING-COUNT` |
+| `requests.status.count.persecond` | `/s` | Status request rate | `WARNING-REQUESTS-STATUS-COUNT`, `CRITICAL-REQUESTS-STATUS-COUNT` |
+| `requests.active.count` |  | Number of active requests | `WARNING-REQUESTS-ACTIVE`, `CRITICAL-REQUESTS-ACTIVE` |
+| `requests.write.active.count` |  | Number of active write requests | `WARNING-REQUESTS-WRITE-ACTIVE`, `CRITICAL-REQUESTS-WRITE-ACTIVE` |
+| `requests.response.data.bytes` | `B/s` | Response data rate | `WARNING-REQUESTS-RESPONSE-DATA`, `CRITICAL-REQUESTS-RESPONSE-DATA` |
+| `requests.write.data.bytes` | `B/s` | Write data rate | `WARNING-REQUESTS-WRITE-DATA`, `CRITICAL-REQUESTS-WRITE-DATA` |
+| `errors.server.persecond` | `/s` | Server error rate | `WARNING-ERRORS-SERVER`, `CRITICAL-ERRORS-SERVER` |
+| `errors.client.persecond` | `/s` | Client error rate | `WARNING-ERRORS-CLIENT`, `CRITICAL-ERRORS-CLIENT` |
 
 </div>
 
@@ -254,11 +254,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `points.written.persecond` | `/s` | Points Written: /s | `WARNING-POINTS-WRITTEN`, `CRITICAL-POINTS-WRITTEN` |
-| `writes.ok.persecond` | `/s` | Writes Ok: /s | `WARNING-WRITES-OK`, `CRITICAL-WRITES-OK` |
-| `writes.error.persecond` | `/s` | Writes Error: /s | `WARNING-WRITES-ERROR`, `CRITICAL-WRITES-ERROR` |
-| `writes.drop.persecond` | `/s` | Writes Drop: /s | `WARNING-WRITES-DROP`, `CRITICAL-WRITES-DROP` |
-| `writes.timeout.persecond` | `/s` | Writes Timeout: /s | `WARNING-WRITES-TIMEOUT`, `CRITICAL-WRITES-TIMEOUT` |
+| `points.written.persecond` | `/s` | Data points written rate | `WARNING-POINTS-WRITTEN`, `CRITICAL-POINTS-WRITTEN` |
+| `writes.ok.persecond` | `/s` | Successful writes rate | `WARNING-WRITES-OK`, `CRITICAL-WRITES-OK` |
+| `writes.error.persecond` | `/s` | Failed writes rate | `WARNING-WRITES-ERROR`, `CRITICAL-WRITES-ERROR` |
+| `writes.drop.persecond` | `/s` | Dropped writes rate | `WARNING-WRITES-DROP`, `CRITICAL-WRITES-DROP` |
+| `writes.timeout.persecond` | `/s` | Timed-out writes rate | `WARNING-WRITES-TIMEOUT`, `CRITICAL-WRITES-TIMEOUT` |
 
 </div>
 
@@ -289,7 +289,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

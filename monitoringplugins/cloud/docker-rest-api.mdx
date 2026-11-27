@@ -129,12 +129,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `container.cpu.utilization.percentage` | `%` | cpu usage:  %% | `WARNING-CPU`, `CRITICAL-CPU` |
-| `container.memory.usage.bytes` | `B` |  | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
-| `container.disk.io.read.usage.iops` | `iops` | read IOPs | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
-| `container.disk.io.write.usage.iops` | `iops` | write IOPs | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
-| `container.traffic.in.bitspersecond` | `b/s` | traffic in:  /s | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `container.traffic.out.bitspersecond` | `b/s` | traffic out:  /s | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `container.cpu.utilization.percentage` | `%` | CPU usage of the container | `WARNING-CPU`, `CRITICAL-CPU` |
+| `container.memory.usage.bytes` | `B` | Memory used by the container | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
+| `container.disk.io.read.usage.iops` | `iops` | Disk read IOPS of the container | `WARNING-READ-IOPS`, `CRITICAL-READ-IOPS` |
+| `container.disk.io.write.usage.iops` | `iops` | Disk write IOPS of the container | `WARNING-WRITE-IOPS`, `CRITICAL-WRITE-IOPS` |
+| `container.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the container | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `container.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the container | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 
 </div>
 
@@ -170,9 +170,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `node.containers.running.count` |  | Containers Running | `WARNING-CONTAINERS-RUNNING`, `CRITICAL-CONTAINERS-RUNNING` |
-| `node.containers.stopped.count` |  | Containers Stopped | `WARNING-CONTAINERS-STOPPED`, `CRITICAL-CONTAINERS-STOPPED` |
-| `node.containers.paused.count` |  | Containers Paused | `WARNING-CONTAINERS-PAUSED`, `CRITICAL-CONTAINERS-PAUSED` |
+| `node.containers.running.count` |  | Number of running containers | `WARNING-CONTAINERS-RUNNING`, `CRITICAL-CONTAINERS-RUNNING` |
+| `node.containers.stopped.count` |  | Number of stopped containers | `WARNING-CONTAINERS-STOPPED`, `CRITICAL-CONTAINERS-STOPPED` |
+| `node.containers.paused.count` |  | Number of paused containers | `WARNING-CONTAINERS-PAUSED`, `CRITICAL-CONTAINERS-PAUSED` |
 
 </div>
 
@@ -199,26 +199,26 @@ These service templates are linked to the host template: the services are create
 | `UNKNOWN-STATUS` |  | Define the conditions to match for the status to be UNKNOWN. You can use the following variables: %\{service_id\}, %\{service_name\}, %\{task_id\}, %\{node_name\}, %\{node_id\}, %\{desired_state\}, %\{state\}, %\{state_message\}, %\{container_id\} |
 | `WARNING-STATUS` |  | Define the conditions to match for the status to be WARNING. You can use the following variables: %\{service_id\}, %\{service_name\}, %\{task_id\}, %\{node_name\}, %\{node_id\}, %\{desired_state\}, %\{state\}, %\{state_message\}, %\{container_id\} |
 | `WARNING-TASKS-TOTAL` |  | Warning threshold Tasks total |
-| `CRITICAL-SERVICE-REPLICAS` |  | Critical threshold for Desired replicas |
-| `CRITICAL-SERVICE-TASKS-FAILED` |  | Critical threshold for Failed |
-| `CRITICAL-SERVICE-TASKS-PROBLEMS` |  | Critical threshold for Problems |
-| `CRITICAL-SERVICE-TASKS-RESTART-COUNT` |  | Critical threshold for Restart count |
-| `CRITICAL-SERVICE-TASKS-RESTART-RATE` |  | Critical threshold for Restart rate |
-| `CRITICAL-SERVICE-TASKS-RUNNING` |  | Critical threshold for Running |
-| `CRITICAL-SERVICE-TASKS-SHUTDOWN` |  | Critical threshold for Shutdown |
-| `CRITICAL-TASKS-PROBLEMS-TOTAL` |  | Critical threshold for Total tasks problems |
+| `CRITICAL-SERVICE-REPLICAS` |  | Critical threshold for desired number of replicas |
+| `CRITICAL-SERVICE-TASKS-FAILED` |  | Critical threshold for number of failed tasks |
+| `CRITICAL-SERVICE-TASKS-PROBLEMS` |  | Critical threshold for number of tasks with problems |
+| `CRITICAL-SERVICE-TASKS-RESTART-COUNT` |  | Critical threshold for number of task restarts |
+| `CRITICAL-SERVICE-TASKS-RESTART-RATE` |  | Critical threshold for task restart rate |
+| `CRITICAL-SERVICE-TASKS-RUNNING` |  | Critical threshold for number of running tasks |
+| `CRITICAL-SERVICE-TASKS-SHUTDOWN` |  | Critical threshold for number of shut down tasks |
+| `CRITICAL-TASKS-PROBLEMS-TOTAL` |  | Critical threshold for total tasks with problems |
 | `UNKNOWN-SERVICE-STATUS` |  | Define the conditions to match for the status to be UNKNOWN. You can use the following variables: %\{service_id\}, %\{service_name\}, %\{total\}, %\{replicas\}, %\{problems\}, %\{running\}, %\{shutdown\}, %\{failed\} |
-| `WARNING-SERVICE-REPLICAS` |  | Warning threshold for Desired replicas |
+| `WARNING-SERVICE-REPLICAS` |  | Warning threshold for desired number of replicas |
 | `WARNING-SERVICE-STATUS` |  | Define the conditions to match for the status to be WARNING. You can use the following variables: %\{service_id\}, %\{service_name\}, %\{total\}, %\{replicas\}, %\{problems\}, %\{running\}, %\{shutdown\}, %\{failed\} |
-| `WARNING-SERVICE-TASKS-FAILED` |  | Warning threshold for Failed |
-| `WARNING-SERVICE-TASKS-PROBLEMS` |  | Warning threshold for Problems |
-| `WARNING-SERVICE-TASKS-RESTART-COUNT` |  | Warning threshold for Restart count |
-| `WARNING-SERVICE-TASKS-RESTART-RATE` |  | Warning threshold for Restart rate |
-| `WARNING-SERVICE-TASKS-RUNNING` |  | Warning threshold for Running |
-| `WARNING-SERVICE-TASKS-SHUTDOWN` |  | Warning threshold for Shutdown |
-| `WARNING-TASKS-PROBLEMS-TOTAL` |  | Warning threshold for Total tasks problems |
-| `CRITICAL-SERVICE-TASKS-COUNT` |  | Critical threshold for Total tasks |
-| `WARNING-SERVICE-TASKS-COUNT` |  | Warning threshold for Total tasks |
+| `WARNING-SERVICE-TASKS-FAILED` |  | Warning threshold for number of failed tasks |
+| `WARNING-SERVICE-TASKS-PROBLEMS` |  | Warning threshold for number of tasks with problems |
+| `WARNING-SERVICE-TASKS-RESTART-COUNT` |  | Warning threshold for number of task restarts |
+| `WARNING-SERVICE-TASKS-RESTART-RATE` |  | Warning threshold for task restart rate |
+| `WARNING-SERVICE-TASKS-RUNNING` |  | Warning threshold for number of running tasks |
+| `WARNING-SERVICE-TASKS-SHUTDOWN` |  | Warning threshold for number of shut down tasks |
+| `WARNING-TASKS-PROBLEMS-TOTAL` |  | Warning threshold for total tasks with problems |
+| `CRITICAL-SERVICE-TASKS-COUNT` |  | Critical threshold for total number of tasks |
+| `WARNING-SERVICE-TASKS-COUNT` |  | Warning threshold for total number of tasks |
 
 </div>
 
@@ -228,16 +228,16 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `services.tasks.total.count` |  | Total services tasks | `WARNING-TASKS-TOTAL`, `CRITICAL-TASKS-TOTAL` |
-| `services.tasks.problems.count` |  | Total tasks problems | `WARNING-TASKS-PROBLEMS-TOTAL`, `CRITICAL-TASKS-PROBLEMS-TOTAL` |
-| `service.tasks.problems.count` |  | Problems | `WARNING-SERVICE-TASKS-PROBLEMS`, `CRITICAL-SERVICE-TASKS-PROBLEMS` |
-| `service.replica.count` |  | Desired replicas | `WARNING-SERVICE-REPLICAS`, `CRITICAL-SERVICE-REPLICAS` |
-| `service.tasks.count` |  | Total tasks | `WARNING-SERVICE-TASKS-COUNT`, `CRITICAL-SERVICE-TASKS-COUNT` |
-| `service.tasks.running.count` |  | Running | `WARNING-SERVICE-TASKS-RUNNING`, `CRITICAL-SERVICE-TASKS-RUNNING` |
-| `service.tasks.shutdown.count` |  | Shutdown | `WARNING-SERVICE-TASKS-SHUTDOWN`, `CRITICAL-SERVICE-TASKS-SHUTDOWN` |
-| `service.tasks.failed.count` |  | Failed | `WARNING-SERVICE-TASKS-FAILED`, `CRITICAL-SERVICE-TASKS-FAILED` |
-| `service.tasks.restart.count` |  | Restart count | `WARNING-SERVICE-TASKS-RESTART-COUNT`, `CRITICAL-SERVICE-TASKS-RESTART-COUNT` |
-| `service.tasks.restart.rate` |  | Restart rate | `WARNING-SERVICE-TASKS-RESTART-RATE`, `CRITICAL-SERVICE-TASKS-RESTART-RATE` |
+| `services.tasks.total.count` |  | Total number of service tasks | `WARNING-TASKS-TOTAL`, `CRITICAL-TASKS-TOTAL` |
+| `services.tasks.problems.count` |  | Total tasks with problems | `WARNING-TASKS-PROBLEMS-TOTAL`, `CRITICAL-TASKS-PROBLEMS-TOTAL` |
+| `service.tasks.problems.count` |  | Number of tasks with problems | `WARNING-SERVICE-TASKS-PROBLEMS`, `CRITICAL-SERVICE-TASKS-PROBLEMS` |
+| `service.replica.count` |  | Desired number of replicas | `WARNING-SERVICE-REPLICAS`, `CRITICAL-SERVICE-REPLICAS` |
+| `service.tasks.count` |  | Total number of tasks | `WARNING-SERVICE-TASKS-COUNT`, `CRITICAL-SERVICE-TASKS-COUNT` |
+| `service.tasks.running.count` |  | Number of running tasks | `WARNING-SERVICE-TASKS-RUNNING`, `CRITICAL-SERVICE-TASKS-RUNNING` |
+| `service.tasks.shutdown.count` |  | Number of shut down tasks | `WARNING-SERVICE-TASKS-SHUTDOWN`, `CRITICAL-SERVICE-TASKS-SHUTDOWN` |
+| `service.tasks.failed.count` |  | Number of failed tasks | `WARNING-SERVICE-TASKS-FAILED`, `CRITICAL-SERVICE-TASKS-FAILED` |
+| `service.tasks.restart.count` |  | Number of task restarts | `WARNING-SERVICE-TASKS-RESTART-COUNT`, `CRITICAL-SERVICE-TASKS-RESTART-COUNT` |
+| `service.tasks.restart.rate` |  | Task restart rate | `WARNING-SERVICE-TASKS-RESTART-RATE`, `CRITICAL-SERVICE-TASKS-RESTART-RATE` |
 
 </div>
 
@@ -268,7 +268,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

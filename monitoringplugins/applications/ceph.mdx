@@ -144,11 +144,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `osd.detected.count` |  | detected | `WARNING-OSD-DETECTED`, `CRITICAL-OSD-DETECTED` |
-| `osd.online.count` |  |  | `WARNING-OSD-ONLINE`, `CRITICAL-OSD-ONLINE` |
-| `osd.online.percentage` | `%` |  | `WARNING-OSD-ONLINE-PRCT`, `CRITICAL-OSD-ONLINE-PRCT` |
-| `osd.participating.count` |  |  | `WARNING-OSD-PARTICIPATING`, `CRITICAL-OSD-PARTICIPATING` |
-| `osd.participating.percentage` | `%` |  | `WARNING-OSD-PARTICIPATING-PRCT`, `CRITICAL-OSD-PARTICIPATING-PRCT` |
+| `osd.detected.count` |  | Number of detected OSDs | `WARNING-OSD-DETECTED`, `CRITICAL-OSD-DETECTED` |
+| `osd.online.count` |  | Number of online OSDs | `WARNING-OSD-ONLINE`, `CRITICAL-OSD-ONLINE` |
+| `osd.online.percentage` | `%` | Online OSDs in percent | `WARNING-OSD-ONLINE-PRCT`, `CRITICAL-OSD-ONLINE-PRCT` |
+| `osd.participating.count` |  | Number of OSDs participating in the cluster | `WARNING-OSD-PARTICIPATING`, `CRITICAL-OSD-PARTICIPATING` |
+| `osd.participating.percentage` | `%` | Participating OSDs in percent | `WARNING-OSD-PARTICIPATING-PRCT`, `CRITICAL-OSD-PARTICIPATING-PRCT` |
 
 </div>
 
@@ -189,12 +189,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `pools.detected.count` |  | detected | `WARNING-POOLS-DETECTED`, `CRITICAL-POOLS-DETECTED` |
-| `pool.space.usage.bytes` | `B` |  | `WARNING-POOL-SPACE-USAGE`, `CRITICAL-POOL-SPACE-USAGE` |
-| `pool.space.free.bytes` | `B` |  | `WARNING-POOL-SPACE-USAGE-FREE`, `CRITICAL-POOL-SPACE-USAGE-FREE` |
-| `pool.space.usage.percentage` | `%` |  | `WARNINGPOOL-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
-| `pool.read.usage.bytespersecond` | `B/s` | read:  /s | `WARNING-POOL-READ`, `CRITICAL-POOL-READ` |
-| `pool.write.usage.bytespersecond` | `B/s` | write:  /s | `WARNING-POOL-WRITE`, `CRITICAL-POOL-WRITE` |
+| `pools.detected.count` |  | Number of detected pools | `WARNING-POOLS-DETECTED`, `CRITICAL-POOLS-DETECTED` |
+| `pool.space.usage.bytes` | `B` | Used space of the pool | `WARNING-POOL-SPACE-USAGE`, `CRITICAL-POOL-SPACE-USAGE` |
+| `pool.space.free.bytes` | `B` | Free space of the pool | `WARNING-POOL-SPACE-USAGE-FREE`, `CRITICAL-POOL-SPACE-USAGE-FREE` |
+| `pool.space.usage.percentage` | `%` | Used space of the pool in percent | `WARNINGPOOL-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `pool.read.usage.bytespersecond` | `B/s` | Read rate of the pool | `WARNING-POOL-READ`, `CRITICAL-POOL-READ` |
+| `pool.write.usage.bytespersecond` | `B/s` | Write rate of the pool | `WARNING-POOL-WRITE`, `CRITICAL-POOL-WRITE` |
 
 </div>
 
@@ -228,9 +228,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.raw.space.usage.bytes` | `B` |  | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `storage.raw.space.free.bytes` | `B` |  | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
-| `storage.raw.space.usage.percentage` | `%` |  | `WARNINGPOOL-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `storage.raw.space.usage.bytes` | `B` | Used raw storage space | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `storage.raw.space.free.bytes` | `B` | Free raw storage space | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
+| `storage.raw.space.usage.percentage` | `%` | Used raw storage space in percent | `WARNINGPOOL-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
 
 </div>
 
@@ -261,7 +261,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

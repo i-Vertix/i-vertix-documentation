@@ -137,12 +137,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `gateway.calls.connected.count` |  | connected calls | `WARNING-GATEWAY-CALLS-CONNECTED`, `CRITICAL-GATEWAY-CALLS-CONNECTED` |
-| `gateway.calls.ongoing.count` |  | ongoing calls | `WARNING-GATEWAY-CALLS-ONGOING`, `CRITICAL-GATEWAY-CALLS-ONGOING` |
-| `gateway.calls.accumulated.count` |  | total accumulated calls | `WARNING-GATEWAY-CALLS-ACCUMULATED`, `CRITICAL-GATEWAY-CALLS-ACCUMULATED` |
-| `isdn.calls.connected.count` |  | connected calls | `WARNING-ISDN-CALLS-CONNECTED`, `CRITICAL-ISDN-CALLS-CONNECTED` |
-| `isdn.calls.ongoing.count` |  | ongoing calls | `WARNING-ISDN-CALLS-ONGOING`, `CRITICAL-ISDN-CALLS-ONGOING` |
-| `isdn.calls.accumulated.count` |  | total accumulated calls | `WARNING-ISDN-CALLS-ACCUMULATED`, `CRITICAL-ISDN-CALLS-ACCUMULATED` |
+| `gateway.calls.connected.count` |  | Connected calls of the gateway | `WARNING-GATEWAY-CALLS-CONNECTED`, `CRITICAL-GATEWAY-CALLS-CONNECTED` |
+| `gateway.calls.ongoing.count` |  | Ongoing calls of the gateway | `WARNING-GATEWAY-CALLS-ONGOING`, `CRITICAL-GATEWAY-CALLS-ONGOING` |
+| `gateway.calls.accumulated.count` |  | Accumulated calls of the gateway | `WARNING-GATEWAY-CALLS-ACCUMULATED`, `CRITICAL-GATEWAY-CALLS-ACCUMULATED` |
+| `isdn.calls.connected.count` |  | Connected ISDN calls | `WARNING-ISDN-CALLS-CONNECTED`, `CRITICAL-ISDN-CALLS-CONNECTED` |
+| `isdn.calls.ongoing.count` |  | Ongoing ISDN calls | `WARNING-ISDN-CALLS-ONGOING`, `CRITICAL-ISDN-CALLS-ONGOING` |
+| `isdn.calls.accumulated.count` |  | Accumulated ISDN calls | `WARNING-ISDN-CALLS-ACCUMULATED`, `CRITICAL-ISDN-CALLS-ACCUMULATED` |
 
 </div>
 
@@ -188,14 +188,14 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | %% | `WARNING-CPU-AVERAGE`, `CRITICAL-CPU-AVERAGE` |
-| `core.cpu.utilization.percentage` | `%` | cpu workload:  %% | `WARNING-CORE-CPU-UTILIZATION`, `CRITICAL-CORE-CPU-UTILIZATION` |
-| `core.cpu.utilization.1m.percentage` | `%` | cpu workload 1 minute average:  %% | `WARNING-CORE-CPU-UTILIZATION-1M`, `CRITICAL-CORE-CPU-UTILIZATION-1M` |
-| `core.cpu.utilization.5m.percentage` | `%` | cpu workload 5 minutes average:  %% | `WARNING-CORE-CPU-UTILIZATION-5M`, `CRITICAL-CORE-CPU-UTILIZATION-5M` |
-| `memory.usage.bytes` | `B` |  | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
-| `memory.free.bytes` | `B` |  | `WARNING-MEMORY-USAGE-FREE`, `CRITICAL-MEMORY-USAGE-FREE` |
-| `memory.usage.percentage` | `%` |  | `WARNING-MEMORY-USAGE-PRCT`, `CRITICAL-MEMORY-USAGE-PRCT` |
-| `probe.temperature.celsius` | `C` | probe temperature:  C | `WARNING-PROBE-TEMPERATURE`, `CRITICAL-PROBE-TEMPERATURE` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING-CPU-AVERAGE`, `CRITICAL-CPU-AVERAGE` |
+| `core.cpu.utilization.percentage` | `%` | CPU usage of the core | `WARNING-CORE-CPU-UTILIZATION`, `CRITICAL-CORE-CPU-UTILIZATION` |
+| `core.cpu.utilization.1m.percentage` | `%` | CPU usage of the core over 1 minute | `WARNING-CORE-CPU-UTILIZATION-1M`, `CRITICAL-CORE-CPU-UTILIZATION-1M` |
+| `core.cpu.utilization.5m.percentage` | `%` | CPU usage of the core over 5 minutes | `WARNING-CORE-CPU-UTILIZATION-5M`, `CRITICAL-CORE-CPU-UTILIZATION-5M` |
+| `memory.usage.bytes` | `B` | Used memory | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
+| `memory.free.bytes` | `B` | Free memory | `WARNING-MEMORY-USAGE-FREE`, `CRITICAL-MEMORY-USAGE-FREE` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-MEMORY-USAGE-PRCT`, `CRITICAL-MEMORY-USAGE-PRCT` |
+| `probe.temperature.celsius` | `C` | Temperature measured by the probe | `WARNING-PROBE-TEMPERATURE`, `CRITICAL-PROBE-TEMPERATURE` |
 
 </div>
 
@@ -226,7 +226,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -257,7 +257,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -307,26 +307,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 

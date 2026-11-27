@@ -128,13 +128,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `battery.charge.remaining.percent` | `%` | remaining capacity:  %% | `WARNING-LOAD`, `CRITICAL-LOAD` |
-| `battery.charge.remaining.minutes` | `m` | remaining time:  minutes | `WARNING-TIME`, `CRITICAL-TIME` |
-| `battery.timeon.minutes` | `m` | time on battery:  minutes | `WARNING-TIMEON`, `CRITICAL-TIMEON` |
-| `battery.current.ampere` | `A` | current:  A | `WARNING-CURRENT`, `CRITICAL-CURRENT` |
-| `battery.voltage.volt` | `V` | voltage:  V | `WARNING-VOLTAGE`, `CRITICAL-VOLTAGE` |
-| `battery.temperature.celsius` | `C` | temperature:  C | `WARNING-TEMP`, `CRITICAL-TEMP` |
-| `battery.replace.lasttime.seconds` | `s` |  | `WARNING-REPLACE-LASTTIME`, `CRITICAL-REPLACE-LASTTIME` |
+| `battery.charge.remaining.percent` | `%` | Remaining battery charge in percent | `WARNING-LOAD`, `CRITICAL-LOAD` |
+| `battery.charge.remaining.minutes` | `m` | Remaining battery runtime | `WARNING-TIME`, `CRITICAL-TIME` |
+| `battery.timeon.minutes` | `m` | Time running on battery | `WARNING-TIMEON`, `CRITICAL-TIMEON` |
+| `battery.current.ampere` | `A` | Battery current | `WARNING-CURRENT`, `CRITICAL-CURRENT` |
+| `battery.voltage.volt` | `V` | Battery voltage | `WARNING-VOLTAGE`, `CRITICAL-VOLTAGE` |
+| `battery.temperature.celsius` | `C` | Battery temperature | `WARNING-TEMP`, `CRITICAL-TEMP` |
+| `battery.replace.lasttime.seconds` | `s` | Time since the battery was last replaced | `WARNING-REPLACE-LASTTIME`, `CRITICAL-REPLACE-LASTTIME` |
 
 </div>
 
@@ -180,12 +180,12 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `lines.input.voltage.volt` | `V` | voltage:  V | `WARNING-VOLTAGE`, `CRITICAL-VOLTAGE` |
-| `lines.input.frequence.hertz` | `Hz` | frequence:  Hz | `WARNING-FREQUENCE`, `CRITICAL-FREQUENCE` |
-| `line.input.frequence.hertz` | `Hz` | frequence:  Hz | `WARNING-LINE-FREQUENCE`, `CRITICAL-LINE-FREQUENCE` |
-| `line.input.voltage.volt` | `V` | voltage:  V | `WARNING-LINE-PHASE-VOLTAGE`, `CRITICAL-LINE-PHASE-VOLTAGE` |
-| `line.input.current.ampere` | `A` | current:  A | `WARNING-LINE-PHASE-CURRENT`, `CRITICAL-LINE-PHASE-CURRENT` |
-| `line.input.power.watt` | `W` | power:  W | `WARNING-PHASE-POWER`, `CRITICAL-PHASE-POWER` |
+| `lines.input.voltage.volt` | `V` | Input voltage | `WARNING-VOLTAGE`, `CRITICAL-VOLTAGE` |
+| `lines.input.frequence.hertz` | `Hz` | Input frequency | `WARNING-FREQUENCE`, `CRITICAL-FREQUENCE` |
+| `line.input.frequence.hertz` | `Hz` | Frequency of the input line phase | `WARNING-LINE-FREQUENCE`, `CRITICAL-LINE-FREQUENCE` |
+| `line.input.voltage.volt` | `V` | Voltage of the input line phase | `WARNING-LINE-PHASE-VOLTAGE`, `CRITICAL-LINE-PHASE-VOLTAGE` |
+| `line.input.current.ampere` | `A` | Input line current | `WARNING-LINE-PHASE-CURRENT`, `CRITICAL-LINE-PHASE-CURRENT` |
+| `line.input.power.watt` | `W` | Input line power | `WARNING-PHASE-POWER`, `CRITICAL-PHASE-POWER` |
 
 </div>
 
@@ -224,10 +224,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `lines.output.load.percentage` | `%` | load:  %% | `WARNING-LOAD`, `CRITICAL-LOAD` |
-| `lines.output.current.ampere` | `A` | current:  A | `WARNING-CURRENT`, `CRITICAL-CURRENT` |
-| `lines.output.voltage.volt` | `V` | voltage:  V | `WARNING-VOLTAGE`, `CRITICAL-VOLTAGE` |
-| `lines.output.frequence.hertz` | `Hz` | frequence:  Hz | `WARNING-FREQUENCE`, `CRITICAL-FREQUENCE` |
+| `lines.output.load.percentage` | `%` | Output line load | `WARNING-LOAD`, `CRITICAL-LOAD` |
+| `lines.output.current.ampere` | `A` | Output line current | `WARNING-CURRENT`, `CRITICAL-CURRENT` |
+| `lines.output.voltage.volt` | `V` | Output line voltage | `WARNING-VOLTAGE`, `CRITICAL-VOLTAGE` |
+| `lines.output.frequence.hertz` | `Hz` | Output line frequency | `WARNING-FREQUENCE`, `CRITICAL-FREQUENCE` |
 
 </div>
 
@@ -281,7 +281,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `time.offset.seconds` | `s` |  | `WARNING-OFFSET`, `CRITICAL-OFFSET` |
+| `time.offset.seconds` | `s` | Time offset | `WARNING-OFFSET`, `CRITICAL-OFFSET` |
 
 </div>
 
@@ -300,8 +300,8 @@ These service templates are linked to the host template: the services are create
 
 | Macro | Default value | Description |
 |-------|---------------|-------------|
-| `WARNING-UPTIME` | `1800:` | Warning threshold for Uptime (s) |
-| `CRITICAL-UPTIME` | `900:` | Critical threshold for Uptime (s) |
+| `WARNING-UPTIME` | `1800:` | Warning threshold for system uptime (s) |
+| `CRITICAL-UPTIME` | `900:` | Critical threshold for system uptime (s) |
 | `REBOOT-WINDOW` | `5000` | To be used with check-overload option. Time in milliseconds (default: 5000) You increase the chance of not missing a reboot if you decrease that value. |
 
 </div>
@@ -312,7 +312,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -343,7 +343,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

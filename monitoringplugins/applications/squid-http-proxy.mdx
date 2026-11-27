@@ -106,10 +106,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cache.cpu.utilization.percentage` | `%` | Cpu usage:  %% | `WARNING-CPU`, `CRITICAL-CPU` |
-| `cache.memory.usage.bytes` | `B` | Memory usage | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
-| `cache.filedescriptors.count` |  | Number of file descriptors | `WARNING-FD`, `CRITICAL-FD` |
-| `cache.objects.count` |  | Number of object stored | `WARNING-OBJECT`, `CRITICAL-OBJECT` |
+| `cache.cpu.utilization.percentage` | `%` | CPU usage of the Squid cache | `WARNING-CPU`, `CRITICAL-CPU` |
+| `cache.memory.usage.bytes` | `B` | Memory used by the Squid cache | `WARNING-MEMORY`, `CRITICAL-MEMORY` |
+| `cache.filedescriptors.count` |  | Number of open file descriptors | `WARNING-FD`, `CRITICAL-FD` |
+| `cache.objects.count` |  | Number of objects stored in the cache | `WARNING-OBJECT`, `CRITICAL-OBJECT` |
 
 </div>
 
@@ -156,15 +156,15 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `http.hits.percentage` | `%` | hits rate:  %% | `WARNING-HTTP-HITS-RATE`, `CRITICAL-HTTP-HITS-RATE` |
-| `http.errors.count` |  | errors | `WARNING-HTTP-ERRORS`, `CRITICAL-HTTP-ERRORS` |
-| `http.traffic.in.bitspersecond` | `b/s` | traffic in:  /s | `WARNING-HTTP-TRAFFIC-IN`, `CRITICAL-HTTP-TRAFFIC-IN` |
-| `http.traffic.out.bitspersecond` | `b/s` | traffic out:  /s | `WARNING-HTTP-TRAFFIC-OUT`, `CRITICAL-HTTP-TRAFFIC-OUT` |
-| `icp.traffic.in.bitspersecond` | `b/s` | traffic in:  /s | `WARNING-ICP-TRAFFIC-IN`, `CRITICAL-ICP-TRAFFIC-IN` |
-| `icp.traffic.out.bitspersecond` | `b/s` | traffic out:  /s | `WARNING-ICP-TRAFFIC-OUT`, `CRITICAL-ICP-TRAFFIC-OUT` |
-| `cache.server.traffic.in.bitspersecond` | `b/s` | traffic in:  /s | `WARNING-SERVER-TRAFFIC-IN`, `CRITICAL-SERVER-TRAFFIC-IN` |
-| `cache.server.traffic.out.bitspersecond` | `b/s` | traffic out:  /s | `WARNING-SERVER-TRAFFIC-OUT`, `CRITICAL-SERVER-TRAFFIC-OUT` |
-| `cache.clients.count` |  | current number of clients | `WARNING-CLIENTS`, `CRITICAL-CLIENTS` |
+| `http.hits.percentage` | `%` | HTTP cache hit rate | `WARNING-HTTP-HITS-RATE`, `CRITICAL-HTTP-HITS-RATE` |
+| `http.errors.count` |  | Number of HTTP errors | `WARNING-HTTP-ERRORS`, `CRITICAL-HTTP-ERRORS` |
+| `http.traffic.in.bitspersecond` | `b/s` | Inbound HTTP traffic | `WARNING-HTTP-TRAFFIC-IN`, `CRITICAL-HTTP-TRAFFIC-IN` |
+| `http.traffic.out.bitspersecond` | `b/s` | Outbound HTTP traffic | `WARNING-HTTP-TRAFFIC-OUT`, `CRITICAL-HTTP-TRAFFIC-OUT` |
+| `icp.traffic.in.bitspersecond` | `b/s` | Inbound ICP traffic | `WARNING-ICP-TRAFFIC-IN`, `CRITICAL-ICP-TRAFFIC-IN` |
+| `icp.traffic.out.bitspersecond` | `b/s` | Outbound ICP traffic | `WARNING-ICP-TRAFFIC-OUT`, `CRITICAL-ICP-TRAFFIC-OUT` |
+| `cache.server.traffic.in.bitspersecond` | `b/s` | Inbound traffic from servers | `WARNING-SERVER-TRAFFIC-IN`, `CRITICAL-SERVER-TRAFFIC-IN` |
+| `cache.server.traffic.out.bitspersecond` | `b/s` | Outbound traffic to servers | `WARNING-SERVER-TRAFFIC-OUT`, `CRITICAL-SERVER-TRAFFIC-OUT` |
+| `cache.clients.count` |  | Number of current cache clients | `WARNING-CLIENTS`, `CRITICAL-CLIENTS` |
 
 </div>
 
@@ -195,7 +195,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

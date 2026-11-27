@@ -155,12 +155,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `instance.connected.count` |  |  | `WARNING-INSTANCE`, `CRITICAL-INSTANCE` |
-| `instance.connected.percentage` | `%` |  | `WARNING-INSTANCE-PRCT`, `CRITICAL-INSTANCE-PRCT` |
-| `database.connected.count` |  |  | `WARNING-DATABASE`, `CRITICAL-DATABASE` |
-| `database.connected.percentage` | `%` |  | `WARNING-DATABASE-PCT`, `CRITICAL-DATABASE-PCT` |
-| `role.connected.count` |  |  | `WARNING-ROLE`, `CRITICAL-ROLE` |
-| `role.connected.percentage` | `%` |  | `WARNING-ROLE-PRCT`, `CRITICAL-ROLE-PRCT` |
+| `instance.connected.count` |  | Number of connected clients | `WARNING-INSTANCE`, `CRITICAL-INSTANCE` |
+| `instance.connected.percentage` | `%` | Connected clients in percent of the maximum | `WARNING-INSTANCE-PRCT`, `CRITICAL-INSTANCE-PRCT` |
+| `database.connected.count` |  | Number of database connections | `WARNING-DATABASE`, `CRITICAL-DATABASE` |
+| `database.connected.percentage` | `%` | Database connections in percent | `WARNING-DATABASE-PCT`, `CRITICAL-DATABASE-PCT` |
+| `role.connected.count` |  | Connections of the role | `WARNING-ROLE`, `CRITICAL-ROLE` |
+| `role.connected.percentage` | `%` | Connections of the role in percent | `WARNING-ROLE-PRCT`, `CRITICAL-ROLE-PRCT` |
 
 </div>
 
@@ -190,7 +190,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connection.time.milliseconds` | `ms` |  | `WARNING`, `CRITICAL` |
+| `connection.time.milliseconds` | `ms` | Time to establish the connection | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -221,7 +221,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.space.usage.bytes` | `B` | size | `WARNING-SIZE`, `CRITICAL-SIZE` |
+| `database.space.usage.bytes` | `B` | Used database space | `WARNING-SIZE`, `CRITICAL-SIZE` |
 
 </div>
 
@@ -253,8 +253,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.hitratio.delta.percentage` | `%` | hitratio at %% |  |
-| `database.hitratio.average.percentage` | `%` | hitratio at %% |  |
+| `database.hitratio.delta.percentage` | `%` | Cache hit ratio since last check |  |
+| `database.hitratio.average.percentage` | `%` | Average cache hit ratio of the database |  |
 
 </div>
 
@@ -288,8 +288,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.locks.total.count` |  | lock |  |
-| `database.locks.waiting.count` |  | lock |  |
+| `database.locks.total.count` |  | Total number of database locks |  |
+| `database.locks.waiting.count` |  | Number of waiting database locks |  |
 
 </div>
 
@@ -323,7 +323,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.longqueries.count` |  | request exceed thresholds |  |
+| `database.longqueries.count` |  | Number of long-running queries |  |
 
 </div>
 
@@ -372,11 +372,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `queries.commit.count` |  | commit | `WARNING-TOTAL-COMMIT`, `CRITICAL-TOTAL-COMMIT` |
-| `queries.rollback.count` |  | rollback | `WARNING-TOTAL-ROLLBACK`, `CRITICAL-TOTAL-ROLLBACK` |
-| `queries.insert.count` |  | insert | `WARNING-TOTAL-INSERT`, `CRITICAL-TOTAL-INSERT` |
-| `queries.update.count` |  | update | `WARNING-TOTAL-UPDATE`, `CRITICAL-TOTAL-UPDATE` |
-| `queries.delete.count` |  | delete | `WARNING-TOTAL-DELETE`, `CRITICAL-TOTAL-DELETE` |
+| `queries.commit.count` |  | Total number of commits | `WARNING-TOTAL-COMMIT`, `CRITICAL-TOTAL-COMMIT` |
+| `queries.rollback.count` |  | Total number of rollbacks | `WARNING-TOTAL-ROLLBACK`, `CRITICAL-TOTAL-ROLLBACK` |
+| `queries.insert.count` |  | Total number of inserts | `WARNING-TOTAL-INSERT`, `CRITICAL-TOTAL-INSERT` |
+| `queries.update.count` |  | Total number of updates | `WARNING-TOTAL-UPDATE`, `CRITICAL-TOTAL-UPDATE` |
+| `queries.delete.count` |  | Total number of deletes | `WARNING-TOTAL-DELETE`, `CRITICAL-TOTAL-DELETE` |
 
 </div>
 
@@ -408,7 +408,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `tablespace.space.usage.bytes` | `B` | space used | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `tablespace.space.usage.bytes` | `B` | Used tablespace | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
 
 </div>
 
@@ -438,7 +438,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `time.offset.seconds` | `s` | s time diff between servers | `WARNING-OFFSET`, `CRITICAL-OFFSET` |
+| `time.offset.seconds` | `s` | Time offset | `WARNING-OFFSET`, `CRITICAL-OFFSET` |
 
 </div>
 
@@ -468,7 +468,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vacuum.last.execution.seconds` | `s` | Most recent vacuum dates back from  seconds | `WARNING`, `CRITICAL` |
+| `vacuum.last.execution.seconds` | `s` | Time since the last vacuum | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -499,7 +499,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -543,11 +543,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `table.space.usage.bytes` | `B` | used | `WARNING-TABLE-USAGE`, `CRITICAL-TABLE-USAGE` |
-| `table.space.free.bytes` | `B` | free | `WARNING-TABLE-FREE`, `CRITICAL-TABLE-FREE` |
-| `table.dead_tuple.bytes` | `B` | dead tuple | `WARNING-TABLE-DEAD-TUPLE`, `CRITICAL-TABLE-DEAD-TUPLE` |
-| `index.space.usage.bytes` | `B` | used | `WARNING-INDEX-USAGE`, `CRITICAL-INDEX-USAGE` |
-| `index.leaf_density.percentage` | `%` | average leaf density:  %% | `WARNING-INDEX-LEAF-DENSITY`, `CRITICAL-INDEX-LEAF-DENSITY` |
+| `table.space.usage.bytes` | `B` | Used table space | `WARNING-TABLE-USAGE`, `CRITICAL-TABLE-USAGE` |
+| `table.space.free.bytes` | `B` | Free table space | `WARNING-TABLE-FREE`, `CRITICAL-TABLE-FREE` |
+| `table.dead_tuple.bytes` | `B` | Space used by dead tuples | `WARNING-TABLE-DEAD-TUPLE`, `CRITICAL-TABLE-DEAD-TUPLE` |
+| `index.space.usage.bytes` | `B` | Space used by the index | `WARNING-INDEX-USAGE`, `CRITICAL-INDEX-USAGE` |
+| `index.leaf_density.percentage` | `%` | Average leaf density of the index | `WARNING-INDEX-LEAF-DENSITY`, `CRITICAL-INDEX-LEAF-DENSITY` |
 
 </div>
 
@@ -583,8 +583,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqlrequest.execution.time.seconds` | `s` | execution time:  second(s) | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
-| `value` |  |  |  |
+| `sqlrequest.execution.time.seconds` | `s` | Execution time of the SQL query | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
+| `value` |  | Received value |  |
 
 </div>
 

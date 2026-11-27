@@ -151,12 +151,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.5s.percentage` | `%` | %% (5s) | `WARNING-AVG-5S`, `CRITICAL-AVG-5S` |
-| `cpu.utilization.1m.percentage` | `%` | %% (1m) | `WARNING-AVG-1M`, `CRITICAL-AVG-1M` |
-| `cpu.utilization.5m.percentage` | `%` | %% (5m) | `WARNING-AVG-5M`, `CRITICAL-AVG-5M` |
-| `core.cpu.utilization.5s.percentage` | `%` | %% (5s) | `WARNING-CORE-5S`, `CRITICAL-CORE-5S` |
-| `core.cpu.utilization.1m.percentage` | `%` | %% (1m) | `WARNING-CORE-1M`, `CRITICAL-CORE-1M` |
-| `core.cpu.utilization.5m.percentage` | `%` | %% (5m) | `WARNING-CORE-5M`, `CRITICAL-CORE-5M` |
+| `cpu.utilization.5s.percentage` | `%` | Average CPU usage over 5 seconds | `WARNING-AVG-5S`, `CRITICAL-AVG-5S` |
+| `cpu.utilization.1m.percentage` | `%` | Average CPU usage over 1 minute | `WARNING-AVG-1M`, `CRITICAL-AVG-1M` |
+| `cpu.utilization.5m.percentage` | `%` | Average CPU usage over 5 minutes | `WARNING-AVG-5M`, `CRITICAL-AVG-5M` |
+| `core.cpu.utilization.5s.percentage` | `%` | CPU usage of the core over 5 seconds | `WARNING-CORE-5S`, `CRITICAL-CORE-5S` |
+| `core.cpu.utilization.1m.percentage` | `%` | CPU usage of the core over 1 minute | `WARNING-CORE-1M`, `CRITICAL-CORE-1M` |
+| `core.cpu.utilization.5m.percentage` | `%` | CPU usage of the core over 5 minutes | `WARNING-CORE-5M`, `CRITICAL-CORE-5M` |
 
 </div>
 
@@ -189,7 +189,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `active_units` |  | Active units | `WARNING-ACTIVE-UNITS`, `CRITICAL-ACTIVE-UNITS` |
+| `active_units` |  | Number of active units | `WARNING-ACTIVE-UNITS`, `CRITICAL-ACTIVE-UNITS` |
 
 </div>
 
@@ -231,8 +231,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total_tunnels` |  | Total tunnels | `WARNING-TUNNELS-TOTAL` |
-| `total_sa` |  | total sa | `WARNING-SA-TOTAL`, `CRITICAL-SA-TOTAL` |
+| `total_tunnels` |  | Total number of tunnels | `WARNING-TUNNELS-TOTAL` |
+| `total_sa` |  | Total number of security associations | `WARNING-SA-TOTAL`, `CRITICAL-SA-TOTAL` |
 
 </div>
 
@@ -264,7 +264,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `memory.usage.percentage` | `%` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `memory.usage.percentage` | `%` | Used memory in percent | `WARNING-USAGE`, `CRITICAL-USAGE` |
 
 </div>
 
@@ -344,22 +344,22 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connections_current` |  | current | `WARNING-CONNECTIONS-CURRENT`, `CRITICAL-CONNECTIONS-CURRENT` |
-| `connections_1m` |  | average last 1min | `WARNING-CONNECTIONS-1M`, `CRITICAL-CONNECTIONS-1M` |
-| `connections_5m` |  | average last 5min | `WARNING-CONNECTIONS-5M`, `CRITICAL-CONNECTIONS-5M` |
-| `sessions_total` |  | total | `WARNING-SESSIONS-TOTAL`, `CRITICAL-SESSIONS-TOTAL` |
-| `sessions_email_current` |  | current email proxy | `WARNING-SESSIONS-EMAIL-CURRENT`, `CRITICAL-SESSIONS-EMAIL-CURRENT` |
-| `sessions_email_psec` |  | email proxy : /s | `WARNING-SESSIONS-EMAIL-PSEC`, `CRITICAL-SESSIONS-EMAIL-PSEC` |
-| `sessions_ipsec_current` |  | current ipsec | `WARNING-SESSIONS-IPSEC-CURRENT`, `CRITICAL-SESSIONS-IPSEC-CURRENT` |
-| `sessions_ipsec_psec` |  | ipsec : /s | `WARNING-SESSIONS-IPSEC-PSEC`, `CRITICAL-SESSIONS-IPSEC-PSEC` |
-| `sessions_l2l_current` |  | current LAN to LAN | `WARNING-SESSIONS-L2L-CURRENT`, `CRITICAL-SESSIONS-L2L-CURRENT` |
-| `sessions_l2l_psec` |  | LAN to LAN : /s |  |
-| `sessions_lb_current` |  | current load balancing | `WARNING-SESSIONS-LB-CURRENT`, `CRITICAL-SESSIONS-LB-CURRENT` |
-| `sessions_lb_psec` |  | load balancing : /s | `WARNING-SESSIONS-LB-PSEC`, `CRITICAL-SESSIONS-LB-PSEC` |
-| `sessions_svc_current` |  | current SVC | `WARNING-SESSIONS-SVC-CURRENT`, `CRITICAL-SESSIONS-SVC-CURRENT` |
-| `sessions_svc_psec` |  | SVC : /s | `WARNING-SESSIONS-SVC-PSEC`, `CRITICAL-SESSIONS-SVC-PSEC` |
-| `sessions_webvpn_current` |  | current webvpn | `WARNING-SESSIONS-WEBVPN-CURRENT`, `CRITICAL-SESSIONS-WEBVPN-CURRENT` |
-| `sessions_webvpn_psec` |  | webvpn : /s | `WARNING-SESSIONS-WEBVPN-PSEC`, `CRITICAL-SESSIONS-WEBVPN-PSEC` |
+| `connections_current` |  | Number of current connections | `WARNING-CONNECTIONS-CURRENT`, `CRITICAL-CONNECTIONS-CURRENT` |
+| `connections_1m` |  | Average connections over 1 minute | `WARNING-CONNECTIONS-1M`, `CRITICAL-CONNECTIONS-1M` |
+| `connections_5m` |  | Average connections over 5 minutes | `WARNING-CONNECTIONS-5M`, `CRITICAL-CONNECTIONS-5M` |
+| `sessions_total` |  | Total number of sessions | `WARNING-SESSIONS-TOTAL`, `CRITICAL-SESSIONS-TOTAL` |
+| `sessions_email_current` |  | Current email proxy sessions | `WARNING-SESSIONS-EMAIL-CURRENT`, `CRITICAL-SESSIONS-EMAIL-CURRENT` |
+| `sessions_email_psec` |  | Email proxy session rate | `WARNING-SESSIONS-EMAIL-PSEC`, `CRITICAL-SESSIONS-EMAIL-PSEC` |
+| `sessions_ipsec_current` |  | Current IPsec sessions | `WARNING-SESSIONS-IPSEC-CURRENT`, `CRITICAL-SESSIONS-IPSEC-CURRENT` |
+| `sessions_ipsec_psec` |  | IPsec session rate | `WARNING-SESSIONS-IPSEC-PSEC`, `CRITICAL-SESSIONS-IPSEC-PSEC` |
+| `sessions_l2l_current` |  | Current LAN-to-LAN sessions | `WARNING-SESSIONS-L2L-CURRENT`, `CRITICAL-SESSIONS-L2L-CURRENT` |
+| `sessions_l2l_psec` |  | LAN-to-LAN session rate |  |
+| `sessions_lb_current` |  | Current load balancing sessions | `WARNING-SESSIONS-LB-CURRENT`, `CRITICAL-SESSIONS-LB-CURRENT` |
+| `sessions_lb_psec` |  | Load balancing session rate | `WARNING-SESSIONS-LB-PSEC`, `CRITICAL-SESSIONS-LB-PSEC` |
+| `sessions_svc_current` |  | Current SVC sessions | `WARNING-SESSIONS-SVC-CURRENT`, `CRITICAL-SESSIONS-SVC-CURRENT` |
+| `sessions_svc_psec` |  | SVC session rate | `WARNING-SESSIONS-SVC-PSEC`, `CRITICAL-SESSIONS-SVC-PSEC` |
+| `sessions_webvpn_current` |  | Current WebVPN sessions | `WARNING-SESSIONS-WEBVPN-CURRENT`, `CRITICAL-SESSIONS-WEBVPN-CURRENT` |
+| `sessions_webvpn_psec` |  | WebVPN session rate | `WARNING-SESSIONS-WEBVPN-PSEC`, `CRITICAL-SESSIONS-WEBVPN-PSEC` |
 
 </div>
 
@@ -390,7 +390,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -421,7 +421,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -471,26 +471,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 

@@ -388,8 +388,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.managementplane.utilization.percentage` | `%` | management plane usage is:  %% | `WARNING-MANAGEMENTPLANE`, `CRITICAL-MANAGEMENTPLANE` |
-| `cpu.dataplane.utilization.percentage` | `%` | dataplane usage is:  %% | `WARNING-DATAPLANE`, `CRITICAL-DATAPLANE` |
+| `cpu.managementplane.utilization.percentage` | `%` | CPU usage of the management plane | `WARNING-MANAGEMENTPLANE`, `CRITICAL-MANAGEMENTPLANE` |
+| `cpu.dataplane.utilization.percentage` | `%` | CPU usage of the data plane | `WARNING-DATAPLANE`, `CRITICAL-DATAPLANE` |
 
 </div>
 
@@ -423,9 +423,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `globalprotect.tunnels.usage.count` |  |  | `WARNING-TUNNEL-USAGE`, `CRITICAL-TUNNEL-USAGE` |
-| `globalprotect.tunnels.free.count` |  |  | `WARNING-TUNNEL-USAGE-FREE`, `CRITICAL-TUNNEL-USAGE-FREE` |
-| `globalprotect.tunnels.usage.percentage` | `%` |  | `WARNING-TUNNEL-USAGE-PRCT`, `CRITICAL-TUNNEL-USAGE-PRCT` |
+| `globalprotect.tunnels.usage.count` |  | Used GlobalProtect tunnels | `WARNING-TUNNEL-USAGE`, `CRITICAL-TUNNEL-USAGE` |
+| `globalprotect.tunnels.free.count` |  | Free GlobalProtect tunnels | `WARNING-TUNNEL-USAGE-FREE`, `CRITICAL-TUNNEL-USAGE-FREE` |
+| `globalprotect.tunnels.usage.percentage` | `%` | Used GlobalProtect tunnels in percent | `WARNING-TUNNEL-USAGE-PRCT`, `CRITICAL-TUNNEL-USAGE-PRCT` |
 
 </div>
 
@@ -478,9 +478,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.partitions.count` |  | Partitions count |  |
-| `storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `storage.access.count` |  |  |  |
+| `storage.partitions.count` |  | Number of partitions |  |
+| `storage.space.usage.bytes` | `B` | Used storage space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.access.count` |  | Number of storage accesses |  |
 
 </div>
 
@@ -554,16 +554,16 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sessions.active.count` |  |  | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
-| `sessions.active.percentage` | `%` | active:  %% | `WARNING-ACTIVE-PRCT`, `CRITICAL-ACTIVE-PRCT` |
-| `sessions.active.tcp.count` |  | active TCP | `WARNING-ACTIVE-TCP`, `CRITICAL-ACTIVE-TCP` |
-| `sessions.active.udp.count` |  | active UDP | `WARNING-ACTIVE-UDP`, `CRITICAL-ACTIVE-UDP` |
-| `sessions.active.icmp.count` |  | active ICMP | `WARNING-ACTIVE-ICMP`, `CRITICAL-ACTIVE-ICMP` |
-| `vsys.sessions.active.count` |  |  | `WARNING-VSYS-ACTIVE`, `CRITICAL-VSYS-ACTIVE` |
-| `vsys.sessions.active.percentage` | `%` | active:  %% | `WARNING-VSYS-ACTIVE-PRCT`, `CRITICAL-VSYS-ACTIVE-PRCT` |
-| `vsys.sessions.active.tcp.count` |  | active TCP | `WARNING-VSYS-ACTIVE-TCP`, `CRITICAL-VSYS-ACTIVE-TCP` |
-| `vsys.sessions.active.udp.count` |  | active UDP | `WARNING-VSYS-ACTIVE-UDP`, `CRITICAL-VSYS-ACTIVE-UDP` |
-| `vsys.sessions.active.other.count` |  | other | `WARNING-VSYS-ACTIVE-OTHER`, `CRITICAL-VSYS-ACTIVE-OTHER` |
+| `sessions.active.count` |  | Number of active sessions | `WARNING-ACTIVE`, `CRITICAL-ACTIVE` |
+| `sessions.active.percentage` | `%` | Active sessions in percent | `WARNING-ACTIVE-PRCT`, `CRITICAL-ACTIVE-PRCT` |
+| `sessions.active.tcp.count` |  | Active TCP sessions | `WARNING-ACTIVE-TCP`, `CRITICAL-ACTIVE-TCP` |
+| `sessions.active.udp.count` |  | Active UDP sessions | `WARNING-ACTIVE-UDP`, `CRITICAL-ACTIVE-UDP` |
+| `sessions.active.icmp.count` |  | Active ICMP sessions | `WARNING-ACTIVE-ICMP`, `CRITICAL-ACTIVE-ICMP` |
+| `vsys.sessions.active.count` |  | Active sessions of the virtual system | `WARNING-VSYS-ACTIVE`, `CRITICAL-VSYS-ACTIVE` |
+| `vsys.sessions.active.percentage` | `%` | Active sessions of the virtual system in percent | `WARNING-VSYS-ACTIVE-PRCT`, `CRITICAL-VSYS-ACTIVE-PRCT` |
+| `vsys.sessions.active.tcp.count` |  | Number of active TCP sessions | `WARNING-VSYS-ACTIVE-TCP`, `CRITICAL-VSYS-ACTIVE-TCP` |
+| `vsys.sessions.active.udp.count` |  | Number of active UDP sessions | `WARNING-VSYS-ACTIVE-UDP`, `CRITICAL-VSYS-ACTIVE-UDP` |
+| `vsys.sessions.active.other.count` |  | Number of active other sessions | `WARNING-VSYS-ACTIVE-OTHER`, `CRITICAL-VSYS-ACTIVE-OTHER` |
 
 </div>
 
@@ -597,9 +597,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `signature.antivirus.lastupdate.time.seconds` | `s` |  | `WARNING-AV-UPDATE`, `CRITICAL-AV-UPDATE` |
-| `signature.threat.lastupdate.time.seconds` | `s` |  | `WARNING-THREAD-UPDATE`, `CRITICAL-THREAD-UPDATE` |
-| `signature.wildfire.lastupdate.time.seconds` | `s` |  | `WARNING-WILDFIRE-UPDATE`, `CRITICAL-WILDFIRE-UPDATE` |
+| `signature.antivirus.lastupdate.time.seconds` | `s` | Time since last antivirus signature update | `WARNING-AV-UPDATE`, `CRITICAL-AV-UPDATE` |
+| `signature.threat.lastupdate.time.seconds` | `s` | Time since last threat signature update | `WARNING-THREAD-UPDATE`, `CRITICAL-THREAD-UPDATE` |
+| `signature.wildfire.lastupdate.time.seconds` | `s` | Time since last WildFire signature update | `WARNING-WILDFIRE-UPDATE`, `CRITICAL-WILDFIRE-UPDATE` |
 
 </div>
 
@@ -630,7 +630,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -661,7 +661,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -728,7 +728,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `tunnels.ipsec.total.count` |  | total ipsec tunnels | `WARNING-IPSEC-TOTAL`, `CRITICAL-IPSEC-TOTAL` |
+| `tunnels.ipsec.total.count` |  | Total number of IPsec tunnels | `WARNING-IPSEC-TOTAL`, `CRITICAL-IPSEC-TOTAL` |
 
 </div>
 
@@ -785,10 +785,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.antivirus.lastupdate.time.seconds` | `s` |  | `WARNING-AV-UPDATE`, `CRITICAL-AV-UPDATE` |
-| `system.threat.lastupdate.time.seconds` | `s` |  | `WARNING-THREAT-UPDATE`, `CRITICAL-THREAT-UPDATE` |
-| `system.sessions.traffic.count` | `b/s` | session traffic:  /s | `WARNING-SESSIONS-TRAFFIC`, `CRITICAL-SESSIONS-TRAFFIC` |
-| `system.sessions.total.active.count` |  | total active sessions | `WARNING-SESSIONS-TOTAL-ACTIVE`, `CRITICAL-SESSIONS-TOTAL-ACTIVE` |
+| `system.antivirus.lastupdate.time.seconds` | `s` | Time since last antivirus update | `WARNING-AV-UPDATE`, `CRITICAL-AV-UPDATE` |
+| `system.threat.lastupdate.time.seconds` | `s` | Time since last threat update | `WARNING-THREAT-UPDATE`, `CRITICAL-THREAT-UPDATE` |
+| `system.sessions.traffic.count` | `b/s` | Session traffic | `WARNING-SESSIONS-TRAFFIC`, `CRITICAL-SESSIONS-TRAFFIC` |
+| `system.sessions.total.active.count` |  | Total number of active sessions | `WARNING-SESSIONS-TOTAL-ACTIVE`, `CRITICAL-SESSIONS-TOTAL-ACTIVE` |
 
 </div>
 
@@ -837,26 +837,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 
@@ -896,7 +896,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `interfaces.total.count` |  | total interfaces | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
+| `interfaces.total.count` |  | Total number of interfaces | `WARNING-TOTAL`, `CRITICAL-TOTAL` |
 
 </div>
 

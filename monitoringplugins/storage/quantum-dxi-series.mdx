@@ -125,7 +125,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `status_progress` | `%` | Status progress:  %% | `WARNING-STATUS-PROGRESS`, `CRITICAL-STATUS-PROGRESS` |
+| `status_progress` | `%` | Progress of the current operation | `WARNING-STATUS-PROGRESS`, `CRITICAL-STATUS-PROGRESS` |
 
 </div>
 
@@ -160,8 +160,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `original_data_size` | `B` | Original data size | `WARNING-ORIGINAL-DATA-SIZE`, `CRITICAL-ORIGINAL-DATA-SIZE` |
-| `sent_data_size` | `B` | Sent data size | `WARNING-SENT-DATA-SIZE`, `CRITICAL-SENT-DATA-SIZE` |
+| `original_data_size` | `B` | Original data size before deduplication | `WARNING-ORIGINAL-DATA-SIZE`, `CRITICAL-ORIGINAL-DATA-SIZE` |
+| `sent_data_size` | `B` | Size of sent data | `WARNING-SENT-DATA-SIZE`, `CRITICAL-SENT-DATA-SIZE` |
 
 </div>
 
@@ -196,8 +196,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `original_data_size` | `B` | Original data size | `WARNING-ORIGINAL-DATA-SIZE`, `CRITICAL-ORIGINAL-DATA-SIZE` |
-| `sent_data_size` | `B` | Sent data size | `WARNING-SENT-DATA-SIZE`, `CRITICAL-SENT-DATA-SIZE` |
+| `original_data_size` | `B` | Original data size before deduplication | `WARNING-ORIGINAL-DATA-SIZE`, `CRITICAL-ORIGINAL-DATA-SIZE` |
+| `sent_data_size` | `B` | Size of sent data | `WARNING-SENT-DATA-SIZE`, `CRITICAL-SENT-DATA-SIZE` |
 
 </div>
 
@@ -238,7 +238,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `used` | `B` |  |  |
+| `used` | `B` | Used space or memory |  |
 
 </div>
 
@@ -308,7 +308,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `used` | `B` |  |  |
+| `used` | `B` | Used space or memory |  |
 
 </div>
 
@@ -365,8 +365,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `stage_status_progress` | `%` | Stage Status progress:  %% |  |
-| `total_progress` | `%` | Total progress:  %% |  |
+| `stage_status_progress` | `%` | Progress of the current stage |  |
+| `total_progress` | `%` | Total reclamation progress |  |
 
 </div>
 
@@ -417,9 +417,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total_reduction_ratio` | `%` | Total Reduction Ratio | `WARNING-TOTAL-REDUCTION-RATIO`, `CRITICAL-TOTAL-REDUCTION-RATIO` |
-| `deduplication_ratio` | `%` | Deduplication Ratio | `WARNING-DEDUPLICATION-RATIO`, `CRITICAL-DEDUPLICATION-RATIO` |
-| `compression_ratio` | `%` | Compression Ratio | `WARNING-COMPRESSION-RATIO`, `CRITICAL-COMPRESSION-RATIO` |
+| `total_reduction_ratio` | `%` | Total data reduction ratio | `WARNING-TOTAL-REDUCTION-RATIO`, `CRITICAL-TOTAL-REDUCTION-RATIO` |
+| `deduplication_ratio` | `%` | Deduplication ratio | `WARNING-DEDUPLICATION-RATIO`, `CRITICAL-DEDUPLICATION-RATIO` |
+| `compression_ratio` | `%` | Data compression ratio | `WARNING-COMPRESSION-RATIO`, `CRITICAL-COMPRESSION-RATIO` |
 
 </div>
 
@@ -512,7 +512,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

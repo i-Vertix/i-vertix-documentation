@@ -110,9 +110,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `serverpool.space.usage.bytes` | `B` |  | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `serverpool.space.free.bytes` | `B` |  | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
-| `serverpool.space.usage.percentage` | `%` |  | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `serverpool.space.usage.bytes` | `B` | Used space of the file server pool | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `serverpool.space.free.bytes` | `B` | Free space of the file server pool | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
+| `serverpool.space.usage.percentage` | `%` | Used space of the file server pool in percent | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
 
 </div>
 
@@ -148,8 +148,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `manager.jobs.succeeded.count` |  | succeeded | `WARNING-JOBS-SUCCEEDED`, `CRITICAL-JOBS-SUCCEEDED` |
-| `manager.jobs.failed.count` |  | failed | `WARNING-JOBS-FAILED`, `CRITICAL-JOBS-FAILED` |
+| `manager.jobs.succeeded.count` |  | Number of successful jobs | `WARNING-JOBS-SUCCEEDED`, `CRITICAL-JOBS-SUCCEEDED` |
+| `manager.jobs.failed.count` |  | Number of failed jobs | `WARNING-JOBS-FAILED`, `CRITICAL-JOBS-FAILED` |
 
 </div>
 
@@ -193,13 +193,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `serverpool.servers.running.count` |  | running | `WARNING-SERVERS-RUNNING`, `CRITICAL-SERVERS-RUNNING` |
-| `serverpool.servers.stopped.count` |  | stopped | `WARNING-SERVERS-STOPPED`, `CRITICAL-SERVERS-STOPPED` |
-| `serverpool.vm.running.count` |  | running | `WARNING-VM-RUNNING`, `CRITICAL-VM-RUNNING` |
-| `serverpool.vm.stopped.count` |  | stopped | `WARNING-VM-STOPPED`, `CRITICAL-VM-STOPPED` |
-| `serverpool.memory.usage.bytes` | `B` |  | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
-| `serverpool.memory.free.bytes` | `B` |  | `WARNING-MEMORY-USAGE-FREE`, `CRITICAL-MEMORY-USAGE-FREE` |
-| `serverpool.memory.usage.percentage` | `%` |  | `WARNING-MEMORY-USAGE-PRCT`, `CRITICAL-MEMORY-USAGE-PRCT` |
+| `serverpool.servers.running.count` |  | Running servers in the pool | `WARNING-SERVERS-RUNNING`, `CRITICAL-SERVERS-RUNNING` |
+| `serverpool.servers.stopped.count` |  | Stopped servers in the pool | `WARNING-SERVERS-STOPPED`, `CRITICAL-SERVERS-STOPPED` |
+| `serverpool.vm.running.count` |  | Running VMs in the pool | `WARNING-VM-RUNNING`, `CRITICAL-VM-RUNNING` |
+| `serverpool.vm.stopped.count` |  | Stopped VMs in the pool | `WARNING-VM-STOPPED`, `CRITICAL-VM-STOPPED` |
+| `serverpool.memory.usage.bytes` | `B` | Used memory of the server pool | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
+| `serverpool.memory.free.bytes` | `B` | Free memory of the server pool | `WARNING-MEMORY-USAGE-FREE`, `CRITICAL-MEMORY-USAGE-FREE` |
+| `serverpool.memory.usage.percentage` | `%` | Used memory of the server pool in percent | `WARNING-MEMORY-USAGE-PRCT`, `CRITICAL-MEMORY-USAGE-PRCT` |
 
 </div>
 
@@ -242,11 +242,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `servers.running.count` |  | running | `WARNING-SERVERS-RUNNING`, `CRITICAL-SERVERS-RUNNING` |
-| `servers.stopped.count` |  | stopped | `WARNING-SERVERS-STOPPED`, `CRITICAL-SERVERS-STOPPED` |
-| `server.memory.usage.bytes` | `B` |  | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
-| `server.memory.free.bytes` | `B` |  | `WARNING-MEMORY-USAGE-FREE`, `CRITICAL-MEMORY-USAGE-FREE` |
-| `server.memory.usage.percentage` | `%` |  | `WARNING-MEMORY-USAGE-PRCT`, `CRITICAL-MEMORY-USAGE-PRCT` |
+| `servers.running.count` |  | Number of running servers | `WARNING-SERVERS-RUNNING`, `CRITICAL-SERVERS-RUNNING` |
+| `servers.stopped.count` |  | Number of stopped servers | `WARNING-SERVERS-STOPPED`, `CRITICAL-SERVERS-STOPPED` |
+| `server.memory.usage.bytes` | `B` | Used server memory | `WARNING-MEMORY-USAGE`, `CRITICAL-MEMORY-USAGE` |
+| `server.memory.free.bytes` | `B` | Free server memory | `WARNING-MEMORY-USAGE-FREE`, `CRITICAL-MEMORY-USAGE-FREE` |
+| `server.memory.usage.percentage` | `%` | Used server memory in percent | `WARNING-MEMORY-USAGE-PRCT`, `CRITICAL-MEMORY-USAGE-PRCT` |
 
 </div>
 
@@ -283,8 +283,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `virtualmachines.running.count` |  | running | `WARNING-VM-RUNNING`, `CRITICAL-VM-RUNNING` |
-| `virtualmachines.stopped.count` |  | stopped | `WARNING-VM-STOPPED`, `CRITICAL-VM-STOPPED` |
+| `virtualmachines.running.count` |  | Number of running virtual machines | `WARNING-VM-RUNNING`, `CRITICAL-VM-RUNNING` |
+| `virtualmachines.stopped.count` |  | Number of stopped virtual machines | `WARNING-VM-STOPPED`, `CRITICAL-VM-STOPPED` |
 
 </div>
 
@@ -315,7 +315,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

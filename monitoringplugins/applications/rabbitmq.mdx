@@ -121,8 +121,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `node.io.read.usage.bytespersecond` | `B/s` | read i/o :  /s | `WARNING-READ`, `CRITICAL-READ` |
-| `node.io.write.usage.bytespersecond` | `B/s` | write i/o :  /s | `WARNING-WRITE`, `CRITICAL-WRITE` |
+| `node.io.read.usage.bytespersecond` | `B/s` | Disk read rate of the node | `WARNING-READ`, `CRITICAL-READ` |
+| `node.io.write.usage.bytespersecond` | `B/s` | Disk write rate of the node | `WARNING-WRITE`, `CRITICAL-WRITE` |
 
 </div>
 
@@ -157,8 +157,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `queue.messages.count` |  | current queue messages | `WARNING-QUEUE-MSG`, `CRITICAL-QUEUE-MSG` |
-| `queue.messages.ready.count` |  | current queue messages ready | `WARNING-QUEUE-MSG-READY`, `CRITICAL-QUEUE-MSG-READY` |
+| `queue.messages.count` |  | Number of messages in the queue | `WARNING-QUEUE-MSG`, `CRITICAL-QUEUE-MSG` |
+| `queue.messages.ready.count` |  | Messages ready for delivery in the queue | `WARNING-QUEUE-MSG-READY`, `CRITICAL-QUEUE-MSG-READY` |
 
 </div>
 
@@ -196,11 +196,11 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.queue.messages.count` |  | current queue messages | `WARNING-QUEUE-MSG`, `CRITICAL-QUEUE-MSG` |
-| `system.queue.messages.ready.count` |  | current queue messages ready | `WARNING-QUEUE-MSG-READY`, `CRITICAL-QUEUE-MSG-READY` |
-| `system.db.event.queue.count` |  | db event queue | `WARNING-DB-EVENT-QUEUE`, `CRITICAL-DB-EVENT-QUEUE` |
-| `system.disk.read.usage.iops` | `iops` | disk reads iops | `WARNING-DISK-READ-IOPS`, `CRITICAL-DISK-READ-IOPS` |
-| `system.disk.write.usage.iops` | `iops` | disk writes iops | `WARNING-DISK-WRITE-IOPS`, `CRITICAL-DISK-WRITE-IOPS` |
+| `system.queue.messages.count` |  | Messages in the queue | `WARNING-QUEUE-MSG`, `CRITICAL-QUEUE-MSG` |
+| `system.queue.messages.ready.count` |  | Messages ready in the queue | `WARNING-QUEUE-MSG-READY`, `CRITICAL-QUEUE-MSG-READY` |
+| `system.db.event.queue.count` |  | Events in the database queue | `WARNING-DB-EVENT-QUEUE`, `CRITICAL-DB-EVENT-QUEUE` |
+| `system.disk.read.usage.iops` | `iops` | Disk read IOPS | `WARNING-DISK-READ-IOPS`, `CRITICAL-DISK-READ-IOPS` |
+| `system.disk.write.usage.iops` | `iops` | Disk write IOPS | `WARNING-DISK-WRITE-IOPS`, `CRITICAL-DISK-WRITE-IOPS` |
 
 </div>
 
@@ -235,8 +235,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `vhost.queue.messages.count` |  | current queue messages | `WARNING-QUEUE-MSG`, `CRITICAL-QUEUE-MSG` |
-| `vhost.queue.messages.ready.count` |  | current queue messages ready | `WARNING-QUEUE-MSG-READY`, `CRITICAL-QUEUE-MSG-READY` |
+| `vhost.queue.messages.count` |  | Number of messages in queues | `WARNING-QUEUE-MSG`, `CRITICAL-QUEUE-MSG` |
+| `vhost.queue.messages.ready.count` |  | Number of messages ready in queues | `WARNING-QUEUE-MSG-READY`, `CRITICAL-QUEUE-MSG-READY` |
 
 </div>
 
@@ -267,7 +267,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

@@ -215,8 +215,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.utilization.percentage` | `%` | %% | `WARNING`, `CRITICAL` |
-| `core.cpu.utilization.percentage` | `%` | usage :  %% | `WARNING-CORE`, `CRITICAL-CORE` |
+| `cpu.utilization.percentage` | `%` | Average CPU usage of all cores | `WARNING`, `CRITICAL` |
+| `core.cpu.utilization.percentage` | `%` | CPU usage of the core | `WARNING-CORE`, `CRITICAL-CORE` |
 
 </div>
 
@@ -249,9 +249,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.partitions.count` |  | Partitions count |  |
-| `storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `storage.access.count` |  |  |  |
+| `storage.partitions.count` |  | Number of partitions |  |
+| `storage.space.usage.bytes` | `B` | Used storage space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.access.count` |  | Number of storage accesses |  |
 
 </div>
 
@@ -329,9 +329,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `storage.partitions.count` |  | Partitions count |  |
-| `storage.space.usage.bytes` | `B` |  | `WARNING-USAGE`, `CRITICAL-USAGE` |
-| `storage.access.count` |  |  |  |
+| `storage.partitions.count` |  | Number of partitions |  |
+| `storage.space.usage.bytes` | `B` | Used storage space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `storage.access.count` |  | Number of storage accesses |  |
 
 </div>
 
@@ -361,7 +361,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `time.offset.seconds` | `s` |  | `WARNING-OFFSET`, `CRITICAL-OFFSET` |
+| `time.offset.seconds` | `s` | Time offset | `WARNING-OFFSET`, `CRITICAL-OFFSET` |
 
 </div>
 
@@ -392,7 +392,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -423,7 +423,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -460,9 +460,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `signal_rx` | `dBm` | signal strength Rx:  dBm | `WARNING-RX-STRENGHT`, `CRITICAL-RX-STRENGHT` |
-| `signal_tx` | `dBm` | signal strength Tx:  dBm | `WARNING-TX-STRENGHT`, `CRITICAL-TX-STRENGHT` |
-| `signal_noise` | `dB` | signal to noise:  dB | `WARNING-SIGNAL2NOISE`, `CRITICAL-SIGNAL2NOISE` |
+| `signal_rx` | `dBm` | Received signal strength | `WARNING-RX-STRENGHT`, `CRITICAL-RX-STRENGHT` |
+| `signal_tx` | `dBm` | Transmitted signal strength | `WARNING-TX-STRENGHT`, `CRITICAL-TX-STRENGHT` |
+| `signal_noise` | `dB` | Signal-to-noise ratio | `WARNING-SIGNAL2NOISE`, `CRITICAL-SIGNAL2NOISE` |
 
 </div>
 
@@ -562,26 +562,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 
@@ -623,26 +623,26 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `UNITS-TRAFFIC` | `%` | Units of thresholds for the traffic (default: 'percent_delta') ('percent_delta', 'bps', 'counter'). |
 | `UNITS-ERROR` | `%` | Units of thresholds for errors/discards (default: 'percent_delta') ('percent_delta', 'percent', 'delta', 'deltaps', 'counter'). |
 | `OID-DISPLAY` | `ifName` | Define the OID that will be used to name the interfaces (default: ifName) (values: ifDesc, ifAlias, ifName, IpAddr). |
-| `WARNING-DISCARD-IN` | `0` | Warning threshold for in-discard |
-| `WARNING-DISCARD-OUT` | `0` | Warning threshold for out-discard |
-| `WARNING-ERROR-IN` | `0` | Warning threshold for in-error |
-| `WARNING-ERROR-OUT` | `0` | Warning threshold for out-error |
-| `WARNING-TRAFFIC-IN` | `80` | Warning threshold for in-traffic (b/s) |
-| `WARNING-TRAFFIC-OUT` | `80` | Warning threshold for out-traffic (b/s) |
-| `CRITICAL-DISCARD-IN` | `10` | Critical threshold for in-discard |
-| `CRITICAL-DISCARD-OUT` | `10` | Critical threshold for out-discard |
-| `CRITICAL-ERROR-IN` | `10` | Critical threshold for in-error |
-| `CRITICAL-ERROR-OUT` | `10` | Critical threshold for out-error |
-| `CRITICAL-TRAFFIC-IN` | `90` | Critical threshold for in-traffic (b/s) |
-| `CRITICAL-TRAFFIC-OUT` | `90` | Critical threshold for out-traffic (b/s) |
-| `CRITICAL-RSRP` | `@~:-106` | Critical threshold for rsrp:  dBm (dBm) |
-| `CRITICAL-RSRQ` | `@~:-16` | Critical threshold for rsrq:  dB |
-| `CRITICAL-RSSI` | `@~:-76` | Critical threshold for rssi:  dBm (dBm) |
-| `CRITICAL-SINR` | `@~:4` | Critical threshold for sinr:  dB (dBm) |
-| `WARNING-RSRP` | `@~:-91` | Warning threshold for rsrp:  dBm (dBm) |
-| `WARNING-RSRQ` | `@~:-11` | Warning threshold for rsrq:  dB |
-| `WARNING-RSSI` | `@~:-66` | Warning threshold for rssi:  dBm (dBm) |
-| `WARNING-SINR` | `@~:12` | Warning threshold for sinr:  dB (dBm) |
+| `WARNING-DISCARD-IN` | `0` | Warning threshold for discarded inbound packets |
+| `WARNING-DISCARD-OUT` | `0` | Warning threshold for discarded outbound packets |
+| `WARNING-ERROR-IN` | `0` | Warning threshold for inbound packets with errors |
+| `WARNING-ERROR-OUT` | `0` | Warning threshold for outbound packets with errors |
+| `WARNING-TRAFFIC-IN` | `80` | Warning threshold for inbound traffic of the interface (b/s) |
+| `WARNING-TRAFFIC-OUT` | `80` | Warning threshold for outbound traffic of the interface (b/s) |
+| `CRITICAL-DISCARD-IN` | `10` | Critical threshold for discarded inbound packets |
+| `CRITICAL-DISCARD-OUT` | `10` | Critical threshold for discarded outbound packets |
+| `CRITICAL-ERROR-IN` | `10` | Critical threshold for inbound packets with errors |
+| `CRITICAL-ERROR-OUT` | `10` | Critical threshold for outbound packets with errors |
+| `CRITICAL-TRAFFIC-IN` | `90` | Critical threshold for inbound traffic of the interface (b/s) |
+| `CRITICAL-TRAFFIC-OUT` | `90` | Critical threshold for outbound traffic of the interface (b/s) |
+| `CRITICAL-RSRP` | `@~:-106` | Critical threshold for LTE reference signal received power (RSRP) (dBm) |
+| `CRITICAL-RSRQ` | `@~:-16` | Critical threshold for LTE reference signal received quality (RSRQ) |
+| `CRITICAL-RSSI` | `@~:-76` | Critical threshold for LTE received signal strength (RSSI) (dBm) |
+| `CRITICAL-SINR` | `@~:4` | Critical threshold for LTE signal-to-interference-plus-noise ratio (SINR) (dBm) |
+| `WARNING-RSRP` | `@~:-91` | Warning threshold for LTE reference signal received power (RSRP) (dBm) |
+| `WARNING-RSRQ` | `@~:-11` | Warning threshold for LTE reference signal received quality (RSRQ) |
+| `WARNING-RSSI` | `@~:-66` | Warning threshold for LTE received signal strength (RSSI) (dBm) |
+| `WARNING-SINR` | `@~:12` | Warning threshold for LTE signal-to-interference-plus-noise ratio (SINR) (dBm) |
 | `INTERFACE` |  | Set the interface (number expected) example: 1,2,... (empty means 'check all interfaces'). |
 | `SPEED` |  | Set interface speed for incoming/outgoing traffic (in Mb). |
 | `SPEED-IN` |  | Set interface speed for incoming traffic (in Mb). |
@@ -656,30 +656,30 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `interface.signal.rsrp.dbm` | `dBm` | rsrp:  dBm | `WARNING-RSRP`, `CRITICAL-RSRP` |
-| `interface.signal.rsrq.db` |  | rsrq:  dB | `WARNING-RSRQ`, `CRITICAL-RSRQ` |
-| `interface.signal.rssi.dbm` | `dBm` | rssi:  dBm | `WARNING-RSSI`, `CRITICAL-RSSI` |
-| `interface.signal.sinr.dbm` | `dBm` | sinr:  dB | `WARNING-SINR`, `CRITICAL-SINR` |
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `interface.signal.rsrp.dbm` | `dBm` | LTE reference signal received power (RSRP) | `WARNING-RSRP`, `CRITICAL-RSRP` |
+| `interface.signal.rsrq.db` |  | LTE reference signal received quality (RSRQ) | `WARNING-RSRQ`, `CRITICAL-RSRQ` |
+| `interface.signal.rssi.dbm` | `dBm` | LTE received signal strength (RSSI) | `WARNING-RSSI`, `CRITICAL-RSSI` |
+| `interface.signal.sinr.dbm` | `dBm` | LTE signal-to-interference-plus-noise ratio (SINR) | `WARNING-SINR`, `CRITICAL-SINR` |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 

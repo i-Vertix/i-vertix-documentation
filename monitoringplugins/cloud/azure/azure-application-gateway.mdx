@@ -205,8 +205,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `appgateway.backend.unhealthy.host.count` |  | Unhealthy Host Count |  |
-| `appgateway.backend.healthy.host.count` |  | Healthy Host Count |  |
+| `appgateway.backend.unhealthy.host.count` |  | Number of unhealthy backend hosts |  |
+| `appgateway.backend.healthy.host.count` |  | Number of healthy backend hosts |  |
 
 </div>
 
@@ -237,7 +237,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -270,7 +270,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `appgateway.backend.response.status.count` |  | Backend Response Status | `WARNING-RESPONSE-STATUS`, `CRITICAL-RESPONSE-STATUS` |
+| `appgateway.backend.response.status.count` |  | Number of backend responses by status | `WARNING-RESPONSE-STATUS`, `CRITICAL-RESPONSE-STATUS` |
 
 </div>
 
@@ -304,9 +304,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `appgateway.backend.connect.time.milliseconds` | `ms` | Backend Connect Time | `WARNING-CONNECT-TIME`, `CRITICAL-CONNECT-TIME` |
-| `appgateway.backend.firstbyte.responsetime.milliseconds` | `ms` | Backend First Byte Response Time | `WARNING-FIRSTBYTE-RESPONSE-TIME`, `CRITICAL-FIRSTBYTE-RESPONSE-TIME` |
-| `appgateway.backend.lastbyte.responsetime.milliseconds` | `ms` | Backend Last Byte Response Time | `WARNING-LASTBYTE-RESPONSE-TIME`, `CRITICAL-LASTBYTE-RESPONSE-TIME` |
+| `appgateway.backend.connect.time.milliseconds` | `ms` | Time to connect to the backend | `WARNING-CONNECT-TIME`, `CRITICAL-CONNECT-TIME` |
+| `appgateway.backend.firstbyte.responsetime.milliseconds` | `ms` | Backend time to first byte | `WARNING-FIRSTBYTE-RESPONSE-TIME`, `CRITICAL-FIRSTBYTE-RESPONSE-TIME` |
+| `appgateway.backend.lastbyte.responsetime.milliseconds` | `ms` | Backend time to last byte | `WARNING-LASTBYTE-RESPONSE-TIME`, `CRITICAL-LASTBYTE-RESPONSE-TIME` |
 
 </div>
 
@@ -338,8 +338,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `appgateway.traffic.clients.received.bytes` | `B` | Clients Bytes Received | `WARNING-CLIENTS-BYTES-RECEIVED`, `CRITICAL-CLIENTS-BYTES-RECEIVED` |
-| `appgateway.traffic.clients.sent.bytes` | `B` | Clients Bytes Sent | `WARNING-CLIENTS-BYTES-SENT`, `CRITICAL-CLIENTS-BYTES-SENT` |
+| `appgateway.traffic.clients.received.bytes` | `B` | Bytes received from clients | `WARNING-CLIENTS-BYTES-RECEIVED`, `CRITICAL-CLIENTS-BYTES-RECEIVED` |
+| `appgateway.traffic.clients.sent.bytes` | `B` | Bytes sent to clients | `WARNING-CLIENTS-BYTES-SENT`, `CRITICAL-CLIENTS-BYTES-SENT` |
 
 </div>
 
@@ -369,7 +369,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `appgateway.backend.connections.current.count` |  | Current Connections | `WARNING-CURRENT-CONNECTIONS`, `CRITICAL-CURRENT-CONNECTIONS` |
+| `appgateway.backend.connections.current.count` |  | Number of current backend connections | `WARNING-CURRENT-CONNECTIONS`, `CRITICAL-CURRENT-CONNECTIONS` |
 
 </div>
 
@@ -399,7 +399,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `appgateway.time.total.milliseconds` | `ms` | Application Gateway Total Time | `WARNING-TOTAL-TIME`, `CRITICAL-TOTAL-TIME` |
+| `appgateway.time.total.milliseconds` | `ms` | Total time of the gateway request | `WARNING-TOTAL-TIME`, `CRITICAL-TOTAL-TIME` |
 
 </div>
 
@@ -453,8 +453,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `appgateway.requests.failed.count` |  | Failed Requests | `WARNING-FAILED-REQUESTS`, `CRITICAL-FAILED-REQUESTS` |
-| `appgateway.requests.total.count` |  | Total Requests | `WARNING-TOTAL-REQUESTS`, `CRITICAL-TOTAL-REQUESTS` |
+| `appgateway.requests.failed.count` |  | Number of failed requests | `WARNING-FAILED-REQUESTS`, `CRITICAL-FAILED-REQUESTS` |
+| `appgateway.requests.total.count` |  | Total number of requests | `WARNING-TOTAL-REQUESTS`, `CRITICAL-TOTAL-REQUESTS` |
 
 </div>
 
@@ -484,7 +484,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `appgateway.throughput.bytespersecond` | `B/s` | Throughput | `WARNING-THROUGHPUT`, `CRITICAL-THROUGHPUT` |
+| `appgateway.throughput.bytespersecond` | `B/s` | Gateway throughput | `WARNING-THROUGHPUT`, `CRITICAL-THROUGHPUT` |
 
 </div>
 
@@ -520,10 +520,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `appgateway.capacity.units.count` |  | Capacity Units consumed | `WARNING-CAPACITY-UNITS`, `CRITICAL-CAPACITY-UNITS` |
-| `appgateway.compute.units.count` |  | Compute Units consumed | `WARNING-COMPUTE-UNITS`, `CRITICAL-COMPUTE-UNITS` |
-| `appgateway.billed.units.estimated.count` |  | Estimated Billed Capacity Units | `WARNING-ESTIMATED-BILLED-UNITS`, `CRITICAL-ESTIMATED-BILLED-UNITS` |
-| `appgateway.billable.units.fixed.count` |  | Fixed Billable Capacity Units | `WARNING-FIXED-BILLABLE-UNITS`, `CRITICAL-FIXED-BILLABLE-UNITS` |
+| `appgateway.capacity.units.count` |  | Consumed capacity units | `WARNING-CAPACITY-UNITS`, `CRITICAL-CAPACITY-UNITS` |
+| `appgateway.compute.units.count` |  | Consumed compute units | `WARNING-COMPUTE-UNITS`, `CRITICAL-COMPUTE-UNITS` |
+| `appgateway.billed.units.estimated.count` |  | Estimated billed capacity units | `WARNING-ESTIMATED-BILLED-UNITS`, `CRITICAL-ESTIMATED-BILLED-UNITS` |
+| `appgateway.billable.units.fixed.count` |  | Fixed billable capacity units | `WARNING-FIXED-BILLABLE-UNITS`, `CRITICAL-FIXED-BILLABLE-UNITS` |
 
 </div>
 

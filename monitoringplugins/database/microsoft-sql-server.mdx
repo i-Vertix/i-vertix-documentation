@@ -159,8 +159,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `backup.time.last.duration.seconds` | `s` |  |  |
-| `backup.time.last.execution.days` | `d` |  |  |
+| `backup.time.last.duration.seconds` | `s` | Duration of the last backup |  |
+| `backup.time.last.execution.days` | `d` | Days since the last backup |  |
 
 </div>
 
@@ -225,7 +225,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `mssql.cache.hitratio.percentage` | `%` | Buffer cache hit ratio is %% | `WARNING-HIT-RATIO`, `CRITICAL-HIT-RATIO` |
+| `mssql.cache.hitratio.percentage` | `%` | Buffer cache hit ratio | `WARNING-HIT-RATIO`, `CRITICAL-HIT-RATIO` |
 
 </div>
 
@@ -257,7 +257,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `mssql.users.connected.count` |  | connected user(s) | `WARNING-CONNECTED-USER`, `CRITICAL-CONNECTED-USER` |
+| `mssql.users.connected.count` |  | Number of connected users | `WARNING-CONNECTED-USER`, `CRITICAL-CONNECTED-USER` |
 
 </div>
 
@@ -287,7 +287,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `connection.time.milliseconds` | `ms` |  | `WARNING`, `CRITICAL` |
+| `connection.time.milliseconds` | `ms` | Time to establish the connection | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -318,8 +318,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total#mssql.deadlocks.perminute` |  | total dead locks/min | `WARNING-DEADLOCKS`, `CRITICAL-DEADLOCKS` |
-| `mssql.deadlocks.perminute` |  | dead locks/min |  |
+| `total#mssql.deadlocks.perminute` |  | Total deadlocks per minute | `WARNING-DEADLOCKS`, `CRITICAL-DEADLOCKS` |
+| `mssql.deadlocks.perminute` |  | Deadlocks per minute per lock type |  |
 
 </div>
 
@@ -363,8 +363,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `jobs.total.count` |  | total | `WARNING-JOBS-TOTAL`, `CRITICAL-JOBS-TOTAL` |
-| `job.duration.seconds` | `s` |  | `WARNING-STATUS`, `CRITICAL-STATUS` |
+| `jobs.total.count` |  | Total number of jobs | `WARNING-JOBS-TOTAL`, `CRITICAL-JOBS-TOTAL` |
+| `job.duration.seconds` | `s` | Duration of the job | `WARNING-STATUS`, `CRITICAL-STATUS` |
 
 </div>
 
@@ -395,8 +395,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total#mssql.lockswaits.perminute` |  | total locks waits/min | `WARNING-LOCKSWAITS`, `CRITICAL-LOCKSWAITS` |
-| `mssql.lockswaits.perminute` |  | locks waits/min |  |
+| `total#mssql.lockswaits.perminute` |  | Total lock waits per minute | `WARNING-LOCKSWAITS`, `CRITICAL-LOCKSWAITS` |
+| `mssql.lockswaits.perminute` |  | Lock waits per minute per lock type |  |
 
 </div>
 
@@ -426,7 +426,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `page.life.expectancy.seconds` | `s` | Page life expectancy :  second(s) | `WARNING-PAGE-LIFE-EXPECTANCY`, `CRITICAL-PAGE-LIFE-EXPECTANCY` |
+| `page.life.expectancy.seconds` | `s` | Page life expectancy | `WARNING-PAGE-LIFE-EXPECTANCY`, `CRITICAL-PAGE-LIFE-EXPECTANCY` |
 
 </div>
 
@@ -458,8 +458,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `databases.transactions.persecond` | `/s` | total transactions: /s | `WARNING-DATABASES-TRANSACTIONS`, `CRITICAL-DATABASES-TRANSACTIONS` |
-| `database.transactions.persecond` | `/s` | transactions: /s | `WARNING-DATABASE-TRANSACTIONS`, `CRITICAL-DATABASE-TRANSACTIONS` |
+| `databases.transactions.persecond` | `/s` | Total transaction rate of all databases | `WARNING-DATABASES-TRANSACTIONS`, `CRITICAL-DATABASES-TRANSACTIONS` |
+| `database.transactions.persecond` | `/s` | Transaction rate of the database | `WARNING-DATABASE-TRANSACTIONS`, `CRITICAL-DATABASE-TRANSACTIONS` |
 
 </div>
 
@@ -490,7 +490,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
@@ -559,12 +559,12 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `datafiles.space.usage.bytes` | `B` |  | `WARNING-DATAFILES-SPACE-USAGE`, `CRITICAL-DATAFILES-SPACE-USAGE` |
-| `datafiles.space.free.bytes` | `B` |  | `WARNING-DATAFILES-SPACE-USAGE-FREE`, `CRITICAL-DATAFILES-SPACE-USAGE-FREE` |
-| `datafiles.space.usage.percentage` | `%` |  | `WARNING-DATAFILES-SPACE-USAGE-PRCT`, `CRITICAL-DATAFILES-SPACE-USAGE-PRCT` |
-| `logfiles.space.usage.bytes` | `B` |  | `WARNING-LOGFILES-SPACE-USAGE`, `CRITICAL-LOGFILES-SPACE-USAGE` |
-| `logfiles.space.free.bytes` | `B` |  | `WARNING-LOGFILES-SPACE-USAGE-FREE`, `CRITICAL-LOGFILES-SPACE-USAGE-FREE` |
-| `logfiles.space.usage.percentage` | `%` |  | `WARNING-LOGFILES-SPACE-USAGE-PRCT`, `CRITICAL-LOGFILES-SPACE-USAGE-PRCT` |
+| `datafiles.space.usage.bytes` | `B` | Used space in data files | `WARNING-DATAFILES-SPACE-USAGE`, `CRITICAL-DATAFILES-SPACE-USAGE` |
+| `datafiles.space.free.bytes` | `B` | Free space in data files | `WARNING-DATAFILES-SPACE-USAGE-FREE`, `CRITICAL-DATAFILES-SPACE-USAGE-FREE` |
+| `datafiles.space.usage.percentage` | `%` | Used space in data files in percent | `WARNING-DATAFILES-SPACE-USAGE-PRCT`, `CRITICAL-DATAFILES-SPACE-USAGE-PRCT` |
+| `logfiles.space.usage.bytes` | `B` | Used space in the log files | `WARNING-LOGFILES-SPACE-USAGE`, `CRITICAL-LOGFILES-SPACE-USAGE` |
+| `logfiles.space.free.bytes` | `B` | Free space in the log files | `WARNING-LOGFILES-SPACE-USAGE-FREE`, `CRITICAL-LOGFILES-SPACE-USAGE-FREE` |
+| `logfiles.space.usage.percentage` | `%` | Used log file space in percent | `WARNING-LOGFILES-SPACE-USAGE-PRCT`, `CRITICAL-LOGFILES-SPACE-USAGE-PRCT` |
 
 </div>
 
@@ -600,8 +600,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `sqlrequest.execution.time.seconds` | `s` | execution time:  second(s) | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
-| `value` |  |  |  |
+| `sqlrequest.execution.time.seconds` | `s` | Execution time of the SQL query | `WARNING-EXECUTION-TIME`, `CRITICAL-EXECUTION-TIME` |
+| `value` |  | Received value |  |
 
 </div>
 
@@ -666,11 +666,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `database.space.usage.bytes` | `B` | used | `WARNING-DB-USAGE`, `CRITICAL-DB-USAGE` |
-| `database.space.free.bytes` | `B` | free | `WARNING-DB-FREE`, `CRITICAL-DB-FREE` |
-| `table.space.usage.bytes` | `B` | used | `WARNING-TABLE-USAGE`, `CRITICAL-TABLE-USAGE` |
-| `table.space.free.bytes` | `B` | free | `WARNING-TABLE-FREE`, `CRITICAL-TABLE-FREE` |
-| `table.rows.count` |  | rows | `WARNING-TABLE-ROWS`, `CRITICAL-TABLE-ROWS` |
+| `database.space.usage.bytes` | `B` | Used database space | `WARNING-DB-USAGE`, `CRITICAL-DB-USAGE` |
+| `database.space.free.bytes` | `B` | Free database space | `WARNING-DB-FREE`, `CRITICAL-DB-FREE` |
+| `table.space.usage.bytes` | `B` | Used table space | `WARNING-TABLE-USAGE`, `CRITICAL-TABLE-USAGE` |
+| `table.space.free.bytes` | `B` | Free table space | `WARNING-TABLE-FREE`, `CRITICAL-TABLE-FREE` |
+| `table.rows.count` |  | Number of rows in the table | `WARNING-TABLE-ROWS`, `CRITICAL-TABLE-ROWS` |
 
 </div>
 

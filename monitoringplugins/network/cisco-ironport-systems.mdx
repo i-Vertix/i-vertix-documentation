@@ -126,8 +126,8 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `cpu.global.utilization.percentage` | `%` | cpu global usage is: %% | `WARNING-GLOBAL-UTITIZATION`, `CRITICAL-GLOBAL-UTITIZATION` |
-| `cpu.proxy.utilization.percentage` | `%` | cpu proxy usage is: %% | `WARNING-PROXY-UTITIZATION`, `CRITICAL-PROXY-UTITIZATION` |
+| `cpu.global.utilization.percentage` | `%` | Global CPU usage | `WARNING-GLOBAL-UTITIZATION`, `CRITICAL-GLOBAL-UTITIZATION` |
+| `cpu.proxy.utilization.percentage` | `%` | CPU usage of the proxy | `WARNING-PROXY-UTITIZATION`, `CRITICAL-PROXY-UTITIZATION` |
 
 </div>
 
@@ -199,26 +199,26 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `total.interfaces.count` |  | Total port |  |
-| `total.interfaces.admin.up.count` |  | AdminStatus Up |  |
-| `total.interfaces.admin.down.count` |  | AdminStatus Down |  |
-| `total.interfaces.operational.up.count` |  | OperStatus Up |  |
-| `total.interfaces.operational.down.count` |  | OperStatus Down |  |
-| `interface.traffic.in.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
-| `interface.traffic.out.bitspersecond` | `b/s` |  | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
-| `interface.packets.in.discard.count` |  |  | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
-| `interface.packets.in.error.count` |  |  | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
-| `interface.packets.out.discard.count` |  |  | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
-| `interface.packets.out.error.count` |  |  | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
-| `interface.packets.in.unicast.count` |  |  |  |
-| `interface.packets.in.broadcast.count` |  |  |  |
-| `interface.packets.in.multicast.count` |  |  |  |
-| `interface.packets.out.unicast.count` |  |  |  |
-| `interface.packets.out.broadcast.count` |  |  |  |
-| `interface.packets.out.multicast.count` |  |  |  |
-| `interface.speed.bitspersecond` | `b/s` | Speed : /s |  |
-| `interface.volume.in.bytes` | `B` | Volume In |  |
-| `interface.volume.out.bytes` | `B` | Volume Out |  |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-TRAFFIC-IN`, `CRITICAL-TRAFFIC-IN` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-DISCARD-IN`, `CRITICAL-DISCARD-IN` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-ERROR-IN`, `CRITICAL-ERROR-IN` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-DISCARD-OUT`, `CRITICAL-DISCARD-OUT` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-ERROR-OUT`, `CRITICAL-ERROR-OUT` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
 
 </div>
 
@@ -263,13 +263,13 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.queue.messages.workqueue.count` |  | messages in work queue | `WARNING-MESSAGES-WORKQUEUE`, `CRITICAL-MESSAGES-WORKQUEUE` |
-| `system.dns.requests.outstanding.count` |  | dns requests with no reply | `WARNING-DNS-REQUESTS-OUTSTANDING`, `CRITICAL-DNS-REQUESTS-OUTSTANDING` |
-| `system.dns.requests.pending.count` |  | dns requests pending | `WARNING-DNS-REQUESTS-PENDING`, `CRITICAL-DNS-REQUESTS-PENDING` |
-| `system.fd.opened.count` |  | fd opened | `WARNING-FD-OPENED`, `CRITICAL-FD-OPENED` |
-| `system.threads.mail.count` |  | threads mail | `WARNING-THREADS-MAIL`, `CRITICAL-THREADS-MAIL` |
-| `service.update.failures.count` |  | update failures | `WARNING-UPDATE-FAILURES`, `CRITICAL-UPDATE-FAILURES` |
-| `key.time.expiration.seconds` | `s` | remaining before expiration | `WARNING-TIME-EXPIRATION`, `CRITICAL-TIME-EXPIRATION` |
+| `system.queue.messages.workqueue.count` |  | Messages in the work queue | `WARNING-MESSAGES-WORKQUEUE`, `CRITICAL-MESSAGES-WORKQUEUE` |
+| `system.dns.requests.outstanding.count` |  | DNS requests without reply | `WARNING-DNS-REQUESTS-OUTSTANDING`, `CRITICAL-DNS-REQUESTS-OUTSTANDING` |
+| `system.dns.requests.pending.count` |  | Pending DNS requests | `WARNING-DNS-REQUESTS-PENDING`, `CRITICAL-DNS-REQUESTS-PENDING` |
+| `system.fd.opened.count` |  | Open file descriptors | `WARNING-FD-OPENED`, `CRITICAL-FD-OPENED` |
+| `system.threads.mail.count` |  | Number of mail threads | `WARNING-THREADS-MAIL`, `CRITICAL-THREADS-MAIL` |
+| `service.update.failures.count` |  | Number of update failures | `WARNING-UPDATE-FAILURES`, `CRITICAL-UPDATE-FAILURES` |
+| `key.time.expiration.seconds` | `s` | Time remaining before the key expires | `WARNING-TIME-EXPIRATION`, `CRITICAL-TIME-EXPIRATION` |
 
 </div>
 
@@ -299,7 +299,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `used` | `%` |  | `WARNING`, `CRITICAL` |
+| `used` | `%` | Used space or memory | `WARNING`, `CRITICAL` |
 
 </div>
 
@@ -348,16 +348,16 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `client.http.hits.percentage` | `%` | client hits rate:  %% | `WARNING-CLIENT-HTTP-HITS-RATE`, `CRITICAL-CLIENT-HTTP-HITS-RATE` |
-| `client.http.errors.count` |  | client errors | `WARNING-CLIENT-HTTP-ERRORS`, `CRITICAL-CLIENT-HTTP-ERRORS` |
-| `client.http.traffic.in.bitspersecond` | `b/s` | client traffic in:  /s | `WARNING-CLIENT-HTTP-TRAFFIC-IN`, `CRITICAL-CLIENT-HTTP-TRAFFIC-IN` |
-| `client.http.traffic.out.bitspersecond` | `b/s` | client traffic out:  /s | `WARNING-CLIENT-HTTP-TRAFFIC-OUT`, `CRITICAL-CLIENT-HTTP-TRAFFIC-OUT` |
-| `client.http.total.connections.count` |  | total number of clients | `WARNING-TOTAL-CON-CLIENTS`, `CRITICAL-TOTAL-CON-CLIENTS` |
-| `client.http.requests.persecond` | `/s` | client requests: /s | `WARNING-CLIENT-HTTP-REQUESTS`, `CRITICAL-CLIENT-HTTP-REQUESTS` |
-| `client.icp.hits.percentage` | `%` | client hits rate:  %% | `WARNING-CLIENT-ICP-HITS-RATE`, `CRITICAL-CLIENT-ICP-HITS-RATE` |
-| `http.response.mean.time.milliseconds` | `ms` | http mean response time:  ms | `WARNING-HTTP-MEAN-TIME`, `CRITICAL-HTTP-MEAN-TIME` |
-| `server.traffic.in.bitspersecond` | `b/s` | server traffic in:  /s | `WARNING-SERVER-TRAFFIC-IN`, `CRITICAL-SERVER-TRAFFIC-IN` |
-| `server.traffic.out.bitspersecond` | `b/s` | server traffic out:  /s | `WARNING-SERVER-TRAFFIC-OUT`, `CRITICAL-SERVER-TRAFFIC-OUT` |
+| `client.http.hits.percentage` | `%` | Client HTTP cache hit rate | `WARNING-CLIENT-HTTP-HITS-RATE`, `CRITICAL-CLIENT-HTTP-HITS-RATE` |
+| `client.http.errors.count` |  | Number of client HTTP errors | `WARNING-CLIENT-HTTP-ERRORS`, `CRITICAL-CLIENT-HTTP-ERRORS` |
+| `client.http.traffic.in.bitspersecond` | `b/s` | Inbound client HTTP traffic | `WARNING-CLIENT-HTTP-TRAFFIC-IN`, `CRITICAL-CLIENT-HTTP-TRAFFIC-IN` |
+| `client.http.traffic.out.bitspersecond` | `b/s` | Outbound client HTTP traffic | `WARNING-CLIENT-HTTP-TRAFFIC-OUT`, `CRITICAL-CLIENT-HTTP-TRAFFIC-OUT` |
+| `client.http.total.connections.count` |  | Total number of client connections | `WARNING-TOTAL-CON-CLIENTS`, `CRITICAL-TOTAL-CON-CLIENTS` |
+| `client.http.requests.persecond` | `/s` | Client HTTP request rate | `WARNING-CLIENT-HTTP-REQUESTS`, `CRITICAL-CLIENT-HTTP-REQUESTS` |
+| `client.icp.hits.percentage` | `%` | Client ICP cache hit rate | `WARNING-CLIENT-ICP-HITS-RATE`, `CRITICAL-CLIENT-ICP-HITS-RATE` |
+| `http.response.mean.time.milliseconds` | `ms` | Mean HTTP response time | `WARNING-HTTP-MEAN-TIME`, `CRITICAL-HTTP-MEAN-TIME` |
+| `server.traffic.in.bitspersecond` | `b/s` | Inbound server traffic | `WARNING-SERVER-TRAFFIC-IN`, `CRITICAL-SERVER-TRAFFIC-IN` |
+| `server.traffic.out.bitspersecond` | `b/s` | Outbound server traffic | `WARNING-SERVER-TRAFFIC-OUT`, `CRITICAL-SERVER-TRAFFIC-OUT` |
 
 </div>
 
@@ -388,7 +388,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -419,7 +419,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |

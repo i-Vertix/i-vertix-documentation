@@ -118,7 +118,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `system.uptime.seconds` | `s` | Uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
 
 </div>
 
@@ -153,7 +153,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `hardware.temperature.celsius` | `C` | system temperature:  C | `WARNING-SYSTEM-TEMPERATURE`, `CRITICAL-SYSTEM-TEMPERATURE` |
+| `hardware.temperature.celsius` | `C` | Hardware temperature | `WARNING-SYSTEM-TEMPERATURE`, `CRITICAL-SYSTEM-TEMPERATURE` |
 
 </div>
 
@@ -175,10 +175,10 @@ These service templates are linked to the host template: the services are create
 | `WARNING-SPACE-USAGE-PRCT` | `90` | Threshold warning in percent. |
 | `CRITICAL-SPACE-USAGE-PRCT` | `95` | Threshold critical in percent. |
 | `FILTER-NAME` |  | Filter volumes by name (can be a regexp). |
-| `WARNING-SPACE-USAGE` |  | Warning threshold for space-usage (B) |
-| `CRITICAL-SPACE-USAGE` |  | Critical threshold for space-usage (B) |
-| `WARNING-SPACE-USAGE-FREE` |  | Warning threshold for space-usage-free (B) |
-| `CRITICAL-SPACE-USAGE-FREE` |  | Critical threshold for space-usage-free (B) |
+| `WARNING-SPACE-USAGE` |  | Warning threshold for used space of the volume (B) |
+| `CRITICAL-SPACE-USAGE` |  | Critical threshold for used space of the volume (B) |
+| `WARNING-SPACE-USAGE-FREE` |  | Warning threshold for free space of the volume (B) |
+| `CRITICAL-SPACE-USAGE-FREE` |  | Critical threshold for free space of the volume (B) |
 | `EXTRA-OPTS` |  | Additional options appended to the plugin command line (host level). |
 
 </div>
@@ -189,9 +189,9 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `volume.space.usage.bytes` | `B` |  | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
-| `volume.space.free.bytes` | `B` |  | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
-| `volume.space.usage.percentage` | `%` |  | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
+| `volume.space.usage.bytes` | `B` | Used space of the volume | `WARNING-SPACE-USAGE`, `CRITICAL-SPACE-USAGE` |
+| `volume.space.free.bytes` | `B` | Free space of the volume | `WARNING-SPACE-USAGE-FREE`, `CRITICAL-SPACE-USAGE-FREE` |
+| `volume.space.usage.percentage` | `%` | Used space of the volume in percent | `WARNING-SPACE-USAGE-PRCT`, `CRITICAL-SPACE-USAGE-PRCT` |
 
 </div>
 
@@ -222,7 +222,7 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `rta` | `ms` | Round-trip average | `WARNING`, `CRITICAL` |
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
 | `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
 | `rtmax` | `ms` | Maximum round-trip time |  |
 | `rtmin` | `ms` | Minimum round-trip time |  |
