@@ -1,0 +1,216 @@
+---
+id: upgrade-from-4-3
+title: Upgrade from i-Vertix 4.3 to 5.0
+---
+
+
+import ImageCounter from "../../../src/components/ImageCounter";
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+
+:::info
+
+This guide requires your system to be on version 4.3. If you need to upgrade from an older version, please contact us via support@i-vertix.com.
+
+:::
+
+## Prerequisites
+
+:::warning
+
+Before attempting any upgrade, please make sure to create a snapshot or a backup
+of your i-Vertix Central Virtual Machine and any other Machine involved.
+
+To upgrade the systems, a stable internet connection is required on the Central and on each Poller.
+
+Additionally temporarily remove all antivirus or similar software that might interfere with the upgrade process. 
+You can install the software again after the upgrade.
+
+15GB of free space on your root partition are also required.
+
+:::
+
+### Prepare the Upgrade
+
+Log into the system using ssh.
+The user needs to be able to run commands with sudo.
+
+Make sure that the version reported in the login banner is `4.3.0`.
+![dnf install](../assets/upgrade/upgrade-from_4.3/central_version.png)
+
+Install the automated upgrade scripts with following command:
+```bash
+sudo dnf clean all && sudo dnf install --repo=i-vertix-monitoring-stable ivertix-ansible-playbooks -y
+```
+
+## Upgrade Central Server
+
+### Upgrade Step 1
+
+Launch the first step of the Central system upgrade with following command:
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-central-step1.yml
+```
+
+The first execution of this ansible playbook updates all available system packages.
+
+![ansible first step](../assets/upgrade/upgrade-from_4.3/step1_reboot_required.png)
+
+Depending on hardware resources and time since last update this step can take up to 30 minutes.
+
+:::warning
+
+Pay close attention to the output of the ansible playbook execution. 
+The process might require a reboot, which will be scheduled automatically 1 minute after update completion. 
+In that case you have to log in using ssh again as before and execute
+
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-central-step1.yml
+```
+
+a second time. This time the OS major version upgrade will be executed. 
+
+:::
+
+
+![ansible first step](../assets/upgrade/upgrade-from_4.3/step1_leapp.png)
+
+After the leapp upgrade step the machine will reboot into a temporary boot environment. 
+Please do not select a different boot kernel. The necessary environment will be booted automatically after the leapp upgrade command is finished.
+The system will now apply all updates. Make sure the system does not get shut down during this step. You cannot login via ssh while the system is in this state.
+
+If any errors occur during this step, the system is in a broken state. Reboot and use a regular working kernel for troubleshooting and if necessary contact i-Vertix Support.
+
+If no errors occur the system will reboot automatically and you are ready for the next step.
+
+
+
+### Upgrade step 2
+
+After the first upgrade step is complete you need to log in using ssh again and execute 
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-central-step2.yml
+```
+
+Some post-upgrade steps will be performed in this step. This step should not take more than a few minutes.
+
+If the process yields errors, please check the leapp upgrade logs and if necessary contact i-Vertix Support.
+
+:::note
+
+You can find the leapp upgrade logs here: /var/log/leapp/leapp-upgrade.log and the upgrade report here /var/log/leapp/leapp-report.txt
+
+:::
+
+### Application Upgrade
+
+After the second upgrade step is complete you need to perform the application upgrade.
+
+#### Upgrade Wizard
+
+Open the Monitoring Interface in your Browser and step through the displayed upgrade wizard.
+
+:::note
+
+You must be **logged out** to access the wizard.
+
+:::
+
+<details>
+<summary>Application Upgrade Wizard</summary>
+
+![webui_1](../assets/upgrade/upgrade-from_4.3/webui_step1.png)
+![webui_2](../assets/upgrade/upgrade-from_4.3/webui_step2.png)
+![webui_3](../assets/upgrade/upgrade-from_4.3/webui_step3.png)
+![webui_4](../assets/upgrade/upgrade-from_4.3/webui_step4.png)
+![webui_5](../assets/upgrade/upgrade-from_4.3/webui_step5.png)
+
+</details>
+
+#### Update Modules
+
+Then, login with an administrator account and navigate to <Breadcrumb crumbs={["Administration", "Extensions", "Manager"]} />.
+
+![extensions update](../assets/upgrade/upgrade-from_4.3/update_extensions.png)
+
+- <ImageCounter num={1} /> Click the `Update all` button to update all installed *Modules*
+    > The modules are updated simultaneously, it may take some time until every module is updated.
+- <ImageCounter num={2} /> Click the `Install all` button to install all available *Modules*
+
+## Upgrade Pollers
+
+The poller upgrade should be performed **after** the Central server upgrade is complete and is relying on the same 
+[Prerequisites](#prerequisites) as the Central server upgrade. The overall upgrade process is almost identical, with some steps slightly different and others omitted.
+
+### Upgrade Step 1
+
+To upgrade all *Pollers*, we need to run the following command in the *Central server* CLI:
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-poller-step1.yml
+```
+
+By default, the automated script will upgrade 5 pollers simultaneously until every single configured poller is upgraded.
+
+You can also upgrade a single *Poller* by adding the option `-l <poller name>`:
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-poller-step1.yml -l Poller1
+```
+
+As with Central it might be the Poller reboots after updating packages, which again requires the user to login using ssh and run the ansible playbook again to complete the first upgrade step.
+
+### Upgrade Step 2
+
+Similar to Central, execute the postupgrade playbook using this command:
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-poller-step2.yml
+```
+
+### Verify Poller Upgrade
+
+To verify that the pollers are working after the upgrade, log in to the monitoring system with an administrator account
+and navigate to <Breadcrumb crumbs={["Configuration", "Pollers"]} />.
+
+![Pollers](../assets/upgrade/upgrade-from_4.2/verify_pollers.png)
+
+Check the following properties:
+
+- <ImageCounter num={1} /> is the poller running?
+- <ImageCounter num={2} /> is the poller sending data to the central monitoring server?
+- <ImageCounter num={3} /> is the poller updated to the new major OS Release version (Oracle Linux 9.x)?
+
+:::note
+
+You can verify the current OS release version by executing 
+
+```bash
+cat /etc/os-release | grep ^VERSION=
+```
+
+:::
+
+If the poller is not running, check the upgrade log for any errors.
+
+:::note
+
+You can find the leapp upgrade logs here: /var/log/leapp/leapp-upgrade.log and the upgrade report here /var/log/leapp/leapp-report.txt
+
+:::
+
+You can also try to [export the monitoring configuration to the poller](../monitoring-resources/export-configuration.mdx).
+When doing so, make sure to select `Restart` instead of `Reload` for the *Restart Monitoring Engine* option.
+
+:::note
+
+Each *Poller* may take some time to send the collected monitoring data after the system upgrade.
+
+If not every <ImageCounter num={2} /> *Last Update* is up-to-date during your initial check, wait a few minutes and verify again.
+By then, all data should be synced.
+
+:::
