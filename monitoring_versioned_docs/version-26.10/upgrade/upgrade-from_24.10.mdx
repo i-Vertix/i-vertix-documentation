@@ -1,6 +1,6 @@
 ---
-id: upgrade-from-5-0
-title: Upgrade from i-Vertix 5.0 to 5.1
+id: upgrade-from-24-10
+title: Upgrade from 24.10 to 26.10
 ---
 
 
@@ -10,15 +10,14 @@ import Breadcrumb from "../../../src/components/Breadcrumb";
 
 :::info
 
-This guide requires your system to be on version 5.0 (Oracle Linux 9). If you are still on version 4.3 or older,
-first follow the [upgrade guide to 5.0](/monitoring/24.10/upgrade/upgrade-from-4-3), or contact us via support@i-vertix.com.
+This guide requires your system to be on version 24.10 (Oracle Linux 9). If you are still on Oracle Linux 8 (version 4.3 or older),
+first follow the [Oracle Linux 8 to Oracle Linux 9 upgrade guide](/monitoring/24.10/upgrade/upgrade-from-4-3), or contact us via support@i-vertix.com.
 
 :::
 
-For an overview of what is new in i-Vertix 5.1, see the [Changelog i-Vertix 5.1](../changelog/changelog_5.1.mdx).
+For an overview of what is new in i-Vertix 26.10, see the [Changelog i-Vertix 26.10](../changelog/changelog_26.10.mdx).
 
-Unlike the upgrade to 5.0, the upgrade to 5.1 does not change the operating system major version.
-No leapp upgrade and no reboot into a temporary boot environment are performed. The upgrade consists of:
+The upgrade consists of:
 
 - **Step 1**: switching the package repositories to 26.10 and updating all i-Vertix and system packages
 - **Step 2**: replacing the MariaDB packages with the MariaDB 11.8 packages of Oracle Linux 9 (only on systems with a local database)
@@ -70,7 +69,7 @@ sudo dnf clean all && sudo dnf update --repo=i-vertix-monitoring-stable ivertix-
 
 Launch the first step of the Central system upgrade with following command:
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-central-step1.yml
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-central-step1.yml
 ```
 
 This step performs the following actions:
@@ -104,7 +103,7 @@ Perform this step only if MariaDB runs locally on Central.
 After the first upgrade step is complete execute
 
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-central-step2.yml
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-central-step2.yml
 ```
 
 This step replaces the MariaDB packages with the MariaDB 11.8 packages provided by Oracle Linux 9
@@ -121,7 +120,7 @@ The step runs `mariadb-upgrade` as `root`, which requires the database `root` us
 or `/root/.my.cnf`. If this is not the case, pass the credentials to the playbook:
 
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-central-step2.yml -e mariadb_upgrade_args="-u root -p<password>"
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-central-step2.yml -e mariadb_upgrade_args="-u root -p<password>"
 ```
 
 If the process yields errors, please contact i-Vertix Support.
@@ -143,11 +142,11 @@ You must be **logged out** to access the wizard.
 <details>
 <summary>Application Upgrade Wizard</summary>
 
-![webui_1](../assets/upgrade/upgrade-from_5.0/webui_step1.png)
-![webui_2](../assets/upgrade/upgrade-from_5.0/webui_step2.png)
-![webui_3](../assets/upgrade/upgrade-from_5.0/webui_step3.png)
-![webui_4](../assets/upgrade/upgrade-from_5.0/webui_step4.png)
-![webui_5](../assets/upgrade/upgrade-from_5.0/webui_step5.png)
+![webui_1](../assets/upgrade/upgrade-from_24.10/webui_step1.png)
+![webui_2](../assets/upgrade/upgrade-from_24.10/webui_step2.png)
+![webui_3](../assets/upgrade/upgrade-from_24.10/webui_step3.png)
+![webui_4](../assets/upgrade/upgrade-from_24.10/webui_step4.png)
+![webui_5](../assets/upgrade/upgrade-from_24.10/webui_step5.png)
 
 </details>
 
@@ -155,7 +154,7 @@ You must be **logged out** to access the wizard.
 
 Then, login with an administrator account and navigate to <Breadcrumb crumbs={["Administration", "Extensions", "Manager"]} />.
 
-![extensions update](../assets/upgrade/upgrade-from_5.0/update_extensions.png)
+![extensions update](../assets/upgrade/upgrade-from_24.10/update_extensions.png)
 
 - <ImageCounter num={1} /> Click the `Update all` button to update all installed *Modules*
     > The modules are updated simultaneously, it may take some time until every module is updated.
@@ -181,7 +180,7 @@ Install the automated upgrade scripts on the *Poller* as described in [Prepare t
 Launch the first step of the Poller upgrade with following command:
 
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-poller-step1.yml
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-poller-step1.yml
 ```
 
 As on the Central server, this step switches the package repositories to 26.10 and updates all packages.
@@ -198,7 +197,7 @@ Perform this step only if MariaDB runs locally on the selected Poller(s).
 Execute the second step using this command:
 
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-poller-step2.yml
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-poller-step2.yml
 ```
 
 This step only migrates the database if a local MariaDB server is installed on the *Poller*.
@@ -209,7 +208,7 @@ Otherwise it ends without changing anything.
 To verify that the pollers are working after the upgrade, log in to the monitoring system with an administrator account
 and navigate to <Breadcrumb crumbs={["Configuration", "Pollers"]} />.
 
-![Pollers](../assets/upgrade/upgrade-from_5.0/verify_pollers.png)
+![Pollers](../assets/upgrade/upgrade-from_24.10/verify_pollers.png)
 
 Check the following properties:
 
