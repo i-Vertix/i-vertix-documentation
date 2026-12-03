@@ -3,53 +3,67 @@ id: technical-information
 title: Table of network flows
 ---
 
-## Network flows to integrate monitoring platform to IT
+This page lists the network flows that must be allowed by your firewalls so that i-Vertix IT Monitoring can work:
+flows from the i-Vertix systems to your IT services, flows between the Central Manager and the Pollers, and the most common monitoring protocols.
 
-### Central server
+:::tip
 
-| From           | To             | Protocol   | Port               | Application                                                                        |
-|----------------|----------------|------------|--------------------|------------------------------------------------------------------------------------|
-| Central  | NTP server     | NTP        | UDP 123            | Synchronization of the system clock                                                |
-| Central  | DNS server     | DNS        | UDP 53             | Domain name resolution                                                             |
-| Central  | SMTP server    | SMTP       | TCP 25             | Notification via email                                                             |
-| Central  | LDAP(s) server | LDAP, LDAPS    | TCP 389, 636      | Authentication to access the Centreon web interface                                |
-| Central  | HTTP     | HTTP, HTTPS    | TCP 80, 443 | System updates, Push Notification |
-
-### Poller
-
-| From   | To          | Protocol   | Port               | Application                                    |
-|--------|-------------|------------|--------------------|------------------------------------------------|
-| Poller | NTP server  | NTP        | UDP 123            | Synchronization of the system clock            |
-| Poller | DNS server  | DNS        | UDP 53             | Domain name resolution                         |
-| Poller | SMTP server | SMTP       | TCP 25             | Notification via email                         |
-| Poller | HTTP     | HTTP, HTTPS    | TCP 80, 443 | System updates, Push Notification, SSL VPN * |
-
-:::note
-
-If you are using a **SSL VPN** connection between Smart Poller and Central Manager you don’t need to configure any specific firewall settings.
+Use these tables to prepare your firewall rules **before** you install the appliances. Missing rules are the most common reason for Pollers that do not connect or license activations that fail.
 
 :::
 
-### Tables of platform flows (Central/Poller)
+## Network flows to integrate the monitoring platform into your IT
 
-| From           | To             | Protocol     | Port         | Application                                                        |
-|----------------|----------------|--------------|--------------|--------------------------------------------------------------------|
-| Central  | Poller         | ZMQ          | TCP 5556     | Export of configuration |
-| Central  | Poller         | SSH  | TCP 22       | Export of configuration (legacy), NCB, Sync Job |
-| Poller         | Central  | BBDO         | TCP 5669     | Transfer of collected data                                         |
+### Central server
 
----
+| From    | To             | Protocol    | Port        | Application                                    |
+|---------|----------------|-------------|-------------|------------------------------------------------|
+| Central | NTP server     | NTP         | UDP 123     | Synchronization of the system clock            |
+| Central | DNS server     | DNS         | UDP 53      | Domain name resolution                         |
+| Central | SMTP server    | SMTP        | TCP 25      | Notification via e-mail                        |
+| Central | LDAP(S) server | LDAP, LDAPS | TCP 389, 636 | Authentication to access the web interface    |
+| Central | Internet       | HTTP, HTTPS | TCP 80, 443 | System updates, license, Plugin Store, push notifications |
 
-### Monitoring protocols
+### Poller
 
-| From              | To                               | Protocol   | Port      | Application |
-|-------------------|----------------------------------|------------|-----------|-------------|
-| Poller            | Network equipment, servers, etc. | SNMP       | UDP 161   | Monitoring  |
-| Network device | Poller                           | Trap SNMP  | UDP 162   | Monitoring  |
-| Poller            | Servers                          | NSClient++ | HTTPS 8443 | Monitoring  |
+| From   | To          | Protocol    | Port        | Application                                   |
+|--------|-------------|-------------|-------------|-----------------------------------------------|
+| Poller | NTP server  | NTP         | UDP 123     | Synchronization of the system clock           |
+| Poller | DNS server  | DNS         | UDP 53      | Domain name resolution                        |
+| Poller | SMTP server | SMTP        | TCP 25      | Notification via e-mail                       |
+| Poller | Internet    | HTTP, HTTPS | TCP 80, 443 | System updates, push notifications, SSL VPN \* |
 
 :::note
 
-Other flows can be necessary to monitor databases, access to API, or application ports.
+\* If you use an **SSL VPN** connection between the Smart Poller and the Central Manager, you do not need to configure any specific firewall rules between them.
+
+:::
+
+## Tables of platform flows (Central/Poller)
+
+| From    | To      | Protocol | Port     | Application                                       |
+|---------|---------|----------|----------|---------------------------------------------------|
+| Central | Poller  | ZMQ      | TCP 5556 | Export of configuration (Gorgone)                 |
+| Central | Poller  | SSH      | TCP 22   | Export of configuration (legacy), NCB, sync job   |
+| Poller  | Central | BBDO     | TCP 5669 | Transfer of collected data (Broker)               |
+
+:::info
+
+If the Poller cannot open the BBDO connection to the Central, the direction can be reversed, see
+[Reverse Broker communication flow](../attach-a-poller-to-a-central-server.mdx#reverse-broker-communication-flow).
+
+:::
+
+## Monitoring protocols
+
+| From           | To                               | Protocol   | Port       | Application |
+|----------------|----------------------------------|------------|------------|-------------|
+| Poller         | Network equipment, servers, etc. | SNMP       | UDP 161    | Monitoring  |
+| Network device | Poller                           | SNMP trap  | UDP 162    | Monitoring  |
+| Poller         | Servers                          | NSClient++ | TCP 8443 (HTTPS) | Monitoring  |
+
+:::note
+
+Other flows may be required depending on what you monitor, for example database ports, APIs or application ports.
 
 :::

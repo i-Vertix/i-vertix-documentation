@@ -3,47 +3,67 @@ id: media-Media
 title: Media
 ---
 
-Media are images used by the i-Vertix web interface. These images are used to
-represent the monitored resource in a more intuitive way, propose backgrounds
-for cartography modules, etc.
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-## Image management
+<Breadcrumb crumbs={["Administration", "Parameters", "Images"]} />
 
-All the images are stored in the folder entitled:
-**/usr/share/centreon/www/img/media** of the i-Verix server.
+Media are images used by the i-Vertix web interface: icons representing hosts, services and other resources in a more
+intuitive way, backgrounds for maps, etc. They are organized in directories.
 
-There are two methods for adding images to this folder:
+All images are stored in the **/usr/share/centreon/www/img/media** folder of the central server. There are two methods
+to add images:
 
-- Do it manually,
-- Use automatic synchronization. This method has the advantage of being able
-to import multiple images at the same time.
+- [upload them manually](#add-images-manually) through the interface (one image or an archive of images),
+- copy them into the media folder and [synchronize the media directory](#synchronize-the-media-directory).
 
-### Manual addition
+## Media list
 
-To add an image in Centreon, go to **Administration > Parameters > Images** and
-click **Add**.
+Navigate to <Breadcrumb crumbs={["Administration", "Parameters", "Images"]} />.
 
-The following window is displayed:
+![Media list](../../assets/administration/medias/images-list.png)
 
-![image](../../assets/administration/medias/dmedias.png)
+- <ImageCounter num={1} disableMargin /> **Media**: search images by name.
+- <ImageCounter num={2} disableMargin /> **More actions**: **Delete** the selected images or **Move images** to another directory.
+- <ImageCounter num={3} disableMargin /> **Add**: upload new images (see below).
+- <ImageCounter num={4} disableMargin /> **Synchronize Media Directory**: imports images copied directly into the media folder.
+- <ImageCounter num={5} disableMargin /> Each directory is displayed as a group, followed by
+  <ImageCounter num={6} disableMargin /> its images with their name, file path and comment.
 
-- The **Existing or new directory** field can be used to add a new folder in the
-image folder or to choose an existing folder into which the image can be
-copied
-- The **Image or archive** field can be used to select the image or the set of
-images contained in an archive that will be imported
-- The **Comments** field can be used to describe the image
+The free disk space available for images is displayed next to the buttons.
 
-### Synchronizing the images
+## Add images manually
 
-To synchronize one or more images in the Centreon media:
+1. Navigate to <Breadcrumb crumbs={["Administration", "Parameters", "Images"]} /> and click **Add**.
+2. Fill in the form:
 
-1. Copy your images in the image folder (the images may be located in folders).
-2. Make sure the user who executes your web server has the read rights on
-these images.
-3. Go to **Administration > Parameters > Images**.
+   ![Add images](../../assets/administration/medias/images-add-form-blue.png)
+
+   - <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Existing or new directory**: choose an existing directory from the list,
+     or type the name of a new directory to create it.
+   - <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Image or archive**: select an image, or an archive containing several images
+     (maximum file size: 5 MB).
+   - <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Comments**: a description of the image.
+
+3. Click **Save**.
+
+## Synchronize the media directory
+
+To import many images at once:
+
+1. Copy your images into the **/usr/share/centreon/www/img/media** folder (the images may be located in sub-folders,
+   which become directories).
+2. Make sure the user running the web server has read permissions on these images.
+3. Navigate to <Breadcrumb crumbs={["Administration", "Parameters", "Images"]} />.
 4. Click **Synchronize Media Directory**.
 
-The following window imports the new images:
+A window lists the imported images:
 
-![image](../../assets/administration/medias/dmediasimports.png)
+![Media synchronization](../../assets/administration/medias/dmediasimports.png)
+
+:::tip
+
+Users only see the image directories allowed by their [resource access](../../managing-users-contacts/acl.md#access-filters-on-resources)
+(**Image folders** tab).
+
+:::

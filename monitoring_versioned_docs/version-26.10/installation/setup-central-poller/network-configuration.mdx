@@ -3,67 +3,83 @@ id: network-configuration
 title: Network Configuration
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-:::warning
+The appliances use *NetworkManager*. The network settings are edited with its text user interface **nmtui**, which is opened from the i-Vertix menu.
+Perform these steps on the Central Manager and on every Smart Poller.
 
-Before you start, please be careful to meet the technical requirement (see [Technical Information](../before-you-start/technical-information.md))
+:::warning[Before you start]
 
-Before proceeding to modify the network, be sure to operate from the hypervisor console to avoid loss of connectivity.
+- Make sure your network meets the technical requirements (see [Table of network flows](../before-you-start/technical-information.md)).
+- Perform the network configuration from the **hypervisor console**, not via SSH: changing the IP address of the active connection interrupts an SSH session and you may lose access to the system.
 
 :::
 
-1. Select option `6) Network settings` from the menu
-2. Select Edit Connection
-3. Select the proper NIC (for example **ens192**) and then **Modify** followed by your network settings:
-4. IPv4 Configuration: **Manual**
-5. Addresses: IP address you want to assign to the Central Manager
-6. Gateway: your default gateway IP address
-7. DNS server: your DNS Server IP Address
-8. Search domain: Insert the domain (if necessary)
-9. IPv6 Configuration: **Ignore**
+<details>
+<summary>Information you need</summary>
 
-Confirm the settings with **OK**
+| Setting | Example | Description |
+| ------- | ------- | ----------- |
+| IP address / prefix | `192.168.1.10/24` | Static IP address of the appliance, including the network prefix |
+| Gateway | `192.168.1.1` | Default gateway |
+| DNS servers | `192.168.1.2` | One or more DNS servers. DNS resolution is required for license activation and plugin downloads |
+| Search domain | `example.local` | Optional DNS search domain |
+| Host name | `ivx-central` | System host name of the appliance |
 
-![nmtui](../../assets/setup-startup-central-poller/nmtui.png)
+</details>
 
----
+## Step 1: Edit the connection
 
-Get back to main menu NMTUI (on the left-hand side)
+1. Log in to the console (see [First CLI login](./first-login.md)) and select option <ImageCounter num={1} disableMargin /> `6) Network settings` from the i-Vertix menu. *nmtui* opens.
 
-1. To activate the new settings, select **Activate a connection** from the NMTUI menu
-2. Select the **NIC** (ens192 by default ), then
-3. **Deactivate**
-4. **Activate**
-5. Finally select **Back**
+    ![i-Vertix menu](../../assets/setup-startup-central-poller/central-menu-network.png)
 
----
+    The *nmtui* main menu is displayed:
 
-Get back to the main NMTUI menu
+    ![nmtui - main menu](../../assets/setup-startup-central-poller/nmtui-main-menu-blue.png)
 
-1. Select **Set a system hostname** to configure the system hostname then select **OK**
-2. Select **Quit** to quit the **NMTUI** menu and get back to the **i-Vertix menu**
+2. Select <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Edit a connection**.
+3. Select the network interface (for example **ens192**) and choose **Edit...**.
+4. Enter your network settings. Use the arrow keys or `Tab` to move between the fields; select **&lt;Show&gt;** next to a section to display its fields.
 
-![NMTUI2](../../assets/setup-startup-central-poller/nmtui2.png)
+    ![nmtui - edit connection](../../assets/setup-startup-central-poller/nmtui-edit-connection-green.png)
 
----
+    - <ImageCounter color="#2E7D32" num={1} disableMargin /> **IPv4 CONFIGURATION**: `Manual`
+    - <ImageCounter color="#2E7D32" num={2} disableMargin /> **Addresses**: the IP address (with prefix) you want to assign to the appliance
+    - <ImageCounter color="#2E7D32" num={3} disableMargin /> **Gateway**: your default gateway IP address
+    - <ImageCounter color="#2E7D32" num={4} disableMargin /> **DNS servers**: your DNS server IP address(es)
+    - <ImageCounter color="#2E7D32" num={5} disableMargin /> **Search domains**: your domain (if necessary)
+    - <ImageCounter color="#2E7D32" num={6} disableMargin /> **IPv6 CONFIGURATION**: `Ignore` (unless you use IPv6)
+5. <ImageCounter color="#2E7D32" num={7} disableMargin /> Confirm the settings with **OK** (**Cancel** discards the changes).
 
-Now the network configuration is complete.
-Restart the system if necessary. Afterwards the system should be accessible via a network connection (for example using **Putty**).
+## Step 2: Activate the new settings
 
-:::note
+Go back to the main *nmtui* menu (see the screenshot in Step 1):
 
-Check that **DNS** is working
+1. Select <ImageCounter color="#2E7D32" num={2} disableMargin /> **Activate a connection**.
+2. Select the network interface (by default **ens192**).
+3. Choose **Deactivate**, then **Activate** to apply the new settings.
+4. Select **Back**.
+
+## Step 3: Set the host name
+
+1. In the main *nmtui* menu select <ImageCounter color="#2E7D32" num={3} disableMargin /> **Set system hostname**, enter the host name and confirm with **OK**.
+2. Select <ImageCounter color="#2E7D32" num={4} disableMargin /> **Quit** to leave *nmtui* and return to the i-Vertix menu.
+
+The network configuration is now complete. Restart the system if necessary (i-Vertix menu option `2`).
+Afterwards the system is accessible via the network, for example via SSH (port 22) with a client such as **PuTTY**.
+
+## Verify the configuration
+
+Check that **DNS** resolution works:
 
 ```bash
 nslookup www.google.com
 ```
 
-You should see following or a similar result:
+You should see the following or a similar result:
 
 ```text
-nslookup www.google.com
 Server:         192.168.25.2
 Address:        192.168.25.2#53
 
@@ -74,4 +90,27 @@ Name:   www.google.com
 Address: 2a00:1450:4002:402::2004
 ```
 
+:::tip
+
+The header of the i-Vertix menu shows the current host name, IP address, netmask and gateway, so you can check the result at a glance.
+
 :::
+
+## Troubleshooting
+
+<details>
+<summary>No connectivity after changing the settings</summary>
+
+- Make sure the connection was deactivated and activated again (Step 2), or reboot the appliance.
+- Check that the VM's virtual network adapter is connected to the correct port group/VLAN in your hypervisor.
+- Check the gateway and prefix length.
+
+</details>
+
+<details>
+<summary>DNS resolution fails</summary>
+
+- Verify the **DNS servers** entered in *nmtui*.
+- Make sure the firewall allows DNS (UDP 53) from the appliance to the DNS server (see [Table of network flows](../before-you-start/technical-information.md)).
+
+</details>

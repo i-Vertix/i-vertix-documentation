@@ -10,23 +10,36 @@ import TabItem from "@theme/TabItem";
 
 <Breadcrumb crumbs={["Monitoring", "NetFlow", "Live Flow Analysis"]} />
 
-The *Live Flow Analysis* is divided into three parts:
+The *Live Flow Analysis* shows the flows that were recently captured on a NetFlow exporter (network device), in real time.
+Select the exporter in the **Device** select at the top of the page.
 
-1. Flow Analysis
-2. Live Flows
-3. Live Host Stats
+The page is divided into three tabs:
+
+1. [Flow Analysis](#flow-analysis): recent flows aggregated by application, client, server or port
+2. [Live Flows](#live-flows): every single recent flow without aggregation
+3. [Live Host Stats](#live-host-stats): traffic statistics of every host involved in the recent flows
+
+For older flows, use the [Flow History](./netflow-flow-history.mdx).
 
 ## Flow Analysis
 
-This list visualizes flows, aggregated and grouped by different entities which were captured on the selected exporter.
+This list visualizes the flows captured on the selected exporter, aggregated and grouped by different entities.
+Select the grouping in the **Aggregation** select.
 
-Following aggregations are available:
+The following aggregations are available:
 
 <Tabs queryString="flow-analysis">
 
 <TabItem value="application" label="Application Protocol" attributes={{className: "ivertix__tabItem-nowrap"}}>
 
+{/* TODO-SCREENSHOT: assets/i-vertix-netflow/flow-analysis-application-numbered.png — Monitoring > NetFlow > Live Flow Analysis, Flow Analysis tab with Aggregation "Application Protocol" (needs flow data: the NetFlow pages now load on the test VM, but no API connection, collector or exporter is configured, so the Device select is empty and the list has no rows for the row-icon markers); markers: 1=Aggregation select, 2=Vlan filter, 3=Application filter, 4=live flows icon of the first row, 5=flow history icon of the first row, 6=refresh and auto-refresh buttons */}
 ![Application Protocol](../assets/i-vertix-netflow/flow-analysis-application.png)
+
+- <ImageCounter num={1} disableMargin /> **Aggregation**: selects how the flows are grouped
+- <ImageCounter num={2} disableMargin /> **Vlan** and <ImageCounter num={3} disableMargin /> **Application**: filter the aggregated flows
+- <ImageCounter num={4} disableMargin /> opens a pre-filtered view of the live flows
+- <ImageCounter num={5} disableMargin /> opens a pre-filtered flow history
+- <ImageCounter num={6} disableMargin /> refreshes the list manually or toggles the automatic refresh
 
 The shown flows are grouped by *Application Protocol* and *Vlan*.
 
@@ -42,8 +55,8 @@ The shown flows are grouped by *Application Protocol* and *Vlan*.
 
 The two icons at the very beginning of each row bring you to:
 
-- a pre-filtered view of live flows (filtered by application protocol and vlan)
-- a pre-filtered flow history (filtered by application protocol and vlan)
+- <ImageCounter num={4} disableMargin /> a pre-filtered view of live flows (filtered by application protocol and vlan)
+- <ImageCounter num={5} disableMargin /> a pre-filtered flow history (filtered by application protocol and vlan)
 
 You can also filter the flows by *Vlan* and the *Application Protocol*.
 
@@ -191,18 +204,23 @@ You can also filter the flows by *Vlan*.
 
 </Tabs>
 
-The list also can also be manually or automatically refreshed using the controls on the top right near the pagination.
+The list can be refreshed manually or automatically using the controls on the top right, next to the pagination.
 
 ## Live Flows
 
+{/* TODO-SCREENSHOT: assets/i-vertix-netflow/live-flows-numbered.png — Monitoring > NetFlow > Live Flow Analysis, Live Flows tab with data (needs flow data: the NetFlow pages now load on the test VM, but no API connection, collector or exporter is configured, so the Device select is empty and the list has no rows for the row-icon markers); markers: 1=Device select, 2=filter icon and input, 3=refresh button, 4=pause button, 5=history icon of the first row ; marker color #1F5FA8 (blue) */}
 ![Live Flows](../assets/i-vertix-netflow/live-flows.png)
 
 This list shows all recent flows captured on the selected exporter without any aggregation.
-Exact same flows are only shown once and are handled as *recurring* flows (high duration).
+Exactly identical flows are only shown once and are handled as *recurring* flows (high duration).
 
-The data is auto-refreshed by default every 10 seconds (can be turned off by hitting the pause button next to the pagination).
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Device**: the exporter whose flows are displayed
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Filter**: adds filters to the list (see [Filter the live flows](#filter-the-live-flows))
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Refresh**: reloads the list immediately
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Pause**: the data is auto-refreshed every 10 seconds by default; click the pause button to turn the automatic refresh off
+- <ImageCounter color="#1F5FA8" num={5} disableMargin /> opens a pre-filtered history of the flow
 
-Following information is displayed:
+The following information is displayed:
 
 - *Last seen*
 - *Duration*: indicates a recurrent flow
@@ -214,9 +232,13 @@ Following information is displayed:
 - *Input Interface*
 - *Output Interface*
 
-Also a link to a pre-filtered history for every flow is provided in the first column.
+### Filter the live flows
 
-The flows can also be filtered by:
+Click the <ImageCounter color="#1F5FA8" num={2} disableMargin /> filter icon to add a filter: choose the **Filter Type**, the **Operator** and the **Filter Value**, then click **Save**.
+
+![Filter](../assets/i-vertix-netflow/live-flows-filters.png)
+
+The flows can be filtered by:
 
 - *Client IP*
 - *Server IP*
@@ -228,27 +250,25 @@ The flows can also be filtered by:
 - *Input Interface*
 - *Output Interface*
 
-![Filter](../assets/i-vertix-netflow/live-flows-filters.png)
-
 ## Live Host Stats
 
 ![Live Host Stats](../assets/i-vertix-netflow/live-host-stats.png)
 
-The *Live Hosts Stats* list shows every traffic producing host in your network which was captured by the selected exporter.
-Most noticeably you can see, how many flows and how much network traffic was produced by every single network host.
+The *Live Host Stats* list shows every traffic-producing host in your network that was captured by the selected exporter.
+Most notably, you can see how many flows and how much network traffic every single network host produced.
 
-This can be very useful to find bottlenecks and/or high irregular network traffic. You can also see since when (first seen) a host is producing traffic in your network.
+This is very useful to find bottlenecks and/or highly irregular network traffic. You can also see since when (*First seen*) a host has been producing traffic in your network.
 
-Following information is displayed:
+The following information is displayed:
 
 - *Host Address*
 - *Vlan*
-- *Flows*: count of flows this host was involved (as client or server)
-- *Alerts*: alerting flows this host was involved (as client or server)
+- *Flows*: count of flows this host was involved in (as client or server)
+- *Alerts*: alerting flows this host was involved in (as client or server)
 - *Score*: total [alert score](./netflow-flow-alerts.mdx#scores)
-- *Firt seen*: first time this host was involved in a flow (as client or server)
+- *First seen*: first time this host was involved in a flow (as client or server)
 - *Sent / Received*: ratio of traffic sent/received
-- *Throughput*: how many data (bit) are sent/received per second
+- *Throughput*: how much data (bits) is sent/received per second
 - *Total*: total bytes transferred from/to this host
 
-You can filter the hosts by *Vlan*.
+You can filter the hosts by *Vlan*. Like the other lists, this list is refreshed automatically and can be paused using the controls next to the pagination.

@@ -3,59 +3,129 @@ id: chart-curves
 title: Curves
 ---
 
-## Definition
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
 
-A curve is the representation of the evolution performance data (metrics produced from the collection of data) visible
-via performance graphs. A graph may contain multiple curves. It is possible to customize the curves by changing certain
-settings: curve profile, position of the curves on the graph, legend and additional information (average, total value, etc.).
+<Breadcrumb crumbs={["Monitoring", "Performances", "Curves"]} />
 
-## Configuration
+A curve is the graphical representation of one metric (performance data collected by a check) in a performance graph.
+A graph can contain several curves. With **curve templates** (also called *data source templates*) you define how a
+given metric is drawn: line and area colors, stacking, inversion, the legend and the statistics (minimum, maximum,
+average, ...) printed below the graph.
 
-Go to the **Monitoring \> Performances \> Curves** menu
+Curve templates are matched by the **metric name**: every graph that contains a metric whose name equals the
+*Data Source Name* of a curve template uses that template, unless the template is restricted to specific services.
 
-![image](../assets/performance-graphs/02addcurve.png)
+## Curve template list
 
-* The **Template Name** field defines the name of the model.
-* The **Hosts/Service Data Source** lists defines the host/service for which this curve will be used. If this information
-  is not filled in, this curve definition will be applied to all services in which this metric appears.
-* The **Data Source Name** field can be used to select the metric which will use this definition. The **List of known metrics**
-  list can be used to choose the already existing metrics used by the services.
-* If the **Stack** box is checked, this curve will be stacked on the others (useful to see the proportion of one metric in
-  relation to another).
-* If the **Stack** box is checked, the **Order** list can be used to define the order display / stacking of the curve (the
-  smaller the number, the closer it will be to the x-axis).
-* If the **Invert** box is checked, the curve is reversed (opposite to the absolute value) in relation to the y-axis (useful
-  for seeing the proportion of the incoming traffic compared to the outgoing traffic).
-* The **Thickness** list expresses the thickness of the line of the curve (expressed in pixels).
-* The **Line color** field defines the color of the curve.
-* The **Area color** field concerns the filling color of the curve if the Filling option is checked, (see below). It contains
-  3 fields that correspond with the colors of the OK, WARNING and CRITICAL statuses respectively.
-* The **Transparency** field defines the level of transparency of the contour color.
-* If the **Filling** box is checked, all the curve is filled with the color of the area defined according to the status.
+Navigate to <Breadcrumb crumbs={["Monitoring", "Performances", "Curves"]} /> to see all existing curve templates.
+The monitoring system already ships with curve templates for common metrics (for example CPU, disk or memory metrics).
 
-The attributes below concern the information situated under the graph:
+The list shows, for each curve template, the colors, the **Data Source Name**, the **Legend**, and whether the curve is
+**Stacked**, its **Order**, **Transparency**, **Thickness** and **Filling**.
 
-* The **Legend** field defines the legend of the curve.
-* If the **Display only the legend** box is checked, the curve will be masked but the legend will be visible.
-* The **Empty lines after this legend** list can be used to define a certain number of empty lines after the legend.
-* If the **Print max value** box is checked, the maximum value reached by the curve will be displayed.
-* If the **Print min value** box is checked, the minimum value reached by the curve will be displayed.
-* If the **Round the min and max** box is checked, the minimum and maximum values will be rounded.
-* If the **Print Average** box is checked, the average of the points of the curve will be displayed.
-* If the **Print last value** box is checked, the last value collected from the curve will be displayed.
-* If the **Print total value** box is checked, the total value is displayed (sum of all the values of the curve on the selected period).
-* The **Comment** field can be used to comment on the curve.
+- Use the **Curve** search field at the top to filter the list by name.
+- Click **Add** to create a new curve template, or click the name of an existing one to edit it.
+- Select one or more curve templates and use the **More actions...** menu to **Duplicate** or **Delete** them.
+  The number in the **Options** column defines how many copies are created when duplicating.
+
+## Create or edit a curve template
+
+Click **Add** on the list page. The **Add a Data Source Template** form opens.
+
+![Curve template form](../assets/performance-graphs/curve-form-annotated.png)
+
+### General information
+
+- <ImageCounter num={1} disableMargin /> **Template Name** *(required)*: the name of the curve template.
+- <ImageCounter num={2} disableMargin /> **Linked Host Services**: restricts the curve template to one or more
+  host/service pairs. If this field is empty, the curve template is applied to **all** services that provide this metric.
+- <ImageCounter num={3} disableMargin /> **Data Source Name** *(required)*: the name of the metric that will use this
+  definition. It must be the exact name of the metric as returned by the check plugin.
+- <ImageCounter num={4} disableMargin /> **List of known metrics**: lists the metrics already collected by your services.
+  Select a metric to copy its name into the **Data Source Name** field and avoid typing errors.
+
+### Display optional modifier
+
+- <ImageCounter num={5} disableMargin /> **Stack**: stacks this curve on top of the other stacked curves of the graph.
+  Useful to show the share of one metric compared to others (for example the CPU time split into *user*, *system*, *idle*, ...).
+- <ImageCounter num={6} disableMargin /> **Order**: when **Stack** is enabled, defines the stacking/display order.
+  The smaller the number, the closer the curve is to the x-axis.
+- <ImageCounter num={7} disableMargin /> **Invert**: draws the curve with negative values (mirrored on the x-axis).
+  Useful to compare incoming and outgoing traffic in the same graph.
+
+### Colors
+
+- <ImageCounter num={8} disableMargin /> **Thickness**: thickness of the curve line, in pixels.
+- <ImageCounter num={9} disableMargin /> **Line color**: color of the curve. Choose **Random** to let the system pick a
+  color, or **Manual** to enter a hexadecimal color code (or pick one in the color picker).
+- <ImageCounter num={10} disableMargin /> **Area color**: three colors used to fill the area below the curve when **Filling**
+  is enabled, for the OK, WARNING and CRITICAL status respectively.
+- <ImageCounter num={11} disableMargin /> **Transparency**: transparency of the filled area, in percent.
+- <ImageCounter num={12} disableMargin /> **Filling**: fills the area below the curve.
+
+:::note
+
+In the monitoring interface, a filled area is drawn with the **line color** and the configured transparency.
+The **Area color** and **Transparency** fields are used for **exported** graphs (PNG export).
+
+:::
+
+### Legend
+
+These attributes define the information displayed below the graph:
+
+- <ImageCounter num={13} disableMargin /> **Legend Name**: the label of the curve in the legend below the graph.
+- <ImageCounter num={14} disableMargin /> **Display Only The Legend**: hides the curve but keeps its legend visible.
+- <ImageCounter num={15} disableMargin /> **Empty Line After This Legend**: number of empty lines inserted after the legend entry.
+- <ImageCounter num={16} disableMargin /> **Print Max value**: displays the maximum value reached by the curve.
+- <ImageCounter num={17} disableMargin /> **Print Min value**: displays the minimum value reached by the curve.
+- <ImageCounter num={18} disableMargin /> **Round the min and max**: rounds the displayed minimum and maximum values.
+- <ImageCounter num={19} disableMargin /> **Print Average**: displays the average of all points of the curve.
+- <ImageCounter num={20} disableMargin /> **Print Last Value**: displays the last collected value.
+- <ImageCounter num={21} disableMargin /> **Print Total Value**: displays the total value (sum of all values of the curve over the selected period).
+- <ImageCounter num={22} disableMargin /> **Comments**: free text to document the curve template.
+
+Click **Save** to store the curve template. The new settings are used the next time a graph containing the metric is displayed.
+
+:::tip
+
+Create curve templates only for the metrics you want to highlight. Metrics without a dedicated curve template are still
+displayed, using default settings.
+
+:::
 
 ## Examples of curves
 
-Stacked curves:
+<details>
+<summary>Stacked curves</summary>
 
-![image](../assets/performance-graphs/02graphempile.png)
+Several CPU metrics stacked on top of each other, ordered with the **Order** field:
 
-Reversed curves:
+![Stacked curves](../assets/performance-graphs/02graphempile.png)
 
-![image](../assets/performance-graphs/02graphinverse.png)
- 
-Curves with filling:
+</details>
 
-![image](../assets/performance-graphs/02graphremplissage.png)
+<details>
+<summary>Inverted curves</summary>
+
+Incoming traffic drawn above and outgoing traffic drawn below the x-axis (**Invert** enabled on the outgoing metric):
+
+![Inverted curves](../assets/performance-graphs/02graphinverse.png)
+
+</details>
+
+<details>
+<summary>Curves with filling</summary>
+
+Curves with **Filling** enabled:
+
+![Curves with filling](../assets/performance-graphs/02graphremplissage.png)
+
+</details>
+
+## Related pages
+
+- [Charts management](./charts-management.md): how to display performance graphs.
+- [Graph template](./graph-template.md): define the layout of a whole graph.
+- [Virtual metrics](./virtual-metrics.md): compute new curves from existing metrics.

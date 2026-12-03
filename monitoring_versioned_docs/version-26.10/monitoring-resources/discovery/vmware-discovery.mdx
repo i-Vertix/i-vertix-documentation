@@ -4,113 +4,136 @@ title: VMware Discovery
 ---
 
 import ImageCounter from "../../../../src/components/ImageCounter";
+import Breadcrumb from "../../../../src/components/Breadcrumb";
 
-## vCenter Prerequisites
+The *VMware* discovery connects to a vCenter or a standalone ESX host and discovers the whole virtual environment:
+datacenters, clusters, ESX hosts, datastores, virtual machines and network interface cards (NICs).
+The discovered objects are displayed as a tree, from which you choose the objects to monitor.
+The parent/child relations between the objects are created automatically, so they can also be visualized on a [topology map](../../maps/map-types.md#topology-map).
 
-Before performing a vmware discovery, you need to make sure that the statistic settings of your vCenter appliance are correctly configured.
+The job wizard consists of the steps *Settings*, *Template Rules*, *Tree View*, *OS Discovery* and *OS Sync*.
+The last two steps are described in [VMware integrated OS Discovery](./vmware-os-discovery.md).
 
-1. Create a read only user who can access vCenter and select the option Propagate to children
+## vCenter prerequisites
 
-    ![image](../../assets/discovery/vm_user.png)
+Before performing a VMware discovery, make sure that your vCenter is correctly configured.
 
-2. Configure the statistic level for the 5 minute interval duration, increasing it from 1 to 3
+1. Create a **read-only user** who can access the vCenter and select the option **Propagate to children**.
 
-    ![image](../../assets/discovery/vm_configure.png)
+    ![vCenter user](../../assets/discovery/vm_user.png)
 
-    * In the vSphere Client, navigate to the vCenter Server instance
-    * Select the Configure tab
-    * On the lefthand menu, click on `Settings -> General`
-    * Click `Edit` on the top right corner
-    * In the `Statistics` table, only for `Interval Duration: 5 minutes`, change the statistics level from `1` to `3`
+2. Configure the **statistics level** for the 5-minute interval duration, increasing it from `1` to `3`:
 
-    ![image](../../assets/discovery/vm_edit.png)
+    ![vCenter configure](../../assets/discovery/vm_configure.png)
 
-## Create a new VMware Discovery job
+    1. In the vSphere Client, navigate to the vCenter Server instance.
+    2. Select the **Configure** tab.
+    3. In the left-hand menu, click `Settings -> General`.
+    4. Click `Edit` in the top right corner.
+    5. In the `Statistics` table, only for `Interval Duration: 5 minutes`, change the statistics level from `1` to `3`.
 
-To create a new VMware discovery job, select `VMware Discovery` from the [job creation dialogue](./description.mdx#create-discovery-jobs).
+    ![vCenter statistics](../../assets/discovery/vm_edit.png)
 
-### Main settings
+## Create a new VMware discovery job
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Hosts", "Discovery Jobs"]} />, open the [job creation dialog](./description.mdx#create-discovery-jobs)
+and select `VMware`.
+
+### Settings
 
 ![Main settings](../../assets/discovery/vm_main_settings.png)
 
-*  <ImageCounter num={1} /> <strong>Job Name</strong>: choose a name to identify your job
-*  <ImageCounter num={2} /> <strong>Poller</strong>: select the Smart Poller that will perform the scan
-*  <ImageCounter num={3} /> <strong>Container</strong>: select a VMware Container which holds the information used to connect to the VMware appliance
-*  <ImageCounter num={4} /> <strong>ESX Standalone</strong>: check this flag if the appliance to scan is an ESX standalone system
-*  <ImageCounter num={5} /> choose entities to include in the scan (datastores, virtual machines, network interface cards)
-*  <ImageCounter num={6} /> <strong>Hostname Prefix</strong>: choose a hostname prefix when needed which will be preceded to the final hostnames of the discovered items
-*  <ImageCounter num={7} /> <strong>Access Groups</strong>: select access groups which will have access to the job
+- <ImageCounter num={1} disableMargin /> **Job Name** (required): choose a name to identify your job.
+- <ImageCounter num={2} disableMargin /> **Poller** (required): select the poller that performs the scan.
+- <ImageCounter num={3} disableMargin /> **Container** (required): select a [VMware container](#add-a-vmware-container), which holds the information used to connect to the VMware appliance.
+- <ImageCounter num={4} disableMargin /> **ESX Standalone**: check this option if the appliance to scan is a standalone ESX host (not managed by a vCenter).
+- <ImageCounter num={5} disableMargin /> **Scan Virtual Machines**, **Scan Datastores**, **Scan NIC's**: choose the entities to include in the scan.
+- <ImageCounter num={6} disableMargin /> **Hostname Prefix**: optional prefix added to the host names of the discovered items. Prefix and host name are joined with `_`.
+- <ImageCounter num={7} disableMargin /> **Access Groups**: the access groups which have access to the job.
 
-#### <ImageCounter num={3} /> Add a VMware Container
+The **Host Search Scope** defines the pollers that are searched for already existing hosts, see [host search scope](./cloud-discovery/cloud-discovery-wizard.mdx#basic-information).
+**Excluded Objects** lists the objects that were [excluded](#exclude-items) from the discovery.
 
-When you don't already have defined a VMware container you can easily add a new one by clicking on `Add Container` next to the `Container` select box.
+#### Add a VMware container
 
-A new popup will appear where you can insert the required information:
+If no VMware container is defined yet, click the `+` icon (*Add new container*) inside the <ImageCounter num={3} disableMargin /> `Container` select box.
+The *Add VMware Container* dialog opens, where you insert the connection information:
 
-![Vmware container](../../assets/discovery/vm_container.png)
+![VMware container](../../assets/discovery/vmware-add-container.png)
 
-* **Container Name**: choose a name to identify your container (must be unique on poller)
-* **Poller**: select the Poller that will issue the connection request (the poller must reach the VMware appliance)
-* **Protocol**: choose the protocol used to access the VMware SDK (http or https)
-* **IP / FQDN**: enter the vCenter appliance IP address
-* **Username**: enter the username of the vCenter readonly user
-* **Password**: enter the password of the vCenter readonly user 
+| Field | Description |
+| ----- | ----------- |
+| **Container Name** | Name to identify the container (must be unique on the poller) |
+| **Poller** | The poller that issues the connection request, pre-filled with the poller selected in the job settings. The poller must be able to reach the VMware appliance. |
+| **Protocol** | Protocol used to access the VMware SDK (`https://` by default) |
+| **IP / FQDN** | IP address or FQDN of the vCenter appliance (or of the standalone ESX host). The SDK path (`/sdk`) is appended in the field next to it. |
+| **SDK Credential** | The credential used to log in to the VMware SDK, i.e. the user name and password of the vCenter read-only user. Click the `+` icon in the field to create a new credential. |
+| **Enabled** | Enables or disables the container |
+
+Existing containers are listed and managed in <Breadcrumb crumbs={["Configuration", "Hosts", "VMware Connector"]} />.
 
 ### Template Rules
 
-Template rules are used to map found datacenters, esx hosts or virtual machines to monitoring hosts.
-A template rule consists of conditions which are checked against a found entity.
-When all conditions of a rule match an entity, the template rule with it's host template and other mappings will be assigned to the device.
+Template rules map the discovered datacenters, ESX hosts or virtual machines to monitoring hosts.
+A template rule consists of conditions which are checked against every discovered entity.
+When all conditions of a rule match an entity, the rule's host template and its other mappings (host macros, service macros) are assigned to the entity.
 
-Some template rules are already preconfigured and maintained by the i-Vertix team.
-They come along with the plugins installed from the [Plugin Store](../../monitoring-resources/plugin-packs.mdx).
+Some template rules are preconfigured and maintained by the i-Vertix team.
+They come along with the plugins installed from the [Plugin Store](../plugin-packs.mdx).
 
-![image](../../assets/discovery/vm_template_rules.png)
+![Template rules](../../assets/discovery/vm_template_rules-blue.png)
 
-:::note
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Load Defaults**: synchronizes the job's default template rules with the latest available version.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> Expand a template rule to modify its host template, conditions and macro mappings.
+  A modified default template rule is not overwritten when reloading the default rules.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Reset**: resets a modified default template rule to its default configuration.
 
-It can happen that some **Template Rules** are missing. In such a case:
+:::note[Missing template rules]
 
-1. **Download the relevant plugin** from the [Plugin Store](../../monitoring-resources/plugin-packs.mdx) and install it
-2. Click on <ImageCounter num={1} /> **Load Defaults** to add Template Rules included in the plugin you have just installed to the Template Rule list
+It can happen that some template rules are missing. In such a case:
 
-Should the desired template rule still not be available, contact support@i-vertix.com.
+1. **Download the relevant plugin** from the [Plugin Store](../plugin-packs.mdx) and install it.
+2. Click <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Load Defaults** to add the template rules included in the plugin you have just installed.
+
+If the desired template rule is still not available, contact support@i-vertix.com.
 
 :::
 
-To synchronize the default job's template rules with the latest available version click on <ImageCounter num={1} disableMargin /> **Load Defaults**.
+## VMware discovery results (Tree View)
 
-It is also possible to <ImageCounter num={2} disableMargin /> modify existing ones.
-When a default tempalte rule is modified it will not be reset when <ImageCounter num={1} disableMargin /> reloading the default rules.
-To reset a modified default template rule to match it's default configuration again, click the <ImageCounter num={3} disableMargin /> individual reset button.
+During the discovery, a popup shows the progress of the scan.
 
-## VMware Discovery Results (Tree View)
+![Scan progress](../../assets/discovery/vm_scan.png)
 
-This view is available in the VMware job wizard and shows the VMware discovery results.
+Once the scan finishes, the topology of the virtual environment is displayed as a tree.
+Hover over the information icon of an item to see its details (e.g. power state, guest state, guest IP, OS of a virtual machine).
 
-During the discovery, a popup will show the progress of the scan.
+{/* TODO-SCREENSHOT: assets/discovery/vmware-tree-view.png — VMware job, step "Tree View" with a scanned ESX/vCenter (no VMware job with results exists on the test system, and the VMware type is unavailable there); markers: 1=Search by name, 2=Sync, 3=Prefix, 4=Rescan, 5=OS Discovery ; marker color #2E7D32 (green) */}
+![Tree view](../../assets/discovery/vm_result.png)
 
-![image](../../assets/discovery/vm_scan.png)
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Search by name**: find items in the tree.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Sync**: adds the selected items to the monitoring configuration.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Prefix**: adds a prefix before the names of the selected items.
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **Rescan**: performs a new scan.
+- <ImageCounter color="#2E7D32" num={5} disableMargin /> **OS Discovery**: continues with the [VMware integrated OS Discovery](./vmware-os-discovery.md).
 
-Once the scan finishes, the virtual environment topology/tree is displayed.
+You can rename datacenters and virtual machines. Once you have edited a name, the page displays both the host name detected during the scan and the one you configured.
 
-![image](../../assets/discovery/vm_result.png)
+To start monitoring discovered items, select them and click **Sync**.
 
-To start monitoring any discovered items, select them and click on **Sync**.
+:::warning[Export the configuration]
 
-Remember to **export the configuration to the Smart Pollers**.
+The new hosts are only monitored once the configuration has been [exported](../export-configuration.mdx) to the poller(s).
 
-**Rescan**: click on it to perform a new scan.
+:::
 
-**Change prefix**: it can be used to add a prefix before the name of the selected items.
+### Exclude items
 
-You can change Datacenter and/or Virtual Machines names. Once the you have edited it, the page will display both the hostname detected during the scan and the one you configured.  
+To exclude an item from future discoveries and stop monitoring it, right-click it and select **Exclude**.
 
-To exclude an item from next discoveries and stop monitoring it, right click on it and then select **Exclude**.
+![Exclude item](../../assets/discovery/vm_nic.png)
 
-![image](../../assets/discovery/vm_nic.png)
+## Next step: OS discovery
 
-VMs can be monitored through VMware but if you want to go deeper into their status and performance you may want to monitor them directly. Easily you can start monitoring VMs in bulk directly at the operating system level in a more granular and accurate way.
-
-If you want to use this feature after scanning, check out our [VMware OS Discovery](../discovery/vmware-os-discovery.md)!
- 
+VMs can be monitored through VMware, but if you want to go deeper into their status and performance, you may want to monitor them directly at the operating system level.
+The [VMware integrated OS Discovery](./vmware-os-discovery.md) lets you start monitoring VMs at OS level in bulk, right after the VMware scan.

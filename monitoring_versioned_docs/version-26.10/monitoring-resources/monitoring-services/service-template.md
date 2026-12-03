@@ -3,73 +3,105 @@ id: service-template
 title: Using service templates
 ---
 
-## Definition
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-A Template is a pre-configuration of settings of an object that could be used to
-configure it. The main advantage is to be able to define default values for
-certain objects to speed up the creation of similar objects.
+<Breadcrumb crumbs={["Configuration", "Services", "Templates"]} />
 
-The advantages are:
+A service template is a preset of service settings (check command, macros such as thresholds, scheduling and
+notification options) that services inherit from. Using templates has several advantages:
 
-- Streamlined element definition
-- Elimination of data redundancy
-- Seamless integration of new resources
-- Incorporation of predetermined configurations resembling an "indicator catalog"
-- Templates can inherit traits from other templates.
+- the definition of services is simpler and faster;
+- settings are defined once, without redundancy;
+- new resources are integrated quickly;
+- templates act as an "indicator catalog" of ready-to-use checks, especially those provided by
+  [Plugin Packs](../plugin-packs.mdx);
+- templates can inherit from other templates.
 
-## Services Templates
+## The service template list
 
-### Inheritance
+Navigate to <Breadcrumb crumbs={["Configuration", "Services", "Templates"]} /> to list the service templates.
 
-A service or a service template can only inherit from a single service template
-(parent-child type inheritance).
+![Service template list](../../assets/monitoring-resources/services/service-template-list.png)
 
-![image](../../assets/service-template/09heritageservice.png)
+- <ImageCounter num={1} disableMargin /> filter the templates by name.
+- <ImageCounter num={2} disableMargin /> **Locked elements**: templates provided by Plugin Packs are *locked* and hidden
+  by default. Check this box to list them too.
+- <ImageCounter num={3} disableMargin /> **Add**: creates a new service template.
 
-### Configuration
+## Inheritance
 
-To add a Service Template:
+A service or a service template can inherit from **one** service template only (parent-child inheritance). A setting
+defined on the child overrides the value of the parent; settings left empty are inherited.
 
-Go into the **Configuration > Services > Templates** menu and click on **Add**.
+![Service template inheritance](../../assets/service-template/09heritageservice.png)
 
-> Refer to the chapter covering configuration of *[services](monitoring-service.md)* to configure a template because the form is identical.
+## Create a service template
 
-> By default, locked service templates are hidden. Check the "Locked elements" box to list all templates.
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Services", "Templates"]} /> and click **Add**.
+2. Fill in the form. It is the same form as for [services](./create-service-manually.md), with the differences
+   described below.
+3. Click **Save**.
+
+![Service template form](../../assets/monitoring-resources/services/service-template-form-general-blue.png)
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Alias**: the name given to the services created from this template through a
+  host template (for example `CPU`).
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Name**: the name of the template itself (for example `os-linux-snmp-cpu`).
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Template**: the parent template.
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Check Command**: the command used by the services based on this template. The
+  custom macros below it define default values, for example the thresholds.
+
+On the **Relations** tab, you link the template to host templates and SNMP traps:
+
+![Service template relations](../../assets/monitoring-resources/services/service-template-form-relations-green.png)
+
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Host Templates**: the host templates this service template is linked to.
+  A service based on this template is created on every host that uses one of these host templates (see
+  [best practice](#best-practice)).
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Service Trap Relation**: the SNMP traps that can change the status of the
+  services based on this template.
+
+:::warning[Locked templates]
+
+Templates provided by Plugin Packs are locked. To adapt one, create your own template that inherits from it and
+override only the settings you need.
+
+:::
 
 ## Best practice
 
-### Explanations
+Link your service templates to host templates. When a host is created with these host templates, its services are
+generated automatically. This has two advantages:
 
-Good practice requires that services templates be associated with host's
-templates: on creation of a host, the services are generated automatically from
-host's templates. There are two advantages in linking services templates to
-hosts templates:
+- the generated services remain individual objects: you can change the settings of one service without affecting the
+  other services created from the same template;
+- creating new hosts becomes very fast: you only define the host and its host templates.
 
-  - The services generated automatically retain their granularity: it is
-    possible to change the Attributes of a service without affecting the other
-    services obtained from this template
-  - The creation of new hosts is speeded up greatly: you simply have to define
-    the host and the host's templates associated with it
+For example, the host `srvi-web-01` is created with the following templates:
 
-E.g.: We create the srvi-web-01 host according to the template below:
+![Host with several templates](../../assets/service-template/host_example.png)
 
-![image](../../assets/service-template/host_example.png)
+The host automatically gets the following services:
 
-The host srvi-web-01 will automatically possess the following services:
+- CPU, Disk, Memory and Uptime from the service templates linked to the host template "Windows SNMP";
+- Broken-jobs, hit-ratio, tablespaces and listener from the service templates linked to the host template "DB-MySQL";
+- Process and connection from the service templates linked to the host template "Web-Server-Apache".
 
-  - CPU, Disk, Memory, Uptime from services templates linked to the host
-    template “Windows SNMP”
-  - Broken-jobs, hit-ratio, tablespaces, listener from services templates linked
-    to the host template “DB-MySQL”
-  - Process and connection from services templates linked to the host template
-    “Web-Server-Apache”
+:::tip[Disable, don't delete]
 
-When the services of a host are generated from host's templates, it is possible
-that certain services generated are not checked by the supervision tool. In this
-case, it is necessary to disable the services that are not used (but not to
-delete them). In case of deletion of services, regeneration of services of the
-host from host's templates will re-create the services deleted.
+If some generated services are not needed on a host, **disable** them instead of deleting them. If you delete them,
+they are created again the next time the services of the host are regenerated from its templates.
 
-### Configuration
+:::
 
-The connection between service templates and host templates occurs within the **Relations** tab of both the service templates and host templates.
+The link between service templates and host templates can be set from both sides: in the **Relations** tab of the
+service template (**Host Templates**) or in the **Relations** tab of the host template
+(**Linked Service Templates**, see [Host templates](../monitoring-hosts/host-templates.md#link-service-templates)).
+
+:::info[Export the configuration]
+
+Changes to a template affect all the services that use it, but only after you have
+[exported the configuration](../export-configuration.mdx) of their pollers.
+
+:::

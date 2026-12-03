@@ -3,91 +3,122 @@ id: acknowledge
 title: Acknowledging a problem
 ---
 
-### Concept
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-Once an incident is reported and confirmed by a host or service, the notification process is initiated, which may result in sending a notification to a designated contact. If the issue persists, additional alerts may be sent based on the configuration settings, such as periodic resending of notifications or escalating the level of urgency in the notifications.
+Acknowledging a problem tells your team (and the monitoring engine) that an incident on a host or service has been
+seen and is being handled. While a problem is acknowledged, no further notifications are sent for it, and it
+disappears from the list of unhandled problems.
 
-The acknowledgment of an incident has the ability to halt the notification process (sending of notifications) until the host or service restores its normal status.
+## Concept
 
-Example of use:
+When a host or service enters a confirmed (HARD) Not-OK status, the notification process starts and the configured
+contacts are notified. If the problem persists, further notifications may follow, depending on the configuration
+(notification interval, [escalations](../managing-notifications/escalation.md), etc.).
 
-A service is charged with checking the health of the hard disks in a disc array. A hard disk goes down on a disk array, a notification is sent. The monitoring operator acknowledges the service specifying that a team is in the process of dealing with the problem. Notifications are no longer sent. The service will return to its nominal state after a change of disk.
+Acknowledging the incident stops this notification process until the host or service returns to its normal status
+(UP or OK).
+
+**Example**: a service checks the health of the disks of a disk array. A disk fails and a notification is sent. A
+monitoring operator acknowledges the service and adds a comment saying that a technician is replacing the disk. No
+more notifications are sent. Once the disk has been replaced, the service returns to OK and the acknowledgement is
+removed automatically.
 
 :::note
 
-The acknowledgment of an incident indicates that the issue has been acknowledged by a monitoring user, without necessarily implying the resolution of the incident. The actual resolution can only be achieved when the check returns to its normal state.
+An acknowledgement only states that a user has taken the incident into account: it does **not** resolve the incident.
+The resource is only back to normal when its check returns an OK (or UP) status again.
 
 :::
 
-### Practice
+When a resource is acknowledged:
 
-To acknowledge an incident, there are several solutions:
+- it is no longer displayed by the **Unhandled alerts** filter of the [Resources Status](../viewing-events/resources-status.md) page,
+- [notifications](../managing-notifications/how-notifications-works.md) for this resource are stopped,
+- its line is highlighted in yellow in the Resources Status page.
 
-**Resources Status page**
+Only resources in a Not-OK status (DOWN, UNREACHABLE, WARNING, CRITICAL, UNKNOWN) can be acknowledged, and a resource
+that is already acknowledged cannot be acknowledged a second time.
 
-1. Go to **Monitoring > Resources Status**.
+## Acknowledge from the Resources Status page
+
+1. Navigate to <Breadcrumb crumbs={["Monitoring", "Resources Status"]} />.
 2. Use one of the following methods:
-    - Select the object(s) that you want to acknowledge, then click the **Acknowledge** button above the list of resources.
-        ![image](../../assets/managing-alarms/acknowledge.gif)
-    - Hover over the resource you want to acknowledge, then click the **Acknowledge** icon that appears on the left.
+    - Select one or more resources using the checkboxes, then click the **Acknowledge** button above the list of resources.
 
-        ![image](../../assets/managing-alarms/acknowledge_2.gif)
+        ![Acknowledge selected resources](../../assets/managing-alarms/acknowledge.gif)
 
-    The following window appears:
+    - Hover over the resource you want to acknowledge, then click the **Acknowledge** icon that appears on the line.
 
-    ![image](../../assets/managing-alarms/acknowledge_popup.png)
+        ![Acknowledge a single resource](../../assets/managing-alarms/acknowledge_2.gif)
 
-    -   **Comment** is generally used to provide the reason of the acknowledgment. It is mandatory.
-    
-    -   If the **Notify** box is checked, a notification is sent to the contacts linked to the object to warn that the incident on the resource has been acknowledged (in the situation the contact possesses the activity acknowledgment notification filter).
+3. The acknowledgement window opens. Fill in the fields and confirm with **Acknowledge**.
 
-    -   If the **Persistent** box is checked, the acknowledgment will be maintained even if the monitoring engine is restarted. Otherwise, the acknowledgment disappears and the notification process is reactivated.
+{/* TODO-SCREENSHOT: assets/managing-alarms/acknowledge-dialog.png — Acknowledge dialog of the Resources Status page opened on a host in DOWN status (needs live status data); markers: 1=Comment, 2=Notify, 3=Sticky, 4=Persistent, 5=Acknowledge services attached to host, 6=Acknowledge button */}
+![Acknowledge window](../../assets/managing-alarms/acknowledge_popup.png)
 
-    -   If the **Sticky** box is checked, the acknowledgment will be  maintained in case of a change of Not-OK status (E.g.: DOWN to UNREACHABLE or WARNING to CRITICAL). Otherwise, the acknowledgment disappears and the notification process is reactivated.
+- <ImageCounter num={1} disableMargin /> **Comment**: the reason for the acknowledgement (for example "Disk replacement in progress, ticket #1234"). This field is mandatory.
+- <ImageCounter num={2} disableMargin /> **Notify**: sends a notification to the contacts linked to the resource to inform them that the incident has been acknowledged. The contact only receives it if the *Acknowledgement* notification type is enabled in its notification options.
+- <ImageCounter num={3} disableMargin /> **Sticky**: the acknowledgement is kept when the resource changes from one Not-OK status to another (for example from DOWN to UNREACHABLE, or from WARNING to CRITICAL). If unchecked, any status change removes the acknowledgement and notifications resume.
+- <ImageCounter num={4} disableMargin /> **Persistent**: the acknowledgement is kept even if the monitoring engine is restarted. If unchecked, a restart removes the acknowledgement and notifications resume.
+- <ImageCounter num={5} disableMargin /> **Acknowledge services attached to host**: only visible when acknowledging a host. All services of the host are acknowledged as well.
+- <ImageCounter num={6} disableMargin /> **Acknowledge**: confirms the acknowledgement.
 
-**Status detail page (host or service)**
+:::tip[Write useful comments]
 
-1.  Go to **Monitoring > Status Details > Hosts** (or **Services**).
-2.  Select the object(s) that you want to acknowledge.
-3.  In the menu: **More actions** click on **Hosts: Acknowledge** or on
-    **Services: Acknowledge**.
+The comment is visible to all users in the resource details and in the **Timeline**. Mention who is working on the
+problem and, if available, the ticket number of your service management tool.
 
-    The following window appears:
+:::
 
-![image](../../assets/managing-alarms/set_acknowledge.png)
+## Remove an acknowledgement (disacknowledge)
 
--   If the **Sticky** box is checked, the acknowledgment will be maintained in case of a change of Not-OK status (E.g.: DOWN to UNREACHABLE or WARNING to CRITICAL). Otherwise, the acknowledgment disappears and the notification process is reactivated.
--   If the **Notify** box is checked, a notification is sent to the contacts linked to the object to warn that the incident on the resource has been acknowledged (in the situation the contact possesses the activity acknowledgment notification filter).
--   If the **Persistent** box is checked, the acknowledgment will be  maintained in the case of a restart of the scheduler. Otherwise, the acknowledgment disappears and the notification process is reactivated.
--   **Comment** is generally used to provide the reason of the acknowledgment, it is mandatory
--   If the **Acknowledge services attached to hosts** box is checked, all the services linked to the host will be acknowledged (option visible only if we acknowledge a host).
--   If the **Force active checks** box is checked, a command will be sent to the scheduler to recheck the resource as soon as possible.
+To cancel an acknowledgement, so that the resource appears again among the unhandled problems and its notifications
+resume:
 
-From of the detail page of an object, click on the icon |enabled| associated with the **Acknowledged** field in the **Options** frame.
+1. Navigate to <Breadcrumb crumbs={["Monitoring", "Resources Status"]} />.
+2. Select the acknowledged resources.
+3. Click the **More actions** button (three dots) above the list and select **Disacknowledge**.
+
+![More actions menu](../../assets/alerts/resources-status/resources-status-more-actions-blue.png)
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Disacknowledge**: removes the acknowledgement from the selected resources.
+
+<details>
+<summary>Acknowledge from the deprecated Status Details pages</summary>
+
+The deprecated monitoring pages are only available if **Use deprecated monitoring pages** is enabled in your user
+preferences (see [Events consoles](../viewing-events/event-console.md)).
+
+**From the host or service list**
+
+1. Navigate to <Breadcrumb crumbs={["Monitoring", "Status Details", "Hosts"]} /> (or **Services**).
+2. Select the object(s) you want to acknowledge.
+3. In the **More actions...** menu, click **Hosts: Acknowledge** or **Services: Acknowledge**.
 
 The following window appears:
 
-![image](../../assets/managing-alarms/set_acknowledge.png)
+![Acknowledge window of the deprecated pages](../../assets/managing-alarms/set_acknowledge.png)
 
--   If the **Sticky** box is checked, the acknowledgment will be maintained in case of a change of Not-OK status (E.g.: DOWN to UNREACHABLE or WARNING to CRITICAL). Otherwise, the acknowledgment disappears and the notification process is reactivated.
--   If the **Notify** box is checked, a notification is sent to the contacts linked to the object to warn that the incident on the resource has been acknowledged (in the situation the contact possesses the activity acknowledgment notification filter).
--   If the **Persistent** box is checked, the acknowledgment will be  maintained in the case of a restart of the scheduler. Otherwise, the acknowledgment disappears and the notification process is reactivated.
--   The **Comment** field is generally used to provide the reason of the acknowledgment, it is mandatory
--   If the **Acknowledge services attached to hosts** box is checked, all the services linked to the host will be acknowledged (option visible only if we acknowledge a host).
--   If the **Force active checks** box is checked, a command will be sent to the scheduler to recheck the resource as soon as possible.
+- **Sticky**, **Notify**, **Persistent** and **Comment**: same meaning as described above.
+- **Acknowledge services attached to hosts**: all services linked to the host are acknowledged as well (only visible when acknowledging a host).
+- **Force active checks**: sends a command to the monitoring engine to re-check the resource as soon as possible.
 
+**From the detail page of an object**
 
-### Disacknowledging resources
+On the detail page of a host or service, click the icon next to the **Acknowledged** field in the **Options** frame.
+The same window as above opens.
 
-To delete the acknowledgment on an object:
+**Disacknowledge**
 
-1. Go to **Monitoring > Resources Status**.
+1. Navigate to <Breadcrumb crumbs={["Monitoring", "Status Details", "Hosts"]} /> (or **Services**).
 2. Select the objects you want to disacknowledge.
-3. On the **More actions** menu, click **Disacknowledge**.
+3. In the **More actions...** menu, click **Hosts: Disacknowledge** or **Services: Disacknowledge**.
 
-or
+</details>
 
-1.  Go to **Monitoring > Status Details > Hosts** (or **Services**).
-2.  Select the objects you want to disacknowledge.
-3.  In the **More actions** menu, click on **Hosts: Disacknowledge** or
-    on **Services: Disacknowledge**
+## Related pages
+
+- [Planning downtimes](./downtimes.md)
+- [Resources Status page](../viewing-events/resources-status.md)
+- [How notifications work](../managing-notifications/how-notifications-works.md)

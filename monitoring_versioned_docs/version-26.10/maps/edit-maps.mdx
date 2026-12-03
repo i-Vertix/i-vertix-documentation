@@ -6,6 +6,7 @@ title: Place objects on maps
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import ImageCounter from "../../../src/components/ImageCounter";
+import Breadcrumb from "../../../src/components/Breadcrumb";
 
 :::note
 
@@ -47,7 +48,7 @@ If you encounter a map in locked state, it probably means somebody is currently 
 #### Unlock a map manually
 
 If you find yourself in the situation that you made sure nobody is working on the map but the map is still locked you can manually *unlock* the map.
-To do so, navigate to the map list on `Configuration -> Maps` and click the `unlock` button on the map you wish to unlock. The map should now be unlocked again.
+To do so, navigate to the map list on <Breadcrumb crumbs={["Configuration", "Maps"]} /> and click the `unlock` button on the map you wish to unlock. The map should now be unlocked again.
 
 :::info[Nice to know]
 
@@ -62,7 +63,7 @@ If a map remains in *locked* status, the last user which edited the map left the
 ### Concept
 
 All saved map changes are automatically applied to other visualizations of the map.
-This ensures that maps displayed on hands-off screens are updated automatically, including map widgets and maps opened via `Monitoring -> Maps`.
+This ensures that maps displayed on hands-off screens are updated automatically, including map widgets and maps opened via <Breadcrumb crumbs={["Monitoring", "Maps", "Maps"]} />.
 
 <Tabs groupId="type">
 <TabItem value="normal" label="Graphical (normal)">
@@ -107,19 +108,19 @@ To place new objects on the map, use the controls on the right side of the map.
 
 ![Map Controls](../assets/maps/map_controls_normal.png)
 
-- <ImageCounter num={1} /> Place a new icon object on the map
-- <ImageCounter num={2} /> Place a new line object on the map
-- <ImageCounter num={3} /> Place a new gadget object on the map
-- <ImageCounter num={4} /> tool to select multiple objects on the map - useful for deleting (*delete* key) or moving multiple objects
+- <ImageCounter num={1} disableMargin /> Place a new icon object on the map
+- <ImageCounter num={2} disableMargin /> Place a new line object on the map
+- <ImageCounter num={3} disableMargin /> Place a new gadget object on the map
+- <ImageCounter num={4} disableMargin /> tool to select multiple objects on the map - useful for deleting (*delete* key) or moving multiple objects
 
 </TabItem>
 <TabItem value="geo" label="Geographical">
 
-![Map Controls](../assets/maps/map_controls_geo.png)
+![Map Controls](../assets/maps/map_controls_geo-blue.png)
 
-- <ImageCounter num={1} /> Place a new icon object on the map
-- <ImageCounter num={2} /> Place a new line object on the map
-- <ImageCounter num={3} /> Place a new map gadget object on the map
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> Place a new icon object on the map
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> Place a new line object on the map
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> Place a new map gadget object on the map
 
 </TabItem>
 </Tabs>
@@ -129,8 +130,8 @@ To place new objects on the map, use the controls on the right side of the map.
 <Tabs groupId="object_type">
 <TabItem value="icon" label="1. Icon Object">
 
-After clicking the <ImageCounter num={1} /> icon object control, you can choose a <ImageCounter num={2} /> position for your new object on the map.
-![Add object](../assets/maps/object_add_icon_cursor.png)
+After clicking the <ImageCounter color="#2E7D32" num={1} disableMargin /> icon object control, you can choose a <ImageCounter color="#2E7D32" num={2} disableMargin /> position for your new object on the map.
+![Add object](../assets/maps/object_add_icon_cursor-green.png)
 
 :::note
 
@@ -180,8 +181,8 @@ shall the summarized service status be problematic (critical, warning, unknown),
 </TabItem>
 <TabItem value="line" label="2. Line Object">
 
-After clicking the <ImageCounter num={1} /> line object control, you can choose a <ImageCounter num={2} /> starting and an <ImageCounter num={3} /> ending position for your new line on the map.
-![Add object](../assets/maps/object_add_line_cursor.png)
+After clicking the <ImageCounter color="#6A1B9A" num={1} disableMargin /> line object control, you can choose a <ImageCounter color="#6A1B9A" num={2} disableMargin /> starting and an <ImageCounter color="#6A1B9A" num={3} disableMargin /> ending position for your new line on the map.
+![Add object](../assets/maps/object_add_line_cursor-purple.png)
 
 :::note
 
@@ -228,25 +229,25 @@ Here is how you can configure such line:
 
 <summary>Sidebar</summary>
 
-![New line with service](../assets/maps/object_add_line_service.png)
+![New line with service](../assets/maps/object_add_line_service-orange.png)
 
 </details>
 
-- <ImageCounter num={1} /> Choose a metric 
-- <ImageCounter num={2} /> Choose the position where to put the metric 
-- <ImageCounter num={3} /> Click Set
+- <ImageCounter color="#B45309" num={1} disableMargin /> Choose a metric 
+- <ImageCounter color="#B45309" num={2} disableMargin /> Choose the position where to put the metric 
+- <ImageCounter color="#B45309" num={3} disableMargin /> Click Set
 
 In the below list, the metric is now set on the selected position. Repeat the process with different metrics on different positions to fit your needs.
 
-If you want to remove a metric, click the <ImageCounter num={4} /> `X` next to the metric name.
+If you want to remove a metric, click the <ImageCounter color="#B45309" num={4} disableMargin /> `X` next to the metric name.
 
 </details>
 
 </TabItem>
 <TabItem value="gadget" label="3. Gadget Object">
 
-After clicking the <ImageCounter num={1} /> gadget object control, you can choose a <ImageCounter num={2} /> position for your new object on the map.
-![Add object](../assets/maps/object_add_gadget_cursor.png)
+After clicking the <ImageCounter color="#00796B" num={1} disableMargin /> gadget object control, you can choose a <ImageCounter color="#00796B" num={2} disableMargin /> position for your new object on the map.
+![Add object](../assets/maps/object_add_gadget_cursor-teal.png)
 
 :::tip
 
@@ -501,8 +502,8 @@ On top of the map you find tools that will help you finding a good viewpoint:
 
 ![Tools](../assets/maps/map_viewpoint_geo.png)
 
-- <ImageCounter num={1} /> restores the last saved viewpoint
-- <ImageCounter num={2} /> automatically zooms the map to bring all present objects into view
+- <ImageCounter num={1} disableMargin /> restores the last saved viewpoint
+- <ImageCounter num={2} disableMargin /> automatically zooms the map to bring all present objects into view
 
 </TabItem>
 </Tabs>

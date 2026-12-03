@@ -150,10 +150,27 @@ DISCOVERY_PAGES = {
 }
 
 
+# pages that were split or moved: (old path, anchor) -> new path; anchor None matches any anchor
+MOVED_ANCHORS = {
+    ('/monitoring/monitoring-resources/discovery/common-discovery', '#aws'):
+        '/monitoring/monitoring-resources/discovery/cloud-discovery/cloud-discovery-prerequisites',
+    ('/monitoring/monitoring-resources/discovery/common-discovery', '#azure'):
+        '/monitoring/monitoring-resources/discovery/cloud-discovery/cloud-discovery-prerequisites',
+    ('/monitoring/monitoring-resources/discovery/common-discovery', '#cisco-webex'):
+        '/monitoring/monitoring-resources/discovery/cloud-discovery/cloud-discovery-prerequisites',
+    ('/monitoring/monitoring-resources/discovery/common-discovery', '#proxmox-virtual-environment'):
+        '/monitoring/monitoring-resources/discovery/cloud-discovery/cloud-discovery-prerequisites',
+}
+
+
 def site_path(url):
     """https://i-vertix.guide/monitoring/x/#y -> /monitoring/x#y (links of the portal to this documentation)."""
     m = re.match(r'https?://i-vertix\.guide(/[^#?]*?)/?(#.*)?$', url or '')
-    return (m.group(1) + (m.group(2) or '')) if m else url
+    if not m:
+        return url
+    path, anchor = m.group(1), m.group(2) or ''
+    path = MOVED_ANCHORS.get((path, anchor), path)
+    return path + anchor
 
 
 def placeholders(pattern):

@@ -2,103 +2,110 @@
 id: generic-actions
 title: Generic actions
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
-In many of the **Configuration** submenus, it is possible to perform certain “common” actions when object lists are displayed.
-These action are:
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-- **Add** / **Delete**
+Most object lists of the **Configuration** menu (hosts, services, templates, groups, categories, time periods,
+contacts, ...) offer the same set of common actions:
+
+- **Add**
 - **Duplicate**
-- **Mass change**
+- **Mass Change**
 - **Enable** / **Disable**
+- **Delete**
 
-They are available for object types such as Hosts, Services, Commands and others.
+The examples on this page use the host list (<Breadcrumb crumbs={["Configuration", "Hosts", "Hosts"]} />), but the
+actions work the same way for the other object types. Some lists offer additional actions, for example **Deploy Service**
+for [hosts](../monitoring-hosts/generic-actions-host.md) or **Detach** for
+[services](../monitoring-services/generic-actions-service.md).
 
-## Adding objects
+![Generic actions in a list](../../assets/monitoring-resources/hosts/host-list.png)
 
-To create a new object, click the **Add** button next to the **More actions** menu/above the list of objects.
+- <ImageCounter num={1} disableMargin /> filter by name contains.
+- <ImageCounter num={2} disableMargin /> click to search according to filters.
+- <ImageCounter num={3} disableMargin /> **More actions...**: applies an action to the selected objects.
+- <ImageCounter num={4} disableMargin /> **Add**: creates a new object.
+- <ImageCounter num={5} disableMargin /> selects an object.
+- <ImageCounter num={7} disableMargin /> enables or disables a single object.
+- <ImageCounter num={8} disableMargin /> number of copies to create when duplicating the object.
 
-![image](../../assets/monitoring-resources/organizing-hosts-and-services/add.png)
+:::info[Export the configuration]
 
-## Duplicating objects
-
-Duplicate an object to re-use its properties for the creation of a new
-object. Example: You need to monitor 10 identical web servers:
-
-1. Add the first web server with all the necessary properties.
-2. Duplicate this host 9 times.
-3. All you have to do now is to change the host names and the IP addresses of each duplication to adapt it to the 9 other web servers to be monitored.
-
-Thanks to this method, it is no longer necessary to create each host individually.
-
-For example, to duplicate a host:
-
-1. Select the host that you want to duplicate.
-2. In the **Options** column, enter the number of extra copies that you want to obtain:
-
-    ![image](../../assets/monitoring-resources/organizing-hosts-and-services/01duplicate.png)
-
-3. In the **More actions** menu click on **Duplicate**:
-
-    ![image](../../assets/monitoring-resources/organizing-hosts-and-services/01duplicateobjects.png)
-
-## Massive Change
-
-Massive change enable you to apply a change to multiple objects.
-
-Example: All the servers previously created change SNMP communities. A massive change enables us to change this
-community without it being necessary to change each sheet of each host individually.
-
-To perform a massive change:
-
-1. Select the objects that you want to change.
-2. Click the **Massive change** icon above the list of objects: ![image](../../assets/monitoring-resources/organizing-hosts-and-services/mass_change.png)
-3. Confirm the changes.
-4. Select the objects you want to change.
-5. In the **More actions** menu, click on **Massive Change**.
-6. The form for the type of object opens, with 2 options next to each field:
-
-:::tip
-
-* **Incremental**: signifies that the change will be added to the existing options
-* **Replacement**: signifies that the change will overwrite the existing options.
+All these actions change the monitoring configuration. They only take effect after you have
+[exported the configuration](../export-configuration.mdx) of the affected pollers.
 
 :::
 
-## Enabling / Disabling objects
+## Add objects
 
-The enabling and disabling of objects allows you to take objects into account or not during configuration generation.
-The main advantage is to be able to keep the configuration of an object without applying it.
+Click <ImageCounter num={4} disableMargin /> **Add** above the list to open an empty form for a new object.
 
-To enable/disable an object:
+## Duplicate objects
 
-1. Select the objects you want to change.
-2. In the **More actions**  menu, click on **Enable/Disable**.
+Duplicating an object re-uses its properties to create new objects. For example, to monitor 10 identical web servers:
 
-You can also use the following buttons at the end of the line:
+1. Create the first web server with all the necessary properties.
+2. Duplicate it 9 times.
+3. Change the name and the IP address of each copy.
 
-* **Enable**: ![image](../../assets/monitoring-resources/organizing-hosts-and-services/enabled.png#thumbnail1)
-* **Disable**: ![image](../../assets/monitoring-resources/organizing-hosts-and-services/disabled.png#thumbnail1)
+To duplicate objects:
 
-![image](../../assets/monitoring-resources/organizing-hosts-and-services/enable_disable.png)
+1. Select the object(s) to duplicate.
+2. In the <ImageCounter num={8} disableMargin /> **Options** column, enter the number of copies you want for each
+   object.
 
-## Deleting objects
+   ![Number of copies](../../assets/monitoring-resources/organizing-hosts-and-services/01duplicate.png)
+
+3. In the **More actions...** menu, click **Duplicate**.
+
+   ![Duplicate action](../../assets/monitoring-resources/organizing-hosts-and-services/01duplicateobjects.png)
+
+## Mass change
+
+A mass change applies the same modification to several objects at once. For example, if the SNMP community of all
+your servers changes, you can update it on all hosts in one operation.
+
+1. Select the objects to change.
+2. In the **More actions...** menu, click **Mass Change**.
+3. The form of the object type opens. Fill in only the fields you want to change. For list fields, two options are
+   available:
+   - **Incremental**: the selected values are **added** to the existing ones;
+   - **Replacement**: the selected values **replace** the existing ones.
+4. Click **Save**.
 
 :::warning
 
-Deleting an object is final. If you delete an object by accident, you will need to re-create it.
-
-In the same way, deleting an object automatically deletes all the objects linked to it and which cannot live without it.
-
-E.g.:
-Deleting a host results in all the services associated with this host being deleted too.
+Fields left empty are not changed, but a value entered in a field is applied to **all** selected objects. Double-check
+your selection before saving.
 
 :::
 
-To delete an object:
+## Enable / disable objects
 
-1. Select the objects you want to delete.
-2. In the **More actions** menu, click on **Delete**.
-3. Confirm the action
-4. deploy configuration to poller
+A disabled object is kept in the configuration but is ignored when the configuration is generated. This lets you
+stop monitoring an object temporarily without losing its configuration.
+
+- To change several objects: select them, then click **Enable** or **Disable** in the **More actions...** menu.
+- To change one object: click the icon at the end of its line
+  (<ImageCounter num={7} disableMargin />):
+  - **Enable**: ![Enable](../../assets/monitoring-resources/organizing-hosts-and-services/enabled.png#thumbnail1)
+  - **Disable**: ![Disable](../../assets/monitoring-resources/organizing-hosts-and-services/disabled.png#thumbnail1)
+
+## Delete objects
+
+1. Select the objects to delete.
+2. In the **More actions...** menu, click **Delete**.
+3. Confirm the action.
+4. [Export the configuration](../export-configuration.mdx) to the pollers.
+
+:::danger[Deletion is final]
+
+Deleting an object cannot be undone: if you delete an object by mistake, you have to create it again.
+
+Deleting an object also deletes all the objects linked to it that cannot exist without it. For example, deleting a
+host deletes all the services of this host.
+
+If you are not sure, **disable** the object instead.
+
+:::

@@ -6,83 +6,130 @@ title: Backup Jobs
 import Breadcrumb from "../../../src/components/Breadcrumb";
 import ImageCounter from "../../../src/components/ImageCounter";
 
-<Breadcrumb crumbs={["Configuration", "NCB", "Backup Jobs"]} />
-## View Jobs
-![image](../assets/ncb/backup_main_view.png)
+<Breadcrumb crumbs={["Configuration", "NCB", "Backups"]} />
 
-Upon entering, you will be greeted with a list showing all configured backups for your hosts. The list can be filtered <ImageCounter num={1} /> using the column filters. Filter options include:
-* Hostname (regex match)
-* Backup active status
-* Last backup status
-* IP (regex match)
-* Poller
-* Vendor
-* OS Model
-* Credential
+On this page you define which monitored hosts are backed up, with which credential and with which vendor/OS model combination.
+Every row of the list is a *backup job* for one device.
 
-![image](../assets/ncb/backup_main_view_using_filter.png)
+## View backup jobs
 
-Furthermore, the list can be sorted. Upon hover, each individual row has some actions that can be performed. Actions include:
-* Edit (clicking the row itself performs this action as well)
-* Enable/Disable
-* Delete
-* Force Backup
-* [Show device configuration](./ncb-view-configuration) 
-* [Compare configuration versions](./ncb-view-configuration)
-* [Events](./ncb-view-configuration)
+![Backup jobs](../assets/ncb/backup_main_view.png)
 
-## Mass Device onboarding
+The list shows all configured backups of the hosts you have access to, including their active state, the status of the last backup,
+the IP address, poller, vendor, OS model, credential, the time of the last run and of the last configuration change.
 
-* Click "Add Devices" <ImageCounter num={2} /> 
-![image](../assets/ncb/smarter_device_onboarding.png)
-* A modal opens showing a list of hosts that are not configured for backup yet. Make use of the filter <ImageCounter num={5} /> possibilities to find the correct hosts.
-* Select the hosts one by one or select all <ImageCounter num={6} /> on the current page. 
-* By clicking the small arrow <ImageCounter num={7} /> on the right of the "select all" checkbox you can "Select all across pages". This selects all devices that meet the filter specification, across all list pages.
-* Specify the Credential, Vendor and OS Model <ImageCounter num={8} />.
-* If you are configuring a Cisco IOS device the option to use IOS RBAC <ImageCounter num={9} /> will be available.
-* Click "Add" <ImageCounter num={10} /> to add backup jobs for selected devices.
+<ImageCounter num={1} disableMargin /> The list can be filtered using the filter bar or the filter icons next to the column titles. Filter options include:
+
+- Hostname (regex match)
+- Backup active status
+- Last backup status
+- IP (regex match)
+- Poller
+- Vendor
+- OS Model
+- Credential
+
+![Backup jobs filtered](../assets/ncb/backup_main_view_using_filter.png)
+
+The list can also be sorted by clicking a column title. When hovering over a row, the following actions are available:
+
+- **Edit** (clicking the row itself performs this action as well)
+- **Enable/Disable**
+- **Delete**
+- **Force Backup**
+- [Show device configuration](./ncb-view-configuration.mdx)
+- [Compare configuration versions](./ncb-view-configuration.mdx#diff-viewer-mode)
+- [Events](./ncb-events.mdx)
+
+## Mass device onboarding
+
+Click <ImageCounter num={2} disableMargin /> **Add Devices** above the list to add backup jobs for several hosts at once.
+
+![Add devices](../assets/ncb/smarter_device_onboarding-blue.png)
+
+1. A dialog opens showing all hosts that are not configured for backup yet.
+   Use the <ImageCounter color="#1F5FA8" num={5} disableMargin /> filters to find the correct hosts.
+2. Select the hosts one by one or select all <ImageCounter color="#1F5FA8" num={6} disableMargin /> hosts on the current page.
+   By clicking the small arrow <ImageCounter color="#1F5FA8" num={7} disableMargin /> next to the *select all* checkbox you can choose **Select all across pages**:
+   this selects all hosts matching the filter, across all list pages.
+3. Specify the <ImageCounter color="#1F5FA8" num={8} disableMargin /> **Credential**, **Vendor** and **OS Model**.
+   The vendor and OS model define which commands are executed on the device to extract the configuration.
+4. For Cisco IOS devices, the option to use **IOS RBAC** <ImageCounter color="#1F5FA8" num={9} disableMargin /> is available.
+5. Click <ImageCounter color="#1F5FA8" num={10} disableMargin /> **Add** to create the backup jobs for the selected hosts.
+
+:::tip
+
+Vendor, OS model and credential are applied to all selected hosts.
+Onboard devices that share the same vendor, OS model and credential together: narrow the list with the filters,
+then use *Select all across pages* to add all of them in one go.
+
+:::
 
 <details>
-<summary><h5 id="credential-vault">Credential Vault</h5></summary>
-![image](../assets/ncb/credentials.png)
+<summary>Credential Vault</summary>
 
-When opening the *Credential Vault* you can see a list of all existing credentials of type SSH.
+![Credential vault](../assets/ncb/credentials-green.png)
 
+When opening the *Credential Vault* you see a list of all existing credentials of type SSH.
 
-To create a new credential, click the `Add Credential` button on the top right of the dialog. On the right side of the dialog,
-a form will open where you can enter the required information for your new credential: 
+To create a new credential, click the `Add Credential` button in the top right corner of the dialog.
+A form opens on the right side of the dialog where you enter the required information for your new credential:
 
-* <ImageCounter num={1} /> **Name**: Choose a descriptive name for the new credential
-* <ImageCounter num={2} /> **Accessible by everyone**: This checkbox is only available while being logged in as an administrator. If you check this checkbox, 
-  any previously selected access groups are omitted and the new credential will be accessible by everyone, regardless of access groups. Be careful with this setting.
-* <ImageCounter num={3} /> **Accessible by**: Choose access groups, which will have access to the new credential.
-  As an administrator, you can omit this field to grant access only to administrators
-* <ImageCounter num={4} /> Set username, password and SSH port accordingly
-* <ImageCounter num={5} /> Set the password for the enable command. Some devices require this command to allow reading configuration.
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Name**: choose a descriptive name for the new credential.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Accessible by everyone**: only available for administrators. If checked,
+  any previously selected access groups are omitted and the new credential is accessible by everyone, regardless of access groups.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Accessible by**: choose the access groups which will have access to the new credential.
+  As an administrator, you can leave this field empty to grant access only to administrators.
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> Set **username**, **password** and **SSH port** accordingly.
+- <ImageCounter color="#2E7D32" num={5} disableMargin /> Set the password for the **enable** command. Some devices require this command to allow reading the configuration.
 
-![image](../assets/ncb/credential_usage.png)
+:::warning[Accessible by everyone]
 
-This view shows all backup jobs which use the current credential. As long as the credential has usages it cannot be deleted. Make sure to change the credential of the backup jobs in this list before attempting deletion.
+Be careful with *Accessible by everyone*: every user who can configure backup jobs will be able to use this credential.
+
+:::
+
+![Credential usage](../assets/ncb/credential_usage.png)
+
+The usage view shows all backup jobs which use the current credential. As long as a credential is in use, it cannot be deleted.
+Change the credential of the listed backup jobs before deleting it.
 
 </details>
 
-## Configuring a device backup after creation
+## Edit a backup job
 
-* Click the row or the edit button of the device that needs its configuration adjusted. A sidepanel will open.
-* In the sidepanel you have the possibility to change the credential, Vendor, OS Model, enable or disable the backup and set notes. Change accordingly and save, or save and backup to force schedule a backup immediately.
-* Keep in mind that batch actions and row actions are disabled for the device open in the sidepanel.
+1. Click the row or the edit button of the device. A side panel opens.
+2. In the side panel you can change the credential, vendor and OS model, enable or disable the backup and add notes.
+3. Click **Save**, or **Save and Backup** to save and immediately schedule a backup.
 
-## Batch actions <ImageCounter num={3} /> 
+:::note
 
-- On top of the list you can find the available batch actions:
-  - Enable/Disable: Enables or disables the backup configuration for selected hosts. If at least one selected backup is disabled, enabled will be the available batch option.
-  - Delete: Deletes the backup configuration for selected backup configurations.
-  - Force backup: Schedules a backup immediately
-  - Set Credential: Set a credential for all selected backup configurations
+Batch actions and row actions are disabled for the device currently open in the side panel.
 
-## Manage credentials <ImageCounter num={4} /> 
+:::
 
-Clicking the "Manage Credentials" button opens the credential manager from the backup configurations list.
-This allows adding, editing and removing SSH credentials available for later use in configurations.
+## <ImageCounter color="#2E7D32" num={3} disableMargin /> Batch actions
 
-Note that if a credential is used in a backup configuration, it cannot be deleted. Please change the backup configurations credential beforehand.
+Select one or more backup jobs in the list to use the batch actions above the list:
+
+- **Enable/Disable**: enables or disables the backup of the selected hosts. If at least one selected backup is disabled, *Enable* is the available option.
+- **Delete**: deletes the backup configuration of the selected hosts.
+- **Set Credential**: sets the same credential for all selected backup jobs.
+- **Force Backup**: schedules a backup of the selected hosts immediately.
+
+:::danger[Deleting backup jobs]
+
+Deleting a backup job removes the device from the backup. Make sure you selected the right devices before confirming.
+
+:::
+
+## <ImageCounter color="#2E7D32" num={4} disableMargin /> Manage credentials
+
+Click **Manage Credentials** above the list to open the [credential vault](#mass-device-onboarding) from the backup job list.
+There you can add, edit and remove the SSH credentials available for backup jobs.
+
+:::note
+
+A credential that is used by a backup job cannot be deleted. Change the credential of the affected backup jobs first.
+
+:::

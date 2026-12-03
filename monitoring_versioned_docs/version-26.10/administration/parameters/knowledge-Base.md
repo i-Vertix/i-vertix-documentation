@@ -3,102 +3,100 @@ id: knowledge-Base
 title: Knowledge Base
 ---
 
-## Introduction
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-Since version 2.8.0, in the Centreon Open Source suite, the **Knowledge Base** module allows you
+The **Knowledge Base** feature links a MediaWiki wiki to the i-Vertix monitoring interface. It creates links between
+hosts, services and their templates on one side and technical procedures stored in the wiki on the other side, so that
+operators know what to do when an alert is raised.
 
-to easily associate a wiki with Centreon Web.
-
-It creates links between hosts and services and specific procedures on the wiki.
-
-
-To make things more flexible, procedures can be associated with templates.
-
-**Knowledge Base** is the solution to easily link a Wiki to Centreon.
+Procedures can be attached to templates: all hosts and services that inherit from the template automatically get the
+procedure, unless a more specific procedure overrides it.
 
 ## Prerequisites
 
-**Centreon Knowledge Base** requires **MediaWiki** to be installed (version =
-1.31) on your system.
-
-You can [download MediaWiki
-here](http://www.mediawiki.org/wiki/MediaWiki) and access the [documentation
-here](http://www.mediawiki.org/wiki/User_hub).
+The Knowledge Base requires a **MediaWiki** server (version 1.31) reachable from the monitoring server.
+You can [download MediaWiki here](https://www.mediawiki.org/wiki/MediaWiki) and access its
+[documentation here](https://www.mediawiki.org/wiki/User_hub).
 
 ## Configure the access to the wiki
 
-Before starting with **Knowledge Base**, you need to configure it to access the
-wiki database.
+Before using the Knowledge Base, configure the access to the wiki: navigate to
+<Breadcrumb crumbs={["Administration", "Parameters", "Knowledge Base"]} /> and complete the form.
 
-To do this, go to **Administration > Parameters > Knowledge Base** and complete
-the form
+![Knowledge Base options](../../assets/administration/knowledge-base/knowledge-base-options-form.png)
 
-![image](../../assets/administration/knowledge-base/parameters-wiki.png)
+- <ImageCounter num={1} disableMargin /> **Knowledge base url**: the URL of the wiki, for example `https://wiki.domain.net`.
+- <ImageCounter num={2} disableMargin /> **Knowledge wiki account (with delete right)**: a wiki account that is allowed to
+  create, edit and delete pages.
+- <ImageCounter num={3} disableMargin /> **Knowledge wiki account password**: the password of this account.
+- <ImageCounter num={4} disableMargin /> **ssl certificate**: check **Ignore ssl certificate** to accept the wiki's
+  certificate without validation (for example a self-signed certificate).
+
+Click **Save** to apply your changes.
+
+:::warning
+
+Only use **Ignore ssl certificate** if the wiki uses a self-signed certificate on a trusted network.
+
+:::
 
 ## User guide
 
 ### Definition
 
 A procedure is basically a technical document that tells operators
-what to do when an alert is raised in Centreon.
+what to do when an alert is raised.
 
 There are different types of procedure:
 
-  - Describe actions to solve a problem,
-  - Escalate the issue to another team,
-  - Open a support ticket,
-  - Warn users that a specific service is down.
+- Describe actions to solve a problem,
+- Escalate the issue to another team,
+- Open a support ticket,
+- Warn users that a specific service is down.
 
 A procedure can be defined for a host or a service.
 
-![image](../../assets/administration/knowledge-base/parameters-wiki-article.png)
+![Wiki procedure](../../assets/administration/knowledge-base/parameters-wiki-article.png)
 
 ### Displayed procedure: template and overload
 
 To avoid a heavy workload caused by the deployment of the procedure, the functionality allows
 the administrator to set up a single procedure for hosts/services.
 
-This means that a procedure can be specified for a given host/service, but it can also be specified 
+This means that a procedure can be specified for a given host/service, but it can also be specified
 for a host/service template.
 
 If a procedure is defined at template level, all children of the template will
 have the procedure attached as well, unless overloaded by a specific one. The
-mechanism is identical to the template system in Centreon with inheritance.
+mechanism is identical to the template inheritance of the monitoring configuration.
 
 The **Knowledge Base** function is designed to avoid manually adding or updating
 the same procedure in the knowledge base several times.
 
 When a user clicks a host procedure:
 
-  - if a specific procedure is defined for this host, its wiki page is displayed
-  - if no specific procedure is defined but the host template has a procedure,
-    the host template wiki page is displayed
-  - if the host template has no procedure defined, the parent template will be checked
-    for a defined procedure
-  - finally, if no procedure is defined in the template tree, a message will warn
-    that there is no procedure defined for this host
+1. If a specific procedure is defined for this host, its wiki page is displayed.
+2. If no specific procedure is defined but the host template has a procedure, the host template wiki page is displayed.
+3. If the host template has no procedure defined, the parent templates are checked for a procedure.
+4. If no procedure is defined in the whole template tree, a message warns that there is no procedure defined for this host.
 
 The same applies to services.
 
 ### Create / Update / Delete a procedure
 
-Navigate in the **Configuration > Knowledge Base** sub-menus
+Navigate to the <Breadcrumb crumbs={["Configuration", "Knowledge Base"]} /> sub-menus (**Hosts**, **Services**,
+**Host Templates**, **Service Templates**) to:
 
-to:
-
-  - List Hosts / Services / Host Templates / Service Templates and attached
-    procedures
-  - Create / View / Edit / View history for a Host / Services / Host Templates /
-    Service Templates
-  - List Hosts / Services / Host Templates / Service Templates without defined
-    procedures
-
+- list hosts, services, host templates and service templates with their attached procedures
+- create, view, edit and view the history of the procedure of a host, service, host template or service template
+- list hosts, services, host templates and service templates without a defined procedure
 
 ### Link from monitoring front end
 
-The technical procedure is available in Centreon front-end through a link icon:
+The technical procedure is available in the monitoring interface through a link icon:
 
-![image](../../assets/administration/knowledge-base/parameters-wiki-host-monitoring.png)
+![Procedure link in the monitoring interface](../../assets/administration/knowledge-base/parameters-wiki-host-monitoring.png)
 
 By clicking the link icon, the user is redirected to the corresponding procedure.
 
@@ -110,7 +108,7 @@ procedure for the service will be displayed.
 
 ### Synchronization
 
-There is a cron job that updates hosts, services and hosts/services template
+A cron job regularly updates hosts, services and hosts/services template
 configurations.
 
 For example, if you create a page in the wiki using the usual pattern (e.g.:
@@ -126,15 +124,15 @@ The best practice is to define procedures at template level as much as you can.
 
 Here is an example of a host template configuration tree:
 
-  - Linux \> Generic-hosts
-  - Windows \> Generic-hosts
-  - RedHat \> Linux
-  - Debian \> Linux
-  - Active-Directory \> Windows
-  - LDAP \> Linux
+- Linux &gt; Generic-hosts
+- Windows &gt; Generic-hosts
+- RedHat &gt; Linux
+- Debian &gt; Linux
+- Active-Directory &gt; Windows
+- LDAP &gt; Linux
 
-To set up procedures for the *RedHat* host template, just proceed as indicated in
-[Link from monitoring front end](#link-from-monitoring-front-end).
+To set up procedures for the *RedHat* host template, create the procedure as described in
+[Create / Update / Delete a procedure](#create--update--delete-a-procedure).
 
 In the template tree, we see that the **RedHat** template inherits from two other
 templates: **Linux** and **Generic-hosts**. In this example, all hosts using the
@@ -149,7 +147,7 @@ attached by inheritance. This is because **Linux** is the parent template.
 
 Service templates behave in the same way.
 
-:::note
+:::tip[Remove a procedure link]
 
 To delete a procedure link for specific host / service / template, edit the object and empty the **URL** field in **Extended Information** tab.
 If the object inherits from any template of a procedure, the empty value will overload and delete the procedure link.

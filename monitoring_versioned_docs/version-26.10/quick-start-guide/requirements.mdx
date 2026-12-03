@@ -7,15 +7,24 @@ hide_table_of_contents: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Before you start with the quick setup of your *i-Vertix Central* system, make sure your infrastructure fulfills the following requirements.
+Before you start with the quick setup of your *i-Vertix Central* system, make sure your infrastructure fulfills the following requirements:
+the hypervisor must be supported, enough hardware resources must be available for the appliances, and the firewall must allow the communication between the components.
+
+:::info
+
+This page is a summary for the Quick Start Guide. The detailed information is available in the installation guide:
+[Prerequisites](../installation/before-you-start/prerequisites.mdx) (same sizing tables plus storage estimates), [Compatibility](../installation/before-you-start/compatibility.md),
+[Architectures](../installation/before-you-start/architecture.mdx) and the complete [Table of network flows](../installation/before-you-start/technical-information.md).
+
+:::
 
 ## Virtualization compatibility
 
-*i-Vertix Central* and *Pollers* support multiple virtualization and hyperscaling platforms including:
+*i-Vertix Central* and *Pollers* are delivered as virtual appliances and support multiple virtualization and cloud platforms:
 
 | Platform | Support               |
 | -------- | --------------------- |
-| VMware   | ⚠️ 6.7 U2 or higher |
+| VMware   | ⚠️ 6.7 U2 or higher   |
 | Hyper-V  | ✅ yes                |
 | KVM      | ✅ yes                |
 | Nutanix  | ✅ yes                |
@@ -23,14 +32,16 @@ Before you start with the quick setup of your *i-Vertix Central* system, make su
 | AWS EC2  | ✅ yes                |
 | Azure VM | ✅ yes                |
 
+Only 64-bit (x86_64) platforms are supported.
+
 ## Hardware resources
 
-The resources needed for optimal performance depend on the product configuration. Adding more hosts, services and other
+Choose the tab that matches the number of **services** you plan to monitor. The resources needed for optimal performance depend on the product configuration. Adding more hosts, services and other
 configuration options may increase the server and database workload. Therefore, server configuration adjustments may be
 necessary to optimize performance for your specific environment.
 
-<Tabs>
-<TabItem value="5" label="< 5000 Services" default>
+<Tabs queryString="services">
+<TabItem value="5" label="< 5.000 Services" default>
 
 Considered architecture: [***Basic***](../installation/before-you-start/architecture.mdx#basic)
 
@@ -58,15 +69,14 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 250 GB    |
 
-
 </TabItem>
-<TabItem value="10" label="< 10000 Services" default>
+<TabItem value="10" label="< 10.000 Services">
 
 Considered architecture: [***Distributed***](../installation/before-you-start/architecture.mdx#distributed)
 
@@ -105,8 +115,8 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 250 GB    |
@@ -117,7 +127,7 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 Considered architecture: [***Distributed***](../installation/before-you-start/architecture.mdx#distributed)
 
 * 1 *i-Vertix Central server*
-* 2 *i-Vertix Poller*
+* 2 *i-Vertix Pollers*
 
 **i-Vertix Central server**
 
@@ -151,8 +161,8 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 250 GB    |
@@ -163,7 +173,7 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 Considered architecture: [***Distributed***](../installation/before-you-start/architecture.mdx#distributed)
 
 * 1 *i-Vertix Central server*
-* 3 *i-Vertix Poller*
+* 3 *i-Vertix Pollers*
 
 **i-Vertix Central server**
 
@@ -197,8 +207,8 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 350 GB    |
@@ -209,7 +219,7 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 Considered architecture: [***Distributed***](../installation/before-you-start/architecture.mdx#distributed)
 
 * 1 *i-Vertix Central server*
-* 7 *i-Vertix Poller*
+* 7 *i-Vertix Pollers*
 
 **i-Vertix Central server**
 
@@ -243,8 +253,8 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 550 GB    |
@@ -255,7 +265,7 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 Considered architecture: [***Distributed***](../installation/before-you-start/architecture.mdx#distributed)
 
 * 1 *i-Vertix Central server*
-* 15 *i-Vertix Poller*
+* 15 *i-Vertix Pollers*
 
 **i-Vertix Central server**
 
@@ -289,8 +299,8 @@ When using the [***Remote DBMS***](../installation/before-you-start/architecture
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 1 TB      |
@@ -307,7 +317,7 @@ Our [support team](mailto:support@i-vertix.com) is glad to help you find the rig
 
 **Database server**
 
-The database can also be installed in a **high available** (cluster) configuration upon request. This effectively
+The database can also be installed in a **highly available** (cluster) configuration upon request. This effectively
 prevents potential data loss.
 
 **i-Vertix Poller**
@@ -317,14 +327,23 @@ To effectively handle the load of monitoring, it is recommended to have a **dedi
 
 :::
 
-See also the [storage consumption list](../installation/before-you-start/prerequisites.mdx#storage-consumption) to understand how the storage on a *i-Vertix Central* server is consumed. 
+See also the [storage consumption estimate](../installation/before-you-start/prerequisites.mdx#storage-consumption) to understand how the storage on an *i-Vertix Central* server is consumed.
 
 ## Used ports
 
-Make sure your firewall allows traffic between the i-Vertix components on following ports:
+Make sure your firewall allows traffic between the i-Vertix components on the following ports:
 
 | From               | To                 | Protocol | Port     | Application                                     |
 | ------------------ | ------------------ | -------- | -------- | ----------------------------------------------- |
 | Central Management | Poller             | ZMQ      | TCP 5556 | Export of configuration                         |
 | Central Management | Poller             | SSH      | TCP 22   | Export of configuration (legacy), NCB, Sync Job |
 | Poller             | Central Management | BBDO     | TCP 5669 | Transfer of collected data                      |
+
+:::warning[Internet access]
+
+The initial setup (license activation, Plugin Store, NTP) requires Internet access from the Central Manager (HTTP/HTTPS, TCP 80/443) and NTP (UDP 123).
+Additional flows (DNS, SMTP, LDAP, monitoring protocols such as SNMP) are listed in the [Table of network flows](../installation/before-you-start/technical-information.md).
+
+:::
+
+Once all requirements are fulfilled, continue with [Setup Central and Pollers](./setup-central-poller.mdx).

@@ -5,61 +5,66 @@ title: Use and display Maps
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
 
-## Map Overview
+This page explains how to find and open maps, how to read the status information displayed on a map,
+and which actions (acknowledgements, downtimes) you can perform directly from a map.
 
-To view all available maps of all types, navigate to `Monitoring -> Maps -> Maps`.
+## Map overview
 
+To view all available maps of all types, navigate to <Breadcrumb crumbs={["Monitoring", "Maps", "Maps"]} />.
+
+{/* TODO-SCREENSHOT: assets/maps/map-overview.png — Monitoring > Maps > Maps with several normal and geographical maps (some favorites, mixed status colors); markers: 1=Map Name filter, 2=Access groups filter, 3=collapsible section header (e.g. Normal Maps), 4=color-coded status square of a map, 5=favorite star of a map */}
 ![Map Overview](../assets/maps/preview_map.png)
 
-On this page you find all different kinds of maps available for visualization. All maps can be filtered by name and access groups.
+The overview lists all maps you have access to, grouped into collapsible sections <ImageCounter num={3} disableMargin />:
+**Favorites**, **Normal Maps**, **Geographical Maps** and **Topology Maps**.
 
-Graphical (normal) and geographical maps can also be favorized for faster access. This can be done by clicking on the star icon on the top right corner of every list item.
+- <ImageCounter num={1} disableMargin /> **Map Name**: filter the maps by name.
+- <ImageCounter num={2} disableMargin /> **Access groups**: filter the maps by the access groups they are shared with.
+- <ImageCounter num={4} disableMargin /> **Status square**: the color-coded square in the top left corner of every map represents the status of all resources placed on the map.
+  When at least one host or service is in warning, critical or unknown status, the square takes on the color of the resource with the **highest severity**.
+  If no resource has any problems, the square is green.
+- <ImageCounter num={5} disableMargin /> **Favorite**: graphical (normal) and geographical maps can be marked as favorites for faster access by clicking the star icon in the top right corner of the map.
+  Favorites are listed in the *Favorites* section.
 
-On the top left corner of the map, a **color-coded square icon** represents the status of all resources placed on the map:
+When hovering over a map, the owner of the map is displayed. To open a map, simply click on it.
 
-when there is at least one host or service in warning, critical or unknown status, the icon will take on the color of the one with the **highest severity**.
-If no resource has any problems, the little square icon is green.
+## Map widgets
 
-When hovering over a map, the owner of the map is displayed.
+Maps can also be displayed as *widgets* in <Breadcrumb crumbs={["Home", "Custom Views"]} />, for example to show them on a wall screen together with other information.
 
-To visualize a map, simply click on it.
-
-## Map Widgets
-
-It is possible to display maps as *"widgets"* on the `Home -> Custom Views`.
+1. Create or edit a custom view as described in [Creating a custom view](../events-alerts/viewing-events/create-custom-view.md#create-your-first-custom-view).
+2. Add a new widget:
+   - for graphical (normal) or geographical maps, select the widget type **Map**,
+   - for topology maps, select the widget type **Topology Map**.
+3. After you have saved the new widget, select the map to display in the widget preferences.
 
 :::tip
 
-Topology Map widgets can be directly created from the [topology map view](./managing-maps.mdx#other-actions).
+Topology map widgets can also be created directly from the [topology map view](./managing-maps.mdx#other-actions).
 
 :::
-
-To create new map widgets, see the documentation for [Creating a custom view](../events-alerts/viewing-events/create-custom-view.md#create-your-first-custom-view).
-
-For graphical (normal) or geographical maps, make sure to select the Widget type **Map**.
-For topology maps, make sure to select the Widget type **Topology Map**.
-
-After you have saved the new widget, select the map in the widget preferences.
 
 ![Widgets](../assets/maps/maps_widgets.png)
 
 ## View graphical and geographical maps
 
-To view graphical or geographical maps, choose the map from the [Map overview](./visualize-maps.mdx#map-overview).
+To view graphical or geographical maps, choose the map from the [map overview](#map-overview).
 
 <Tabs groupId="type">
 <TabItem value="normal" label="Graphical (normal)">
 
 ![Graphical map](../assets/maps/normal_map.png)
 
-This is an example of a graphical (normal) map with custom background.
+This is an example of a graphical (normal) map with a custom background.
 
 </TabItem>
 <TabItem value="geo" label="Geographical">
 
-When someone opens a geographic map, the previously saved viewpoint is restored.
-You find more information about viewpoints in the [next chapter](./edit-maps.mdx#viewpoints) of our maps documentation.
+When someone opens a geographical map, the previously saved viewpoint is restored.
+You find more information about viewpoints in the [next chapter](./edit-maps.mdx#viewpoints) of the maps documentation.
 
 ---
 
@@ -120,7 +125,7 @@ The icon itself and the icon's color indicate:
 - which type of resource it represents
 - which monitoring status the resource has at the moment
 
-Following table can help you differentiate all types of icons and their respective resource types and statuses:
+The following table helps you differentiate all types of icons and their respective resource types and statuses:
 
 | Resource         | Up/Ok                                           | Warning                                                   | Down/Critical                                               | Unreachable/Unknown                                       | Pending                                                   |
 | ---------------- | ----------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
@@ -156,7 +161,7 @@ In this particular case the inbound and outbound traffic of the interface.
 
 Gadgets offer a different way of representing data.
 
-Following types of gadgets are available:
+The following types of gadgets are available:
 
 <details>
 
@@ -208,11 +213,11 @@ In the above example a log storage (all metrics) was used.
 
 This type of gadget represents a single metric value as a large text.
 
-The [text color](./visualize-maps.mdx#map-objects) indicates the status of the service.
+The [text color](#map-objects) indicates the status of the service.
 
 :::note
 
-Only services can be connected to performance graphs and only one service metric can be displayed.
+Only services can be connected to big text gadgets and only one service metric can be displayed.
 
 In the above example a mysql storage (metric *used*) was used.
 
@@ -228,30 +233,30 @@ In the above example a mysql storage (metric *used*) was used.
 
 This type of gadget represents a nested map.
 
-The [color](./visualize-maps.mdx#map-objects) of the square in the top right corner indicates the summarized status of all resources on the map.
+The [color](#map-objects) of the square in the top right corner indicates the summarized status of all resources on the map.
 
 :::note
 
 Only maps can be connected to map gadgets.
 
-It is also possible to visualize maps as an [icon object](./visualize-maps.mdx#icon-objects).
+It is also possible to visualize maps as an [icon object](#icon-objects).
 
 :::
 
 </details>
 
----
+:::tip[Next step]
 
-Now you should know about the basics of viewing and understanding a map.
-To understand now how to place objects on the map, check the [next Chapter of our i-Vertix Map Documentation](./edit-maps.mdx).
+Now you know the basics of viewing and understanding a map.
+To learn how to place objects on a map, read [Place and modify objects on a map](./edit-maps.mdx).
 
-If you are already familiar with the principle of editing maps have a look at further actions which are possible on a map.
+:::
 
 ### Acknowledge problems and schedule downtimes
 
-It is possible to acknowledge host or service problems as well as schedule downtimes directly from the map.
+You can acknowledge host or service problems and schedule downtimes directly from the map, without switching to the resource status page.
 
-To acknowledge problems or schedule downtimes, right click a map object connected to a host or service and choose either *Acknowledge* or *Schedule Downtime*.
+Right-click a map object connected to a host or service and choose either *Acknowledge* or *Schedule Downtime*.
 
 ![Context menu](../assets/maps/object_context_menu.png)
 
@@ -293,13 +298,13 @@ Click `Submit` to confirm and schedule the downtime.
 
 ## View topology maps
 
-To view topology maps, choose the map from the [Map overview](./visualize-maps.mdx#map-overview) or navigate directly to `Monitoring -> Maps -> Topology Maps`.
+To view topology maps, choose the map from the [map overview](#map-overview) or navigate directly to <Breadcrumb crumbs={["Monitoring", "Maps", "Topology Maps"]} />.
 
 ![Topology map](../assets/maps/map_topology.png)
 
-To select or switch between maps, choose a map from the select control.
+To select or switch between maps, choose a map from the select control in the top left corner.
 
-The shown nodes on the map represent a monitored host. The color indicates the status of the host:
+Each node on the map represents a monitored host. The color indicates the status of the host:
 
 - <span title="Green" style={{display: "inline-block", backgroundColor: "#89ba23", borderRadius: "50%", width: "14px", height: "14px"}} /> Up
 - <span title="Red" style={{display: "inline-block", backgroundColor: "#fe4a49", borderRadius: "50%", width: "14px", height: "14px"}} /> Down
@@ -308,13 +313,16 @@ The shown nodes on the map represent a monitored host. The color indicates the s
 
 The icon indicates the vendor or the type of the monitored device.
 
-The arrows between nodes represent their relation.
+The arrows between nodes represent their parent/child relation.
 
-> **Example:**
-> The arrow from node `A` points towards node `B` - this means host `A` is the parent of node `B` and node `B` therefore the child of node `A`.
->
-> The principle of host-relations enables the monitoring to display the status `Unreachable`. Find more about this behaviour in our [documentation about Host dependencies](../events-alerts/managing-notifications/dependencies.md#hosts-dependencies).
+:::info[Example]
 
----
+The arrow from node `A` points towards node `B`: host `A` is the parent of host `B`, and host `B` is therefore the child of host `A`.
 
-If you are interested on how to create a new topology map, read our [dedicated section for creating topology maps](./managing-maps.mdx#create-a-new-topology-map).
+The principle of host relations enables the monitoring to display the status `Unreachable`:
+when `A` goes down, `B` is reported as unreachable instead of down.
+Find more about this behaviour in the [documentation about host dependencies](../events-alerts/managing-notifications/dependencies.md#hosts-dependencies).
+
+:::
+
+To create a new topology map, read the [dedicated section for creating topology maps](./managing-maps.mdx#create-a-new-topology-map).

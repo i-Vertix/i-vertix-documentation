@@ -3,182 +3,235 @@ id: dependencies
 title: Dependencies
 ---
 
-## Concept
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-Dependencies serve two primary purposes:
+Dependencies describe how your monitored objects rely on each other. They serve two purposes:
 
--   Reduce the burden of excessive alerts
--   Direct alerts towards specific targets
+- **reduce the number of alerts**: when a central component fails, you are notified about the root cause only, not
+  about every object that depends on it,
+- **direct alerts to the right people**: the team responsible for the failing component receives the notification.
 
-The dependencies of objects are of two types:
+There are two kinds of dependencies:
 
--   **Physical** dependencies between objects: a load balancing switch is situated upstream of a set of servers and downstream of a router
--   **Logical** dependencies between objects: the access to a website with authentication LDAP depends on the status of the LDAP directory itself
+| Kind                     | Description                                                                                                         | Example                                                                                       |
+|--------------------------|---------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| **Physical** dependency  | Network path between hosts, defined with parent/child relations. Only available for hosts.                          | A switch is located downstream of a router and upstream of a set of servers.                 |
+| **Logical** dependency   | Functional relation between objects that may be of different types (hosts, services, groups, meta-services).      | Access to a website that uses LDAP authentication depends on the status of the LDAP server. |
 
 ## Physical dependencies
 
-Physical dependencies consist of taking into account physical links between equipment. This link can only be defined for **Host**.
+Physical dependencies take the physical links between devices into account. They are defined with **parent** and
+**child** hosts. When all parents of a host are unavailable, the monitoring engine considers the host **UNREACHABLE**
+instead of **DOWN**, and does not send DOWN notifications for it.
 
-The configuration of a physical dependencies takes place in the **Relations** tab of a configuration sheet of a host through **Configuration > Hosts > Hosts** menu.
+Open the host in <Breadcrumb crumbs={["Configuration", "Hosts", "Hosts"]} /> and go to the **Relations** tab.
 
-![image](../../assets/managing-notifications/relations.png)
+![Host relations tab](../../assets/managing-notifications/host-relations-parent-child.png)
 
-It is possible of define two settings:
-
--   **Parent Hosts**: signifies that the hosts selected are parents of this host (situated upstream). If all the parent hosts selected become unavailable or impossible to reach the host itself will be considered by the scheduler as impossible to reach.
--   **Child Hosts**: signifies that the host becomes the parent of all the child hosts selected.
+- <ImageCounter num={1} disableMargin /> **Relations** tab of the host form.
+- <ImageCounter num={2} disableMargin /> **Parent Hosts**: the selected hosts are parents of this host (located upstream). If all parent hosts become unavailable or unreachable, this host is considered unreachable.
+- <ImageCounter num={3} disableMargin /> **Child Hosts**: this host becomes the parent of the selected hosts.
 
 :::note
 
-It is not possible to have dependencies between hosts from different pollers.
-
-All the parents of a host must be in a Not-OK status for the host itself to be considered impossible to reach. If only one access path is down (physical dependencies link), the scheduler will continue to monitor this host.
+- Parent/child relations can only be defined between hosts monitored by the same poller.
+- **All** parents of a host must be in a Not-OK status for the host to be considered unreachable. As long as one path
+  to the host is available, the monitoring engine continues to monitor it normally.
 
 :::
 
 ## Logical dependencies
 
-Logical dependencies consist of installing logical links between multiple objects that may or not be of different types. E.g.: a service is in charge of supervising the access to a web page requiring an authentication based on a LDAP. It is logical that if the LDAP server is down, the access to the web page will be difficult or even impossible. In this situation, the notification issued should only be communicated to the LDAP directory and not to the website.
+Logical dependencies link objects that rely on each other functionally. For example, a service checks access to a web
+page that requires LDAP authentication. If the LDAP server is down, the web page is not accessible either; in this
+situation only the LDAP problem should be notified, not the web page.
 
-### Hosts
+A logical dependency always involves:
 
-To configure a logical dependency, go into the **Configuration > Notifications > Dependencies > Hosts** menu and click **Add**.
+- one or more **master** objects, whose status controls the dependency,
+- one or more **dependent** objects, whose checks and/or notifications are suspended when the master is in one of the
+  selected failure statuses.
 
-![image](../../assets/managing-notifications/dependencies.png)
+:::info[Failure criteria mean "do not ... if"]
 
-In this case, we have two types of host that come into play: one or more hosts (called master hosts) of which the status controls the execution and notification of other hosts (called dependent hosts). If you use the Broker, it is also possible to control the execution and notification of services (called dependent services) from master hosts.
-
--   The **Name** and **Description** fields indicate the name and the description of the dependencies
--   The **Parent relationship** field should be ignored if you use the Engine. If it is enabled, and if the dependencies links of the master host become unavailable, the dependencies in the process of creation is not taken into account.
--   The **Execution Failure Criteria** field indicates the statuses of the master host(s) preventing the check of the hosts or the dependent services
--   The **Notification Failure Criteria** field indicates the statuses of the master host(s) preventing the sending of notifications to the hosts or the dependent services
--   The **Hostnames** list defines the master host(s)
--   The **Dependent Host Names** list defines the dependent hosts
--   The **Dependent Services** list defines the dependent services
--   The **Comments** field can be used to comment on the dependencies
-
-### Services
-
-To configure a logical dependency, go into the **Configuration> Notifications > Dependencies > Services** menu and click **Add**.
-
-![image](../../assets/managing-notifications/services_dependencies.png)
-
-In this case, we have two entities that come into play: the (“master”) services which control the execution and the notification of other (“dependent”) services. If you use Broker, it is also possible of control the execution and the notification of other hosts.
-
--   The **Name** and **Description** fields indicate the name and description of the dependencies
--   The **Parent relationship** field should be ignored if you use the Engine. If it is enabled, and if the links of dependencies of the master service become unavailable the dependencies in the process of creation is no longer taken into account.
--   The **Execution Failure Criteria** field indicates the statuses of the master service(s) preventing the check of the hosts or the dependent services
--   The **Notification Failure Criteria** field indicates the statuses of the master service(s) preventing the sending of notifications to the hosts or the dependent services
--   The **Services** list defines the master service(s)
--   The **Dependent services** list defines the dependent services
--   The **Dependent hosts** list defines the dependent hosts
--   The **Comments** field can be used to comment on the dependencies
-
-### Host groups
-
-To configure a logical dependency, go into the **Configuration> Notifications > Dependencies > Host Groups** menu and click **Add**.
-
-![image](../../assets/managing-notifications/hostgroups_dependencies.png)
-
-Two types of host groups: a host group is called a master if it controls the execution and the notification of other (“dependent”) host groups.
-
--   The **Name** and **Description** fields indicate the name and the description of the dependencies
--   The **Parent relationship** field should be ignored if you use the Engine. If it is enabled, and if the links of dependencies of the master host group become unavailable the dependencies in the process of creation is no longer taken into account.
--   The **Execution Failure Criteria** field indicates the statuses of the master host group(s) preventing the check of the dependent host groups
--   The **Notification Failure Criteria** field indicates the statuses of the master host(s) preventing the sending of notifications to the dependent host groups
--   The **Host groups name** list defines the master host group(s)
--   The **Dependent host group name** list defines the dependent host group(s)
--   The **Comments** field can be used to comment on the dependencies
-
-### Service groups
-
-To configure a logical dependency, go into the **Configuration> Notifications > Dependencies > Service Groups** menu and click **Add**.
-
-![image](../../assets/managing-notifications/servicegroups_dependencies.png)
-
-Two types of service group: a service group is called a “master” if it controls the execution and the notification of other (“dependent”) service groups.
-
--   The **Name** and **Description** fields indicate the name and the description of the dependencies
--   The **Parent relationship** field should be ignored if you use the Engine. If it is enabled, and if the links of dependencies of the master service group become unavailable the dependencies in the process of creation is no longer taken into account.
--   The **Execution Failure Criteria** field indicates the statuses of the master service group(s) preventing the check of the dependent service groups
--   The **Notification Failure Criteria** field indicates the statuses of the master host(s) preventing the sending of notifications to the dependent service groups
--   The **Service group names** list defines the group(s) of master services
--   The **Dependent service group names** list defines the group(s) of dependent services
--   The **Comments** field can be used to comment on the dependencies
-
-### Meta-services
-
-To configure a logical dependency, go into the **Configuration> Notifications > Dependencies > Meta Services** menu and click **Add**.
-
-![image](../../assets/managing-notifications/metaservice_dependencies.png)
-
-Two types of meta-services: a meta-service is called a “master” if it controls the execution and the notification of other (“dependent”) meta-services.
-
--   The **Name** and **Description** fields indicate the name and description of the dependencies
--   The **Parent relationship** field should be ignored if you use the Engine. If it is enabled, and if the links of dependencies of the master meta-service become unavailable the dependencies in the process of creation is no longer taken into account.
--   The **Execution Failure Criteria** field Indicates which are the statuses of the meta-master service(s) that will prevent the check of the meta-dependent services
--   The **Notification Failure Criteria** field indicates the statuses of the meta-service(s) preventing the sending of notifications to meta-dependent services
--   The **Meta-service name** list defines the master meta-service(s)
--   The **Dependent meta-service** names list defines the dependent meta-service(s)
--   The **Comments** field can be used to comment on the dependencies
-
-## Examples
-
-This sub-chapter illustrates the use of these dependencies via a few actual cases.
-
-:::note
-
-The dependencies are based on failure criteria that is “do not do if”. Do not notify if the service is in a Critical state. Do not perform the check if the service is in a Critical, Alert, Unknown, … state.
+The failure criteria define the statuses of the **master** object in which the dependent objects are **not** checked
+(**Execution Failure Criteria**) or **not** notified (**Notification Failure Criteria**). For example, checking
+*Critical* in **Notification Failure Criteria** means: "do not notify the dependent objects if the master is Critical".
 
 :::
 
+The dependency menus are located in <Breadcrumb crumbs={["Configuration", "Notifications", "Dependencies"]} />. Choose the type of master object, then click **Add**:
+
+<Tabs queryString="dependency-type">
+<TabItem value="hosts" label="Hosts">
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Notifications", "Dependencies", "Hosts"]} /> and click **Add**.
+
+One or more master hosts control the execution and notification of dependent hosts. You can also control dependent
+services from master hosts.
+
+![Host dependency form](../../assets/managing-notifications/dependency-hosts-form-blue.png)
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Name**: name of the dependency.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Description**: description of the dependency.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Parent relationship**: if enabled, the dependency is not taken into account when the master host itself depends on an unavailable object (dependency inheritance).
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Execution Failure Criteria**: statuses of the master host(s) (**Up**, **Down**, **Unreachable**, **Pending**, or **None**) that prevent the checks of the dependent hosts or services.
+- <ImageCounter color="#1F5FA8" num={5} disableMargin /> **Notification Failure Criteria**: statuses of the master host(s) (**Ok/Up**, **Down**, **Unreachable**, **Pending**, or **None**) that prevent notifications for the dependent hosts or services.
+- <ImageCounter color="#1F5FA8" num={6} disableMargin /> **Host Names**: the master host(s).
+- <ImageCounter color="#1F5FA8" num={7} disableMargin /> **Dependent Host Names**: the dependent hosts.
+- <ImageCounter color="#1F5FA8" num={8} disableMargin /> **Dependent Services**: the dependent services.
+- <ImageCounter color="#1F5FA8" num={9} disableMargin /> **Comments**: an optional comment.
+
+</TabItem>
+<TabItem value="services" label="Services">
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Notifications", "Dependencies", "Services"]} /> and click **Add**.
+
+One or more master services control the execution and notification of dependent services. You can also control
+dependent hosts from master services.
+
+![Service dependency form](../../assets/managing-notifications/dependency-services-form-green.png)
+
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Name**: name of the dependency.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Description**: description of the dependency.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Parent relationship**: if enabled, the dependency is not taken into account when the master service itself depends on an unavailable object (dependency inheritance).
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **Execution Failure Criteria**: statuses of the master service(s) (**Ok**, **Warning**, **Unknown**, **Critical**, **Pending**, or **None**) that prevent the checks of the dependent objects.
+- <ImageCounter color="#2E7D32" num={5} disableMargin /> **Notification Failure Criteria**: statuses of the master service(s) that prevent notifications for the dependent objects.
+- <ImageCounter color="#2E7D32" num={6} disableMargin /> **Services**: the master service(s).
+- <ImageCounter color="#2E7D32" num={7} disableMargin /> **Dependent Services**: the dependent services.
+- <ImageCounter color="#2E7D32" num={8} disableMargin /> **Dependent Hosts**: the dependent hosts.
+- <ImageCounter color="#2E7D32" num={9} disableMargin /> **Comments**: an optional comment.
+
+</TabItem>
+<TabItem value="hostgroups" label="Host groups">
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Notifications", "Dependencies", "Host Groups"]} /> and click **Add**.
+
+A master host group controls the execution and notification of the dependent host groups.
+
+![Host group dependency form](../../assets/managing-notifications/dependency-hostgroups-form-purple.png)
+
+- <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Name**: name of the dependency.
+- <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Description**: description of the dependency.
+- <ImageCounter color="#6A1B9A" num={3} disableMargin /> **Parent relationship**: if enabled, the dependency is not taken into account when the master host group itself depends on an unavailable object.
+- <ImageCounter color="#6A1B9A" num={4} disableMargin /> **Execution Failure Criteria**: statuses of the master host group(s) that prevent the checks of the dependent host groups.
+- <ImageCounter color="#6A1B9A" num={5} disableMargin /> **Notification Failure Criteria**: statuses of the master host group(s) that prevent notifications for the dependent host groups.
+- <ImageCounter color="#6A1B9A" num={6} disableMargin /> **Host Groups Name**: the master host group(s).
+- <ImageCounter color="#6A1B9A" num={7} disableMargin /> **Dependent Host Groups Name**: the dependent host group(s).
+- <ImageCounter color="#6A1B9A" num={8} disableMargin /> **Comments**: an optional comment.
+
+</TabItem>
+<TabItem value="servicegroups" label="Service groups">
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Notifications", "Dependencies", "Service Groups"]} /> and click **Add**.
+
+A master service group controls the execution and notification of the dependent service groups.
+
+![Service group dependency form](../../assets/managing-notifications/dependency-servicegroups-form-orange.png)
+
+- <ImageCounter color="#B45309" num={1} disableMargin /> **Name**: name of the dependency.
+- <ImageCounter color="#B45309" num={2} disableMargin /> **Description**: description of the dependency.
+- <ImageCounter color="#B45309" num={3} disableMargin /> **Parent relationship**: if enabled, the dependency is not taken into account when the master service group itself depends on an unavailable object.
+- <ImageCounter color="#B45309" num={4} disableMargin /> **Execution Failure Criteria**: statuses of the master service group(s) that prevent the checks of the dependent service groups.
+- <ImageCounter color="#B45309" num={5} disableMargin /> **Notification Failure Criteria**: statuses of the master service group(s) that prevent notifications for the dependent service groups.
+- <ImageCounter color="#B45309" num={6} disableMargin /> **Servicegroups**: the master service group(s).
+- <ImageCounter color="#B45309" num={7} disableMargin /> **Dependent Servicegroups**: the dependent service group(s).
+- <ImageCounter color="#B45309" num={8} disableMargin /> **Comments**: an optional comment.
+
+</TabItem>
+<TabItem value="metaservices" label="Meta-services">
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Notifications", "Dependencies", "Meta Services"]} /> and click **Add**.
+
+A master meta-service controls the execution and notification of the dependent meta-services.
+
+![Meta-service dependency form](../../assets/managing-notifications/dependency-metaservices-form-teal.png)
+
+- <ImageCounter color="#00796B" num={1} disableMargin /> **Name**: name of the dependency.
+- <ImageCounter color="#00796B" num={2} disableMargin /> **Description**: description of the dependency.
+- <ImageCounter color="#00796B" num={3} disableMargin /> **Parent relationship**: if enabled, the dependency is not taken into account when the master meta-service itself depends on an unavailable object.
+- <ImageCounter color="#00796B" num={4} disableMargin /> **Execution Failure Criteria**: statuses of the master meta-service(s) that prevent the checks of the dependent meta-services.
+- <ImageCounter color="#00796B" num={5} disableMargin /> **Notification Failure Criteria**: statuses of the master meta-service(s) that prevent notifications for the dependent meta-services.
+- <ImageCounter color="#00796B" num={6} disableMargin /> **Meta Service Names**: the master meta-service(s).
+- <ImageCounter color="#00796B" num={7} disableMargin /> **Dependent Meta Service Names**: the dependent meta-service(s).
+- <ImageCounter color="#00796B" num={8} disableMargin /> **Comments**: an optional comment.
+
+</TabItem>
+</Tabs>
+
+Click **Save** to create the dependency.
+
+:::warning[Export the configuration]
+
+Dependencies are evaluated by the monitoring engine. They only take effect after you
+[export the configuration](../../monitoring-resources/export-configuration.mdx) of the pollers concerned.
+
+:::
+
+## Examples
+
+The following examples illustrate typical use cases.
+
 ### Services dependencies
 
-A service is checked using a Selenium scenario. This scenario connects to a web interface with an identifier and a password. This connection information is stored in a MariaDB database.
+A service runs a Selenium scenario that logs in to a web application. The credentials are stored in a MariaDB
+database. If the database server does not respond, the scenario cannot complete: a logical dependency is needed
+between the Selenium service and the service that checks the MariaDB server.
 
-Consequently, if the database server does not reply, the Selenium scenario cannot complete. It seems obvious that it is necessary to create a logical dependency link between the service which uses the Selenium scenario and the service that is responsible for checking the status of the MariaDB server.
+Since the scenario cannot run properly, no meaningful performance data can be collected either. Therefore, both the
+notifications **and** the checks of the Selenium service should be suspended.
 
-Moreover, considering that the Selenium scenario cannot perform properly, no performance data can be stored in the database. So, it is necessary not only to stop the notification for the service using the Selenium scenario but also the check.
+Navigate to <Breadcrumb crumbs={["Configuration", "Notifications", "Dependencies", "Services"]} /> and click **Add**:
 
-To create this dependency, go into the **Configuration> Notifications > Dependencies > Services** menu and click **Add**.
+1. Enter the name and the description of the dependency.
+2. In **Execution Failure Criteria** and **Notification Failure Criteria**, check **Warning**, **Critical**, **Unknown** and **Pending**.
+3. In the **Services** list, select the service that checks the MariaDB server.
+4. In the **Dependent Services** list, select the service that runs the Selenium scenario.
+5. Click **Save**.
 
-1.  Enter the name and the description of the dependency
-2.  For the **Execution Failure Criteria** and **Notification Failure Criteria** fields, check Warning, Critical, Unknown and Pending
-3.  In the **Services** list select the service that is responsible for checking the status of the MariaDB server
-4.  In the **Dependent Services** list, select the service that uses the Selenium scenario
-5.  Save
-
-From now on, if the service responsible for checking the status of the MariaDB server has “Warning”, “Critical”, “Unknown” or “Pending” status, the service responsible for executing the Selenium scenario will not be executed until the master recovers its OK status.
+From now on, while the MariaDB service is Warning, Critical, Unknown or Pending, the Selenium service is neither
+executed nor notified, until the master service is OK again.
 
 ### Hosts dependencies
 
-Let us take the case of two hosts which operate as a cluster. Three hosts are created to be able to monitor this cluster: a host A, a host B (both members of the cluster) and a host C (which centralizes the information from the cluster).
+Two hosts A and B form a cluster. A third host C centralizes the information of the cluster.
 
-If host A or host B has a Not-OK status the services of host C will automatically be considered to be Not-OK. So, it is necessary to add a dependency which prevents the sending of notifications if host A or host B become faulty. However, performance data feed-back must always be operational; this is why it is necessary to continue the monitoring of host C.
+If host A or host B has a Not-OK status, the services of host C are automatically Not-OK as well. A dependency is
+needed to prevent the notifications of host C when host A or host B fails. However, the performance data of host C must
+still be collected, so the checks of host C continue.
 
-To create this dependency, go into the **Configuration> Notifications > Dependencies > Hosts** menu and click **Add**.
+Navigate to <Breadcrumb crumbs={["Configuration", "Notifications", "Dependencies", "Hosts"]} /> and click **Add**:
 
-1.  Enter the name and the description of the dependency
-2.  For the **Notification Failure Criteria** field, check Warning, Critical, Unknown and Pending
-3.  In the **Host Names** list, select host A
-4.  In the **Dependent Host Names** list select host C
-5.  Save
+1. Enter the name and the description of the dependency.
+2. In **Notification Failure Criteria**, check **Down**, **Unreachable** and **Pending**.
+3. In the **Host Names** list, select host A.
+4. In the **Dependent Host Names** list, select host C.
+5. Click **Save**.
 
 Repeat this operation for host B.
 
-### Service Groups dependencies
+### Service groups dependencies
 
-Let us take the example of a set of Oracle services on which the ERP application bases itself. Two service groups are needed:
+An ERP application relies on a set of Oracle services. Two service groups are created:
 
--   The Oracle Application group
--   The ERP Application group
+- the **Oracle Application** group,
+- the **ERP Application** group.
 
-If the Oracle services become critical, the services of the ERP application are automatically critical. It is necessary to create a dependency link to prevent the check and notification of the services of the application ERP if the Oracle application is Not-OK.
+If the Oracle services become critical, the ERP services are automatically critical as well. A dependency prevents
+the checks and notifications of the ERP services while the Oracle application is Not-OK.
 
-To create this dependency, go into the **Configuration> Notifications > Dependencies > Service Groups** menu and click **Add**.
+Navigate to <Breadcrumb crumbs={["Configuration", "Notifications", "Dependencies", "Service Groups"]} /> and click **Add**:
 
-1.  Enter the name and the description of the dependency
-2.  For the **Execution Failure Criteria** and **Notification Failure Criteria** fields, check Critical and Pending
-3.  In the **Service Group Names** list select the service group Oracle Application
-4.  In the **Dependent Service Group Names** list, select the service group ERP Application
-5.  Save
+1. Enter the name and the description of the dependency.
+2. In **Execution Failure Criteria** and **Notification Failure Criteria**, check **Critical** and **Pending**.
+3. In the **Servicegroups** list, select the service group **Oracle Application**.
+4. In the **Dependent Servicegroups** list, select the service group **ERP Application**.
+5. Click **Save**.
+
+## Related pages
+
+- [How notifications work](./how-notifications-works.md)
+- [Possible statuses of a resource](../viewing-events/concepts.md)

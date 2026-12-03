@@ -3,134 +3,138 @@ id: macros
 title: Macros
 ---
 
-A macro is a variable that is used to retrieve specific values.
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-A macro always starts and ends with the ```"$"``` character.
+A macro is a variable that is replaced by a value when the monitoring engine runs a [command](./commands.md).
+A macro always starts and ends with the `$` character, for example `$HOSTADDRESS$`.
+
+There are four kinds of macros:
+
+| Kind | Example | Defined by |
+| --- | --- | --- |
+| [Standard macros](#standard-macros) | `$HOSTADDRESS$` | The monitoring engine |
+| [Custom macros](#custom-macros) | `$_HOSTSNMPCOMMUNITY$`, `$_SERVICEWARNING$` | You, on hosts, services and their templates |
+| [Global macros](#global-macros) | `$IVERTIXPLUGINS$`, `$USER1$` | You, per poller |
+| [On-demand macros](#on-demand-macros) | `$CONTACTEMAIL:mailuser$` | The monitoring engine |
 
 ## Standard macros
 
-Standard macros are macros that are predefined in the source code of the monitoring engines.
+Standard macros are predefined by the monitoring engine. They return values of the objects involved in the command,
+for example:
 
-These various macros allow us to retrieve the value of various objects from commands.
-
-E.g.:
-
-* The macro ``$HOSTADDRESS$`` allows us to retrieve the IP address of a host.
-* The macro ``$CONTACTEMAIL$`` allows us to retrieve the contact's email address.
+- `$HOSTADDRESS$`: the address of the host;
+- `$CONTACTEMAIL$`: the email address of the contact (in notification commands).
 
 :::tip
 
-**A complete list of macros is available at the following *[address](https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/3/en/macrolist.html)*.**
+The complete list of standard macros is available in the
+[Nagios documentation](https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/3/en/macrolist.html).
 
 :::
 
 ## Custom macros
 
-### Definition
+Custom macros are defined by you on hosts, services and their templates, in the **Custom macros** section of the
+[host form](../monitoring-hosts/create-host-manually.md#host-check-options-and-scheduling) or
+[service form](../monitoring-services/create-service-manually.md#service-check-options). They are used in check commands.
 
-Custom macros are macros defined by the user when creating a host or service. They are used in check
-commands.
+- Host macros are called with the `$_HOST` prefix, for example a macro `SNMPCOMMUNITY` on a host is called
+  `$_HOSTSNMPCOMMUNITY$` in a command.
+- Service macros are called with the `$_SERVICE` prefix, for example `$_SERVICEWARNING$`.
 
-Customised macros start with ``$_HOST`` for host customised macros and with ``$_SERVICE`` for service customised macros or services.
+Custom macros have several advantages over command arguments (`$ARG1$`, ...):
 
-There are several advantages to using custom macros instead of arguments:
+- their name describes their purpose: `$_HOSTINTRANETPASSWORD$` is easier to understand than `$ARG1$`;
+- they are inherited through host and service templates, so you can change one macro on one host or service only.
+  With arguments, all arguments must be redefined as soon as one of them changes;
+- the number of arguments is limited to 32, custom macros are unlimited.
 
-* The function of the macro is defined in its name. The macro ```$_HOSTMOTDEPASSEINTRANET$``` is easier to read than ```$ARG1$```.
-* The macros inherit models from hosts and services, so it is possible to modify a single macro for a host or service.
-On the other hand, all arguments must be redefined if a single argument is changed
-* The number of arguments is limited to 32, unlike custom macros which are unlimited.
+Typical uses:
 
-A macro of a host is used to define a variable that is specific to the host and that is not queried by the service.
-whichever service is queried:
-1. a host connection identifier
-2. a connection port to a specific service
-3. SNMP community
-4. etc.
-
-A service macro is used to define settings specific to a service:
-* WARNING / CRITICAL threshold
-* a partition to be queried
-* etc.
+- **host macros** hold values specific to the host and shared by all its services: credentials, connection port,
+  SNMP community, ...
+- **service macros** hold values specific to one check: WARNING / CRITICAL thresholds, the partition or interface to
+  check, ...
 
 ### Example
 
-The following macros are created when a host is defined:
+The following macros are defined on a host:
 
-![image](../../assets/monitoring-resources/organizing-hosts-and-services/01hostmacros.png)
+![Host macros](../../assets/monitoring-resources/organizing-hosts-and-services/01hostmacros.png)
 
-To retrieve these macros in a check command, you must call it using the following variables:
-```
+In a command, they are called with:
+
+```text
 $_HOSTNSCLIENT-TIMEOUT$
-```
-```
-$_HOSTHOSTNSCLIENT-PORT$
-```
-```
-$_HOSTHOSTNSCLIENT-PROTO$
-```
-```
-$_HOSTHOSTNSCLIENT-PWD$
+$_HOSTNSCLIENT-PORT$
+$_HOSTNSCLIENT-PROTO$
+$_HOSTNSCLIENT-PWD$
 ```
 
-When a service is defined, the following macros are created:
+The following macro is defined on a service:
 
-![image](../../assets/monitoring-resources/organizing-hosts-and-services/01servicemacros.png)
+![Service macros](../../assets/monitoring-resources/organizing-hosts-and-services/01servicemacros.png)
 
-To retrieve these macros in a check command, you must call them using the following variable:
+In a command, it is called with `$_SERVICENAME$`.
 
-```
-$_SERVICENAME$
-```
+:::note[A special case]
 
-### A special case
-
-The **Community SNMP & Version** fields in a host form automatically generate the following customised macros:
-```$_HOSTSNMPCOMMUNITY$``` and ```$_HOSTSNMPVERSION$```.
-
-## Resource macros
-
-Resource macros are global macros used by the monitoring engine.
-
-These macros can be invoked by any type of command.
-
-They have the form: ```$USERn$``` where 'n' is between 1 and 256.
-
-In general, these macros are used to refer to paths containing monitoring probes.
-
-By default, the ```$USER1$``` macro is created and its value is as follows ```/usr/lib/nagios/plugins```.
-
-To add a resource macro
-
-* Go to the **Configuration > Pollers > Resources** menu
-* Click on **Add**.
-
-![image](../../assets/monitoring-resources/organizing-hosts-and-services/01macrosressources.png)
-
-* The **Resource Name** field defines the name of the resource macro (e.g.: ```$USER3$```).
-* The **MACRO Expression** field defines the value of the macro.
-* The **Linked Instances** list allows us to define which monitoring pollers will be able to access this macro.
-* The **Status** and **Comment** fields are used to enable/disable the macro and to comment on it.
-
-## Environment macros
-
-Environment macros (also called “to the demand” or “on demand” in English) allow us to retrieve information from all
-the objects obtained from the supervision. They are used to retrieve, at given moment, the value of an object.
-
-:::tip
-
-They complement the standard macros, for example:
-* The standard macro ```$CONTACTEMAIL$``` refers to the e-mail address of the contact that the
-  notification
-* The environment macro ```$CONTACTEMAIL:mailuser$``` returns the e-mail address of the user: "mailuser
-
-The complete documentation of the macros "on demand" is available at this *[address](https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/3/en/macros.html)*.
+The **SNMP Community & Version** fields of the host form automatically generate the custom macros
+`$_HOSTSNMPCOMMUNITY$` and `$_HOSTSNMPVERSION$`.
 
 :::
 
-:::info
+:::tip
 
-The use of these macros is not recommended because the search for a value of a setting of an object from another object is a consumer in terms of resources.
+Mark macros containing credentials as **Password** in the host or service form so that their value is hidden in the
+interface.
 
-Enabling the **Use large installation tweaks** setting makes it impossible to use environment macros.
+:::
+
+## Global macros
+
+Global macros (also called *resource macros*) are defined per poller and can be used by any command. In general, they
+hold paths, such as the directory containing the monitoring plugins (`$IVERTIXPLUGINS$`), or values shared by all
+commands. Historically they have the form `$USERn$` (for example `$USER1$`, with a value such as
+`/usr/lib/nagios/plugins`).
+
+To add a global macro:
+
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Global macros"]} /> and click **Add**.
+2. Fill in the form and click **Save**.
+
+![Global macro form](../../assets/monitoring-resources/macros/global-macro-form.png)
+
+- <ImageCounter num={1} disableMargin /> **Name**: the name of the macro, including the `$` characters (for example
+  `$USER3$`).
+- <ImageCounter num={2} disableMargin /> **Value**: the value of the macro.
+- <ImageCounter num={3} disableMargin /> **Password**: hides the value in the interface.
+- <ImageCounter num={4} disableMargin /> **Linked Instances**: the pollers on which the macro is available.
+- <ImageCounter num={5} disableMargin /> **Status**: enables or disables the macro.
+- <ImageCounter num={6} disableMargin /> **Comment**: a free comment.
+
+:::info[Export the configuration]
+
+Global macros are written into the configuration of the linked pollers when you
+[export the configuration](../export-configuration.mdx).
+
+:::
+
+## On-demand macros
+
+On-demand macros retrieve, at a given moment, a value of **another** object than the one the command is running for.
+They complement the standard macros:
+
+- the standard macro `$CONTACTEMAIL$` returns the email address of the contact being notified;
+- the on-demand macro `$CONTACTEMAIL:mailuser$` returns the email address of the contact `mailuser`.
+
+The complete documentation is available in the
+[Nagios documentation](https://assets.nagios.com/downloads/nagioscore/docs/nagioscore/3/en/macros.html).
+
+:::warning
+
+On-demand macros are not recommended: looking up values of other objects consumes resources. They cannot be used when
+the **Use large installation tweaks** option of the engine is enabled.
 
 :::

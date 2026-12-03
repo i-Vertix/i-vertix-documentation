@@ -3,12 +3,23 @@ id: rrdtool-RRDTool
 title: RRDTool
 ---
 
-This procedure lets you define the path to the RRDTool binary.
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-Go to **Administration > Parameters > RRDTool**.
+<Breadcrumb crumbs={["Administration", "Parameters", "RRDTool"]} />
 
-![image](../../assets/administration/rrdtool/parameters-rrdtool.png)
+RRDTool is used to store performance data in RRD files and to draw the performance graphs. This page defines where the
+RRDTool binary is located.
 
-- The **Directory + RRDTOOL Binary** field defines the path to the RRDTool
-binary.
-- The **RRDTool Version** tells you the version of RRDTool.
+![RRDTool options](../../assets/administration/rrdtool/rrdtool-options-form.png)
+
+- <ImageCounter num={1} disableMargin /> **Directory + RRDTOOL Binary**: path to the RRDTool binary.
+- <ImageCounter num={2} disableMargin /> **RRDTool Version**: the version of RRDTool detected on the server (read-only).
+
+Click **Save** to apply your changes.
+
+:::info
+
+The storage folders and the retention of the RRD files are defined in [Performance Data Management](./performance-Management.md).
+
+:::

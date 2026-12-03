@@ -9,16 +9,23 @@ import ImageCounter from "../../../src/components/ImageCounter";
 [License acquired](mailto:sales@i-vertix.com) and ready? Let's install the new *i-Vertix IT Monitoring NetFlow module* on
 your existing i-Vertix monitoring system!
 
-To understand the main components, which are part of the *i-Vertix IT Monitoring NetFlow module*,
-please read the [netflow infrastructure chapter](./netflow-overview.md#main-components).
+To understand the main components of the *i-Vertix IT Monitoring NetFlow module*,
+please read the [NetFlow infrastructure chapter](./netflow-overview.md#main-components).
+
+The setup consists of the following steps:
+
+1. [Prepare the NetFlow Analyzer system](#prepare-the-netflow-analyzer-system)
+2. [Install the monitoring module](#install-the-monitoring-module) on the Central and connect it to the NetFlow Analyzer
+3. [Add NetFlow collectors](#add-netflow-collectors) on one or more pollers
+4. [Configure network devices to send flows](#configure-network-devices-to-send-flows) and register them as exporters
 
 ## Setup
 
-To provide a fast and easy setup of the new netflow functionality, we prepared production-ready virtual images for the *NetFlow Analyzer* with a short guided setup process and a new package for the i-Vertix Poller.
+To provide a fast and easy setup of the NetFlow functionality, we prepared a production-ready virtual image for the *NetFlow Analyzer* with a short guided setup process, and a new package for the i-Vertix Poller.
 
 ### Prepare the NetFlow Analyzer System
 
-When you pruchase the license for the netflow add-on you receive the latest version of our NetFlow analyzer image for VMware.
+When you purchase the license for the NetFlow add-on, you receive the latest version of our NetFlow Analyzer image for VMware.
 Let us know if you need other virtual image formats.
 
 Here is a guide on [how to import a virtual appliance into VMware](../installation/setup-central-poller/import-virtual-appliance.md).
@@ -47,7 +54,7 @@ It may be necessary to tune the resources over time, depending on the count of i
 | RAM      | 8 GB          | 8 GB           | 12 GB         |
 | Storage* | 150 GB        | 350 GB         | 500 GB        |
 
-*Storage: the required storage is highly dependant on the number of collected flows and the configured **retention**.
+*Storage: the required storage is highly dependent on the number of collected flows and the configured **retention**.
 It may be necessary to tune the **retention** or add additional storage to the system in production!
 
 </details>
@@ -55,9 +62,9 @@ It may be necessary to tune the **retention** or add additional storage to the s
 <details>
 <summary>Ports</summary>
 
-To make sure everything works the way it should, have a look at the below port table to understand, which ports are used for communication between the different systems.
+The table below lists the ports used for communication between the different systems.
 
-Additional to the below ports, the **[default monitoring port mappings](../installation/before-you-start/technical-information.md#tables-of-platform-flows-centralpoller) between *Central* and *Poller* are also used**.
+In addition to these ports, the **[default monitoring port mappings](../installation/before-you-start/technical-information.md#tables-of-platform-flows-centralpoller) between *Central* and *Poller* are also used**.
 
 | Source System              | Destination System         | Protocol | Port                                                    | Description                                                               |
 | -------------------------- | -------------------------- | -------- | ------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -68,9 +75,10 @@ Additional to the below ports, the **[default monitoring port mappings](../insta
 
 </details>
 
-#### First start of the NetFlow analyzer system
+#### First start of the NetFlow Analyzer system
 
-After you have imported the netflow analyzer image, start the new virtual machine and use the provided credentials to log in.
+After you have imported the NetFlow Analyzer image, start the new virtual machine and use the provided credentials to log in.
+The system menu is displayed:
 
 ![Menu](../assets/i-vertix-netflow/menu1.png)
 
@@ -80,56 +88,51 @@ In case the menu does not appear, execute the following command to enter the men
 menu
 ```
 
-Before starting with the setup procedure, please configure the system's network settings by choosing option `5) Network settings`.
-Here is a guide on [how to configure the network](../installation/setup-central-poller/network-configuration.mdx).
+1. Configure the system's network settings by choosing option `5) Network settings`.
+   Here is a guide on [how to configure the network](../installation/setup-central-poller/network-configuration.mdx).
+2. Choose option `9) Setup i-Vertix NetFlow services` to start the setup script.
+   Most actions of the setup script are done automatically:
+    - a random password for the ClickHouse database is generated
+    - the ClickHouse database server is started
+    - a basic NetFlow configuration is initialized
+3. When prompted, enter the IP address of the *Central Monitoring server*.
+   The Central Monitoring server must be reachable from this system using the entered IP address.
+4. Confirm the entered IP address. The setup continues and should finish without problems.
 
-After configuring the network settings, you can proceed with the initial setup.
-From the menu, choose option `9) Setup i-Vertix NetFlow services` to start the setup script.
-
-Most actions of the setup script are done automatically:
-
-- a random password for the clickhouse database is generated
-- start of the clickhouse database server
-- initialize basic netflow configuration
-
-Now you are prompted to enter the IP address of the *Central Monitoring server*.
-The central monitoring server must be reachable on this system using the entered IP address.
-
-After confirming the entered IP address the setup continues and should finish without problems.
 In case of any errors, please reach out to our [support](mailto:support@i-vertix.com).
 
 You can now proceed with the monitoring module installation.
 
 ### Install the monitoring module
 
-Open an SSH connection to your monitoring central system and install the ivertix-netflow-module package:
+1. Open an SSH connection to your monitoring Central system and install the `ivertix-netflow-module` package:
 
-```bash
-sudo dnf install ivertix-netflow-module
-```
+    ```bash
+    sudo dnf install ivertix-netflow-module
+    ```
 
-After the install is complete, log into your monitoring system with an administrator account.
+2. Log into the monitoring interface with an administrator account.
+3. Navigate to <Breadcrumb crumbs={["Administration", "Extensions", "Manager"]} /> and install the new `NetFlow by i-Vertix` extension.
 
-Perform the extension installation from the `Extension Manager` under <Breadcrumb crumbs={["Administration", "Extensions", "Manager"]} /> and install the new `NetFlow by i-Vertix` extension.
+#### Connect the module to the NetFlow Analyzer
 
-Now we need to configure the connection between the monitoring and the *NetFlow Analyzer system*.
-
+Now configure the connection between the monitoring system and the *NetFlow Analyzer system*.
 Navigate to <Breadcrumb crumbs={["Administration", "Additional Modules", "NetFlow Settings"]} /> to perform the initial module setup.
 
-![Module setup](../assets/i-vertix-netflow/module-setup.png)
+![Module setup](../assets/i-vertix-netflow/module-setup-numbered.png)
 
-Please insert the IP address of the *NetFlow Analyzer* system, as seen by the monitoring central system into the form.
-
-Below you can choose to use the default credentials or insert custom ones for the admin account.
-Keep using the default credentials if you are setting up a fresh netflow system.
+- <ImageCounter num={1} disableMargin /> **Netflow API Url**: URL of the *NetFlow Analyzer* API, using the IP address of the *NetFlow Analyzer* system as seen by the monitoring Central system (e.g. `https://10.10.100.189:8443/`)
+- <ImageCounter num={2} disableMargin /> **Use default credentials**: keep this option enabled if you are setting up a fresh NetFlow system
+- <ImageCounter num={3} disableMargin /> **Ntop Admin Username** and <ImageCounter num={4} disableMargin /> **Netflow Admin Password**: custom credentials of the admin account, only required when the default credentials are not used
+- <ImageCounter num={5} disableMargin /> **Save**: checks the connection and saves the configuration
 
 :::note
 
-If you are relocating your netflow system to a new monitoring system you may need to use custom credentials because the admin user is most likely already initialized.
+If you are relocating your NetFlow system to a new monitoring system, you may need to use custom credentials because the admin user is most likely already initialized.
 
 :::
 
-When hitting save, the following tasks will be executed:
+When you click **Save**, the following tasks are executed:
 
 - Connection check to NetFlow Analyzer API
 - Login with provided (or default) credentials and check user permissions (admin account required)
@@ -144,24 +147,28 @@ Most likely the monitoring system is not able to connect to the NetFlow Analyzer
 
 :::
 
-After the connection information is successfully saved we can now set up and configure our first *NetFlow collector*.
+After the connection information is successfully saved, you can set up and configure your first *NetFlow collector*.
 
 ## Add NetFlow collectors
 
-As already stated in the introduction, *NetFlow collectors* receive the flows from network devices and send them to the central *NetFlow analyzer* system.
+As already stated in the introduction, *NetFlow collectors* receive the flows from network devices and send them to the central *NetFlow Analyzer* system.
 
 You can easily upgrade any existing i-Vertix Poller that is already connected to your monitoring system to become also a *NetFlow collector*.
 
-Please keep in mind that upgrading your poller to a *Poller + NetFlow collector* increases the hardware consumption.
-If your poller, which you want to upgrade, is already scratching the limit of it's available hardware resources you need to add further hardware resources.
+:::warning[Hardware resources]
+
+Upgrading your poller to a *Poller + NetFlow collector* increases its hardware consumption.
+If the poller you want to upgrade is already close to the limit of its available hardware resources, add further hardware resources first.
+
+:::
 
 You can also add a new dedicated poller which only functions as a *NetFlow collector*. Please follow [these steps to attach a new poller to the monitoring system](../installation/attach-a-poller-to-a-central-server.mdx).
 
-After you have added a new poller or made sure enough hardware resources are available on your existing poller we can proceed with the installation of the netflow collector packages.
+After you have added a new poller, or made sure enough hardware resources are available on your existing poller, proceed with the installation of the NetFlow collector packages.
 
 ### Install required packages
 
-Please open a SSH connection to the desired poller and install the `ivertix-netflow-poller` package from the ivertix netflow repository:
+Open an SSH connection to the desired poller and install the `ivertix-netflow-poller` package from the i-Vertix NetFlow repository:
 
 ```bash
 sudo dnf install ivertix-netflow-poller
@@ -169,7 +176,7 @@ sudo dnf install ivertix-netflow-poller
 
 :::note
 
-To install the package `ivertix-netflow-poller` you first need to add the ivertix netflow repository.
+To install the package `ivertix-netflow-poller`, you first need to add the i-Vertix NetFlow repository.
 You receive a dedicated guide to install the repository upon obtaining the license for the add-on.
 
 :::
@@ -186,25 +193,27 @@ Only administrators can manage NetFlow collectors!
 
 :::
 
-Click the `+ Add new NetFlow collector` button located at the top of the page and insert following information in the opened form:
+Click the `+ Add new NetFlow collector` button located at the top of the page and fill in the opened form:
+
+![Add a new NetFlow collector](../assets/i-vertix-netflow/add-netflow-collector-numbered.png)
 
 #### NetFlow Analyzer settings
 
-These settings are written to the NetFlow analyzer system.
+These settings are written to the NetFlow Analyzer system.
 
-- **Poller:** choose the i-Vertix Poller, which should operate as the NetFlow collector - [the `ivertix-netflow-poller` package must be already installed on the poller](#install-required-packages)
-- **NetFlow Collector Name:** defaults to the poller name - choose another name if you like
-- **NetFlow Analyzer Interface Port:** interface port to which the collector sends the flows to - must be unique and between **5556** - **5656**
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Poller**: choose the i-Vertix Poller which should operate as the NetFlow collector - [the `ivertix-netflow-poller` package must already be installed on the poller](#install-required-packages)
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **NetFlow collector Name**: defaults to the poller name - choose another name if you like
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **NetFlow Analyzer Interface Port**: interface port to which the collector sends the flows - must be unique and between **5556** and **5656** (default: `5556`)
 
 #### NetFlow Collector settings
 
 These settings are deployed to the poller.
 
-- **NetFlow Collector Port**: this is the port to which the network devices send their flows
-- **NetFlow Analyzer IP**: IP address of the NetFlow Analyzer system as seen by the poller (collector)
-- **NetFlow Analyzer Interface Port**: interface port to which the collector sends the flows to - by default the above configured interface port and this one are equal - only change if a firewall or proxy forwards the port
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **NetFlow collector Port**: the port to which the network devices send their flows (default: `6363`)
+- <ImageCounter color="#1F5FA8" num={5} disableMargin /> **NetFlow Analyzer IP (as seen by NetFlow collector)**: IP address of the NetFlow Analyzer system as seen by the poller (collector)
+- <ImageCounter color="#1F5FA8" num={6} disableMargin /> **NetFlow Analyzer Interface port (as seen by NetFlow collector)**: interface port to which the collector sends the flows, as seen by the poller - by default equal to the interface port configured above; only change it if a firewall or proxy forwards the port
 
-Save the new collector after you have filled all fields. A new netflow API user will be created for the new collector which is used to display the collected flows.
+<ImageCounter color="#1F5FA8" num={7} disableMargin /> Save the new collector after you have filled in all fields. A new NetFlow API user is created for the new collector; it is used to display the collected flows.
 
 :::warning[Problems during configuration]
 
@@ -220,11 +229,11 @@ If you encounter any problems during the configuration of the new collector, ple
 
 ##### Unable to create new user
 
-- Check if the admin user and the API url is properly configured in the global <Breadcrumb crumbs={["Administration", "Additional Modules", "NetFlow"]} /> config.
+- Check if the admin user and the API URL are properly configured in the global <Breadcrumb crumbs={["Administration", "Additional Modules", "NetFlow Settings"]} /> configuration.
 
 ##### Interface port already in use
 
-This error can occur if you have custom interfaces configured on the NetFlow Analyzer itself. Simply select an other port number in the available range.
+This error can occur if you have custom interfaces configured on the NetFlow Analyzer itself. Simply select another port number in the available range.
 
 </details>
 
@@ -232,7 +241,8 @@ This error can occur if you have custom interfaces configured on the NetFlow Ana
 
 ## Configure Network Devices to send flows
 
-Here are useful links to enable network devices of different vendors to send `Cisco NetFlows`, `sFlows` or `IPFIX` flows to configured collectors:
+Configure your network devices to send `Cisco NetFlow`, `sFlow` or `IPFIX` flows to the configured collector (IP address of the poller, *NetFlow Collector Port*).
+The vendor guides below can help you:
 
 :::danger[Handle with caution]
 
@@ -240,6 +250,9 @@ Please note that the following configuration guides are provided for reference o
 Make sure to back up your device settings before making any changes.
 
 :::
+
+<details>
+<summary>Vendor configuration guides</summary>
 
 | Vendor        |                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -255,52 +268,59 @@ Make sure to back up your device settings before making any changes.
 | Dell OS9      | [https://www.dell.com/support/kbdoc/en-us/000121452/how-to-set-up-sflow-on-dell-networking-force10-switches](https://www.dell.com/support/kbdoc/en-us/000121452/how-to-set-up-sflow-on-dell-networking-force10-switches)                                                                                                                                                                                                    |
 | Dell SONiC    | [https://www.dell.com/support/kbdoc/en-us/000218295/dell-networking-sonic-sflow-configuration?lang=de](https://www.dell.com/support/kbdoc/en-us/000218295/dell-networking-sonic-sflow-configuration?lang=de)                                                                                                                                                                                                                |
 
-This list is far from complete. If your device or vendor is not listed, it is always a good shot to search the vendor's documentation for up-to-date guides regarding sFlow/NetFlow/IPFIX configuration.
+This list is far from complete. If your device or vendor is not listed, search the vendor's documentation for up-to-date guides regarding sFlow/NetFlow/IPFIX configuration.
+
+</details>
 
 ### Register Network Devices as Flow Exporters
 
 After you have configured your network devices to send flows to the NetFlow collector, you must register them as NetFlow Exporters in the monitoring interface.
 
-First, make sure the network devices are monitored.
-If you don't have them configured yet, take a look at our [Network Discovery](../monitoring-resources/discovery/nedi.mdx) which can help you with the onboarding.
+First, make sure the network devices are monitored as hosts.
+If you don't have them configured yet, take a look at our [Network Discovery](../monitoring-resources/discovery/nedi.mdx), which can help you with the onboarding.
 
-Navigate to <Breadcrumb crumbs={["Configuration", "NetFlow", "Exporters"]} />, select the `Exporters` tab (only when admin) and click the `+ Add Exporters` button on the top right of the list.
+1. Navigate to <Breadcrumb crumbs={["Configuration", "NetFlow", "Exporters"]} />, select the `Exporters` tab (administrators only) and click the `+ Add Exporters` button on the top right of the list.
+2. In the opened popup, select the <ImageCounter color="#2E7D32" num={1} disableMargin /> NetFlow collector to which you want to add exporters.
+3. Use the <ImageCounter color="#2E7D32" num={2} disableMargin /> filter input on the right of the collector select to filter all hosts by name, host template, poller, IP, host group or host category.
+4. <ImageCounter color="#2E7D32" num={3} disableMargin /> Select all hosts you want to add as exporters to the selected collector and click <ImageCounter color="#2E7D32" num={4} disableMargin /> `Confirm`.
 
-A popup containing a list will appear. Select the NetFlow collector to which you want to add exporters. On the right of the collector select you find the filter input.
-With it, you can filter all hosts by name, host templates, poller, ip, host group or host category.
+![Add Exporters](../assets/i-vertix-netflow/add-exporters-numbered.png)
 
-Select all hosts you want to add as exporters to your selected collector and hit `Confirm`.
-Upon the new exporters are saved, a new task is started in the background which scans the exporter interfaces.
-This is no critical task because the scanned interfaces are only used for display purposes in some flow-views.
+When the new exporters are saved, a background task scans the exporter interfaces.
+This is not a critical task, because the scanned interfaces are only used for display purposes in some flow views.
 You can restart the scan process anytime.
 
 #### View and edit Exporters
 
-![Exporters](../assets/i-vertix-netflow/exporters.png)
+![Exporters](../assets/i-vertix-netflow/exporters-purple.png)
 
 The list shows all accessible configured exporters along with the most important information regarding each exporter,
 such as the collector, exported flows, dropped flows and last update.
 
 ##### Actions
 
-- click the <ImageCounter num={1} disableMargin /> edit icon to start editing an exporter
-- click the <ImageCounter num={2} disableMargin /> delete icon to delete an exporter
+- click the <ImageCounter color="#6A1B9A" num={1} disableMargin /> edit icon to start editing an exporter
+- click the <ImageCounter color="#6A1B9A" num={2} disableMargin /> delete icon to delete an exporter
 
 ##### Edit an Exporter
 
-You can change the <ImageCounter num={3} disableMargin /> *collector* to which the exporter sends to (this must also be configured obviously on the network device itself)
+You can change the <ImageCounter color="#6A1B9A" num={3} disableMargin /> *collector* to which the exporter sends to (this must also be configured obviously on the network device itself)
 as well as customize the *scanned interfaces*.
-To rescan the interfaces click the <ImageCounter num={4} disableMargin /> `Get Device Interfaces` button.
-The provided <ImageCounter num={6} disableMargin /> OID is used for the scan.
-You can also select a predefined OID from the <ImageCounter num={5} disableMargin /> `Interface Property` select or
-set a custom name in the below <ImageCounter num={7} disableMargin /> interface list.
+To rescan the interfaces click the <ImageCounter color="#6A1B9A" num={4} disableMargin /> `Get Device Interfaces` button.
+The provided <ImageCounter color="#6A1B9A" num={6} disableMargin /> OID is used for the scan.
+You can also select a predefined OID from the <ImageCounter color="#6A1B9A" num={5} disableMargin /> `Interface Property` select or
+set a custom name in the below <ImageCounter color="#6A1B9A" num={7} disableMargin /> interface list.
 
-After you modified and saved an exporter, make sure to deploy the changes to the poller (collector) using the `Deploy changes` button above.
-Otherwise your changes will not be taken into account.
+:::warning[Deploy your changes]
+
+After you modified and saved an exporter, deploy the changes to the poller (collector) using the `Deploy changes` button above the list.
+Otherwise your changes are not taken into account.
+
+:::
 
 :::tip[Ready to analyze flows!]
 
-You should now be ready to start analyzing incoming flows. On the next page you find the documentation to view and alayze *Live Flows* and *Host Stats*.
+You should now be ready to start analyzing incoming flows. The [Live Flows](./netflow-live-flows.mdx) page explains how to view and analyze *Live Flows* and *Host Stats*.
 
 :::
 
@@ -319,15 +339,15 @@ Check the official vendor docs for *configuring sFlow/NetFlow/IPFIX* to find a h
 Also check your firewall policy for:
 
 - the defined collector port (default: 6363, Network device -> NetFlow collector)
-- the defined NetFlow Analyzer interface port (NetFlow collector -> NetFlow analyzer)
+- the defined NetFlow Analyzer interface port (NetFlow collector -> NetFlow Analyzer)
 
 </details>
 
 <details>
-<summary>Unable to connect to netflow API</summary>
+<summary>Unable to connect to NetFlow API</summary>
 
 - Check your firewall policies for the NetFlow Analyzer system - TCP port 8443.
-- Make sure that the NetFlow Analyzer system is initialized and the `ntopng` and `clickhouse-server` service is running.
-- Verify that you have a valid netflow license
+- Make sure that the NetFlow Analyzer system is initialized and the `ntopng` and `clickhouse-server` services are running.
+- Verify that you have a valid NetFlow license.
 
 </details>

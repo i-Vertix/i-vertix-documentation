@@ -3,10 +3,11 @@ id: upgrade-from-24-10
 title: Upgrade from 24.10 to 26.10
 ---
 
-
 import ImageCounter from "../../../src/components/ImageCounter";
 import Breadcrumb from "../../../src/components/Breadcrumb";
 
+This guide describes how to upgrade an i-Vertix monitoring platform (Central and Pollers) from version 24.10 to 26.10 using the automated upgrade playbooks.
+To install the latest updates within the same version, see [Update](./updates.mdx) instead.
 
 :::info
 
@@ -19,70 +20,81 @@ For an overview of what is new in i-Vertix 26.10, see the [Changelog i-Vertix 26
 
 The upgrade consists of:
 
-- **Step 1**: switching the package repositories to 26.10 and updating all i-Vertix and system packages
-- **Step 2**: replacing the MariaDB packages with the MariaDB 11.8 packages of Oracle Linux 9 (only on systems with a local database)
-- **Application Upgrade**: running the upgrade wizard in the web interface and updating the modules (Central only)
+1. **Step 1**: switching the package repositories to 26.10 and updating all i-Vertix and system packages
+2. **Step 2**: replacing the MariaDB packages with the MariaDB 11.8 packages of Oracle Linux 9 (only on systems with a local database) and restarting the services
+3. **Application Upgrade**: running the upgrade wizard in the web interface and updating the modules (Central only)
+
+Upgrade the [Central server](#upgrade-central-server) first, then [the Pollers](#upgrade-pollers).
+All playbooks are started on the Central server: the Central playbooks upgrade the Central itself, the Poller playbooks upgrade the Pollers remotely over SSH.
 
 ## Prerequisites
 
-:::warning
+:::warning[Before you start]
 
-Before attempting any upgrade, please make sure to create a snapshot or a backup
-of your i-Vertix Central Virtual Machine and any other Machine involved.
-
-To upgrade the systems, a stable internet connection is required on the Central and on each Poller.
-
-Additionally temporarily remove all antivirus or similar software that might interfere with the upgrade process.
-You can install the software again after the upgrade.
-
-15GB of free space on your root partition are also required.
+- Create a snapshot or a backup of your i-Vertix Central virtual machine and of every other machine involved.
+- A stable internet connection is required on the Central and on each Poller.
+- Temporarily remove all antivirus or similar software that might interfere with the upgrade process. You can install it again after the upgrade.
+- 15 GB of free space are required on the root partition.
 
 :::
+
+<details>
+<summary>Checks performed by the upgrade playbooks</summary>
 
 The upgrade playbooks check these requirements before changing anything and abort if
 
 - the playbook is not run as `root` (use `sudo`),
 - the system is not running Oracle Linux 9,
-- less than 15GB are free on the root partition,
+- less than 15 GB are free on the root partition,
 - a development setup is detected (installed PHP Xdebug extension or `APP_ENV=dev` configured in `/usr/share/centreon`).
+
+The Poller playbooks additionally skip every host of the inventory that is not a Poller (for example a Central server added by mistake)
+and report it as failed: a Central server must be upgraded with the Central playbooks.
+
+</details>
 
 ### Prepare the Upgrade
 
-Log into the system using ssh.
-The user needs to be able to run commands with sudo.
+1. Log into the Central server using SSH. The user needs to be able to run commands with `sudo`.
+2. Make sure that the version reported in the login banner is `5.0` (version 24.10). After a successful upgrade to 26.10 the banner shows `5.1`.
+3. Install the automated upgrade scripts with the following command:
 
-Make sure that the version reported in the login banner is `5.0`.
+    ```bash
+    sudo dnf clean all && sudo dnf install --repo=i-vertix-monitoring-stable ivertix-ansible-playbooks -y
+    ```
 
-Install the automated upgrade scripts with following command:
-```bash
-sudo dnf clean all && sudo dnf install --repo=i-vertix-monitoring-stable ivertix-ansible-playbooks -y
-```
+    If the scripts are already installed, make sure you are using the latest version:
 
-If the scripts are already installed, make sure you are using the latest version:
-```bash
-sudo dnf clean all && sudo dnf update --repo=i-vertix-monitoring-stable ivertix-ansible-playbooks -y
-```
+    ```bash
+    sudo dnf clean all && sudo dnf update --repo=i-vertix-monitoring-stable ivertix-ansible-playbooks -y
+    ```
 
 ## Upgrade Central Server
 
 ### Upgrade Step 1
 
-Launch the first step of the Central system upgrade with following command:
+Launch the first step of the Central system upgrade with the following command:
+
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-central-step1.yml
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-central-step1.yml
 ```
 
-This step performs the following actions:
+Depending on hardware resources and the time since the last update, this step can take up to 30 minutes.
 
-- replaces the 24.10 package repositories with the 26.10 repositories
-- removes packages blocking the update (e.g. `php-sourceguardian-loader`), the updated packages install matching versions again
-- resets the DNF module streams and enables PHP 8.4
-- updates all i-Vertix packages and afterwards all other system packages
-- if the *Network Configuration Backup* module is installed, updates and restarts the configuration backup service (oxidized)
+<details>
+<summary>Actions performed by step 1</summary>
 
-Depending on hardware resources and time since last update this step can take up to 30 minutes.
+- removes the Centreon 24.10 repository files and adds the 26.10 package repositories
+- removes packages blocking the update (`php-sourceguardian-loader`, `php-pecl-gnupg`); the updated packages install matching versions again
+- resets the DNF module streams and enables PHP 8.4 (`php:remi-8.4`)
+- updates all i-Vertix packages (`centreon*`, `*vertix*`) and afterwards all other system packages
+- if the *Network Configuration Backup* module is installed and the update brings a new minor version of the configuration backup service (oxidized),
+  runs its update script and restarts the service
+- lists the configuration files left as `.rpmnew` (see below)
 
-:::warning
+</details>
+
+:::warning[Review modified configuration files]
 
 At the end of the step, the playbook lists configuration files the update could not replace because they were modified locally.
 These files are saved with the extension `.rpmnew` next to the original file
@@ -94,44 +106,58 @@ Review each listed file and merge the changes into the original configuration fi
 
 ### Upgrade Step 2
 
-:::warning
-
-Perform this step only if MariaDB runs locally on Central.
-
-:::
-
-After the first upgrade step is complete execute
+After the first upgrade step is complete, execute:
 
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-central-step2.yml
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-central-step2.yml
 ```
 
 This step replaces the MariaDB packages with the MariaDB 11.8 packages provided by Oracle Linux 9
 and upgrades the system tables of the database. The database files in `/var/lib/mysql` are kept.
+Finally it restarts the services `php-fpm`, `httpd`, `cbd` and `gorgoned`.
 This step should not take more than a few minutes.
 
 :::note
 
-If your database runs on an external server, this step ends without changing anything.
+Run this step also if your database runs on an external server: the MariaDB migration is then skipped
+(the playbook reports `No local MariaDB server installed`), but the services are still restarted.
 
 :::
+
+<details>
+<summary>Actions performed by step 2</summary>
+
+- disables the MariaDB.org repositories (`mariadb-main`, `mariadb-maxscale`, `mariadb-tools`)
+- stops MariaDB and removes the MariaDB.org packages (`MariaDB-server`, `MariaDB-client`, `MariaDB-common`, `MariaDB-shared`)
+- enables the module stream `mariadb:11.8` and installs MariaDB 11.8 from Oracle Linux 9
+- starts and enables the `mariadb` service and runs `mariadb-upgrade`
+- restarts `php-fpm`, `httpd`, `cbd` and `gorgoned`
+
+The step can be run again safely: an already migrated database is left as it is.
+
+</details>
+
+<details>
+<summary>Database root login fails</summary>
 
 The step runs `mariadb-upgrade` as `root`, which requires the database `root` user to be able to log in via unix socket
 or `/root/.my.cnf`. If this is not the case, pass the credentials to the playbook:
 
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-central-step2.yml -e mariadb_upgrade_args="-u root -p<password>"
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-central-step2.yml -e mariadb_upgrade_args="-u root -p<password>"
 ```
 
-If the process yields errors, please contact i-Vertix Support.
+</details>
+
+If the process yields errors, please contact [i-Vertix Support](mailto:support@i-vertix.com).
 
 ### Application Upgrade
 
-After the second upgrade step is complete you need to perform the application upgrade.
+After the second upgrade step is complete, perform the application upgrade.
 
 #### Upgrade Wizard
 
-Open the Monitoring Interface in your Browser and step through the displayed upgrade wizard.
+Open the monitoring interface in your browser and step through the displayed upgrade wizard by clicking `Next` on each step and `Finish` on the last one.
 
 :::note
 
@@ -140,7 +166,7 @@ You must be **logged out** to access the wizard.
 :::
 
 <details>
-<summary>Application Upgrade Wizard</summary>
+<summary>Application Upgrade Wizard screenshots</summary>
 
 ![webui_1](../assets/upgrade/upgrade-from_24.10/webui_step1.png)
 ![webui_2](../assets/upgrade/upgrade-from_24.10/webui_step2.png)
@@ -152,69 +178,129 @@ You must be **logged out** to access the wizard.
 
 #### Update Modules
 
-Then, login with an administrator account and navigate to <Breadcrumb crumbs={["Administration", "Extensions", "Manager"]} />.
+Then, log in with an administrator account and navigate to <Breadcrumb crumbs={["Administration", "Extensions", "Manager"]} />.
 
-![extensions update](../assets/upgrade/upgrade-from_24.10/update_extensions.png)
+![Extensions update](../assets/upgrade/upgrade-from_24.10/update-extensions-numbered.png)
 
-- <ImageCounter num={1} /> Click the `Update all` button to update all installed *Modules*
-    > The modules are updated simultaneously, it may take some time until every module is updated.
-- <ImageCounter num={2} /> Click the `Install all` button to install all available *Modules*
+1. <ImageCounter num={1} disableMargin /> Click the `Update all` button to update all installed *modules*.
+2. <ImageCounter num={2} disableMargin /> Click the `Install all` button to install all available *modules* that are not installed yet.
+
+:::note
+
+The modules are updated simultaneously. It may take some time until every module is updated.
+
+:::
 
 ## Upgrade Pollers
 
-The poller upgrade should be performed **after** the Central server upgrade is complete and is relying on the same
-[Prerequisites](#prerequisites) as the Central server upgrade.
+Perform the poller upgrade **after** the Central server upgrade is complete. It relies on the same
+[prerequisites](#prerequisites) as the Central server upgrade.
 
 :::info
 
-Each *Poller* is upgraded locally: log into every *Poller* using ssh and execute the following steps on it.
+The Pollers are upgraded **from the Central server**: run the following commands in the CLI of the Central server.
+The playbooks connect to every Poller as `root` over SSH and upgrade several Pollers in parallel.
+You do not need to install the upgrade scripts on the Pollers.
 
 :::
 
 ### Prepare the Upgrade
 
-Install the automated upgrade scripts on the *Poller* as described in [Prepare the Upgrade](#prepare-the-upgrade).
+The playbooks upgrade all hosts of the `poller` group of the Ansible inventory `/etc/ansible/hosts` on the Central server.
+This inventory is generated automatically every hour from the list of **enabled** Pollers of the monitoring configuration.
+
+1. Update the inventory, so that it contains the current list of Pollers:
+
+    ```bash
+    sudo /opt/i-vertix/scripts/i-vertix/update_ansible-hosts.sh
+    ```
+
+2. Check that all Pollers to upgrade are listed in the `[poller]` group:
+
+    ```bash
+    sudo cat /etc/ansible/hosts
+    ```
+
+    Each Poller is listed with its name, IP address and SSH port, for example `poller-01 ansible_host=10.0.0.11 ansible_user=root ansible_port=22`.
+
+3. Check that the Central server can reach every Poller:
+
+    ```bash
+    sudo ansible poller -m ping
+    ```
+
+    Every Poller must answer with `SUCCESS` / `"ping": "pong"`.
+
+<details>
+<summary>A Poller does not answer the ping</summary>
+
+- `UNREACHABLE`: check the network connection and the SSH port of the Poller (see the *Poller* configuration in <Breadcrumb crumbs={["Configuration", "Pollers", "Pollers"]} />).
+- `Permission denied`: the `root` user of the Central server must be able to log in to the Poller as `root` with its SSH key.
+- A Poller is missing in the list: make sure it is enabled in the monitoring configuration and run the inventory update again.
+
+</details>
 
 ### Upgrade Step 1
 
-Launch the first step of the Poller upgrade with following command:
+Launch the first step of the Poller upgrade with the following command:
 
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-poller-step1.yml
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-poller-step1.yml
 ```
 
+The playbook asks for the number of Pollers to upgrade in parallel (`Enter number of hosts to upgrade in parallel`).
+Press `Enter` to accept the default of `5`, or enter another number.
+
 As on the Central server, this step switches the package repositories to 26.10 and updates all packages.
-Review the listed `.rpmnew` files, if any, as described for the [Central server](#upgrade-step-1).
+The playbook lists the `.rpmnew` files of every Poller, if any: review them as described for the [Central server](#upgrade-step-1).
 
-### Upgrade Step 2
+:::tip[Upgrade single Pollers]
 
-:::warning
+To upgrade only one Poller (for example to test the upgrade first), add the option `--limit` with the name of the Poller as listed in the inventory:
 
-Perform this step only if MariaDB runs locally on the selected Poller(s).
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-poller-step1.yml --limit poller-01
+```
+
+Use the same option for step 2. Several Pollers are separated by commas (`--limit poller-01,poller-02`).
 
 :::
 
-Execute the second step using this command:
+### Upgrade Step 2
+
+After the first step is complete on all Pollers, execute the second step:
 
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-26.10/upgrade-poller-step2.yml
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.1/upgrade-poller-step2.yml
 ```
 
-This step only migrates the database if a local MariaDB server is installed on the *Poller*.
-Otherwise it ends without changing anything.
+As on the Central server, this step migrates a local MariaDB server to MariaDB 11.8 and restarts the services (`cbd`, `gorgoned`).
+On Pollers without a local MariaDB server, only the services are restarted.
+
+If `mariadb-upgrade` cannot log in as `root` on a Poller, pass the credentials with `-e mariadb_upgrade_args="-u root -p<password>"`,
+as described for the [Central server](#upgrade-step-2).
+
+<details>
+<summary>Upgrade summary</summary>
+
+At the end of each playbook, Ansible prints a *PLAY RECAP* with one line per Poller.
+A Poller with `failed=0` and `unreachable=0` was upgraded successfully.
+If a Poller failed, scroll up to the first task marked `fatal` for this Poller, fix the reported problem and run the playbook again for this Poller with `--limit`.
+
+</details>
 
 ### Verify Poller Upgrade
 
 To verify that the pollers are working after the upgrade, log in to the monitoring system with an administrator account
-and navigate to <Breadcrumb crumbs={["Configuration", "Pollers"]} />.
+and navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Pollers"]} />.
 
-![Pollers](../assets/upgrade/upgrade-from_24.10/verify_pollers.png)
+![Pollers](../assets/upgrade/upgrade-from_24.10/verify-pollers-26.10-blue.png)
 
 Check the following properties:
 
-- <ImageCounter num={1} /> is the poller running?
-- <ImageCounter num={2} /> is the poller sending data to the central monitoring server?
-- <ImageCounter num={3} /> is the poller updated to the new version (Centreon Engine 26.10.x)?
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Is running ?**: is the poller running?
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Last Update**: is the poller sending data to the central monitoring server?
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Version**: is the poller updated to the new version (`Centreon Engine 26.10.x`)?
 
 If the poller is not running, check the output of the upgrade playbooks for any errors.
 
@@ -225,7 +311,7 @@ When doing so, make sure to select `Restart` instead of `Reload` for the *Restar
 
 Each *Poller* may take some time to send the collected monitoring data after the upgrade.
 
-If not every <ImageCounter num={2} /> *Last Update* is up-to-date during your initial check, wait a few minutes and verify again.
+If not every <ImageCounter color="#1F5FA8" num={2} disableMargin /> *Last Update* is up-to-date during your initial check, wait a few minutes and verify again.
 By then, all data should be synced.
 
 :::

@@ -3,36 +3,96 @@ id: availability-reports
 title: Availability reports
 ---
 
+import Breadcrumb from "../../../src/components/Breadcrumb";
 import ImageCounter from "../../../src/components/ImageCounter";
 
-Through the i-Vertix Web interface, you can view availability reports showing how much time specific hosts,
-host groups, or service groups were available during a selected period.
+Availability reports show how much time hosts and services spent in each status (UP, DOWN, OK, WARNING, CRITICAL, ...)
+during a selected period. Use them to check service levels, to find resources with recurring problems, or to export
+availability figures as CSV for further processing.
 
-To access the availability reports:
+Availability reports are built from the status history of the monitoring engine and are available directly in the
+monitoring interface, without additional modules. For advanced, scheduled reports (PDF, Excel, ...), see
+[i-Vertix Business Intelligence](./business-intelligence/bi-overview.md).
 
-- Go to **Reporting > Availability > Hosts**.
-- Select a host from the **Host** list in the upper left.
+The following reports are available under <Breadcrumb crumbs={["Reporting", "Availability"]} />:
 
-![image](../assets/reporting/host_availability_example1.png)
+| Report         | Menu                                                                 | Shows                                                         |
+| -------------- | -------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Hosts          | <Breadcrumb crumbs={["Reporting", "Availability", "Hosts"]} />          | Availability of one host and of all its services              |
+| Services       | <Breadcrumb crumbs={["Reporting", "Availability", "Services"]} />       | Availability of one service                                   |
+| Host Groups    | <Breadcrumb crumbs={["Reporting", "Availability", "Host Groups"]} />    | Availability of a host group and of each of its hosts         |
+| Service Groups | <Breadcrumb crumbs={["Reporting", "Availability", "Service Groups"]} /> | Availability of a service group and of each of its services   |
 
-- <ImageCounter num={1} /> The <b>Reporting Period</b> lets you select a predefined period or define it manually using <b>From</b> to <b>to</b> fields.
-- <ImageCounter num={2} /> The <b>Host state</b> table displays the availability rates of objects.
-- <ImageCounter num={3} /> The <b>State Breakdowns For Host Services</b> table displays the availability of linked objects.
-- <ImageCounter num={4} /> The timeline provides a quick and intuitive overview of the status of the object.
+## Select the object and the reporting period
 
-![image](../assets/reporting/host_timeline.png)
+All availability reports share the same selection bar. The example below shows the host report:
 
-Click a day in the timeline to obtain the report for that day:
+![Availability report selection bar](../assets/reporting/availability-host-filters-annotated.png)
 
-![image](../assets/reporting/host_tooltip.png)
+1. <ImageCounter num={1} disableMargin /> Select the object to report on (**Host**, **Host Group** or **Service Group**,
+   depending on the report).
+2. Choose the reporting period:
+   - <ImageCounter num={2} disableMargin /> **Reporting Period**: select a predefined period: **Yesterday**, **This Week**,
+     **Last 7 Days**, **This Month**, **Last 30 Days**, **Last Month**, **This Year** or **Last Year**.
+   - <ImageCounter num={3} disableMargin /> **From** ... **to**: alternatively, select the custom option and enter a
+     start and end date.
+3. <ImageCounter num={4} disableMargin /> Click **Apply period** to calculate the report.
+4. <ImageCounter num={5} disableMargin /> Click the **Export CSV** icon to download the report data as a CSV file.
 
-It is also possible to view web reports:
+## Host report
 
-* The groups of hosts: by clicking **Reporting > Availability > Hosts groups**.
-* The groups of services: by clicking **Reporting > Availability > Service groups**.
+Navigate to <Breadcrumb crumbs={["Reporting", "Availability", "Hosts"]} /> and select a host from the **Host** list in the upper left.
 
-The CSV icon in the upper right corner is used to export data as a CSV file.
+![Host availability report](../assets/reporting/host_availability_example1-blue.png)
 
-![image](../assets/reporting/host_csv_icon.png)
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> The selected **reporting period**.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> The **Host state** table shows, for each status (**UP**, **DOWN**, **UNREACHABLE**,
+  **SCHEDULED DOWNTIME**, **UNDETERMINED**), the **Duration**, the share of the **Total Time**, the **Mean Time** and the
+  number of **Alerts**. The pie chart on the left visualizes the same distribution.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> The **State Breakdowns For Host Services** table shows the availability of each
+  service of the host (OK, Warning, Critical, Unknown, Scheduled downtime, Undetermined), in percent and number of alerts,
+  with the average of all services on the last line.
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> The **timeline** gives a quick and intuitive overview of the status of the host over time.
 
-> You can also see the availability of a service by clicking the service name in the host or servicegroup report.
+:::note
+
+**UNDETERMINED** is the time for which no status information is available, for example because the host was not yet
+monitored or the monitoring engine was not running.
+
+:::
+
+### Timeline
+
+![Host timeline](../assets/reporting/host_timeline.png)
+
+Click on a day in the timeline to display the details for that day:
+
+![Host timeline tooltip](../assets/reporting/host_tooltip.png)
+
+## Service report
+
+Click the name of a service in the **State Breakdowns For Host Services** table of a host report (or in a service group
+report) to open the availability report of this service. The report is displayed under
+<Breadcrumb crumbs={["Reporting", "Availability", "Services"]} /> and shows the **Service state** table (**OK**, **Warning**,
+**Critical**, **Unknown**, **Scheduled downtime**, **Undetermined**) and the timeline of the service. Use the **Service**
+list to switch to another service of the same host.
+
+## Host group and service group reports
+
+- <Breadcrumb crumbs={["Reporting", "Availability", "Host Groups"]} />: select a **Host Group** to display the
+  **Hosts group state** table (status distribution of all hosts of the group) and the state breakdown of each host.
+- <Breadcrumb crumbs={["Reporting", "Availability", "Service Groups"]} />: select a **Service Group** to display the
+  status distribution of all services of the group and the state breakdown of each service.
+
+## Export the report as CSV
+
+The **Export CSV** icon in the upper right corner exports the data of the current report as a CSV file.
+
+![CSV export icon](../assets/reporting/host_csv_icon.png)
+
+:::tip
+
+Use the CSV export to process availability figures in a spreadsheet or to attach them to a monthly report.
+For automated, scheduled reports, use [i-Vertix Business Intelligence](./business-intelligence/bi-overview.md).
+
+:::

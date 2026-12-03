@@ -3,97 +3,119 @@ id: backup-Backup
 title: Backup
 ---
 
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
+
+The built-in backup of the i-Vertix central server saves the monitoring databases and the configuration files of the
+central server on a daily basis. Optionally, backups can be copied to a remote server via SCP. This page explains how
+the backup works, how to configure it and how to restore a central server from a backup.
+
 ## How it works
 
 ### Daily execution
 
-The backup script is executed on a daily basis with a cron job located in
-**/etc/cron.d/centreon**:
+The backup script is executed daily by a cron job located in **/etc/cron.d/centreon**:
 
 ```text
 ##########################
 # Cron for i-vertix-Backup
-30 3 * * * root /usr/share/centreon/cron/centreon-backup.pl >> /var/log/centreon/centreon-backup.log 2&>1
+30 3 * * * root /usr/share/centreon/cron/centreon-backup.pl >> /var/log/centreon/centreon-backup.log 2>&1
 ```
 
-Each day at 3:30 AM, backup script checks if backup is planned on current day.
+Every day at 3:30 AM, the backup script checks whether a backup is planned for the current day.
 
 ### Backup types
 
-There are two types of backup: database and configuration files.
+There are two types of backup: database backup and configuration files backup.
 
 #### Database backup
 
-Database backup will be processed on two databases: **centreon** and
-**centreon\_storage**
+The database backup covers the **centreon** and **centreon_storage** databases. Two methods are available:
 
-There are two kinds of database backup:
+- **Dump**: the `mysqldump` command is used to back up the databases. Be careful, `mysqldump` can take a long time on
+  large databases.
+- **LVM Snapshot**: a binary copy of the MariaDB files is made. You need a dedicated logical volume for MariaDB
+  (i.e. `/var/lib/mysql`) and 1 GB of free space in its volume group.
 
-  - MySQLdump: mysqldump command is used to backup databases. Be careful,
-    mysqldump can take long time on large databases.
-  - LVM Snapshot  Binary copy of MariaDB files is done. You need to have a
-    specific LV for MariaDB (i.e. /var/lib/mysql) and 1GB of space in its VG.
+Backup file names:
 
-Backup filename format:
-
-  - YYYY-MM-DD-centreon.sql.gz
-  - YYYY-MM-DD-centreon\_storage.sql.gz
+- `YYYY-MM-DD-centreon.sql.gz`
+- `YYYY-MM-DD-centreon_storage.sql.gz`
 
 #### Configuration files backup
 
-All configuration files of central server can be saved : MariaDB, Apache, PHP,
-SNMP, centreon, centreon-broker)
+All configuration files of the central server can be saved: MariaDB, Apache, PHP, SNMP, centreon and centreon-broker.
 
-Backup filename format:
+Backup file names:
 
- - YYYY-MM-DD-centreon-engine.tar.gz (centreon-engine configuration files)
- - YYYY-MM-DD-central.tar.gz (other configuration files)
+- `YYYY-MM-DD-centreon-engine.tar.gz` (centreon-engine configuration files)
+- `YYYY-MM-DD-central.tar.gz` (other configuration files)
 
 ## Configuration
 
-This part covers the configuration of the backup.
+Navigate to <Breadcrumb crumbs={["Administration", "Parameters", "Backup"]} />.
 
-1.  Go into the menu: **Administration > Parameters > Backup**
+![Backup options](../../assets/administration/backup/backup-options-form.png)
 
-The following window is displayed:
+### General options
 
-![image](../../assets/administration/backup/parameters-backup.png)
-
-  - **Backup enabled** Enable/Disable backup
-  - **Backup directory** Directory where backup will be stored
-  - **Temporary directory** Directory used during backup process
-  - **Backup database centreon** Enable backup on centreon database
-  - **Backup database centreon\_storage** Enable backup on centreon\_storage
-    database
-  - **Backup type** Type of backup (MySQLdump or LVM snapshot)
-  - **Full backup** Period for full backup
-  - **Partial backup** Period for partial backup (only available with LVM
-    snapshot backup)
-  - **Backup retention** Retention for backups (in days)
-  - **Backup configuration files** Enable backup of configuration files
-  - **MySQL configuration file path** Path for MariaDB configuration file
-  - **SCP export enabled** Enable SCP export of backups
-  - **Remote user** Remote user for SCP export
-  - **Remote host** Remote host for SCP export
-  - **Remote directory** Remote directory for SCP export
+- <ImageCounter num={1} disableMargin /> **Backup enabled**: enables or disables the backup.
+- <ImageCounter num={2} disableMargin /> **Backup directory**: directory where the backups are stored (by default `/var/cache/centreon/backup`).
+- <ImageCounter num={3} disableMargin /> **Temporary directory**: directory used during the backup process (by default `/tmp/backup`).
 
 :::warning
 
-**Temporary directory** can not be a folder of **Backup directory**.
+The **Temporary directory** cannot be a sub-folder of the **Backup directory**.
 
 :::
 
-## Restore of i-Vertix central server
+### Database options
 
-Restore process is divided in two main steps:
+- <ImageCounter num={4} disableMargin /> **Backup database centreon**: backs up the `centreon` (configuration) database.
+- <ImageCounter num={5} disableMargin /> **Backup database centreon_storage**: backs up the `centreon_storage` (real-time and performance data) database.
+- <ImageCounter num={6} disableMargin /> **Backup type**: **Dump** or **LVM Snapshot** (see [Backup types](#backup-types)).
+- <ImageCounter num={7} disableMargin /> **Full backup**: the days of the week on which a full backup is made.
+- <ImageCounter num={8} disableMargin /> **Partial backup**: the days of the week on which a partial backup is made (only available with **LVM Snapshot**).
+- <ImageCounter num={9} disableMargin /> **Backup retention**: how many days backups are kept.
 
-  - Re-install the i-Vertix platform following the installation documentation.
-    Do not forget to upgrade system.
-  - Restore Centreon-Engines configuration files and Centreon databases
+### Configuration files options
 
-### Configurations file restore
+- <ImageCounter num={10} disableMargin /> **Backup configuration files**: enables the backup of the configuration files.
+- <ImageCounter num={11} disableMargin /> **MySQL configuration file path**: path of the MariaDB configuration file.
 
-Before databases restore, you have first to restore configuration files:
+### Export options
+
+- <ImageCounter num={12} disableMargin /> **SCP export enabled**: copies the backups to a remote server via SCP.
+- <ImageCounter num={13} disableMargin /> **Remote user**: user used for the SCP export.
+- <ImageCounter num={14} disableMargin /> **Remote host**: remote host of the SCP export.
+- <ImageCounter num={15} disableMargin /> **Remote directory**: directory on the remote host where the backups are copied.
+
+Click **Save** to apply your changes.
+
+:::tip
+
+Keep a copy of your backups outside of the central server (for example with the SCP export). A backup stored only on
+the server it protects is lost together with the server.
+
+:::
+
+## Restore the central server
+
+The restore process is divided into two main steps:
+
+1. Reinstall the i-Vertix platform following the installation documentation. Do not forget to update the system.
+2. Restore the configuration files and the databases as described below.
+
+:::danger[Destructive operation]
+
+Restoring the databases drops the existing `centreon` and `centreon_storage` databases. Only restore on a freshly
+reinstalled server with the **same i-Vertix version** as the backup.
+
+:::
+
+### Configuration files restore
+
+Before restoring the databases, restore the configuration files:
 
 ```shell
 cd /var/cache/centreon/backup/
@@ -104,10 +126,7 @@ cp -r * /etc/centreon/
 
 ### Databases restore
 
-Once i-Vertix server reinstalled (**same i-Vertix version**), unzip centreon and
-centreon\_storage databases backup.
-
-Start by recreating databases with following commands:
+Once the server has been reinstalled (**same i-Vertix version**), recreate the databases with the following commands:
 
 ```sql
 DROP DATABASE centreon;
@@ -116,7 +135,7 @@ CREATE DATABASE centreon;
 CREATE DATABASE centreon_storage;
 ```
 
-Then unzip and load databases dumps into newly created databases:
+Then unzip the dumps and load them into the newly created databases:
 
 ```shell
 cd /var/cache/centreon/backup/
@@ -126,25 +145,21 @@ gzip -d YYYY-MM-DD-centreon_storage.sql.gz
 mysql centreon_storage < YYYY-MM-DD-centreon_storage.sql
 ```
 
-This may take a while due to the size of "centreon\_storage" databases.
+This may take a while due to the size of the `centreon_storage` database.
 
-:::warning
+:::info
 
-Password is stored in configuration files previously restored. For example
-**$mysql\_passwd** field in file "/etc/centreon/conf.pm".
-
-The default configuration does not define any password for mysql root user.
-
-That's why we can connect to database using only command "mysql".
+The database password is stored in the configuration files restored previously, for example in the
+`$mysql_passwd` field of `/etc/centreon/conf.pm`. If no password is defined for the MariaDB `root` user, you can
+connect to the database with the `mysql` command only.
 
 :::
 
 ### SSH keys restore
 
-This step is to restore the SSH key linked to user **centreon** and
-**centreon-engine** within a distributed environment. Restoration must be done
-manually. We must therefore initially extract this archive into a temporary
-directory and move the files one by one according to their location:
+This step restores the SSH keys of the **centreon** and **centreon-engine** users in a distributed environment.
+The restoration must be done manually: extract the archive into a temporary directory and move the files one by one
+to their location:
 
 ```shell
 cd /var/cache/centreon/backup/
@@ -163,23 +178,18 @@ su - centreon
 ssh <poller_ip_address>
 ```
 
-Answer "Yes" to the question. This is about adding the poller SSH fingerprint
-on the central server.
+Answer `yes` to the question to add the poller's SSH fingerprint on the central server.
 
-:::warning
+:::note
 
-You have to do this operations only if you work with a distributed environment.
+These operations are only required in a distributed environment (central server with pollers).
 
 :::
 
 ### Plugins restore
 
-Plugins have been backed up in the archive: "YYYY-MM-DD-centreon-engine.tar.gz."
-Restoration must be done manually. We must therefore initially extract this
-archive into a temporary directory and move the files one by one according to
-their location.
-
-On each poller, you have to do:
+The plugins are saved in the `YYYY-MM-DD-centreon-engine.tar.gz` archive. The restoration must be done manually:
+extract the archive into a temporary directory and move the files to their location. On each poller, run:
 
 ```shell
 cd /var/cache/centreon/backup/
@@ -190,10 +200,9 @@ cp -pRf * /usr/lib64/nagios/plugins/
 
 ### Init script restore
 
-Some checkpoints of Oracle or SAP entail modifying the init script scheduler to
-add environment variables. If you changed the init script of your scheduler, you
-will have to restore it. Extract the archive into a temporary directory and move
-the files according to their location:
+Some checks (for example Oracle or SAP) require environment variables to be added to the init script of the
+monitoring engine. If you changed this init script, restore it: extract the archive into a temporary directory and move
+the files to their location:
 
 ```shell
 cd /var/backup
@@ -204,8 +213,7 @@ cp init_d_centengine /etc/init.d/centengine
 
 ### Monitoring agent restore
 
-In case you're using NRPE or NSCA agents, you have to reinstall and then restore
-configuration:
+If you use NRPE or NSCA agents, reinstall them and restore their configuration:
 
 ```shell
 cd /var/backup
@@ -215,25 +223,24 @@ cp nrpe.cfg /etc/centreon-engine/
 cp nsca.cfg /etc/centreon-engine/
 ```
 
-:::warning
+:::note
 
-You have to do this only if you're using the monitoring agents.
+This step is only required if you use these monitoring agents.
 
 :::
 
+### Generate the monitoring engine configuration
 
-### Generate Centreon-Engine configuration files within centreon
-
-Last step is to generate the Centreon-Engine configuration files from
-within Centreon UI.
+As a last step, export the configuration of the central server and the pollers from the monitoring interface
+(<Breadcrumb crumbs={["Configuration", "Pollers"]} />, **Export configuration**).
 
 ### Graphs rebuild
 
-Once your monitoring platform is restored and all is doing well, you can rebuild
-RRD files in order to restore all performance graphs.
+Once your monitoring platform is restored and working, rebuild the RRD files to restore all performance graphs, as
+described in [Data](./data.md).
 
-To rebuild performance graphics, go to the menu `Administration > Parameters >
-Data`. On this page, you must select all the services, click the drop-down
-menu **More actions...** and select the option **Rebuild RRD Database**.
+:::tip[Done]
 
-**Your server is now restored.**
+Your server is now restored.
+
+:::

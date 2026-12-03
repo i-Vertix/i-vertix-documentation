@@ -7,12 +7,24 @@ hide_table_of_contents: true
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
+This page lists the minimum hardware resources of the i-Vertix systems, depending on the number of monitored **services**
+(not hosts: the number of services and metrics per host is what drives the load). Choose the tab that matches the size of your platform.
+
 The resources needed for optimal performance depend on the product configuration. Adding more hosts, services and other
 configuration options may increase the server and database workload. Therefore, server configuration adjustments may be
 necessary to optimize performance for your specific environment.
 
-<Tabs>
-<TabItem value="5" label="< 5000 Services" default>
+:::info
+
+The same sizing tables are summarized in the [Installation Requirements](../../quick-start-guide/requirements.mdx) of the Quick Start Guide, together with the supported hypervisors.
+To decide which architecture you need, read [Architectures](./architecture.mdx). For the network ports between the components see [Table of network flows](./technical-information.md).
+
+:::
+
+## Hardware resources
+
+<Tabs queryString="services">
+<TabItem value="5" label="< 5.000 Services" default>
 
 Considered architecture: [***Basic***](./architecture.mdx#basic)
 
@@ -40,15 +52,14 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 250 GB    |
 
-
 </TabItem>
-<TabItem value="10" label="< 10000 Services" default>
+<TabItem value="10" label="< 10.000 Services">
 
 Considered architecture: [***Distributed***](./architecture.mdx#distributed)
 
@@ -87,8 +98,8 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 250 GB    |
@@ -99,7 +110,7 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 Considered architecture: [***Distributed***](./architecture.mdx#distributed)
 
 * 1 *i-Vertix Central server*
-* 2 *i-Vertix Poller*
+* 2 *i-Vertix Pollers*
 
 **i-Vertix Central server**
 
@@ -133,8 +144,8 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 250 GB    |
@@ -145,7 +156,7 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 Considered architecture: [***Distributed***](./architecture.mdx#distributed)
 
 * 1 *i-Vertix Central server*
-* 3 *i-Vertix Poller*
+* 3 *i-Vertix Pollers*
 
 **i-Vertix Central server**
 
@@ -179,8 +190,8 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 350 GB    |
@@ -191,7 +202,7 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 Considered architecture: [***Distributed***](./architecture.mdx#distributed)
 
 * 1 *i-Vertix Central server*
-* 7 *i-Vertix Poller*
+* 7 *i-Vertix Pollers*
 
 **i-Vertix Central server**
 
@@ -225,8 +236,8 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 550 GB    |
@@ -237,7 +248,7 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 Considered architecture: [***Distributed***](./architecture.mdx#distributed)
 
 * 1 *i-Vertix Central server*
-* 15 *i-Vertix Poller*
+* 15 *i-Vertix Pollers*
 
 **i-Vertix Central server**
 
@@ -271,8 +282,8 @@ When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
 
 **Database server**
 
-| Resource | **Value** |
-| -------- | --------- |
+| Resource | Required minimum |
+| -------- | ---------------- |
 | CPU      | 4 vCPU    |
 | RAM      | 4 GB      |
 | Storage  | 1 TB      |
@@ -289,7 +300,7 @@ Our [support team](mailto:support@i-vertix.com) is glad to help you find the rig
 
 **Database server**
 
-The database can also be installed in a **high available** (cluster) configuration upon request. This effectively
+The database can also be installed in a **highly available** (cluster) configuration upon request. This effectively
 prevents potential data loss.
 
 **i-Vertix Poller**
@@ -299,13 +310,16 @@ To effectively handle the load of monitoring, it is recommended to have a **dedi
 
 :::
 
-### Storage consumption
+## Storage consumption
 
 The space used to store collected performance data depends on several criteria:
 
-* Frequency of controls
-* Number of controls
-* Retention time
+* Frequency of checks (check interval)
+* Number of checks (services) and metrics per service
+* Retention time of the performance data
+
+<details>
+<summary>Estimated disk space by number of services</summary>
 
 The following table provides an estimate of disk space required for your platform assuming:
 
@@ -321,3 +335,13 @@ The following table provides an estimate of disk space required for your platfor
 | 20.000             | 186                    | 54                        |
 | 50.000             | 465                    | 135                       |
 | 100.000            | 930                    | 270                       |
+
+`/var/lib/mysql` contains the database (configuration, events and performance data), `/var/lib/centreon` contains the RRD files used to draw the graphs.
+
+</details>
+
+:::tip
+
+The disk space grows with the retention period. Plan additional storage if you need to keep the performance data for longer than 6 months.
+
+:::

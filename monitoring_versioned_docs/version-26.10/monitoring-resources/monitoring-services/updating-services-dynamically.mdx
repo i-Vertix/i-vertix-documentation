@@ -6,6 +6,7 @@ title: Update services dynamically
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import ImageCounter from "../../../../src/components/ImageCounter";
+import Breadcrumb from "../../../../src/components/Breadcrumb";
 
 ## Overview
 
@@ -26,7 +27,7 @@ Currently, the following service fields can be updated:
     - Notified Contacts
     - Notified Contact Groups
 
-To view all existing rulesets or add a new one, navigate to `Configuration -> Services -> Service Configuration Rules`.
+To view all existing rulesets or add a new one, navigate to <Breadcrumb crumbs={["Configuration", "Services", "Service configuration rules"]} />.
 
 ![Rulesets](../../assets/monitoring-resources/updating-dynamically/dynamic_service_configuration.png)
 
@@ -52,13 +53,13 @@ To create a new ruleset, click <ImageCounter num={4} /> `+ Add Rule` above the l
 
 In the sidebar that opens, enter the following information:
 
-![Add Rule](../../assets/monitoring-resources/updating-dynamically/dynamic_service_sidebar.png)
+![Add Rule](../../assets/monitoring-resources/updating-dynamically/dynamic_service_sidebar-blue.png)
 
 ### General
 
-- <ImageCounter num={1} /> enter a descriptive name for the ruleset
-- <ImageCounter num={2} /> (optional) enter a description for the ruleset
-- <ImageCounter num={3} /> select the access groups for the rule; only services which are accessible by the selected 
+- <ImageCounter color="#1F5FA8" num={1} /> enter a descriptive name for the ruleset
+- <ImageCounter color="#1F5FA8" num={2} /> (optional) enter a description for the ruleset
+- <ImageCounter color="#1F5FA8" num={3} /> select the access groups for the rule; only services which are accessible by the selected 
 access groups will be affected, and only users with access to all selected access groups will be able to interact with the rule
 
 ### Set Service Fields
@@ -67,10 +68,10 @@ access groups will be affected, and only users with access to all selected acces
 >
 > Fields left empty have no effect on matched services.
 
-- <ImageCounter num={4} /> choose a service template
-- <ImageCounter num={5} /> choose a severity
+- <ImageCounter color="#1F5FA8" num={4} /> choose a service template
+- <ImageCounter color="#1F5FA8" num={5} /> choose a severity
 
-### <ImageCounter num={6} /> Set Service Macros
+### <ImageCounter color="#1F5FA8" num={6} /> Set Service Macros
 
 You can also configure service macros, which will be set on matched services.
 
@@ -82,24 +83,24 @@ To add a new macro, click the `+` button next to the label.
 >
 > Fields left empty have no effect on matched services.
 
-- <ImageCounter num={7} /> enable or disable notifications
-- <ImageCounter num={8} /> choose the desired notification options to specify when a notification should be sent
+- <ImageCounter color="#1F5FA8" num={7} /> enable or disable notifications
+- <ImageCounter color="#1F5FA8" num={8} /> choose the desired notification options to specify when a notification should be sent
 
-#### <ImageCounter num={9} /> Contacts
+#### <ImageCounter color="#1F5FA8" num={9} /> Contacts
 
 > Setting contacts is optional
 
 Select contacts that will be assigned to matched services.
 When `Incremental` is checked, selected contacts are **added** to services; when unchecked, selected contacts are **overwritten** on services.
 
-- <ImageCounter num={11} /> Contactgroups
+- <ImageCounter color="#1F5FA8" num={11} /> Contactgroups
 
 > Setting contactgroups is optional
 
 Select contact groups that will be assigned to matched services.
 When `Incremental` is checked, selected contact groups are **added** to services; when unchecked, selected contact groups are **overwritten** on services.
 
-### <ImageCounter num={12} /> Define Conditions
+### <ImageCounter color="#1F5FA8" num={12} /> Define Conditions
 
 > At least one condition is required
 
@@ -118,7 +119,7 @@ In this dialog, provide the following information:
 
 :::info
 
-When a service matches **all* defined conditions, it will be affected by the ruleset and updated.
+When a service matches **all** defined conditions, it will be affected by the ruleset and updated.
 
 You can combine as many conditions as you like, but ensure that conditions are strict enough to avoid matching unwanted services.
 
@@ -177,7 +178,7 @@ This behavior applies to all other properties as well.
 </TabItem>
 </Tabs>
 
-When you filled in all required rule information and defined the conditions, you can save the the rule.
+When you filled in all required rule information and defined the conditions, you can save the rule.
 
 You can always edit your rule afterward.
 
@@ -210,20 +211,20 @@ A dialog will display the simulation results.
 <Tabs groupId="simulation" queryString>
 <TabItem value="conflicts" label="Conflicts">
 
-![Conflicts](../../assets/monitoring-resources/updating-dynamically/service_simulation_conflicts.png)
+![Conflicts](../../assets/monitoring-resources/updating-dynamically/service_simulation_conflicts-green.png)
 
 A special orange entry appears in the simulation results when conflicts are detected. The information is as follows:
 
-- <ImageCounter num={1} /> the header contains details about the number of conflicting rules and services
-- <ImageCounter num={2} /> clicking the header opens a detailed view with a list of conflicts grouped by field
-- <ImageCounter num={3} /> the <code>Field</code> column shows the service field in conflict
-- <ImageCounter num={4} /> the <code>Rule</code> column and <ImageCounter num={5} /> <code>Value</code> column indicate the value set by each rule 
-- <ImageCounter num={6} /> the <code>Services</code> column lists all services affected by the conflict (Host name - Service name)
+- <ImageCounter color="#2E7D32" num={1} /> the header contains details about the number of conflicting rules and services
+- <ImageCounter color="#2E7D32" num={2} /> clicking the header opens a detailed view with a list of conflicts grouped by field
+- <ImageCounter color="#2E7D32" num={3} /> the <code>Field</code> column shows the service field in conflict
+- <ImageCounter color="#2E7D32" num={4} /> the <code>Rule</code> column and <ImageCounter color="#2E7D32" num={5} /> <code>Value</code> column indicate the value set by each rule 
+- <ImageCounter color="#2E7D32" num={6} /> the <code>Services</code> column lists all services affected by the conflict (Host name - Service name)
 
 </TabItem>
 <TabItem value="results" label="Results">
 
-![Results](../../assets/monitoring-resources/updating-dynamically/service_simulation.png)
+![Results](../../assets/monitoring-resources/updating-dynamically/service_simulation-purple.png)
 
 Simulation results are shown by rule, with the order matching the apply-order.
 
@@ -231,12 +232,12 @@ Click on a result item to display details about the rule, including which fields
 
 Each simulation result provides the following information:
 
-- <ImageCounter num={1} /> the header displays the rule name, the number of fields set by the rule, and the number of services affected
-- <ImageCounter num={2} /> a warning icon appears if the rule conflicts with other rules (see the "Conflicts" tab for more information)
-- <ImageCounter num={3} /> the rule description
-- <ImageCounter num={4} /> a list of all services affected by this rule; these services will be updated with the specified field values upon applying the rule
-- <ImageCounter num={5} /> all fields and their corresponding values set by this rule
-- <ImageCounter num={6} /> a warning icon is displayed for a field if it conflicts with other rules
+- <ImageCounter color="#6A1B9A" num={1} /> the header displays the rule name, the number of fields set by the rule, and the number of services affected
+- <ImageCounter color="#6A1B9A" num={2} /> a warning icon appears if the rule conflicts with other rules (see the "Conflicts" tab for more information)
+- <ImageCounter color="#6A1B9A" num={3} /> the rule description
+- <ImageCounter color="#6A1B9A" num={4} /> a list of all services affected by this rule; these services will be updated with the specified field values upon applying the rule
+- <ImageCounter color="#6A1B9A" num={5} /> all fields and their corresponding values set by this rule
+- <ImageCounter color="#6A1B9A" num={6} /> a warning icon is displayed for a field if it conflicts with other rules
 
 </TabItem>
 </Tabs>
@@ -271,16 +272,16 @@ When many conflicts exist across different rules, this process can become confus
 
 By default, **all enabled** rules are **applied every hour**.
 
-To apply rules manually, click the <ImageCounter num={6} disableMargin /> `Apply Rules` button above the list.
+To apply rules manually, click the <ImageCounter color="#6A1B9A" num={6} disableMargin /> `Apply Rules` button above the list.
 After applying, ensure that you [export the corresponding poller configurations](../export-configuration.mdx) for your rules to take full effect.
 
 ## Other Actions
 
-![Actions](../../assets/monitoring-resources/updating-dynamically/hover.png)
+![Actions](../../assets/monitoring-resources/updating-dynamically/hover-orange.png)
 
 When hovering over a rule in the list, additional actions are available:
 
-- <ImageCounter num={1} /> enable/disable the rule; a disabled rule has no effect when rules are applied
-- <ImageCounter num={2} /> delete the rule
-- <ImageCounter num={3} /> duplicate the rule
-- <ImageCounter num={4} /> simulate the rule
+- <ImageCounter color="#B45309" num={1} /> enable/disable the rule; a disabled rule has no effect when rules are applied
+- <ImageCounter color="#B45309" num={2} /> delete the rule
+- <ImageCounter color="#B45309" num={3} /> duplicate the rule
+- <ImageCounter color="#B45309" num={4} /> simulate the rule

@@ -5,79 +5,110 @@ hide_table_of_contents: true
 ---
 
 import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
 
-After completing the previous steps your system is now ready for it's first real monitoring tasks.
+After completing the previous steps, your system is ready for its first real monitoring tasks.
+In this last step of the Quick Start Guide you create the monitoring configuration of the *Central Management* server itself, add its network interfaces
+and deploy the configuration so that monitoring starts.
 
 :::tip
 
-Study our [Monitoring Principles](../monitoring-resources/monitoring-principles.md) and the [Deploy Monitoring Configuration](../monitoring-resources/export-configuration.mdx) 
+Study our [Monitoring Principles](../monitoring-resources/monitoring-principles.md) and the [Deploy Monitoring Configuration](../monitoring-resources/export-configuration.mdx)
 process to get a better understanding of the main concepts of *Monitoring with i-Vertix*.
 
 :::
 
-We provide several ways of creating your monitoring configuration:
+<details>
+<summary>Other ways to create your monitoring configuration</summary>
 
-- [the default, manual way](#manually-configure-your-first-host)
+Besides the manual way described on this page, several discovery features help you to onboard many resources at once:
+
 - [a network topology discovery to onboard network devices](../monitoring-resources/discovery/nedi.mdx)
-- [a network scan using nmap and snmp](../monitoring-resources/discovery/host-discovery.md)
-- [vmware discovery to onboard whole vmware datacenters](../monitoring-resources/discovery/vmware-discovery.mdx) in combination with the [further virtual machine OS scan](../monitoring-resources/discovery/vmware-os-discovery.md)
-- [meraki discovery to import your cisco meraki ecosystem](../monitoring-resources/discovery/meraki-discovery.mdx)
-- [a easy-to-use service discovery](../monitoring-resources/discovery/service-discovery.mdx) to increase the monitoring quality of your monitored servers and devices
+- [a network scan using nmap and SNMP](../monitoring-resources/discovery/host-discovery.md)
+- [VMware discovery to onboard whole VMware datacenters](../monitoring-resources/discovery/vmware-discovery.mdx), in combination with the [virtual machine OS scan](../monitoring-resources/discovery/vmware-os-discovery.md)
+- [Meraki discovery to import your Cisco Meraki ecosystem](../monitoring-resources/discovery/meraki-discovery.mdx)
+- [cloud discovery to onboard cloud and SaaS resources](../monitoring-resources/discovery/cloud-discovery/cloud-discovery-wizard.mdx) such as AWS, Azure, Cisco Webex, VMware VeloCloud, ExtremeCloud IQ and Proxmox VE
+- [an easy-to-use service discovery](../monitoring-resources/discovery/service-discovery.mdx) to increase the monitoring quality of your monitored servers and devices
 
-To start off, let's create the monitoring configuration for the *Central Management* server itself by hand.
+</details>
 
----
+:::info[Before you start]
 
-## Manually configure your first host
+Make sure the following plugin pack is installed:
 
-1. Make sure you have the following plugin pack installed:
+```text
+i-Vertix4 Monitoring Central
+```
 
-    ```text
-    i-Vertix4 Monitoring Central
-    ```
+Installing plugin packs is part of the [previous chapter](./plugin-store-init.mdx) of the *Quick Start Guide* and is fully described in the [Plugin Packs Guide](../monitoring-resources/plugin-packs.mdx).
 
-    :::tip
+:::
 
-    The process of installing plugin packs was part of [this previous chapter](./plugin-store-init.mdx) of the *Quick Start Guide* or is fully described in the [Plugin Packs Guide](../monitoring-resources/plugin-packs.mdx).
+## Step 1: Create the host
 
-    :::
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Hosts", "Hosts"]} />.
+2. Click the `Add` button above the list to open the form for creating a new host.
+3. Fill in the following information on the **Host Configuration** tab:
 
-2. Navigate to <Breadcrumb crumbs={["Configuration", "Hosts"]} />
-3. Click the `Add` button on top of the list to open the form for creating a new host
-4. Fill in following information:
+    ![Host configuration form](../assets/quick-start/host-form-central.png)
 
-    ![Host Configuration](../assets/quick-start/monitor_central_poller.png)
+    - <ImageCounter num={1} disableMargin /> **Name**: the *device name* / *host name* (no spaces allowed), for example `central`.
+    - <ImageCounter num={2} disableMargin /> **Alias**: an alternative, readable name, for example `Central Management`.
+    - <ImageCounter num={3} disableMargin /> **Address**: the IP address or FQDN of the host. For the Central Management server itself, enter `127.0.0.1`.
+    - <ImageCounter num={4} disableMargin /> `Resolve`: if you entered an FQDN, click it to check whether the system is able to resolve the host name.
+    - <ImageCounter num={5} disableMargin /> **Monitoring server**: the Poller that monitors the host. Select `Central`.
+    - <ImageCounter num={6} disableMargin /> **Templates**: click `+ Add a new entry` and select `i-Vertix4-Monitoring-Central` from the dropdown list.
+    - <ImageCounter num={7} disableMargin /> **Create Services linked to the Template too**: select `Yes`.
 
-    - **Name:** insert the ***device name*** / ***host name*** (no spaces allowed)
-    - **Alias:** insert an ***alternative name*** / ***readable name***
-    - **IP Address / DNS:** IP address or FQDN of the host (insert ***127.0.0.1*** in this case). If you enter a FQDN you can click on `Resolve` to check if the system is able to resolve the hostname
-    - **Monitored from:** select ***Central*** from the dropdown menu
-    - **Templates:** Click ***Add a new entry*** and select `i-Vertix4-Monitoring-Central` from the dropdown list
-    - **Create Services linked to the Template too:** select **Yes**
-
-5. Click `Save` to add the new host
+4. Click <ImageCounter num={8} disableMargin /> `Save` to add the new host.
 
 The monitoring configuration for the *Central Management* server is now created.
-Most of the configuration comes from the assigned *Host Template*: snmp community & version, the default readonly credentials for the database and default ports.
-In combination with the applied *Create Services linked to the Template too* the most relevant monitoring services are automatically created, such as:
-CPU, important storages, inodes, RAM, ntp, swap, load, uptime, important processes providing the monitoring service and the database.
+Most of the configuration comes from the assigned *host template*: SNMP community and version, the default read-only credentials for the database and the default ports.
+Thanks to *Create Services linked to the Template too*, the most relevant monitoring services are created automatically, such as
+CPU, important storages, inodes, RAM, NTP, swap, load, uptime, the processes providing the monitoring service, and the database.
 
-This example shows the true power of *Plugin Packs* and the *monitoring templates* they bring along.
+This example shows the true power of *plugin packs* and the *monitoring templates* they bring along.
 
-To finish off this example, let's discover the server's *interfaces* and monitor them as well.
+:::note
 
-1. Navigate to <Breadcrumb crumbs={["Configuration", "Services", "Manual Discovery"]} />
-2. Select the *Host* you have created just now
+The fields of the other tabs (*Notification*, *Relations*, *Data Processing*, *Host Extended Infos*) and the remaining fields of the *Host Configuration* tab are inherited from the template and do not need to be changed for this example.
 
-    ![Service discovery](../assets/quick-start/central-service-discovery.png)
-3. Select the `os-linux-snmp-interfaces` *Discovery Template* and hit `Scan`
-4. Shortly after you should see the discovered *interfaces* which are configured on the *Central Management* system
+:::
 
-    ![Discovery results](../assets/quick-start/central-service-discovery-results.png)
+## Step 2: Discover and monitor the interfaces
 
-5. Check the boxes of *interfaces* you want to monitor and click `Sync with Monitoring`
+To finish off this example, discover the server's network *interfaces* and monitor them as well.
 
-Now you have monitored also the interfaces of your fresh *Central Management* server.
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Services", "Manual Discovery"]} />.
+2. Select the <ImageCounter color="#1F5FA8" num={1} disableMargin /> *host* you have just created.
 
-Let's *Export the Monitoring Configuration* now to start monitoring your first host.
-Please read [this quick guide on how to export the monitoring configuration for a poller](../monitoring-resources/export-configuration.mdx) 
+    ![Service discovery](../assets/quick-start/manual-discovery-scan-blue.png)
+
+3. Select the `os-linux-snmp-interfaces` <ImageCounter color="#1F5FA8" num={2} disableMargin /> *discovery template* and click <ImageCounter color="#1F5FA8" num={3} disableMargin /> `Scan`.
+4. Shortly after, the *interfaces* configured on the *Central Management* system are displayed.
+
+    ![Discovery results](../assets/quick-start/manual-discovery-results-green.png)
+
+5. <ImageCounter color="#2E7D32" num={1} disableMargin /> Check the boxes of the *interfaces* you want to monitor and click <ImageCounter color="#2E7D32" num={2} disableMargin /> `Update Monitoring Configuration`.
+
+The interfaces of your *Central Management* server are now part of the monitoring configuration as well.
+
+## Step 3: Deploy the configuration
+
+:::warning[Export the configuration]
+
+New hosts and services are only monitored after the configuration of the Poller has been exported.
+
+:::
+
+Export the monitoring configuration of the `Central` Poller to start monitoring your first host. Read
+[this quick guide on how to export the monitoring configuration for a poller](../monitoring-resources/export-configuration.mdx).
+
+After the export, the new host and its services appear in <Breadcrumb crumbs={["Monitoring", "Resources Status"]} />.
+The first check results are available after a few minutes.
+
+:::tip[Congratulations!]
+
+You have completed the Quick Start Guide. Continue with the [Monitoring Principles](../monitoring-resources/monitoring-principles.md) or with one of the discovery features listed above to onboard the rest of your infrastructure.
+
+:::

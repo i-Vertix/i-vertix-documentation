@@ -3,148 +3,185 @@ id: downtimes
 title: Planning downtimes
 ---
 
-## Adding downtime
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-### Concept
+A downtime is a period during which notifications for a resource are suspended. Use downtimes for planned maintenance
+(reboots, updates, hardware replacement, etc.) so that you do not receive false alerts while you are working on a
+host or service.
 
-Downtime is a period during which the notifications for a
-resource are disabled. Downtimes are used during a programmed
-maintenance operation. They save us from receiving false positive alerts.
+## Concept
 
-:::note
+During a downtime, the resource is still checked, but:
 
-It is important to select all the resources necessary to prevent false-positives and false-negatives. In addition, the time spent in this state is taken into account during the generation of the availability data.
-
-:::
+- no notifications are sent for it,
+- it is no longer displayed by the **Unhandled alerts** filter of the [Resources Status](../viewing-events/resources-status.md) page,
+- its line is highlighted in purple in the Resources Status page,
+- the time spent in downtime is taken into account when availability data is calculated.
 
 There are two types of downtime:
 
-- **Fixed** downtime: starts and stops at the planned time.
-- **Flexible** downtime: starts during the planned time window as soon as an incident is detected and finishes when the planned time in seconds expires.
+| Type         | Behaviour                                                                                                                                                                                           |
+|--------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Fixed**    | The downtime starts and ends exactly at the planned start and end times.                                                                                                                            |
+| **Flexible** | The downtime can start at any moment within the planned time window: it starts as soon as the resource enters a Not-OK status and lasts for the configured **Duration** (in seconds). |
 
-### Practice
+:::warning[Select all affected resources]
 
-There are several ways to define a downtime:
+When planning a maintenance, select every resource affected by the work (the host *and* its services, or all hosts
+behind a device that will be rebooted). Resources that are not in downtime will raise alerts and distort the
+availability data.
 
-- From the **Resources Status** page
-- From the detail sheets of a host or of the service
-- From the real-time monitoring interface
-- From the **Downtime** menu
+:::
 
-1. Go to **Monitoring > Resources Status**.
+There are several ways to set a downtime:
+
+- from the **Resources Status** page (recommended),
+- from the **Downtimes** page,
+- with a **recurrent downtime** for maintenance that repeats regularly,
+- from the deprecated Status Details pages.
+
+## Set a downtime from the Resources Status page
+
+1. Navigate to <Breadcrumb crumbs={["Monitoring", "Resources Status"]} />.
 2. Use one of the following methods:
-   - Select the object(s) that you want to define a downtime on, then click the **Set Downtime** button above the list of resources.
-   - Hover over the resource you want to define a downtime on, then click the **Set Downtime** icon that appears on the left.
+    - Select one or more resources using the checkboxes, then click the **Set downtime** button above the list of resources.
+    - Hover over the resource, then click the **Set downtime** icon that appears on the line.
 
-        ![image](../../assets/managing-alarms/downtime.gif)
+        ![Set downtime from the Resources Status page](../../assets/managing-alarms/downtime.gif)
 
-    The following window appears:
+3. The downtime window opens. Fill in the fields and confirm.
 
-    ![image](../../assets/managing-alarms/set_downtime.png)
+{/* TODO-SCREENSHOT: assets/managing-alarms/set-downtime-dialog.png — Set downtime dialog of the Resources Status page opened on a resource (needs live status data); markers: 1=From, 2=To, 3=Fixed, 4=Duration, 5=Comment, 6=option to also set the downtime on the services attached to the host (hosts only), 7=Set downtime button */}
+![Set downtime window](../../assets/managing-alarms/set_downtime.png)
 
-    -   The **From** and **To** fields define the beginning and end date of the downtime. Downtime cannot start or end after December 31, 2099, 11:59 pm.
+- <ImageCounter num={1} disableMargin /> **From**: start date and time of the downtime.
+- <ImageCounter num={2} disableMargin /> **To**: end date and time of the downtime. A downtime cannot start or end after December 31, 2099, 11:59 PM.
+- <ImageCounter num={3} disableMargin /> **Fixed**: if checked, the downtime is fixed. Otherwise, it is flexible.
+- <ImageCounter num={4} disableMargin /> **Duration**: only used for flexible downtimes; defines how long the downtime lasts once it has started.
+- <ImageCounter num={5} disableMargin /> **Comment**: explains why the downtime was set. It is displayed in the resource details and in the timeline.
+- <ImageCounter num={6} disableMargin /> **Services attached to host** option: only visible for hosts. When enabled, the downtime is also applied to all services of the host.
+- <ImageCounter num={7} disableMargin /> **Set downtime**: confirms the downtime.
 
-    -   If the **Fixed** box is checked the downtime is fixed. Otherwise, it is flexible.
+## Set a downtime from the Downtimes page
 
-    -   If the downtime is flexible, the **Duration** field defines the length of the downtime.
+The **Downtimes** page lists all current and scheduled downtimes and allows you to create downtimes for whole host
+groups, service groups or even all resources of a poller.
 
-    -   The **Comments** field can be used to indicate why the downtime is defined.
+Navigate to <Breadcrumb crumbs={["Monitoring", "Downtimes", "Downtimes"]} />.
 
-3.  Access the detail page of an object
-4.  In the category: **Commands**, click on **Schedule downtime for this host/service**
+![Downtimes list](../../assets/managing-alarms/downtimes-list-blue.png)
 
-    The following window appears:
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Filters**: filter the list by **Host Name**, **Service**, **Output** or **Author**, then click **Search**.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Display Finished Downtimes**: also lists downtimes that are already over.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Display Recurring Downtimes**: also lists downtimes created by [recurrent downtimes](#recurrent-downtimes).
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Add a downtime**: opens the form to create a new downtime.
 
-    ![image](../../assets/managing-alarms/downtime_popup.png)
+Click **Add a downtime**. The following form opens:
 
--   The **Host Name** field defines the host concerned by the downtime
--   The **Service** field defines the service concerned by the downtime
--   If the **Fixed** box is checked the downtime is fixed. Otherwise, it is flexible
--   If the downtime is flexible, the **Duration** field defines the length of the downtime
--   The **Start Time** and **End Time** fields define the beginning and end date of the downtime. Downtimes cannot start or end after December 31, 2099, 11:59 pm.
--   The **Comments** field can be used to indicate why the downtime is defined
+![Add a downtime form](../../assets/managing-alarms/downtime-add-form-green.png)
 
-1.  Go into the **Monitoring > Status Details > Hosts** (or **Services**) menu
-2.  Select the(s) object(s) on which you want to program a downtime period
-3.  In the **More actions…** menu, click on **Hosts : Set Downtime** or **Services : Set Downtime**
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Downtime type**: the type of object the downtime applies to: **Host**, **Services**, **Hostgroup**, **Servicegroup** or **Poller** (all resources monitored by the selected poller).
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Hosts** (or **Services**, **Hostgroups**, ...): the objects concerned by the downtime. The label of this field depends on the selected downtime type.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Fixed**: if checked, the downtime is fixed. Otherwise, it is flexible.
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **Duration**: length of a flexible downtime, with its unit.
+- <ImageCounter color="#2E7D32" num={5} disableMargin /> **Start Time**: start date and time of the downtime.
+- <ImageCounter color="#2E7D32" num={6} disableMargin /> **End Time**: end date and time of the downtime. A downtime cannot start or end after December 31, 2099, 11:59 PM.
+- <ImageCounter color="#2E7D32" num={7} disableMargin /> **Set downtime for hosts services**: if **Yes**, the downtime also applies to the services of the selected hosts.
+- <ImageCounter color="#2E7D32" num={8} disableMargin /> **Comments**: explains why the downtime was set. This field is mandatory.
 
-    The following window appears:
+:::note
 
-    ![image](../../assets/managing-alarms/downtime_popup.png)
+The start and end times are interpreted in the timezone configured in your user settings (as indicated in the form).
 
-    -   The **Host Name** field defines the host concerned by the downtime
-    -   The **Service** field defines the service concerned by the downtime
-    -   If the **Fixed** box is checked the downtime is fixed. Otherwise, it is flexible
-    -   If the downtime is flexible, the **Duration** field defines the length of the downtime
-    -   The **Start Time** and **End Time** fields define the beginning and end date of the downtime. Downtimes cannot start or end after December 31, 2099, 11:59 pm.
-    -   The **Comments** field can be used to indicate why the downtime is defined
+:::
 
-1.  Go into the **Monitoring > Downtimes > Downtimes** menu
-2.  Click on **Add a service downtime** or **Add a host downtime**
-
-    The following window appears:
-
-    ![image](../../assets/managing-alarms/downtime_popup.png)
-
-    -   The **Host Name** field defines the host concerned by the downtime
-    -   The **Service** field defines the service concerned by the downtime
-    -   If the **Fixed** box is checked the downtime is fixed. Otherwise, it is flexible
-    -   If the downtime is flexible, the **Duration** field defines the
-        length of the downtime
-    -   The **Start Time** and **End Time** fields define the beginning and end date of the downtime. Downtimes cannot start or end after December 31, 2099, 11:59 pm.
-    -   The **Comments** field can be used to indicate why the downtime is defined
+Click **Save** to schedule the downtime.
 
 ## Recurrent downtimes
 
-A downtime period is a time period during which the notifications to a host or a service are disabled. Downtime periods are convenient during maintenance operations on a host or a service: they allow us to avoid receiving false positive.
+A recurrent downtime is a downtime that repeats automatically according to a schedule, for example every night or
+on the first Sunday of each month.
 
-Recurrent Downtime periods are Downtime periods that recurs repetitively.
-
-E.g.: A back-up of the virtual machines is performed every day from 20h00 to midnight. This type of back-up has a tendency to saturate the CPU use of all the virtual machines. It is necessary to program recurrent Downtime periods on the services concerned to avoid receiving
-notifications from 20h00 to midnight.
-
-:::note
-
-The Downtime periods are taken into account in the calculation of the availability ratio of the resource in the **[Dashboard](../../events-alerts/viewing-events/create-custom-view.md)**.
-
-:::
-
-### Practice
-
-There are two types of Downtime periods:
-
--   The **fixed** downtime period: This means that the downtime period takes place during exactly the time period defined.
--   The **flexible** downtime period: This means that if during the time period defined the service or the host returns a Not-OK status the downtime period lasts a certain number of seconds (to be defined in the form) from the moment when the host or the status returns a Not-OK status.
-
-To add a recurrent downtime period go into the **Monitoring > Downtimes > Recurrent Downtimes** menu and click on **Add**.
-
-![image](../../assets/managing-alarms/recurrent_downtime.png)
-
-#### Configuration of Downtime periods
-
--   The **Name** and **Description** fields serve to give a name and describe the recurrent downtime period.
--   The **Enable** field serves to enable or disable the downtime period.
--   The **Periods** field serves to define one or more periods of recurrent downtime periods. To add a period, click on the symbol ![image](../../assets/managing-alarms/add_new_period.png).
-
-It is possible to choose three types of period:
-
--   Weekly: to choose the days of the week
--   Monthly: to choose the days of the month
--   Specific date: to choose specific dates
-
--   The **Days** field defines the day(s) concerned.
--   The **Time period** field contains the time period concerned (expressed in HH:MM - HH:MM).
--   The **Downtime type** field defines the type of downtime period desired.
+**Example**: a backup of all virtual machines runs every day from 20:00 to midnight and saturates their CPUs. To avoid
+receiving CPU alerts every evening, create a recurrent downtime from 20:00 to 24:00 on the services concerned.
 
 :::note
 
-It is possible to combine several types of periods within the same downtime period.
+Downtime periods are taken into account in the calculation of the availability ratio of the resources.
 
 :::
 
-#### Relations
+### Create a recurrent downtime
 
--   The **Linked with Hosts** list can be used to choose the host(s) concerned by the recurrent downtime period.
--   If **Linked with Host Groups** is chosen with the list Linked with the host group all the hosts belonging to this group are concerned by the recurrent downtime period.
--   The **Linked with Services** list can be used to choose the service(s) concerned by the recurrent downtime period.
--   If a service group is chosen with the list **Linked with Service Groups** all the services belonging to this group are concerned by the recurrent downtime period.
+Navigate to <Breadcrumb crumbs={["Monitoring", "Downtimes", "Recurrent downtimes"]} /> and click **Add**.
+
+#### Downtime Configuration tab
+
+![Recurrent downtime form](../../assets/managing-alarms/recurrent-downtime-form-purple.png)
+
+- <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Name**: name of the recurrent downtime (mandatory).
+- <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Alias**: description of the recurrent downtime.
+- <ImageCounter color="#6A1B9A" num={3} disableMargin /> **Enable**: enables or disables the recurrent downtime.
+- <ImageCounter color="#6A1B9A" num={4} disableMargin /> **Add new period**: adds a period to the recurrent downtime. You can combine several periods within the same recurrent downtime; each period gets its own tab (**Period 1**, **Period 2**, ...) that can be removed with the red cross.
+- <ImageCounter color="#6A1B9A" num={5} disableMargin /> **Period type**: how the days of the period are defined:
+    - **Weekly basis**: select days of the week,
+    - **Monthly basis**: select days of the month,
+    - **Specific date**: select specific dates.
+- <ImageCounter color="#6A1B9A" num={6} disableMargin /> **Days**: the day(s) concerned. The available choices depend on the period type.
+- <ImageCounter color="#6A1B9A" num={7} disableMargin /> **Time period**: start and end time of the downtime, in the format `HH:MM` - `HH:MM`.
+- <ImageCounter color="#6A1B9A" num={8} disableMargin /> **Downtime type**: **Fixed** or **Flexible**. For a flexible downtime, enter the duration and its unit.
+
+#### Relations tab
+
+Use the **Relations** tab to select the resources concerned by the recurrent downtime.
+
+![Recurrent downtime relations](../../assets/managing-alarms/recurrent-downtime-relations-orange.png)
+
+- <ImageCounter color="#B45309" num={1} disableMargin /> **Linked with Hosts**: the host(s) concerned by the recurrent downtime.
+- <ImageCounter color="#B45309" num={2} disableMargin /> **Linked with Host Groups**: all hosts belonging to the selected host groups are concerned.
+- <ImageCounter color="#B45309" num={3} disableMargin /> **Linked with Services**: the service(s) concerned by the recurrent downtime.
+- <ImageCounter color="#B45309" num={4} disableMargin /> **Linked with Service Groups**: all services belonging to the selected service groups are concerned.
+
+Click **Save** to create the recurrent downtime.
+
+:::tip[Use groups]
+
+Linking recurrent downtimes to host groups or service groups instead of individual objects means that new hosts or
+services added to these groups automatically inherit the maintenance window.
+
+:::
+
+<details>
+<summary>Set a downtime from the deprecated Status Details pages</summary>
+
+The deprecated monitoring pages are only available if **Use deprecated monitoring pages** is enabled in your user
+preferences (see [Events consoles](../viewing-events/event-console.md)).
+
+**From the host or service list**
+
+1. Navigate to <Breadcrumb crumbs={["Monitoring", "Status Details", "Hosts"]} /> (or **Services**).
+2. Select the object(s) on which you want to set a downtime.
+3. In the **More actions...** menu, click **Hosts: Set Downtime** or **Services: Set Downtime**.
+
+**From the detail page of an object**
+
+In the **Commands** category of the detail page of a host or service, click **Schedule downtime for this host/service**.
+
+In both cases the following window appears:
+
+![Downtime window of the deprecated pages](../../assets/managing-alarms/downtime_popup.png)
+
+- **Host Name**: the host concerned by the downtime.
+- **Service**: the service concerned by the downtime.
+- **Fixed**: if checked, the downtime is fixed. Otherwise, it is flexible.
+- **Duration**: length of a flexible downtime.
+- **Start Time** and **End Time**: beginning and end of the downtime (not later than December 31, 2099, 11:59 PM).
+- **Comments**: why the downtime is defined.
+
+</details>
+
+## Related pages
+
+- [Acknowledging a problem](./acknowledge.md)
+- [Resources Status page](../viewing-events/resources-status.md)

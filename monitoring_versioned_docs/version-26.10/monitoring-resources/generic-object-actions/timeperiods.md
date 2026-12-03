@@ -3,77 +3,95 @@ id: timeperiods
 title: Time periods
 ---
 
-## Definition
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-Time periods define a time interval for each day of the week.
-They enable the functionality of the scheduler over a given period of time.
-They apply to two types of actions:
+<Breadcrumb crumbs={["Configuration", "Users", "Time Periods"]} />
 
-* execution of check commands
-* sending of notifications.
+A time period defines time ranges for each day of the week, plus optional exceptions (holidays, special days, ...).
+Time periods define **when** the monitoring engine acts. They are used for:
 
-## Configuration
+- the execution of checks (**Check Period** of hosts, services and their templates);
+- the sending of notifications (**Notification Period** of hosts, services, templates and contacts, and
+  **Escalation Period** of [escalations](../../events-alerts/managing-notifications/escalation.md)).
 
-To configure a time period, go to **Configuration > Users > Time periods**.
+The following time periods exist by default: `24x7` (always), `none` (never), `workhours` and `nonworkhours`.
 
-1. In the **Time Period Name** and **Alias** fields, enter a name and a description.
+## Create a time period
 
-2. In the **Basic Settings** section, for each day of the week, define the time periods during which the checks and notifications will be enabled. (Use the [syntax described below](#syntax-of-a-time-period)). 
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Users", "Time Periods"]} /> and click **Add** (or click an
+   existing time period to modify it).
+2. Fill in the **General Information** tab.
+3. If needed, add exceptions on the **Time Range Exceptions** tab.
+4. Click **Save**.
+5. [Export the configuration](../export-configuration.mdx).
 
-    - These definitions are applied each week, indefinitely.
-    - If you leave the field blank for a particular day, no monitoring will take place on that day for actions to which that time period applies.
+### General Information tab
 
-3. Use the [**Time Range Exceptions** tab](#time-range-exceptions-tab) to include days that would not normally belong to the time period.
+![Time period - general information](../../assets/monitoring-resources/timeperiods/timeperiod-form-general.png)
 
-4. Once you have created your time period, you can use it:
-    - In the **Check Period** field for hosts, host templates, services and service templates.
-    - In the **Notification Period** field for notifications defined for hosts, host templates, services, service templates, contacts, or in the **Escalation Period** field for an escalation of notifications. 
-
-### Syntax of a time period
-
-Use the following characters to define time periods:
-
-* The character **“:”** separates the hours from the minutes. E.g.: HH:MM
-* The character **“-”** indicates continuity between two time periods
-* The character **”,”** separates two time periods
-
-Here are a few examples:
-
-* 24 hours a day and 7 days a week: 00:00-24:00 (to be applied to every day of the week).
-* From 08h00 to 12h00 and from 14h00 to 18h45 on weekdays: 08:00-12:00,14:00-18:45 (to be applied to weekdays only).
-
-![image](../../assets/monitoring-resources/organizing-hosts-and-services/05timeperiod.png)
+- <ImageCounter num={1} disableMargin /> **Time Period Name** and <ImageCounter num={2} disableMargin /> **Alias**: the
+  name and the description of the time period.
+- **Basic Settings**: for each day of the week, the time ranges during which the time period is active, using the
+  [syntax described below](#syntax-of-a-time-range). These definitions apply every week.
+  - <ImageCounter num={3} disableMargin /> a day left empty is **not** part of the time period: no checks or
+    notifications happen on that day for the objects using this period.
+  - <ImageCounter num={4} disableMargin /> for example `09:00-17:00` on working days.
+- <ImageCounter num={5} disableMargin /> **Timeperiod templates**: other time periods whose definitions are included
+  in this one.
 
 ### Time Range Exceptions tab
 
-The **Time Range Exceptions** tab allows you to include exceptional days in the time period. The periods you define here override the definition of regular days defined in **Basic Settings**.
+Exceptions add specific days to the time period. The ranges defined here **override** the regular days of the
+**Basic Settings**.
 
-Example: An administrator wants to define a time period which covers the times when the offices are closed, i.e.:
+![Time period - exceptions](../../assets/monitoring-resources/timeperiods/timeperiod-form-exceptions-blue.png)
 
-* From 18h00 to 07h59 on weekdays
-* Round the clock at weekends
-* National holidays and exceptional closure days.
-
-To be able to define the national holiday days and the exceptional closure days, it is necessary to use the exceptions.
-
-To add an exception, in the **Exceptions** field, click on **Add new entry**. For each exceptional day, you will need to define a time period. 
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **+ Add new entry**: adds an exception.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Days**: the day(s) concerned (see the [examples](#exception-examples)).
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Time Range**: the time ranges for these days.
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> removes the exception.
 
 :::info
 
-Use the following syntax to exclude whole days from the supervision: 00:00-00:00.
+Use the time range `00:00-00:00` to exclude whole days from the time period.
 
 :::
 
-The table below shows some possible examples :
+For example, to define a time period covering the times when the offices are closed, you need:
 
-| Day(s)            | Time period             | Meaning                                                   |
-| ----------------- | ----------------------- | --------------------------------------------------------- |
-| january 1         | 00:00-24:00             | All day on the 1st of January, every year.                |
-| 2014-02-10        | 00:00-24:00             | All day on 10 February 2014                               |
-| july 1 - august 1 | 00:00-24:00             | All day, every day from July 1 to August 1, every year    |
-| november 30       | 08:00-19:00             | From 08h00 to 19h00 every November 30, every year         |
-| day 1 - 20        | 00:00-24:00             | All day from the 1st to the 20th of every month           |
-| saturday -1       | 08:00-12:00,14:00-18:45 | Every last Saturday of the month during opening hours     |
-| monday -2         | 00:00-24:00             | All day every second to last Monday of the month          |
-| june 6 - june 21  | 00:00-00:00             | Do not supervise all day, every day from June 6th to the 21st        |
-| june 12           | 00:00-08:00,18h00-24:00 | Supervise every June 12th, except between 08h00 and 18h00 |
+- 18:00 to 07:59 on weekdays and round the clock at weekends, in the **Basic Settings**;
+- national holidays and exceptional closure days, as **exceptions**.
+
+## Syntax of a time range
+
+- `:` separates hours from minutes: `HH:MM`.
+- `-` defines a continuous range between two times.
+- `,` separates two ranges.
+
+| Time range | Meaning |
+| --- | --- |
+| `00:00-24:00` | All day (apply it to every day for 24 hours a day, 7 days a week) |
+| `08:00-12:00,14:00-18:45` | From 08:00 to 12:00 and from 14:00 to 18:45 |
+| *(empty)* | Never on this day |
+
+### Exception examples
+
+| Day(s) | Time range | Meaning |
+| --- | --- | --- |
+| `january 1` | `00:00-24:00` | All day on January 1st, every year |
+| `2014-02-10` | `00:00-24:00` | All day on February 10, 2014 |
+| `july 1 - august 1` | `00:00-24:00` | All day, every day from July 1 to August 1, every year |
+| `november 30` | `08:00-19:00` | From 08:00 to 19:00 every November 30 |
+| `day 1 - 20` | `00:00-24:00` | All day from the 1st to the 20th of every month |
+| `saturday -1` | `08:00-12:00,14:00-18:45` | The last Saturday of every month, during opening hours |
+| `monday -2` | `00:00-24:00` | All day on the second to last Monday of every month |
+| `june 6 - june 21` | `00:00-00:00` | Never, every day from June 6 to June 21 |
+| `june 12` | `00:00-08:00,18:00-24:00` | Every June 12, except between 08:00 and 18:00 |
+
+:::note
+
+Time periods are evaluated in the timezone of the host (see the **Timezone** field of the
+[host form](../monitoring-hosts/create-host-manually.md#host-basic-information)).
+
+:::

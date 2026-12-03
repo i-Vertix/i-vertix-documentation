@@ -22,6 +22,9 @@ The upgrade consists of:
 - **Step 2**: post-upgrade tasks on the upgraded Oracle Linux 9 system
 - **Application Upgrade**: running the upgrade wizard in the web interface and updating the modules (Central only)
 
+Upgrade the Central server first, then the Pollers. All playbooks are started on the Central server:
+the Central playbooks upgrade the Central itself, the Poller playbook upgrades the Pollers remotely over SSH.
+
 ## Prerequisites
 
 :::warning
@@ -45,9 +48,12 @@ The upgrade playbooks check these requirements before changing anything and abor
 - less than 15GB are free on the root partition,
 - a development setup is detected (installed PHP Xdebug extension or `APP_ENV=dev` configured in `/usr/share/centreon`).
 
+The Poller playbook additionally skips every host of the inventory that is not a Poller (for example a Central server added by mistake)
+and reports it as failed: a Central server must be upgraded with the Central playbooks.
+
 ### Prepare the Upgrade
 
-Log into the system using ssh.
+Log into the Central server using ssh.
 The user needs to be able to run commands with sudo.
 
 Make sure that the version reported in the login banner is `4.3.0`.
@@ -76,7 +82,7 @@ This step performs the following actions:
 
 - updates all system packages and reboots the system if required
 - removes old kernel packages
-- installs and prepares leapp
+- installs and prepares leapp (a tested version of `leapp-upgrade-el8toel9` is installed and kept during the update)
 - replaces the 22.10 package repositories with the Oracle Linux 9 upgrade repositories
 - backs up `/root/.ssh`
 - runs the leapp upgrade to Oracle Linux 9 and reboots into the upgrade environment
@@ -86,7 +92,7 @@ Depending on hardware resources and time since last update this step can take up
 :::warning
 
 Pay close attention to the output of the ansible playbook execution.
-If packages were updated or a reboot is required, the reboot is scheduled automatically 1 minute after update completion
+If packages were updated or a reboot is required, the system reboots immediately after the update
 and the playbook stops.
 
 ![reboot required](../assets/upgrade/upgrade-from_4.3/step1_reboot_required.png)
@@ -126,7 +132,8 @@ This step performs the following actions:
 - resets DNF module streams left over from Oracle Linux 8
 - reinstalls the Remi repositories for Oracle Linux 9
 - restores `/root/.ssh` if the upgrade changed it (the changed version is kept as `/root/.ssh.postupgrade-<timestamp>`)
-- if the *Network Configuration Backup* module is installed, updates and restarts the configuration backup service (oxidized)
+- if the *Network Configuration Backup* module is installed and the upgrade brought a new minor version of the configuration backup service (oxidized), runs its update script and restarts the service
+- restarts the services `php-fpm`, `httpd`, `cbd` and `gorgoned`
 - reboots the system 1 minute after completion if the crypto policy was changed
 
 This step should not take more than a few minutes.
@@ -181,42 +188,73 @@ The poller upgrade should be performed **after** the Central server upgrade is c
 
 :::info
 
-Each *Poller* is upgraded locally: log into every *Poller* using ssh and execute the following steps on it.
+The Pollers are upgraded **from the Central server**: run the following commands in the CLI of the Central server.
+The playbook connects to every Poller as `root` over SSH and upgrades several Pollers in parallel.
+You do not need to install the upgrade scripts on the Pollers.
 
 :::
 
 ### Prepare the Upgrade
 
-Install the automated upgrade scripts on the *Poller* as described in [Prepare the Upgrade](#prepare-the-upgrade).
+The playbook upgrades all hosts of the `poller` group of the Ansible inventory `/etc/ansible/hosts` on the Central server.
+This inventory is generated automatically every hour from the list of **enabled** Pollers of the monitoring configuration.
 
-### Upgrade Step 1
+1. Update the inventory, so that it contains the current list of Pollers:
 
-Launch the first step of the Poller upgrade with following command:
+    ```bash
+    sudo /opt/i-vertix/scripts/i-vertix/update_ansible-hosts.sh
+    ```
+
+2. Check that all Pollers to upgrade are listed in the `[poller]` group:
+
+    ```bash
+    sudo cat /etc/ansible/hosts
+    ```
+
+3. Check that the Central server can reach every Poller:
+
+    ```bash
+    sudo ansible poller -m ping
+    ```
+
+    Every Poller must answer with `SUCCESS` / `"ping": "pong"`. Otherwise check the network connection and the SSH port of the Poller,
+    and make sure the `root` user of the Central server can log in to the Poller as `root` with its SSH key.
+
+### Upgrade the Pollers
+
+Launch the Poller upgrade with the following command:
 
 ```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-poller-step1.yml -e leapp_reboot=true
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-poller.yml
 ```
 
-As on the Central server, this step updates all packages and runs the leapp upgrade to Oracle Linux 9.
-If the *Poller* reboots after updating packages, log in using ssh again and run the same command a second time.
+The playbook asks for the number of Pollers to upgrade in parallel (`Enter number of hosts to upgrade in parallel`).
+Press `Enter` to accept the default of `5`, or enter another number.
+
+To upgrade only one Poller (for example to test the upgrade first), add the option `--limit` with the name of the Poller as listed in the inventory:
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-poller.yml --limit Poller1
+```
+
+For every Poller the playbook performs the whole upgrade in one run, including all reboots:
+
+1. the same checks and preparation as [step 1](#upgrade-step-1) on the Central server: update of all packages (with a reboot if required),
+   removal of old kernels, installation of leapp, temporary upgrade repositories, backup of `/root/.ssh` and the leapp upgrade
+2. a reboot into the leapp upgrade environment. The playbook waits until the Poller is back on Oracle Linux 9 (up to 2 hours)
+3. the post-upgrade tasks of [step 2](#upgrade-step-2): the crypto policy is set to `LEGACY`, the temporary repositories are removed,
+   module streams left over from Oracle Linux 8 are reset, `/root/.ssh` is restored if the upgrade changed it and the services are restarted.
+   If the crypto policy was changed, the Poller reboots once more
 
 :::warning
 
-On a *Poller*, the system only reboots into the leapp upgrade environment automatically when the option `-e leapp_reboot=true` is given.
-Without it, the playbook ends after the leapp upgrade and you have to reboot the *Poller* manually with `sudo reboot` to complete the upgrade.
+The leapp upgrade of a Poller can take well over 30 minutes. The Poller cannot be reached and does not monitor during this time.
+Do not interrupt the playbook and do not reboot the Poller manually.
 
 :::
 
-### Upgrade Step 2
-
-After the *Poller* has rebooted, log in using ssh again and execute the second step using this command:
-
-```bash
-sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-poller-step2.yml
-```
-
-As on the Central server, this step performs the post-upgrade tasks. On a *Poller* the crypto policy is set to `LEGACY`.
-If the crypto policy was changed, the *Poller* reboots 1 minute after completion.
+If the upgrade of a Poller fails after the leapp upgrade (the Poller already runs Oracle Linux 9), run the playbook again for this Poller with `--limit`:
+it skips the leapp upgrade and only repeats the post-upgrade tasks.
 
 ### Verify Poller Upgrade
 

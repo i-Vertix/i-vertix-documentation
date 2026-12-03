@@ -3,12 +3,16 @@ id: concepts
 title: Possible statuses of a resource
 ---
 
-Statuses show the availability of a host, and the availability or performance of a service. Each status has a
-precise meaning for the resource.
+import Breadcrumb from "../../../../src/components/Breadcrumb";
 
-* The statuses and states of a resource
-can be seen on page [Resources Status](resources-status.md). You can filter the page according to these statuses and to certain states.
-* Some statuses are determined according to user-defined thresholds.
+Every monitored resource has a **status**: it shows the availability of a host, and the availability or performance
+of a service. Each status has a precise meaning. In addition, a resource can be in a particular **state**
+(acknowledged, in downtime, flapping) and its status has a **type** (SOFT or HARD).
+
+- The statuses and states of resources are displayed on the <Breadcrumb crumbs={["Monitoring", "Resources Status"]} /> page (see [Resources Status page](resources-status.md)). You can filter this page according to statuses, states and status types.
+- Some statuses are determined according to user-defined thresholds (for example the warning and critical thresholds of a service).
+
+## Statuses
 
 ### Host status
 
@@ -19,7 +23,7 @@ The table below summarizes all the possible statuses for a host.
 | <span style={{color:'#88b917'}}>UP</span>          | The host is available and reachable                                                           |
 | <span style={{color:'#e00b3d'}}>DOWN</span>        | The host is unavailable                                                                       |
 | <span style={{color:'#818185'}}>UNREACHABLE</span> | The host is unreachable: it [depends](../../events-alerts/managing-notifications/dependencies.md) on a host whose status is **DOWN**  |
-| <span style={{color:'#2ad1d4'}}>PENDING</span>     | The host has just been created and has not been checked yet by the monitoring engine |
+| <span style={{color:'#2ad1d4'}}>PENDING</span>     | The host has just been created and has not been checked yet by the monitoring engine          |
 
 ### Service status
 
@@ -37,42 +41,39 @@ The table below summarizes all the possible statuses for a service.
 
 In addition to their status, resources can be in several states:
 
-* [Acknowledged](../../events-alerts/managing-alarms/acknowledge.md): indicates that the incident on the service or on the host has been taken into account by a user. Acknowledged resources have a yellow background.
-* [In downtime](../../events-alerts/managing-alarms/downtimes.md): indicates that notifications are temporarily stopped. A downtime can be [planned in advance](../../events-alerts/managing-alarms/downtimes.md#recurrent-downtimes) to avoid receiving alerts during maintenance periods, or be set following an incident. Resources in downtime have a purple background.
-* [Flapping](../../events-alerts/managing-notifications/flapping.md): indicates that the status change
-percentage of the resource is very high. This percentage is obtained
-    from calculations performed by the network monitoring engine.  Flapping resources have the following icon in their **Details** panel:
-    ![image](../../assets/alerts/concepts/flapping_icon.png)
+* [Acknowledged](../../events-alerts/managing-alarms/acknowledge.md): the incident on the service or host has been taken into account by a user. Acknowledged resources have a yellow background.
+* [In downtime](../../events-alerts/managing-alarms/downtimes.md): notifications are temporarily stopped. A downtime can be [planned in advance](../../events-alerts/managing-alarms/downtimes.md#recurrent-downtimes) to avoid receiving alerts during maintenance periods, or be set following an incident. Resources in downtime have a purple background.
+* [Flapping](../../events-alerts/managing-notifications/flapping.md): indicates that the status change percentage of
+  the resource is very high. This percentage is calculated by the monitoring engine. Flapping resources have the
+  following icon in their **Details** panel: ![Flapping icon](../../assets/alerts/concepts/flapping_icon.png)
 
 ## Status types
 
 The status of a resource can have one of these 2 types:
 
-* SOFT: Signifies that an incident has just been detected and that it has to be confirmed.
-* HARD: Signifies that the status of the incident is confirmed. Once the status is confirmed, the notification process is engaged (sending of an email, SMS, etc.).
+* **SOFT**: an incident has just been detected and still has to be confirmed.
+* **HARD**: the status of the incident is confirmed. Once the status is confirmed, the [notification process](../managing-notifications/how-notifications-works.md) starts (sending of an email, SMS, etc.).
 
 You can filter the view on the [Resources Status](resources-status.md) page according to the status type.
 
 ### Explanation
 
-An incident (Not-OK status) is confirmed as soon as the number of
-validation attempts has reached its end. The configuration of a resource
-(host or service) requires a regular check interval, a number of
-attempts to confirm a Not-OK status and an irregular check interval. As
-soon as the first incident is detected, the state is "SOFT" until its
-confirmation into "HARD", triggering the notification process.
+An incident (Not-OK status) is confirmed as soon as the configured number of check attempts has been reached. The
+configuration of a resource (host or service) defines a normal check interval, a number of attempts needed to confirm
+a Not-OK status (**Max Check Attempts**), and a retry check interval used while the problem is not yet confirmed. As
+soon as the first incident is detected, the status type is SOFT until the problem is confirmed and becomes HARD, which
+triggers the notification process. See [Configuring notification](../managing-notifications/configuring-notification.md#step-1-scheduling-options)
+for where these settings are configured.
 
-Example:
-
-A service has the following check settings:
+**Example**: a service has the following check settings:
 
 * Max check attempts: 3
 * Normal check interval: 5 minutes
 * Retry check interval: 1 minute
 
-Let us imagine the following scenario:
+Consider the following scenario:
 
-![image](../../assets/alerts/concepts/soft_hard_states.png)
+![SOFT and HARD states](../../assets/alerts/concepts/soft_hard_states.png)
 
 | Time | Check attempt | Status   | Status type | State change | Note                                                                                                                                                                                                          |
 |------|---------------|----------|-------|--------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -85,5 +86,5 @@ Let us imagine the following scenario:
 | t+22 | 1/3           | OK       | HARD  | Yes          | Service experiences a HARD recovery. Event handlers execute and a recovery notification is sent out.                                                                                                          |
 | t+27 | 1/3           | OK       | HARD  | No           | Service is still OK.                                                                                                                                                                                          |
 | t+32 | 1/3           | UNKNOWN  | SOFT  | Yes          | Service is detected as changing to a SOFT non-OK state. Event handlers execute.                                                                                                                               |
-| t+33 | 2/3           | OK       | SOFT  | Yes          | Service experiences a SOFT recovery. Event handlers execute, but notification are not sent, as this wasn't a "real" problem. State type is set HARD and check # is reset to 1 immediately after this happens. |
+| t+33 | 2/3           | OK       | SOFT  | Yes          | Service experiences a SOFT recovery. Event handlers execute, but notifications are not sent, as this wasn't a "real" problem. State type is set HARD and check # is reset to 1 immediately after this happens. |
 | t+34 | 1/3           | OK       | HARD  | No           | Service stabilizes in an OK state. |

@@ -3,20 +3,37 @@ id: setup-central-poller
 title: Setup Central and Pollers
 ---
 
+import Breadcrumb from "../../../src/components/Breadcrumb";
 import ImageCounter from "../../../src/components/ImageCounter";
 
-After you have made sure that your organization fulfills the [requirements](./requirements.mdx) you can now start with the setup of your *i-Vertix Monitoring* solution.
-This guide only describes the minimum steps to install and configure the system. For a more detailed installation, check the complete [Installtion Guide](../installation/before-you-start/platform.md).
+After you have made sure that your organization fulfills the [requirements](./requirements.mdx), you can start with the setup of your *i-Vertix Monitoring* solution.
+This guide only describes the minimum steps to install and configure the system. For more details, each section links to the complete [Installation Guide](../installation/before-you-start/platform.md).
 
 :::note
 
-The following steps assume you already know which architecture you are about to install and how much resources you need for each virtual appliance as listed in the [requirements](./requirements.mdx).
+The following steps assume that you already know which architecture you are going to install and how many resources each virtual appliance needs, as listed in the [requirements](./requirements.mdx).
 
 :::
 
+<details>
+<summary>Overview of the setup steps</summary>
+
+| # | Step | Central Manager | Smart Poller | Where |
+| - | ---- | :-------------: | :----------: | ----- |
+| 1 | Import the appliance | ✅ | ✅ | Hypervisor |
+| 2 | Console login | ✅ | ✅ | VM console |
+| 3 | Change default console password | ✅ | ✅ | i-Vertix menu |
+| 4 | Network configuration | ✅ | ✅ | i-Vertix menu |
+| 5 | Timezone and NTP | ✅ | ✅ | i-Vertix menu |
+| 6 | License activation | ✅ | — | i-Vertix menu |
+| 7 | First web login and password change | ✅ | — | Web interface |
+| 8 | Attach the Poller to the Central | — | ✅ | Web interface + Poller console |
+
+</details>
+
 ## Import the Central Management System
 
-Our sales team should have sent you a *.ova* file (or similar) for the *Central Manager* system to download.
+Our sales team sends you an *.ova* file (or similar) for the *Central Manager* system to download.
 Once the file has been downloaded, import the appliance into your hypervisor and assign the calculated hardware resources to the new virtual machine.
 
 :::tip
@@ -25,25 +42,22 @@ Check our [import a virtual appliance](../installation/setup-central-poller/impo
 
 :::
 
-After the ova file is successfully imported, start the new virtual machine.
+After the OVA file has been imported successfully, start the new virtual machine.
 
 ### Login
 
-Open the console of the new virtual machine to perform the most important tasks.
-
-Use following default credentials for the first login:
+Open the console of the new virtual machine in your hypervisor and log in with the default credentials:
 
 * **User:** `admin`
+* **Password:** `changeme` (change it as soon as possible)
 
-* **Password:** `changeme` (change as soon as possible)
+After you have logged in successfully, the i-Vertix Central menu appears:
 
-After you have successfully logged in the i-Vertix Central menu should appear:
-
-![Menu](../assets/setup-startup-central-poller/central4_menu.png)
+![Central menu](../assets/setup-startup-central-poller/central-menu.png)
 
 :::info
 
-If the menu does not appear, you can always reopen it using following command:
+If the menu does not appear, you can always reopen it with the following command:
 
 ```bash
 menu
@@ -51,65 +65,86 @@ menu
 
 :::
 
+More details: [First CLI login](../installation/setup-central-poller/first-login.md).
+
 ### Change default password
 
-First things first: change the insecure default password to a new, secure password of your choice by selecting option `11) Set i-Vertix system passwords` from the menu.
+First things first: replace the insecure default password with a new, secure password of your choice by selecting option `11) Set i-Vertix system passwords` from the menu.
+See [How to modify the password](../installation/setup-central-poller/password-modification.md).
 
 ### Network configuration
 
-Enter option `6) Network settings` from the menu to enter the system network configuration.
+Select option `6) Network settings` from the menu to open the system network configuration (*nmtui*).
 
-![Network settings](../assets/setup-startup-central-poller/nmtui.png)
+![Network settings](../assets/setup-startup-central-poller/nmtui-main.png)
 
-Most importantly you need to assign an IP address to the new virtual machine along with internet access.
-Our [*Network configuration*](../installation/setup-central-poller/network-configuration.mdx) article explains how to use the network manager (nmtui).
+Assign a static IP address, gateway and DNS servers to the new virtual machine and make sure it has Internet access.
+Our [*Network configuration*](../installation/setup-central-poller/network-configuration.mdx) article explains how to use *nmtui* step by step.
 
 :::warning
 
-Internet access is needed to complete the initial system setup. In case no internet access is available, please ask our [support team](mailto:support@i-vertix.com) for a detailed offline procedure.
+Internet access is needed to complete the initial system setup. If no Internet access is available, ask our [support team](mailto:support@i-vertix.com) for a detailed offline procedure.
 
 :::
 
-It may be necessary to restart the virtual machine after completing the network settings configuration.
-
-After the network is configured you can also open a console connection via SSH to this virtual machine on port 22.
+It may be necessary to restart the virtual machine after completing the network configuration.
+Once the network is configured, you can also connect to the virtual machine via SSH (port 22).
 
 ### Change timezone
 
-By default the timezone `Europe/Rome` is configured. You can change the timezone by selecting option `5) i-Vertix settings` -> `2) change timezone` from the menu.
-The provided timezone must be an [official timezone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
+By default the timezone `Europe/Rome` is configured. Change it by selecting option `5) i-Vertix settings` → `2) change timezone` from the menu.
+The timezone must be an [official timezone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
 
-After changing the timezone, realod the system time by selecting option `5) i-Vertix settings` -> `1) NTP time settings` from the menu.
+If the appliance cannot reach the public NTP pool, configure your own NTP servers with option `5) i-Vertix settings` → `1) NTP time settings`.
+See [NTP Configuration](../installation/setup-central-poller/ntp-configuration.md).
 
 ### License activation
 
-Open the license management by selecting option `9) i-Vertix license management`.
-Send the displayed UUID to our [support team](mailto:support@i-vertix.com). Shortly after you will receive a notification that your license is ready and can be downloaded.
-You can download the new license always from the license management using option `3) Download license key informations`.
+1. Open the license management with option `9) i-Vertix license management`.
+2. Send the displayed **UUID** to our [support team](mailto:support@i-vertix.com). Shortly after, you receive a notification that your license is ready.
+3. Download the license with option `3) Download license key informations`.
+4. Restart the system to fully activate it.
 
-To fully activate your system after activating the license please restart the system.
+See [License activation](../installation/setup-central-poller/license.md) for the details.
 
-### Access to Web console
+:::tip
 
-Open any browser and enter the host address of the Central Manager. A login form should appear to which you can insert following default credentials to log in as admin:
+Optionally, configure the SMTP relay now with option `7) SMTP settings (e-mail)`, so that the Central Manager can send e-mails. See [SMTP Configuration](../installation/setup-central-poller/smtp-configuration.md).
 
-* **Username:** `admin`
-* **Password:** `ChangeMe$2024`
+:::
 
-![i-Vertix web login](../assets/configuring-smart-poller/ivertix-web-login.png)
+### Access to the web console
 
-After you have successfully logged in, immediately change your password:
+Open a browser and enter the address of the Central Manager (for example `https://192.168.1.10/centreon`). Log in with the default credentials:
 
-1. Click the user icon in the top right corner of the page and select `Edit Profile`
-    ![Header](../assets/configuring-smart-poller/user-change-pwd-1.png)
-    ![Edit Profile](../assets/configuring-smart-poller/user-change-pwd-2.png)
-2. Insert a new <ImageCounter num={1} disableMargin /> strong password
-3. Retype your new <ImageCounter num={2} disableMargin /> strong password
-4. Save the form
+![i-Vertix web login](../assets/installation/web-access/login-page.png)
+
+* <ImageCounter num={1} disableMargin /> **Alias:** `admin`
+* <ImageCounter num={2} disableMargin /> **Password:** `ChangeMe$2024`
+* <ImageCounter num={3} disableMargin /> Click `Connect`.
+
+After you have logged in successfully, immediately change your password:
+
+1. Click the <ImageCounter color="#1F5FA8" num={1} disableMargin /> user icon in the top right corner of the page and select <ImageCounter color="#1F5FA8" num={2} disableMargin /> `Edit profile`
+   (or navigate to <Breadcrumb crumbs={["Administration", "Parameters", "My Account"]} />).
+
+    ![User menu - Edit profile](../assets/quick-start/user-menu-edit-profile-blue.png)
+
+2. Fill in the *Password Management* section:
+
+    ![My Account - Password Management](../assets/quick-start/my-account-password-green.png)
+
+    - <ImageCounter color="#2E7D32" num={1} disableMargin /> **Current password**: `ChangeMe$2024`
+    - <ImageCounter color="#2E7D32" num={2} disableMargin /> **Password**: your new, strong password
+    - <ImageCounter color="#2E7D32" num={3} disableMargin /> **Confirm Password**: your new password again
+
+3. Save the form.
+
+See [First access to Web console](../installation/first-web-access.md) for more details.
 
 ---
 
-You can now proceed with the [*Plugin Store Configuration*](./plugin-store-configuration.mdx) in case you don't have to set up *i-Vertix Pollers* or if you want to do that later.
+If you do not need *i-Vertix Pollers*, or want to set them up later, you can now proceed with the [*Plugin Store Configuration*](./plugin-store-configuration.mdx).
 
 ---
 
@@ -117,38 +152,31 @@ You can now proceed with the [*Plugin Store Configuration*](./plugin-store-confi
 
 :::tip
 
-Repeat the following steps for every poller you need to install
+Repeat the following steps for every Poller you need to install.
 
 :::
 
-Our sales team should have sent you a *.ova* file (or similar) for the *i-Vertix Poller* system to download.
-Once the file has been downloaded, import the appliance into your hypervisor and assign the calculated hardware resources to the new virtual machine.
+Our sales team sends you an *.ova* file (or similar) for the *i-Vertix Poller* system to download.
+Once the file has been downloaded, import the appliance into your hypervisor and assign the calculated hardware resources to the new virtual machine
+(see [import a virtual appliance](../installation/setup-central-poller/import-virtual-appliance.md)).
 
-:::tip
-
-Check our [import a virtual appliance](../installation/setup-central-poller/import-virtual-appliance.md) guide if you are not 100% sure how to import the appliance correctly.
-
-:::
-
-After the ova file is successfully imported, start the new virtual machine.
+After the OVA file has been imported successfully, start the new virtual machine.
 
 ### Login
 
-Open the console of the new virtual machine to perform the most important tasks.
-
-Use following default credentials for the first login:
+Open the console of the new virtual machine and log in with the default credentials:
 
 * **User:** `admin`
+* **Password:** `changeme` (change it as soon as possible)
 
-* **Password:** `changeme` (change as soon as possible)
+After you have logged in successfully, the i-Vertix Poller menu appears:
 
-After you have successfully logged in the i-Vertix Central menu should appear:
-
-![Menu](../assets/installation/ivertix-menu.png)
+{/* TODO-SCREENSHOT: assets/installation/console/poller-menu.png — current (26.10) i-Vertix menu of the Smart Poller after login; no markers */}
+![Poller menu](../assets/setup-startup-central-poller/ivertix-menu-v4.png)
 
 :::info
 
-If the menu does not appear, you can always reopen it using following command:
+If the menu does not appear, you can always reopen it with the following command:
 
 ```bash
 menu
@@ -158,33 +186,26 @@ menu
 
 ### Change default password
 
-First things first: change the insecure default password to a new, secure password of your choice by selecting option `10) i-Vertix Poller passwords` from the menu.
+Replace the default password by selecting option `10) i-Vertix Poller passwords` from the menu.
 
 ### Network configuration
 
-Enter option `6) Network settings` from the menu to enter the system network configuration.
-
-![Network settings](../assets/setup-startup-central-poller/nmtui.png)
-
-Most importantly you need to assign an IP address to the new virtual machine along with internet access.
-Our [*Network configuration*](../installation/setup-central-poller/network-configuration.mdx) article explains how to use the network manager (nmtui).
+Select option `6) Network settings` from the menu and configure the network exactly as for the Central Manager
+(see [*Network configuration*](../installation/setup-central-poller/network-configuration.mdx)).
 
 :::warning
 
-Internet access is needed to complete the initial system setup. In case no internet access is available, please ask our [support team](mailto:support@i-vertix.com) for a detailed offline procedure.
+The Poller must be able to communicate with the Central Manager on the ports listed in the [requirements](./requirements.mdx#used-ports).
 
 :::
 
-It may be necessary to restart the virtual machine after completing the network settings configuration.
-
-After the network is configured you can also open a console connection via SSH to this virtual machine on port 22.
+It may be necessary to restart the virtual machine after completing the network configuration.
+Once the network is configured, you can also connect to the virtual machine via SSH (port 22).
 
 ### Change timezone
 
-By default the timezone `Europe/Rome` is configured. You can change the timezone by selecting option `5) i-Vertix Poller settings` -> `2) change timezone` from the menu.
-The provided timezone must be an [official timezone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones).
-
-After changing the timezone, realod the system time by selecting option `5) i-Vertix Poller settings` -> `1) NTP time settings` from the menu.
+Select option `5) i-Vertix Poller settings` → `2) change timezone` from the menu, then reload the system time with `5) i-Vertix Poller settings` → `1) NTP time settings`.
+Use the same timezone as on the Central Manager.
 
 ### Connect Pollers to the Central Management
 
@@ -194,4 +215,6 @@ This step requires the finished setup of the [*Central Management System*](#impo
 
 :::
 
-Please read and run through the complete [Attach a Poller to the Central Management](../installation/attach-a-poller-to-a-central-server.mdx) process to add the new pollers to your monitoring system.
+Run through the complete [Attach a Poller to the Central Management](../installation/attach-a-poller-to-a-central-server.mdx) procedure to add the new Pollers to your monitoring system.
+
+Afterwards, continue with the [*Plugin Store Configuration*](./plugin-store-configuration.mdx).

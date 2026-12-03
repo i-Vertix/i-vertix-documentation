@@ -6,156 +6,192 @@ title: How to attach a Smart Poller to the Central Management
 import ImageCounter from "../../../src/components/ImageCounter";
 import Breadcrumb from "../../../src/components/Breadcrumb";
 
-## Add the new Poller
+A *Smart Poller* collects monitoring data on behalf of the *Central Manager* and forwards the results to it.
+Before a freshly installed Smart Poller can monitor anything, it must be registered on the Central Manager, its Broker and plugin path must be configured,
+and the Gorgone daemon on the Poller must receive the connection settings of the Central.
+This page walks you through all of these steps in the order they have to be performed.
 
-To attach a Smart Poller **i-Vertix4** to a Central Management, please follow these instructions:
+:::info[Before you start]
 
-1. Go to <Breadcrumb crumbs={["Configuration", "Pollers"]} />
-
-    ![Poller configuration](../assets/configuring-smart-poller/poller-attach-1.png)
-
-2. Click on `Add`
-
-    ![Poller Add](../assets/configuring-smart-poller/poller-attach-wizard-00.png)
-
-3. Select *Add a Centreon Poller* and then `Next`
-
-    ![Poller Add Step 1](../assets/configuring-smart-poller/poller-attach-wizard-01.png)
-
-4. Fill in the Poller information
-
-    ![Poller Add Step 2](../assets/configuring-smart-poller/poller-attach-wizard-02.png)
-
-    - <ImageCounter num={1} /> The new Poller name
-    - <ImageCounter num={2} /> The new Poller IP address
-    - <ImageCounter num={3} /> The i-Vertix Central IP address, please make sure the Poller is able to contact the Central with this IP address
-
-5. Click on `Apply` to Add the new Poller and return to the Poller List
-
-    ![Poller Add Step 3](../assets/configuring-smart-poller/poller-attach-wizard-03.png)
-
-:::tip
-
-When the Smart Poller is unable to directly contact the Central Server, due to specific network settings for example, it is possible to configure the Central to initiate the connection to the Poller's Broker instead.
-In this case the `Advanced: reverse Centreon Broker communication flow` option should be enabled.
-This option will automatically create a matching Input entry in the *central-broker-master* Broker configuration for the Central.
-For more information refer the [Additional configuration](#additional-configuration) section.
+- The Smart Poller appliance is imported, started and has a working network configuration
+  (see [Setup Central and Pollers](../quick-start-guide/setup-central-poller.mdx#import-the-poller-appliance)).
+- The Central Manager and the Smart Poller can reach each other on the ports listed in the
+  [Table of network flows](./before-you-start/technical-information.md#tables-of-platform-flows-centralpoller)
+  (by default TCP 5556 Central → Poller, TCP 22 Central → Poller and TCP 5669 Poller → Central).
+- You are logged in to the web interface of the Central Manager with an administrator account.
 
 :::
 
----
+## Step 1: Add the new Poller
 
-## Broker configuration
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Pollers"]} /> and click the <ImageCounter num={1} disableMargin /> `Add` button above the list.
+   This opens the Poller wizard.
 
-1. go to Configuration -> Pollers -> Broker configuration
+    ![Poller list - Add button](../assets/installation/attach-poller/poller-list-add.png)
 
-    ![Broker configuration](../assets/configuring-smart-poller/poller-attach-3.png)
+2. Select <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Add a Centreon Poller** and click <ImageCounter color="#1F5FA8" num={2} disableMargin /> `Next`.
 
-2. Click on the entry created for the new Poller, in this example **poller1-module**
+    ![Poller wizard - select a server type](../assets/installation/attach-poller/poller-wizard-step-1-blue.png)
 
-    ![Broker configuration](../assets/configuring-smart-poller/poller-attach-broker-00.png)
+3. Fill in the Poller information and click <ImageCounter color="#2E7D32" num={4} disableMargin /> `Next`:
 
-4. Set the field **"Event queue max size"** to **250000**
+    ![Poller wizard - configure a server](../assets/installation/attach-poller/poller-wizard-step-2-green.png)
 
-    ![Event queue](../assets/configuring-smart-poller/poller-attach-4.png)
+    - <ImageCounter color="#2E7D32" num={1} disableMargin /> **Server Name**: the name of the new Poller as it will be displayed in the monitoring interface (for example `poller-01`).
+    - <ImageCounter color="#2E7D32" num={2} disableMargin /> **Server address**: the IP address (or FQDN) of the Smart Poller. The Central Manager uses this address to connect to the Poller.
+    - <ImageCounter color="#2E7D32" num={3} disableMargin /> **Centreon Central address, as seen by this server**: the IP address of the Central Manager *as the Poller reaches it*.
+      If there is a NAT or a different interface between both systems, enter the address the Poller has to use, not the local address of the Central.
+    - <ImageCounter color="#2E7D32" num={5} disableMargin /> **Select a Poller**: use this option instead of *Create new Poller* only if the Poller object already exists in the configuration and you just want to run the wizard for it.
 
-5. Save this configuration by clicking `Save` at the top right corner
+4. Optionally, define advanced settings and click <ImageCounter color="#6A1B9A" num={4} disableMargin /> `Apply` to create the Poller:
 
----
+    ![Poller wizard - advanced configuration](../assets/installation/attach-poller/poller-wizard-step-3-purple.png)
 
-## Poller resources configuration
+    - <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Attach poller to a master remote server**: only needed in a [remote server architecture](./before-you-start/architecture.mdx#remote-server). Leave it empty to attach the Poller directly to the Central.
+    - <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Advanced: reverse Centreon Broker communication flow**: enable it when the Poller cannot open a connection to the Central (for example because of a firewall). The Central will then connect to the Poller's Broker instead. See [Reverse Broker communication flow](#reverse-broker-communication-flow).
+    - <ImageCounter color="#6A1B9A" num={3} disableMargin /> **Advanced: gorgone - poller connects to the central**: the Gorgone daemon of the Poller opens the connection to the Central (instead of the Central connecting to the Poller). As the information box states, the Central must be configured to accept these (*PullWSS*) connections.
 
-1. go to Configuration -> Pollers -> Resources
+After clicking `Apply` the wizard finishes and you are returned to the Poller list, where the new Poller is now displayed.
 
-    ![Resources configuration](../assets/configuring-smart-poller/poller-attach-resources-00.png)
+:::tip
 
-2. Click on the *$IVERTIXPLUGINS$* entry
+If you are not sure whether you need one of the advanced options, leave them disabled. The default setup (Central connects to the Poller via ZMQ, Poller sends data to the Central via BBDO) fits most environments.
 
-    ![Resource IVERTIXPLUGINS](../assets/configuring-smart-poller/poller-attach-resources-01.png)
+:::
 
-3. Add the poller to the *Linked Instances* field.
+## Step 2: Broker configuration
 
-   This setting is needed to configure the base directory for the commands on the Poller
-   
-   ![Resource IVERTIXPLUGINS](../assets/configuring-smart-poller/poller-attach-resources-02.png)
+The wizard automatically creates a Broker configuration for the new Poller (named `<poller name>-module`). Increase its event queue so that the Poller can buffer more monitoring data, for example during a short connection loss to the Central.
 
-4. Save this configuration by clicking `Save` at the top right corner
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Broker configuration"]} />.
+2. Click the <ImageCounter color="#B45309" num={1} disableMargin /> entry created for the new Poller (in this example `poller-01-module` for the Poller `poller-01`).
 
----
+    ![Broker configuration list](../assets/installation/attach-poller/broker-list-orange.png)
 
-## Gorgone configuration deploy
+3. On the *General* tab, scroll down to *Advanced options* and set <ImageCounter color="#00796B" num={1} disableMargin /> **Event queue max size** to `250000`.
 
-1. logon on your i-Vertix Central GUI and go to **Configuration -> Pollers**
+    ![Event queue max size](../assets/installation/attach-poller/broker-event-queue-max-size-teal.png)
 
-2. click on the ICON **“Gorgone configuration”** under **Actions**
+4. Click <ImageCounter color="#00796B" num={2} disableMargin /> `Save`.
 
-    ![action](../assets/configuring-smart-poller/action.png)
+## Step 3: Link the plugin path macro to the Poller
 
-3. following page should appear
+The global macro `$IVERTIXPLUGINS$` defines the base directory of the i-Vertix monitoring plugins (`/usr/lib/i-vertix/plugins`). Commands using this macro only work on Pollers that are linked to it.
 
-    ![gorgone_config](../assets/configuring-smart-poller/gorgone_config.png)
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Global macros"]} />.
+2. Click the <ImageCounter num={1} disableMargin /> `$IVERTIXPLUGINS$` entry.
 
-4. click `Copy to clipboard`
+    ![Global macros list](../assets/installation/attach-poller/global-macros-list.png)
 
-5. Log on to the i-Vertix4 Poller through SSH.
+3. Add the new Poller to the <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Linked Instances** field.
 
-   After login, run:
+    ![Global macro - linked instances](../assets/installation/attach-poller/global-macro-linked-instances-blue.png)
+
+4. Click <ImageCounter color="#1F5FA8" num={2} disableMargin /> `Save`.
+
+:::warning
+
+If the Poller is not linked to `$IVERTIXPLUGINS$`, all services using i-Vertix plugin commands on this Poller will fail, because the plugin path cannot be resolved.
+
+:::
+
+## Step 4: Deploy the Gorgone configuration
+
+The Gorgone daemon on the Poller needs a configuration file containing the identity of the Poller and the connection parameters to the Central. The Central generates this file for you.
+
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Pollers"]} /> and click the <ImageCounter color="#2E7D32" num={1} disableMargin /> **Gorgone configuration** icon in the *Actions* column of the new Poller.
+
+    ![Gorgone configuration icon](../assets/installation/attach-poller/poller-list-gorgone-icon-green.png)
+
+    The <ImageCounter color="#2E7D32" num={2} disableMargin /> **Copy installation command** icon next to it is described in the tip below.
+
+    :::tip[Copy installation command]
+
+    Instead of the Gorgone configuration popup you can click the <ImageCounter color="#2E7D32" num={2} disableMargin /> **Copy installation command** icon.
+    It copies a single command to the clipboard that, run as **root** on the Poller, sets up the Poller's connection to the Central
+    **and** sets the private values used for encrypting the communication. Paste it into the Poller's terminal (see step 3),
+    then continue with the restart of the Gorgone daemon (step 5).
+
+    :::
+
+2. A popup containing the generated configuration appears. Click <ImageCounter color="#6A1B9A" num={1} disableMargin /> `Copy to clipboard`.
+
+    ![Gorgone configuration popup](../assets/installation/attach-poller/gorgone-configuration-popup-purple.png)
+
+    :::note
+
+    The copied text already contains the command that writes the configuration to the correct file on the Poller, so you do not need to create the file manually.
+
+    :::
+
+3. Log in to the Smart Poller via SSH (user `admin`) and become **root**:
 
     ```bash
     sudo bash
     ```
 
-   to become **root**
+4. Paste the copied text into the terminal and press `Enter` to create the new configuration file for the Gorgone daemon.
 
-6. Paste the previously copied text in the terminal and submit, to create the new configuration file for the gorgone daemon
+    ![Configuration pasted into the Poller terminal](../assets/configuring-smart-poller/config_copied.png)
 
-    ![config_copied](../assets/configuring-smart-poller/config_copied.png)
-
-7. Restart the gorgone daemon on your Poller to use the new configuration
+5. Restart the Gorgone daemon so that it uses the new configuration:
 
     ```bash
     systemctl restart gorgoned.service
     ```
 
-    ![gorgone_restart](../assets/configuring-smart-poller/gorgone_restart.png)
+    ![Restart of gorgoned](../assets/configuring-smart-poller/gorgone_restart.png)
 
----
+## Step 5: Export the Poller configuration
 
-## Poller Configuration Export
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Pollers"]} />.
+2. <ImageCounter color="#B45309" num={1} disableMargin /> Select the Smart Poller you are configuring and click <ImageCounter color="#B45309" num={2} disableMargin /> `Export configuration`.
 
-1. Go to Configuration -> Pollers -> Pollers
+    ![Poller list - export configuration](../assets/installation/attach-poller/poller-list-export-orange.png)
 
-    ![Poller](../assets/configuring-smart-poller/poller-attach-1.png)
+3. In the export form, check that the Poller is selected in <ImageCounter color="#00796B" num={1} disableMargin /> **Pollers**, then enable the first four actions:
 
-2. Select the Smart Poller that is being configured
+    ![Export configuration form](../assets/installation/attach-poller/export-configuration-form-teal.png)
 
-    ![Select Poller](../assets/configuring-smart-poller/poller-attach-11.png)
+    - <ImageCounter color="#00796B" num={2} disableMargin /> **Generate Configuration Files**
+    - <ImageCounter color="#00796B" num={3} disableMargin /> **Run monitoring engine debug (-v)**
+    - <ImageCounter color="#00796B" num={4} disableMargin /> **Move Export Files**
+    - <ImageCounter color="#00796B" num={5} disableMargin /> **Restart Monitoring Engine**, with <ImageCounter color="#00796B" num={6} disableMargin /> **Method** set to `Restart`
 
-3. Click on **Export configuration**
+4. Click <ImageCounter color="#00796B" num={7} disableMargin /> `Export`.
 
-    ![Export configuration 1](../assets/configuring-smart-poller/poller-attach-12.png)
+:::tip
 
-4. Select the first 4 options (at left) , then select **Method -> Restart** in the drop down menu
-
-    ![Export configuration 2](../assets/configuring-smart-poller/poller-attach-13.png)
-
-:::warning[Mandatory]
-
-The following steps are mandatory to synchronize immediately the plugins with the new Poller and start monitoring right away. Otherwise, the Central Manager performs the synchronization every 4 hours
+For the first export of a new Poller always use the `Restart` method. For later configuration changes `Reload` is usually sufficient.
+More details are available in [Deploy Monitoring Configuration](../monitoring-resources/export-configuration.mdx).
 
 :::
 
-5. Launch the following command to synchronize the plugins with the Poller and start immediately the monitoring.
+## Step 6: Synchronize the plugins
 
-    ```bash
-    sudo /opt/i-vertix/scripts/i-vertix/sync_poller.sh
-    ```
+:::warning[Mandatory]
 
-6. Final check in the GUI under **Configuration -> Pollers -> Pollers**
+This step is required to synchronize the plugins with the new Poller immediately and start monitoring right away.
+Otherwise, the Central Manager performs the synchronization automatically only every 4 hours.
 
-    Check if the configuration is like the one shown in the picture.
+:::
 
-    ![Final check](../assets/configuring-smart-poller/poller-attach-14.png)
+Log in to the **Central Manager** via SSH and run:
+
+```bash
+sudo /opt/i-vertix/scripts/i-vertix/sync_poller.sh
+```
+
+## Step 7: Final check
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Pollers"]} /> again and verify the state of the new Poller:
+
+- **Is running ?** shows `YES`,
+- **Conf Changed** shows `NO`,
+- **Last Update** shows a recent timestamp and **Version** shows the engine version.
+
+{/* TODO-SCREENSHOT: assets/installation/attach-poller/poller-list-final-check.png — Poller list with a newly attached, running Smart Poller (Is running = YES, Conf Changed = NO, recent Last Update); markers: 1=Is running column of the new Poller, 2=Conf Changed column of the new Poller */}
+![Final check](../assets/configuring-smart-poller/poller-attach-14.png)
 
 At this stage of the setup, the Poller is fully configured and ready to begin monitoring.
 The following section covers advanced configuration options that may be useful for specific use cases.
@@ -164,39 +200,73 @@ The following section covers advanced configuration options that may be useful f
 
 ### Reverse Broker communication flow
 
-In certain cases, the Poller might not be able to initialize the broker data flow to the Central or Remote Server—such as when a firewall blocks the connection.
-To work around this limitation, it is possible to configure the Central Server to initiate the connection to the Poller's Broker instead, effectively circumventing the issue.
+In certain cases, the Poller might not be able to initiate the Broker data flow to the Central or Remote Server, for example when a firewall blocks the connection.
+To work around this limitation, the Central Server can initiate the connection to the Poller's Broker instead.
 
-If the Poller was added with the option *Advanced: reverse Centreon Broker communication flow* everything is already set up, and the following steps are needed only to change the configuration.
+If the Poller was added with the option **Advanced: reverse Centreon Broker communication flow**, everything is already set up and the following steps are only needed to change the configuration.
+Otherwise:
 
-Otherwise the following steps are needed:
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Broker configuration"]} /> and click the **central-broker-master** configuration of the Central Server.
+2. Open the <ImageCounter num={1} disableMargin /> **Input** tab.
+3. Select <ImageCounter num={2} disableMargin /> **TCP - IPv4** and click <ImageCounter num={3} disableMargin /> `Add`. A new input block is added to the list.
+4. Fill in the new input:
+    - <ImageCounter num={4} disableMargin /> **Name**: a name for the connection (for example `poller-01-reverse`),
+    - <ImageCounter num={5} disableMargin /> **Connection port**: the TCP port on which the Poller's Broker is listening,
+    - <ImageCounter num={6} disableMargin /> **Host to connect to**: the IP address of the Poller.
 
-1. Go to the **Configuration > Pollers > Broker configuration** menu and click on
-**central-broker-master** configuration on the Central Server.
+    ![central-broker-master input tab](../assets/installation/attach-poller/central-broker-master-input.png)
 
-2. Go to the **Input** tab panel and add a new **TCP - IPv4** entry.
+    The screenshot shows the existing default input `central-broker-master-input`; your new input block has the same fields.
 
-3. Enter the **Name** of the connection, the TCP **Connection port** where the Poller is listening, and the **Host to connect to** (IP address of the Poller). Then **Save** your configuration.
+5. **Save** the configuration and export the configuration of the Central and the Poller.
 
-![image](../assets/configuring-smart-poller/on-peer-configuration-1.png)
+<details>
+<summary>Communication protocol between Central Manager and Smart Poller</summary>
 
+The Gorgone daemon installed on the Pollers communicates with the Central server using a ZeroMQ (ZMQ) based messaging protocol.
+The Broker daemon sends the metrics from the Poller to the Central using the BBDO protocol.
 
-### Communication Protocol between Central Manager and Smart Poller
-
-The Gorgone daemon, installed on the Pollers, typically communicates with the Central server using a ZeroMQ (ZMQ) based messaging protocol.
-The messaging protocol is also leveraged by the Broker daemon to send the metrics from the Poller to the Central.
-
-However, it is still possible to configure the Pollers to use the legacy SSH-based communication method.
+It is still possible to configure the Pollers to use the legacy SSH-based communication method.
 While SSH communication remains available, it is deprecated and no longer actively developed.
-Its only purpose is as a transitional option for migrating from older platforms that previously relied on Centcore, therefore it will not be covered in this guide.
+Its only purpose is as a transitional option for migrating from older platforms that previously relied on Centcore, therefore it is not covered in this guide.
 
-> Pollers that will not use ZMQ as communication type
-> between Central's Gorgone and theirs will not benefit from all i-Vertix
-> and i-Vertix's extensions features.
+:::warning
 
-The SSH connection, despite its deprecation as a messaging protocol, is still used as the primary channel for several important features:
-    - Network Configuration Backup
-    - plugins synchronization
-    - configuration and debug
+Pollers that do not use ZMQ as communication type between the Central's Gorgone and their own will not benefit from all i-Vertix features and extensions.
 
-A comprehensive description of all the communication happening between the Central and the Pollers can be found at [Table of network flows](../installation/before-you-start/technical-information.md).
+:::
+
+Even though SSH is deprecated as a messaging protocol, it is still used as the primary channel for several important features:
+
+- Network Configuration Backup (NCB)
+- plugin synchronization
+- configuration and debugging
+
+A comprehensive description of all communication between the Central and the Pollers can be found in the [Table of network flows](./before-you-start/technical-information.md).
+
+</details>
+
+## Troubleshooting
+
+<details>
+<summary>The Poller shows "Is running ? NO" after the export</summary>
+
+- Check that the Gorgone configuration was pasted on the **Poller** (not on the Central) and that `gorgoned` was restarted:
+
+    ```bash
+    systemctl status gorgoned.service
+    ```
+
+- Verify that the Central can reach the Poller on TCP 5556 (ZMQ) and that the Poller can reach the Central on TCP 5669 (BBDO).
+- Make sure the **Centreon Central address, as seen by this server** entered in the wizard is reachable from the Poller.
+- Export the configuration again with the `Restart` method.
+
+</details>
+
+<details>
+<summary>Services on the new Poller fail to execute their check commands</summary>
+
+- Check that the Poller is listed in the **Linked Instances** of the `$IVERTIXPLUGINS$` global macro ([Step 3](#step-3-link-the-plugin-path-macro-to-the-poller)).
+- Run the plugin synchronization on the Central ([Step 6](#step-6-synchronize-the-plugins)).
+
+</details>

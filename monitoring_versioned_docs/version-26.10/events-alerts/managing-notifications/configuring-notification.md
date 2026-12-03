@@ -3,109 +3,163 @@ id: configuring-notification
 title: Configuring notification
 ---
 
-## Step 1: Polling configuration
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-1. Go to Configuration > Hosts > **Hosts** or Configuration > Services > **Services by host** and select a Host or a Service.
-2. The Host Configuration > **View a Host** or General Information > **View a Service** opens, respectively 
-3. Fill in the fields in Scheduling Options section. If no values are set here, the Host or Service will inherit the values from its **parent template**.
+This page walks you through the complete configuration needed for a host or service to send notifications: the check
+settings that determine when a problem is confirmed, the time periods during which notifications are sent, and the
+contacts (and contact groups) that receive them. Read [How notifications work](./how-notifications-works.md) first if
+you are not familiar with the notification logic.
 
+The recommended order is:
 
-![image](../../assets/managing-alarms/polling_configuration.png)
+1. [Check the scheduling options](#step-1-scheduling-options) of the host or service.
+2. [Create the time periods](#step-2-time-periods) used for notifications.
+3. [Create contact templates](#step-3-contact-templates) holding the notification settings.
+4. [Create the contacts](#step-4-contacts--users) who receive the notifications.
+5. [Group the contacts](#step-5-contact-groups) into contact groups.
+6. [Link the contacts or contact groups](#step-6-link-contacts-to-hosts-and-services) to the hosts and services.
 
-## Step 2: Notifications setting – Time Periods
+:::tip[Use templates]
 
-**Configuration -> Users -> Time Periods**
+Most of the settings below can be defined in host, service and contact **templates**. Objects that use a template
+inherit its values, so you only have to configure them once. If a field is left empty on a host or service, the value
+of its parent template is used.
 
-Configure the time periods during which notifications will be sent. Preconfigured time periods are available
+:::
 
-To add a new time period click on **Add**.
+## Step 1: Scheduling options
 
-The **Add a Time Period** window opens.
+The scheduling options define how often a resource is checked and how many checks are needed to confirm a problem
+(and therefore to trigger the first notification).
 
-### General Information tab
-#### Timeperiods
-**Time Period Name**: enter a meaningful name
+Navigate to <Breadcrumb crumbs={["Configuration", "Hosts", "Hosts"]} /> (or <Breadcrumb crumbs={["Configuration", "Services", "Services by host"]} /> for a service) and open the host or service.
+The **Scheduling options** section is located at the bottom of the **Host Configuration** tab (**General Information** tab for services).
 
-**Alias**: additional description 
+![Host scheduling options](../../assets/managing-alarms/host-scheduling-options.png)
 
-### Basic Settings
-Enter start and end time (in this **format hh:mm-hh:mm**) of periods during which notifications are to be sent.
+- <ImageCounter num={1} disableMargin /> **Check Period**: the time period during which the resource is checked.
+- <ImageCounter num={2} disableMargin /> **Max Check Attempts**: number of consecutive Not-OK results needed before the status becomes HARD and notifications are sent.
+- <ImageCounter num={3} disableMargin /> **Normal Check Interval**: interval between two checks while the resource is OK (in units of 60 seconds).
+- <ImageCounter num={4} disableMargin /> **Retry Check Interval**: interval between two checks while a Not-OK status is not yet confirmed (in units of 60 seconds).
+- <ImageCounter num={5} disableMargin /> **Active Checks Enabled**: whether the monitoring engine executes the check itself.
+- <ImageCounter num={6} disableMargin /> **Passive Checks Enabled**: whether the monitoring engine accepts results sent by external sources.
 
-### Time Range Exceptions tab
-Enter specific time periods whose settings override normal periods ones
+:::note
 
-![image](../../assets/managing-alarms/notification_settings1.png)
+With **Max Check Attempts** = 3, **Normal Check Interval** = 5 and **Retry Check Interval** = 1, a problem is confirmed
+(and notified) roughly 2 minutes after it was first detected.
 
-## Step 3: Notifications setting - Contact Groups
+:::
 
-Contact Groups are groups of contacts that should receive notifications (notification recipients). 
+## Step 2: Time periods
 
-**Configuration -> Users -> Contact Groups**
+Time periods define *when* something happens: when checks are executed, and when notifications may be sent (for
+example 24x7, or office hours only). Several time periods are available by default.
 
-To add a new Contact Group click on Add. The Add a Contact Group  window opens.
+Navigate to <Breadcrumb crumbs={["Configuration", "Users", "Time Periods"]} /> and click **Add**.
 
-**General Information**
+![Add a time period](../../assets/managing-alarms/timeperiod-add-form-blue.png)
 
-**Contact Group Name**: enter a meaningful name
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Time Period Name**: a meaningful name, for example `office-hours`.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Alias**: a description of the time period.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Basic Settings**: for each day of the week, the time ranges included in the period, in the format `hh:mm-hh:mm`. Separate several ranges with a comma (for example `08:00-12:00,13:00-18:00`). Leave a day empty to exclude it.
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Timeperiod templates**: time periods whose ranges are included in this one.
+- <ImageCounter color="#1F5FA8" num={5} disableMargin /> **Time Range Exceptions** tab: specific days (for example public holidays) whose time ranges override the normal weekly settings.
 
-**Alias**: additional description
+Click **Save**.
 
-**Relations** (optional. Can be configured at a later time)
+## Step 3: Contact templates
 
-**Linked Contacts**: enter the Contacts (group members).
+Contact templates hold the notification settings shared by several contacts (which statuses are notified, when, and
+how). A preconfigured generic template (`generic-contact_template`) is available; you can edit it or create new ones.
 
-**Linked ACL groups**: enter ACL group(s) that are to be linked to the Contact group. An **ACL group** is, as the name says, a group of **ACLs**. They are used to grant **users rights** on IT Monitoring GUI, monitored Hosts and Services, notification actions, etc.
+Navigate to <Breadcrumb crumbs={["Configuration", "Users", "Contact Templates"]} /> and click **Add**. The **Add a User Template** form opens.
 
-**Additional Information**
+![Add a contact template](../../assets/managing-alarms/contact-template-add-form-green.png)
 
-**Status**: select Enabled in order to enable the group
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Alias / Login**: a meaningful name for the template.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Full Name**: a description of the template.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Contact template used**: a parent template from which this template inherits its settings.
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **Enable Notifications**: select **Yes** to enable notifications (**Default** inherits the value of the parent template).
+- <ImageCounter color="#2E7D32" num={5} disableMargin /> **Host Notification Options**: the host statuses and events that are notified (**Down**, **Unreachable**, **Recovery**, **Flapping**, **Downtime Scheduled**, or **None**).
+- <ImageCounter color="#2E7D32" num={6} disableMargin /> **Host Notification Period**: the time period during which host notifications are sent.
+- <ImageCounter color="#2E7D32" num={7} disableMargin /> **Host Notification Commands**: the command(s) used to send host notifications. Preconfigured commands are available for different channels (email, Slack, Teams, Telegram, SMS).
+- <ImageCounter color="#2E7D32" num={8} disableMargin /> **Service Notification Options**: the service statuses and events that are notified (**Warning**, **Unknown**, **Critical**, **Recovery**, **Flapping**, **Downtime Scheduled**, or **None**).
+- <ImageCounter color="#2E7D32" num={9} disableMargin /> **Service Notification Period**: the time period during which service notifications are sent.
+- <ImageCounter color="#2E7D32" num={10} disableMargin /> **Service Notification Commands**: the command(s) used to send service notifications.
 
-![image](../../assets/managing-alarms/notification_settings2.png)
+Click **Save**. Read more in [Contact templates](../../managing-users-contacts/contact-templates.md).
 
+## Step 4: Contacts / Users
 
-## Step 4: Notifications setting – Contact Templates
+Contacts are the recipients of notifications. A contact can also be a user who logs in to the monitoring interface.
 
-**Configuration -> Users -> Contact Template**
+Navigate to <Breadcrumb crumbs={["Configuration", "Users", "Contacts / Users"]} /> and click **Add**. The **Add a User** form opens.
 
-**Contact Templates are used to associate notification settings to Contacts/Users.** 
-A preconfigured generic template (generic-contact_template) is available. It can be edited or new ones can be created.
+![Add a contact](../../assets/managing-alarms/contact-add-form-purple.png)
 
-To add a new Contact Template click on **Add**. The **Add a User Template** window opens. 
- 
-### General Information**
-* **Alias / Login**: use a meaningful name
-* **Full Name**: description
+- <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Alias / Login** (and **Full Name**): identify the contact.
+- <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Email**: the address used by the email notification commands.
+- <ImageCounter color="#6A1B9A" num={3} disableMargin /> **Contact template used**: the contact template created in step 3. The contact inherits all notification settings of the template.
+- <ImageCounter color="#6A1B9A" num={4} disableMargin /> **Linked to Contact Groups**: the contact groups the contact belongs to.
+- <ImageCounter color="#6A1B9A" num={5} disableMargin /> **Enable Notifications**: keep **Default** to use the value of the template.
+- <ImageCounter color="#6A1B9A" num={6} disableMargin /> to <ImageCounter color="#6A1B9A" num={11} disableMargin /> **Host / Service notification options, periods and commands**: same meaning as in the contact template. Leave them empty to inherit the values of the template, or fill them in to override them for this contact.
 
-**Notification**
-* **Enable Notifications**: select Yes to enable notifications
+Click **Save**. Read more in [Contacts / Users](../../managing-users-contacts/contacts-users.md).
 
-**Host/Service**
-* **Host/Service Notification Options**: select the Hosts/Service   status for which notifications have to be sent to the user that is being configured.
-* **Host/Service Notification Period**: select the notification time period.
-* **Host/Service Notification Commands**: specify the command(s) that is(are) to be used to notify the user that is being configured. Preconfigured templates are available for different notification channels: Email, Slack, Teams, Telegram, SMS.
+## Step 5: Contact groups
 
-![image](../../assets/managing-alarms/notification_settings3.png)
+Contact groups gather the contacts that should receive the same notifications (for example a support team). Linking
+groups instead of individual contacts to your resources makes the configuration much easier to maintain.
 
-## Step 5: Notifications setting – Contacts / Users
+Navigate to <Breadcrumb crumbs={["Configuration", "Users", "Contact Groups"]} /> and click **Add**. The **Add a Contact Group** form opens.
 
-**Configuration -> Users -> Contact / Users**
+![Add a contact group](../../assets/managing-alarms/contactgroup-add-form-orange.png)
 
-This section lets you define new Users that will access the system and/or will receive notifications, configure existing ones and also and associate users to Contact Groups.
+- <ImageCounter color="#B45309" num={1} disableMargin /> **Contact Group Name**: a meaningful name, for example `network-team`.
+- <ImageCounter color="#B45309" num={2} disableMargin /> **Alias**: a description of the group.
+- <ImageCounter color="#B45309" num={3} disableMargin /> **Linked Contacts**: the members of the group.
+- <ImageCounter color="#B45309" num={4} disableMargin /> **Linked ACL groups**: the ACL groups linked to the contact group. ACL groups grant users rights on the monitoring interface, on hosts and services, on actions, etc. (see [Access control lists](../../managing-users-contacts/acl.md)).
+- <ImageCounter color="#B45309" num={5} disableMargin /> **Status**: select **Enabled** to enable the group.
+- <ImageCounter color="#B45309" num={6} disableMargin /> **Comments**: an optional comment.
 
-To add a new User click on **Add**. The **Add a User** window opens.
+Click **Save**. Read more in [Contact groups](../../managing-users-contacts/contact-groups.md).
 
-**Group Relations**
+## Step 6: Link contacts to hosts and services
 
-**Linked to Contact Groups**: links the user to the Contact Group(s) the he/she should belong to. 
+Finally, define who is notified for each host or service. Open the host in <Breadcrumb crumbs={["Configuration", "Hosts", "Hosts"]} /> (or the host template) and go to the **Notification** tab. Services have an equivalent **Notifications** tab.
 
-**Notification**
+![Host notification tab](../../assets/managing-alarms/host-notification-tab-teal.png)
 
-**Enable Notifications**: select Default. 
+- <ImageCounter color="#00796B" num={1} disableMargin /> **Notification** tab of the host form.
+- <ImageCounter color="#00796B" num={2} disableMargin /> **Notification Enabled**: enables notifications for this host (**Default** inherits the value of the template).
+- <ImageCounter color="#00796B" num={3} disableMargin /> **Linked Contacts**: contacts notified for this host.
+- <ImageCounter color="#00796B" num={4} disableMargin /> **Linked Contact Groups**: contact groups notified for this host.
+- <ImageCounter color="#00796B" num={5} disableMargin /> **Notification Options**: the host statuses and events that trigger a notification.
+- <ImageCounter color="#00796B" num={6} disableMargin /> **Notification Interval**: interval between two notifications while the problem persists (in units of 60 seconds). `0` sends only one notification per problem.
+- <ImageCounter color="#00796B" num={7} disableMargin /> **Notification Period**: the time period during which notifications are sent for this host.
+- <ImageCounter color="#00796B" num={8} disableMargin /> **First notification delay**: delay before the first notification is sent after the problem is confirmed (in units of 60 seconds).
+- <ImageCounter color="#00796B" num={9} disableMargin /> **Recovery notification delay**: delay before a recovery notification is sent (in units of 60 seconds).
 
-**Host/Service**
-* **Host/Service Notification Options**: select the Hosts/Service   status for which notifications have to be sent to the user that is being configured.
-* **Host/Service Notification Period**: select the notification time period.
-* **Host/Service Notification Commands**: specify the command(s) that is(are) to be used to notify the user that is being configured. Preconfigured templates are available for different notification channels: Email, Slack, Teams, Telegram, SMS.
+Click **Save**.
 
-![image](../../assets/managing-alarms/notification_settings4.png)
+:::warning[Export the configuration]
 
+Notification settings are only applied after you [export the configuration](../../monitoring-resources/export-configuration.mdx)
+of the pollers monitoring the hosts and services concerned.
+
+:::
+
+:::info
+
+A notification is only sent if the status matches the notification options and the notification period of **both**
+the host/service and the contact. See [How notifications work](./how-notifications-works.md#conditions-for-sending-a-notification).
+
+:::
+
+## Related pages
+
+- [Email notifications](./notification-types/notification-email.mdx)
+- [Escalation](./escalation.md)
+- [Dependencies](./dependencies.md)

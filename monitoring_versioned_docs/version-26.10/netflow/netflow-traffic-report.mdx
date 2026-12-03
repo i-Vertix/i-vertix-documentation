@@ -4,26 +4,32 @@ title: Traffic Report
 ---
 
 import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
 import Tabs from "@theme/Tabs";
 import TabItem from "@theme/TabItem";
 
 <Breadcrumb crumbs={["Monitoring", "NetFlow", "Traffic Report"]} />
 
+The *Traffic Report* gives you a quick overview of what is going on in your network and who your top talkers are.
+The age of the data that can be displayed depends on the retention settings. By default, the data is stored for 180 days.
+
+## Report settings
+
+{/* TODO-SCREENSHOT: assets/i-vertix-netflow/traffic-report-numbered.png — Monitoring > NetFlow > Traffic Report with data (needs flow data: the page loads on the test VM, but no API connection, collector or exporter is configured, so no Device can be selected and the Refresh button (marker 4) only appears once a Device is selected); markers: 1=Device select, 2=Period select, 3=From/To fields, 4=refresh button, 5=Flow History button, 6=filter icon and input, 7=table/graph toggle icon of the "Top Applications" graph */}
 ![Traffic Report](../assets/i-vertix-netflow/traffic-report-1.png)
 
-The *Traffic Report* can give you a quick overview, what is going on in your network and who are your top talkers.
-The age of the data that can be displayed depends on the retention settings. By default the data is stored for 180 days.
-
-You can choose between a pre-defined period or select a custom time range. Also the latest caputred data is available in this view.
-
-In total 9 graphs + 1 timeseries are displayed. Each graph can be converted to a tabular view using the top right icon on every graph.
-
-When clicking the top right *Flow History* button, the flow history opens with the same filters selected as in the current view.
+- <ImageCounter num={1} disableMargin /> **Device**: the exporter whose traffic is displayed
+- <ImageCounter num={2} disableMargin /> **Period**: a pre-defined period (e.g. `10 minutes` for the latest captured data)
+- <ImageCounter num={3} disableMargin /> **From** / **To**: a custom time range
+- <ImageCounter num={4} disableMargin /> **Refresh**: reloads the report
+- <ImageCounter num={5} disableMargin /> **Flow History**: opens the [flow history](./netflow-flow-history.mdx) with the same filters as the current view
+- <ImageCounter num={6} disableMargin /> **Filter**: narrows down the report (see the available filters below)
+- <ImageCounter num={7} disableMargin /> switches a graph to a tabular view (and back) - available on every graph
 
 <details>
-<summary>Avilable filters</summary>
+<summary>Available filters</summary>
 
-A lot of filters are avilable to get specific results:
+A lot of filters are available to get specific results:
 
 - *Client IP*: filter by client ip
 - *Server IP*: filter by server ip
@@ -40,7 +46,9 @@ A lot of filters are avilable to get specific results:
 
 </details>
 
-Following graphs are availble:
+## Graphs
+
+In total, 9 graphs and 1 timeseries are displayed. The following graphs are available:
 
 - *Top Applications*: shows the top 10 used L7 applications
 - *Top Protocols*: shows the top 10 used L4 protocols
@@ -52,9 +60,11 @@ Following graphs are availble:
 - *Top Sender AS*: shows the top 10 AS numbers that sent the most traffic
 - *Top Sender Countries*: shows the top 10 countries that sent the most traffic
 
-Also a Interface graph is available with 2 modes:
+### Interface graph
 
-<Tabs>
+The interface graph has 2 modes:
+
+<Tabs queryString="interface-graph">
 
 <TabItem value="sum" label="Summary">
 
@@ -65,10 +75,10 @@ A summary and the sent/received ratio of all network interfaces of the selected 
 </TabItem>
 <TabItem value="detail" label="Detailed">
 
-![Interface Summary](../assets/i-vertix-netflow/traffic-report-3.png)
+![Interface Detailed](../assets/i-vertix-netflow/traffic-report-3.png)
 
 When the view is filtered by an interface, the graph only shows the sent/received ratio of the selected interface.
-Below you can find the detailed sent/received traffic data. 
+Below, you can find the detailed sent/received traffic data.
 
 </TabItem>
 

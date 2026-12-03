@@ -3,117 +3,173 @@ id: host-discovery
 title: Network Scan
 ---
 
-The network scan discovery is a basic discovery based on nmap and snmp and checks for pingable devices in your network along with additional snmp access checks.
-To create a new network scan job, have a look at the [job creation dialogue](./description.mdx#create-discovery-jobs) and select
-`Network Scan`.
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
+
+The *Network Scan* discovery is a basic discovery based on **nmap** and **SNMP**.
+It scans a network subnet for pingable devices, tries to access them via SNMP and proposes monitoring templates for every device it finds.
+Use it to quickly onboard servers and devices of a subnet when you do not need the full layer 2/3 topology of the
+[Network Topology discovery](./nedi.mdx).
+
+To create a new network scan job, open the [job creation dialog](./description.mdx#create-discovery-jobs)
+in <Breadcrumb crumbs={["Configuration", "Hosts", "Discovery Jobs"]} /> and select `Network Scan`.
+
+The job wizard consists of four steps: [Settings](#settings), [SNMP Scan](#snmp-scan), [Template Rules](#template-rules) and [Finalize](#finalize).
 
 ## Job settings
 
-### Main Settings
+### Settings
 
-* Job Name: discovery job name (use a meaningful name)
-* Poller: select the Smart Poller that will perform the scan
-* Network Subnet: network that has to be scanned/discovered
-* Hostname Prefix: (optional prefix, it can be used for example to “tag” discovered hosts)
+![Network scan settings](../../assets/discovery/network-scan-settings.png)
 
-![image](../../assets/discovery/host_discovery_settings.png)
+#### Main Settings
 
-### Access
+- <ImageCounter num={1} disableMargin /> **Job Name** (required): use a meaningful name for the discovery job.
+- <ImageCounter num={2} disableMargin /> **Poller** (required): select the poller that performs the scan. The poller must be able to reach the scanned network.
+- <ImageCounter num={3} disableMargin /> **Network Subnet** (required): the network to scan, in CIDR notation (e.g. `10.10.100.0/23`).
+- <ImageCounter num={4} disableMargin /> **Hostname Prefix** (optional): a prefix added to the host names of the discovered hosts,
+  for example to "tag" them. Prefix and host name are joined with `_`.
 
-**Access Groups**: user group that can view and modify this job and all the hosts it will discover 
+#### Access
 
-To exclude IP addresses from the discovery, select **+ EXCLUDED IP/RANGE** and enter the IP address or IP address range that are not to be scanned, then click **SAVE**
+- <ImageCounter num={5} disableMargin /> **Access Groups**: the access groups that can view and modify this job and all the hosts it discovers.
 
-![image](../../assets/discovery/excludeip.png)
+#### Host Search Scope
 
-Click **Next** to go to next step.
+- <ImageCounter num={6} disableMargin /> **Pollers**: the pollers that are used to search for already existing hosts.
+  This avoids creating duplicate hosts in multi-poller setups. See [host search scope](./cloud-discovery/cloud-discovery-wizard.mdx#basic-information) for details.
 
-### SNMP Scan
+#### Excluded IP addresses
 
-* Enter the **SNMP communities** that will be used to query the Hosts
-* **Supported versions** are: SNMPv1, SNMPv2c, SNMPv3
-* The job will use all of the configured communities until it finds a match
+To exclude IP addresses from the scan, click <ImageCounter num={7} disableMargin /> **+ Excluded IP/Range**,
+enter the IP address or IP address range that must not be scanned and click **Save**.
+The excluded addresses are listed in the *Excluded IP* section.
 
-![image](../../assets/discovery/snmp_scan.png)
+![Exclude IP](../../assets/discovery/excludeip.png)
 
-### Template Rules
+:::tip
 
-Mapping rules are preconfigured by i-Vertix
-
-**Note**: It can happen that some Template Rules are missing. In such a case:
-
-* **Download the relevant plugin** from the Plugin Store and install it
-* Click on **RESET** to add Template Rules included in the plugin you have just installed to the Template Rules list
-* Contact <u>support@i-vertix.com</u> if the template rule is still not available
-
-![image](../../assets/discovery/template_rules.png)
-
-### Finalize
-* Save the Job and run the scan (immediately or at a later time)
-
-![image](../../assets/discovery/finalize_host_discovery.png)
-
-## Viewing the results of a discovery job
-
-Normally, a /24 subnet is scanned in 120 seconds or less. Once the scan completes, the results are shown. They depend on hosts reachability, template rules mapping, SNMP reachability and status filters that have been applied (Note: “new” and “existing (ip)” are applied by default).
-
-![image](../../assets/discovery/filter_host_discovery.png)
-
-Available filters are: **Vendor**, **OS**, **Type** and **Status**.
-
-If Show **SNMP Failed is selected, the system will show all the devices on which SNMP requests have failed.
-
-**Status** filters are:
-
-* **new**: hosts are highlighted in green. SNMP connection was established and the proper templates were assigned to the hosts. To start monitoring new hosts, select them and click on **ADD TO MONITORING**.
-* **existing (ip)**: an host with the **same IP address** had already been detected. The host is likely already being monitored.
-* **existing**: an host with the **same IP address and hostname** had already been detected. The host is likely already being monitored.
-* **conflict**: an host with the **same hostname** had already been detected, or **the host doesn’t have any hostname**. To resolve the conflict, hostname has to be entered or modified.
-excluded: the host was excluded from the discovery (**EXCLUDED HOST**).
-* **no template assigned**: the host didn’t match any templates. Amend the discovery job and assign a new template rule, or add the host manually.
-
-![image](../../assets/discovery/example_host_discovery.png)
-
-Depending on host type, the discovery scan can provide different information:
-
-* **IP**: Host IP Address
-* **Hostname**: Host name
-* **Vendor**: Host brand/manufacturer
-* **OS**: Host Operating System
-* **OS%**: Percentage match between detected OS and template rules
-* **Nmap Type**: device type assigned to the host by Nmap
-* **SNMP type**: Device SNMP Type
-* **SNMP**: 
-     * <span style={{color:'#e00b3d'}}>X</span> SNMP request failed, 
-     * <span style={{color:'#88b917'}}>✓</span> SNMP request succeeded
-* **Desc**: Host description
-* **Templates**: Template assigned to the Host
-* **Status**: Host status
-
-To see host details, click on it:
-
-**Scan results**: this section reports information coming from Nmap and SNMP scans. If the host is not yet being monitored, the Hostname field can be amended.
-
-![image](../../assets/discovery/scan_result_host_discovery.png)
-
-**Host templates**: Host template associated with the host as per Template Rules match. To replace it or add another/others, click on **+ HOST TEMPLATE**.
-
-![image](../../assets/discovery/host_templates_host_discovery.png)
-
-**Service discovery**: this section is available if job discovery template rules are configured so that to detect additional services (in addition to the default ones). For example, when the system discovers a Windows host, it automatically starts monitoring Disk “C:”. This tab shows additional Disks that were detected so you can select the ones you want to monitor.
-
-![image](../../assets/discovery/service_discovery_host_discovery.png)
-
-To save changes, click on Save
-
-## How to monitor Hosts
-
-Select the Hosts you want to monitor and click on + ADD TO MONITORING.
-
-:::note
-
-As previously stated, any changes will take effect only once they are **exported to the Smart Poller(s)**.
+Exclude addresses of devices you do not want to monitor (e.g. DHCP ranges of client workstations) to keep the results list clean.
 
 :::
 
-![image](../../assets/discovery/add_monitoring_host_discovery.png)
+Click **Next** to go to the next step.
+
+### SNMP Scan
+
+In this step you enter the SNMP credentials that are used to query the discovered hosts.
+
+- Enter one or more **SNMP communities** (or SNMPv3 credentials) that are used to query the hosts.
+- **Supported versions** are SNMPv1, SNMPv2c and SNMPv3.
+- The job tries all configured credentials until it finds a match.
+
+![SNMP scan](../../assets/discovery/snmp_scan.png)
+
+:::note
+
+Devices that are reachable but do not answer to any of the configured SNMP credentials are still found by nmap,
+but they are marked with a failed SNMP check in the results and usually cannot be mapped to a monitoring template.
+
+:::
+
+### Template Rules
+
+Template rules map the discovered devices to monitoring host templates.
+The mapping rules are preconfigured and maintained by i-Vertix and come along with the plugins installed from the [Plugin Store](../plugin-packs.mdx).
+
+![Template rules](../../assets/discovery/template_rules.png)
+
+:::note[Missing template rules]
+
+It can happen that some template rules are missing. In such a case:
+
+1. **Download the relevant plugin** from the [Plugin Store](../plugin-packs.mdx) and install it.
+2. Click **Reset** to add the template rules included in the plugin you have just installed to the template rule list.
+
+If the template rule is still not available, contact support@i-vertix.com.
+
+:::
+
+### Finalize
+
+Save the job. When **Start Job directly after saving** is enabled, the scan starts immediately; otherwise you can start it later from the
+[discovery job list](./description.mdx#manage-discovery-jobs).
+
+![Finalize](../../assets/discovery/finalize_host_discovery.png)
+
+## View the results of a discovery job
+
+Normally, a `/24` subnet is scanned in 120 seconds or less. Once the scan completes, the results are shown.
+Which results are displayed depends on host reachability, template rule mapping, SNMP reachability and the applied status filters.
+
+![Result filters](../../assets/discovery/filter_host_discovery.png)
+
+### Filters
+
+The available filters are **Vendor**, **OS**, **Type** and **Status**.
+If **Show SNMP Failed** is selected, all devices on which SNMP requests have failed are shown as well.
+
+By default, the status filters **new** and **existing (ip)** are applied.
+
+| Status | Meaning |
+| ------ | ------- |
+| **new** | Highlighted in green. The SNMP connection was established and matching templates were assigned. Select these hosts and click **Add to Monitoring** to start monitoring them. |
+| **existing (ip)** | A host with the **same IP address** already exists. The host is likely already monitored. |
+| **existing** | A host with the **same IP address and host name** already exists. The host is likely already monitored. |
+| **conflict** | A host with the **same host name** already exists, or **the host does not have any host name**. To resolve the conflict, enter or modify the host name. |
+| **excluded** | The host was excluded from the discovery (*Excluded host*). |
+| **no template assigned** | The host did not match any template rule. Amend the discovery job and assign a new template rule, or add the host manually. |
+
+### Result columns
+
+![Example result](../../assets/discovery/example_host_discovery.png)
+
+Depending on the host type, the scan provides different information:
+
+| Column | Description |
+| ------ | ----------- |
+| **IP** | IP address of the host |
+| **Hostname** | Host name |
+| **Vendor** | Brand/manufacturer of the host |
+| **OS** | Operating system of the host |
+| **OS%** | Match percentage between the detected operating system and the template rules |
+| **Nmap Type** | Device type assigned to the host by nmap |
+| **SNMP Type** | Device type detected via SNMP |
+| **SNMP** | <span style={{color:'#e00b3d'}}>X</span> SNMP request failed, <span style={{color:'#88b917'}}>✓</span> SNMP request succeeded |
+| **Desc** | Host description |
+| **Templates** | Templates assigned to the host |
+| **Status** | Result status (see [filters](#filters)) |
+
+### Host details
+
+Click a host to open its details. The details are organized in tabs:
+
+**Scan results**: information collected by the nmap and SNMP scans. If the host is not yet monitored, the **Hostname** field can be changed.
+
+![Scan result](../../assets/discovery/scan_result_host_discovery.png)
+
+**Host templates**: the host templates assigned to the host by the template rules. To replace them or add more templates, click **+ Host Template**.
+
+![Host templates](../../assets/discovery/host_templates_host_discovery.png)
+
+**Service discovery**: available if the template rules of the job are configured to detect additional services (in addition to the default ones).
+For example, when the discovery finds a Windows host, the disk `C:` is monitored by default; this tab shows additional disks that were detected,
+so you can select the ones you want to monitor.
+
+![Service discovery](../../assets/discovery/service_discovery_host_discovery.png)
+
+Click **Save** to save your changes.
+
+## Add hosts to the monitoring
+
+1. Select the hosts you want to monitor (usually with status **new**).
+2. Click **+ Add to Monitoring**.
+3. [Export the configuration](../export-configuration.mdx) to the pollers.
+
+![Add to monitoring](../../assets/discovery/add_monitoring_host_discovery.png)
+
+:::warning[Export the configuration]
+
+The new hosts are only monitored once the configuration has been **exported to the poller(s)**.
+
+:::

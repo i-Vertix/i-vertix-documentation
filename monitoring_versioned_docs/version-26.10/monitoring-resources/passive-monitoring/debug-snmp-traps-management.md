@@ -3,127 +3,144 @@ id: debug-snmp-traps-management
 title: Debug SNMP Traps management
 ---
 
-## Debug SNMP Traps
+import Breadcrumb from "../../../../src/components/Breadcrumb";
 
-Several elements are involved in SNMP traps management.
-In case of a problem, it is necessary to check the proper functioning of its architecture, there are several things to check.
+Several components are involved in the processing of SNMP traps (see the [architecture](./enable-snmp-traps.md#architecture)).
+When a trap does not change the status of its service, check each component in the order in which the trap goes through
+them, as described below.
 
-### Sender settings
+![Detailed diagram of SNMP trap processing](../../assets/monitoring-resources/passive-monitoring/kcentreontrapd_schema.png)
 
-The first thing to do is to check the configuration of the device or application that issued the trap you should have received.
-Check the IP address or DNS name, SNMP community, and version.
+## 1. Sender settings
 
-### Firewall, routing
+Check the configuration of the device or application that sends the trap: the destination IP address or DNS name (it
+must be the poller that monitors the host), the SNMP community and the SNMP version.
 
-The second point is to control network firewalls and software permissions, and to implement a specific routing.
-If one or more network firewalls are present, or if port translation and/or IP addressing is in place, make sure that the connection between the sender and the poller is possible.
-Using network probes, debugging network devices (firewalls and routers), or software tcpdump/wireshark on the poller can help you confirm receipt of data on UDP port 162.
+## 2. Firewall and routing
 
-### Snmptrapd
+Check the network firewalls, the local firewall of the poller and any specific routing. If firewalls, port translation
+or address translation are in place, make sure the device can reach the poller on **UDP 162**.
 
-After validating the connection, check the operational status of the snmptrapd process (which must be running) and its configuration options. It is possible to enable logging of the process.
-To do this, edit the **/etc/sysconfig/snmptrapd** file and replace the "OPTIONS" line with the following:
+Network probes, the debug of network devices (firewalls, routers) or `tcpdump`/Wireshark on the poller help you confirm
+that the traps arrive:
 
-``` shell
+```shell
+tcpdump -n -i any udp port 162
+```
+
+## 3. snmptrapd
+
+Check that the `snmptrapd` process is running and verify its options.
+
+<details>
+<summary>Enable the snmptrapd log</summary>
+
+Edit the **/etc/sysconfig/snmptrapd** file and replace the `OPTIONS` line with:
+
+```shell
 # snmptrapd command line options
 # OPTIONS="-On -d -t -n -p /var/run/snmptrapd.pid"
 OPTIONS="-On -Lf /var/log/snmptrapd.log -p /var/run/snmptrapd.pid"
 ```
 
-Restart the process to take the changes into account.
-Thus, any SNMP traps received will be listed in **/var/log/snmptrapd.log**.
+Restart the process to apply the change. All received traps are now written to **/var/log/snmptrapd.log**.
 
-If you are filtering by SNMP community, check the allowed communities in the **/etc/snmp/snmptrapd.conf** configuration file.
-If, after all these checks, SNMP traps are not included in the log, verify that the process is listening on UDP port 162 for remote devices by using the command:
+:::danger
 
-``` shell
+Disable the log again once you have finished: the log file can grow very quickly.
+
+:::
+
+</details>
+
+If you filter by SNMP community, check the allowed communities in **/etc/snmp/snmptrapd.conf**.
+
+If the traps do not appear in the log, check that the process listens on UDP port 162 for remote devices:
+
+```shell
 netstat -ano | grep 162
 ```
 
-You must have a result like:
+The result must look like:
 
-``` shell
+```shell
 udp        0      0 0.0.0.0:162             0.0.0.0:*                           off (0.00/0/0)
 ```
 
 If not, change the listening port of the process.
 
-:::danger
+## 4. centreontrapdforward
 
-Don't forget to disable the logs after you've finished. Otherwise, the size of the logs can be very important.
+Check that `snmptrapd` forwards the traps to `centreontrapdforward`. The file **/etc/snmp/snmptrapd.conf** must contain:
 
-:::
-
-### Centreontrapdforward
-
-Once the snmptrapd process is validated, check the centreontrapdforward process.
-The first step is to check the access parameters of this process snmptrapd in the file **/etc/snmp/snmptrapd.conf**
-
-* Check that snmptrapd service executes centreontrapdforward. To do this, edit the file **/etc/snmp/snmptrapd.conf** and verify that its contains:
-
-``` shell
+```shell
 traphandle default su -l centreon -c "/usr/share/centreon/bin/centreontrapdforward"
 ```
 
-If the path to the file is incorrect, change it and restart the snmptrapd process.
-You can check that the centreontrapdforward binary is working properly by checking the configuration part of *[centreontrapdforward](enable-snmp-traps.md)*.
+If the path is wrong, correct it and restart `snmptrapd`. When it works, files appear in the buffer directory
+(by default **/var/spool/centreontrapd/**) when traps are received.
 
-### Centreontrapd
+## 5. centreontrapd
 
-The next process to check is Centerontrapd. This daemon allows you to connect an SNMP trap to a passive service connected to a host in i-Vertix using an IP address or DNS from a remote device.
-To verify its operation, you should check the centreontrapd configuration settings.
+The `centreontrapd` daemon links each trap to the passive services of the host sending it, using the IP address or DNS
+name of the device. Check that it is running and check its configuration.
 
-You can check the proper functioning of binary centreontrapd by checking the configuration part of *[centreontrapd](enable-snmp-traps.md)*.
+<details>
+<summary>Enable the debug mode of centreontrapd</summary>
 
-You can set up debug mode for the **centreontrapd** service. Edit the following file:
+Edit the file **/etc/sysconfig/centreontrapd**:
 
 ```shell
 vi /etc/sysconfig/centreontrapd
 ```
 
-Then modify option **severity** to **debug**:
+Set the **severity** option to **debug**:
 
 ```shell
 OPTIONS="--logfile=/var/log/centreon/centreontrapd.log --severity=debug --config=/etc/centreon/conf.pm  --config-extra=/etc/centreon/centreontrapd.pm"
 ```
 
-Then restart **centreontrapd**:
+Restart **centreontrapd**:
 
 ```shell
 systemctl restart centreontrapd
 ```
 
-### Centreon Gorgone
+The processing of each trap is now detailed in **/var/log/centreon/centreontrapd.log**.
 
-The Gorgoned daemon must be running to pass information from centerontrapd to the monitoring engine as an external command.
-Enable the debug mode via the **Administration > Parameters > Debug** menu and restart the process.
+</details>
 
-If any external commands are sent to the monitoring engine, please check the path to "$cmdFile" in the **/etc/centreon/conf.pm** configuration file.
-The path should be **/var/lib/centreon/centcore.cmd** in a Central i-Vertix IT Monitoring server.
+:::tip
 
-### Centreon Engine
-
-The monitoring engine must receive external commands from i-Vertix Gorgone process in order to change status and output of the passive service.
-
-:::info
-
-Please check the event log.
-For Centreon Engine, the path is **/var/log/centreon-engine/centengine.log**.
+Most problems at this stage come from a trap database that was not generated after a change, or from a host whose
+address does not match the address the trap comes from. See
+[Apply the changes](./monitoring-with-snmp-traps.md#apply-the-changes).
 
 :::
 
-You should find lines as:
+## 6. Gorgone
 
-``` shell
-[1352838428] EXTERNAL COMMAND: PROCESS_SERVICE_CHECK_RESULT;i-vertx-Server;Traps-SNMP;2;Critical problem
+The `gorgoned` daemon must be running to pass the information from `centreontrapd` to the monitoring engine as external
+commands. You can enable its debug mode in <Breadcrumb crumbs={["Administration", "Parameters", "Debug"]} /> and restart
+the process.
+
+If no external commands reach the monitoring engine, check the path of `$cmdFile` in the **/etc/centreon/conf.pm**
+configuration file. On a central server, the path must be **/var/lib/centreon/centcore.cmd**.
+
+## 7. Monitoring engine
+
+The monitoring engine receives the external commands from Gorgone and changes the status and output of the passive
+service. Check the engine log, **/var/log/centreon-engine/centengine.log**. You should find lines like:
+
+```shell
+[1352838428] EXTERNAL COMMAND: PROCESS_SERVICE_CHECK_RESULT;i-vertix-Server;Traps-SNMP;2;Critical problem
 [1352838433] PASSIVE SERVICE CHECK: i-vertix-Server;Traps-SNMP;2;Critical problem
 ```
 
-If only the external command appears but not the consideration thereof by the scheduler ("PASSIVE SERVICE CHECK"), there may be a system clock problem synchronizing issue.
-The server is late and the order will be processed later, either in advance and the order will not be taken into account.
+:::warning[Clock synchronization]
 
+If only the external command appears, but not the passive check (`PASSIVE SERVICE CHECK`), the clocks of the servers are
+probably not synchronized. If the server is late, the command is processed later; if it is ahead, the command is
+ignored. Make sure all servers are synchronized with NTP.
 
-### Detailed diagram
-
-You will find below a detailed diagram of all the processes used and/or present at the reception of an SNMP trap:
-![image](../../assets/monitoring-resources/passive-monitoring/kcentreontrapd_schema.png)
+:::

@@ -3,112 +3,137 @@ id: websso-WEBSSO
 title: Configuring a Web SSO connection
 ---
 
-Web SSO authentication relies on the Apache web server. According to its configuration, Apache is
-responsible for authenticating the user before allowing access to the Centreon web interface.
-Many Apache modules allow authentication via OIDC, SAMLv2, TLS, Kerberos, and other protocols.
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-> Users must be present in the i-Vertix IT Monitoring configuration to access the interface.
+<Breadcrumb crumbs={["Administration", "Authentication"]} />
+
+Web SSO authentication relies on the Apache web server: depending on its configuration, Apache authenticates the user
+before allowing access to the monitoring web interface, and passes the user's login to the interface in an HTTP header.
+Many Apache modules allow authentication via OIDC, SAMLv2, TLS, Kerberos and other protocols.
+
+:::info
+
+Users must already exist in the monitoring configuration to access the interface: Web SSO does not create users
+automatically. [Create them manually](../../managing-users-contacts/create-users-manually.md) or import them from
+[LDAP](./ldap.mdx).
+
+:::
 
 ## Configure Web SSO authentication
 
-Go to **Administration > Authentication > Web SSO Configuration**:
+Navigate to <Breadcrumb crumbs={["Administration", "Authentication"]} /> and open the **Web SSO configuration** tab.
 
-![image](../../assets/administration/websso/web-sso-configuration.png)
+![Web SSO configuration](../../assets/administration/authentication/websso-configuration-form.png)
 
-### Step 1: Enable authentication
+### Activation
 
-Enable authentication:
+- <ImageCounter num={1} disableMargin /> **Enable Web SSO authentication**: enables or disables Web SSO authentication.
+- <ImageCounter num={2} disableMargin /> **Authentication mode**:
+  - **Web SSO only**: users can only log in through Web SSO.
+  - **Mixed**: users can also log in with their local credentials.
 
-- **Enable Web SSO authentication**: enables/disables Web SSO authentication.
-- **Authentication mode**: indicates if the authentication should be done using only Web SSO or using local
-  authentication as well (**Mixed**).
+:::tip[Keep access to the local admin account]
 
-> When setting the parameters, it is recommended to activate the "mixed" mode. This will allow you to retain access to
-> the local `admin` account in the event of a misconfiguration.
+While you set up the configuration, use the **Mixed** mode. This way you keep access to the local `admin` account in
+case of a misconfiguration.
 
-### Step 2: Configure your identity provider's access credentials
+:::
 
-Configure Identity Provider information:
+### Identity provider
 
-- **Login header attribute name**: which variable from the headers should be used to retrieve the user's login.
-  For example `REMOTE_USER`.
-- **Pattern match login (regex)**: a pattern to search for in the login header attribute name.
-  For instance, type `/@.*/` to find the end of the email address in your login.
-- **Pattern replace login (regex)**: the string that will replace the string defined in the **Pattern match login (regex)** field.
-  Leave **Pattern replace login (regex)** blank to delete the string found by **Pattern match login (regex)**.
+- <ImageCounter num={3} disableMargin /> **Login header attribute name** (mandatory): which variable of the HTTP headers
+  contains the user's login, for example `REMOTE_USER` or `HTTP_AUTH_USER`.
+- <ImageCounter num={4} disableMargin /> **Pattern match login (regex)**: a regular expression to search for in the
+  login value. For instance, `/@.*/` matches the domain part of an email address.
+- <ImageCounter num={5} disableMargin /> **Pattern replace login (regex)**: the string that replaces the text matched by
+  **Pattern match login (regex)**. Leave it empty to delete the matched text (for example to turn `john@example.com` into `john`).
 
-### Step 3: Configure client addresses
+### Client addresses
 
-If you leave both fields blank, all IP addresses will be allowed to access the i-Vertix IT Monitoring interface.
+If you leave both fields empty, all IP addresses are allowed to access the monitoring interface.
 
-- **Trusted client addresses**: If you enter IP addresses in this field, only these IP addresses will be allowed to access the i-Vertix IT Monitoring interface. All other IP addresses will be blocked. IP addresses must be separated by commas.
-- **Blacklist client addresses**: These IP addresses will be blocked. All other IP addresses will be allowed to access the i-Vertix IT Monitoring interface.
+- <ImageCounter num={6} disableMargin /> **Trusted client addresses**: if you enter IP addresses here, only these
+  addresses are allowed to access the monitoring interface; all others are blocked.
+- <ImageCounter num={7} disableMargin /> **Blacklist client addresses**: these IP addresses are blocked; all others are allowed.
 
-### Step 4: Configure the Apache web server
+Click **Save** to apply the configuration.
 
-You must configure the Apache module that allows authentication with the identity provider.
-Once this configuration is done, you must modify the i-Vertix IT Monitoring configuration for Apache in order to allow access only
-to authenticated users.
+## Configure the Apache web server
+
+Configure the Apache module that authenticates users against your identity provider. Then modify the monitoring
+configuration of Apache so that only authenticated users can access the interface.
 
 1. Edit **/etc/httpd/conf.d/10-centreon.conf** and search for the following block:
 
-  ```apache
-      Header set X-Frame-Options: "sameorigin"
-      Header always edit Set-Cookie ^(.*)$ $1;HttpOnly;SameSite=Strict
-      ServerSignature Off
-      TraceEnable Off
+   ```apache
+       Header set X-Frame-Options: "sameorigin"
+       Header always edit Set-Cookie ^(.*)$ $1;HttpOnly;SameSite=Strict
+       ServerSignature Off
+       TraceEnable Off
 
-      Alias ${base_uri}/api ${install_dir}
-      Alias ${base_uri} ${install_dir}/www/
-  ```
+       Alias ${base_uri}/api ${install_dir}
+       Alias ${base_uri} ${install_dir}/www/
+   ```
 
 2. Replace it with:
 
-  ```apache
-      Header set X-Frame-Options: "sameorigin"
-      Header always edit Set-Cookie ^(.*)$ $1;HttpOnly;SameSite=Strict
-      ServerSignature Off
-      TraceEnable Off
+   ```apache
+       Header set X-Frame-Options: "sameorigin"
+       Header always edit Set-Cookie ^(.*)$ $1;HttpOnly;SameSite=Strict
+       ServerSignature Off
+       TraceEnable Off
 
-      RequestHeader set X-Forwarded-Proto "http" early
+       RequestHeader set X-Forwarded-Proto "http" early
 
-      Alias ${base_uri}/api ${install_dir}
-      Alias ${base_uri} ${install_dir}/www/
+       Alias ${base_uri}/api ${install_dir}
+       Alias ${base_uri} ${install_dir}/www/
 
-      <Location ${base_uri}>
-          AuthType openid-connect
-          Require valid-user
-      </Location>
-  ```
+       <Location ${base_uri}>
+           AuthType openid-connect
+           Require valid-user
+       </Location>
+   ```
 
-  > In this example, the Apache module used was **mod_auth_openidc**. This is why authentication is **openid-connect**.
+   :::note
 
-3. Validate the Apache configuration using:
+   In this example, the Apache module used is **mod_auth_openidc**, which is why the authentication type is **openid-connect**.
 
-  ```shell
-  /opt/rh/httpd24/root/usr/sbin/httpd -t
-  ```
+   :::
 
-4. Then restart Apache web server:
+3. Validate the Apache configuration:
 
-  ```shell
-  systemctl restart httpd24-httpd
-  ```
+   ```shell
+   /opt/rh/httpd24/root/usr/sbin/httpd -t
+   ```
 
-5. To conclude, rebuild the cache:
+4. Restart the Apache web server:
 
-  ```shell
-  sudo -u apache /usr/share/centreon/bin/console cache:clear
-  ```
+   ```shell
+   systemctl restart httpd24-httpd
+   ```
 
-### Step 5: Configure your Identity Provider (IdP)
+5. Rebuild the cache:
 
-Configure your IdP to add the i-Vertix IT Monitoring application to use your protocol to authenticate your users,
-and to authorize the following `redirect URI` to forward your connected users to i-Vertix IT Monitoring:
+   ```shell
+   sudo -u apache /usr/share/centreon/bin/console cache:clear
+   ```
+
+:::warning
+
+A syntax error in the Apache configuration prevents the web server from starting, which makes the monitoring interface
+unreachable. Always validate the configuration (step 3) before restarting Apache.
+
+:::
+
+## Configure your identity provider (IdP)
+
+Register the monitoring application in your IdP and authorize the following **redirect URI** to forward connected
+users to the monitoring interface:
 
 ```shell
 {protocol}://{server}:{port}/centreon/websso
 ```
 
-> Replace `{protocol}`, `{server}` and `{port}` with the URI to access to your i-Vertix IT Monitoring server.
-> For example: `https://centreon.domain.net/centreon/centreon/websso`
+Replace `{protocol}`, `{server}` and `{port}` with the URI used to access your monitoring server.
+For example: `https://monitoring.domain.net/centreon/websso`

@@ -3,105 +3,114 @@ id: meta-service
 title: Creating Meta Services
 ---
 
-## Definition
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-A meta-service is a virtual service providing the aggregation of metrics from different services via a mathematical
-operation. Meta-services are managed in the same way as a service i.e. they have thresholds, a notification process,
-generate a performance graph, etc.
+<Breadcrumb crumbs={["Configuration", "Services", "Meta Services"]} />
 
-E.g.: It is possible to determine the total consumption of WAN traffic by adding together, within a meta-service, all
-the services supervising the WAN traffic individually.
+A meta service is a virtual service that aggregates metrics of several services with a mathematical operation.
+It behaves like a regular service: it has thresholds, a status, notifications and a performance graph.
 
-### Types of computing
+For example, you can compute the total WAN traffic of your company by summing, in one meta service, the traffic metrics
+of all the services monitoring your WAN links individually.
 
-Several types of calculation are possible on the metrics retrieved:
+## Concepts
 
-* **Average**: calculate the average of the performance data
-* **Sum**: calculate the sum of the performance data
-* **Min**: retrieve the minimum of all the performance data
-* **Max**: retrieve the maximum of all the performance data
+### Calculation types
 
-### Types of data sources
+| Type | Result |
+| --- | --- |
+| **Average** | The average of the selected metrics |
+| **Sum** | The sum of the selected metrics |
+| **Min** | The minimum of the selected metrics |
+| **Max** | The maximum of the selected metrics |
 
-The result of the calculation is an item of performance data (metric) which generates a performance graph. To trace the
-result most effectively, it is necessary to select the type of data source (GAUGE by default).
+### Data source types
 
-The types of data sources available are:
+The result of the calculation is a metric that is stored and drawn as a performance graph. Select the data source type
+that matches the nature of the value (**GAUGE** by default):
 
-* The **GAUGE** type records an instantaneous value (temperature, humidity, processor, etc.)
-* The **COUNTER** type records an incremental value in relation to the previous result
-* The **DRIFT** type stores the derivative of the line from the last to the current value of the data. This can be useful
-  for capacities, for example for measuring the rate of people entering or leaving a room.
-* The **ABSOLUTE** type is for counters which reset on reading. It is used for fast counters that have a tendency to over-run.
+| Type | Use it for |
+| --- | --- |
+| **GAUGE** | Instantaneous values (temperature, humidity, CPU usage, ...) |
+| **COUNTER** | Ever-increasing counters: the rate is computed from the previous value |
+| **DERIVE** | The derivative of the value between two measurements, for example the rate of people entering or leaving a room |
+| **ABSOLUTE** | Counters that are reset when they are read, typically fast counters that tend to overflow |
 
-> More information on the *[RRDTools website](http://oss.oetiker.ch/rrdtool/doc/rrdcreate.en)*.
+More information on the [RRDtool website](https://oss.oetiker.ch/rrdtool/doc/rrdcreate.en.html).
 
-## Configuration
+## Create a meta service
 
-To add a meta-service:
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Services", "Meta Services"]} /> and click **Add**.
+2. Fill in the form described below and click **Save**.
+3. If you chose the **Service List** selection mode, [select the metrics](#select-the-metrics-manually).
+4. [Export the configuration](../export-configuration.mdx) of the central server.
 
-Go into the menu: **Configuration \> Services \> Meta Services** and click on **Add**
+![Meta service form](../../assets/monitoring-resources/monitoring-basics/meta-service-form.png)
 
-![image](../../assets/monitoring-resources/monitoring-basics/addmetaservice.png)
+### General Information
 
-### General information
+- <ImageCounter num={1} disableMargin /> **Name**: the name of the meta service displayed in the interface.
+- <ImageCounter num={2} disableMargin /> **Output format string (printf-style)**: the output message of the meta
+  service. `%d` is replaced by the calculated value, for example `Total WAN traffic: %d bps`
+  (see [printf format](https://en.wikipedia.org/wiki/Printf_format_string)).
+- <ImageCounter num={3} disableMargin /> **Warning Level** and <ImageCounter num={4} disableMargin /> **Critical Level**:
+  the WARNING and CRITICAL thresholds applied to the calculated value.
+- <ImageCounter num={5} disableMargin /> **Calculation Type**: see [calculation types](#calculation-types).
+- <ImageCounter num={6} disableMargin /> **Data Source Type**: see [data source types](#data-source-types).
+- <ImageCounter num={7} disableMargin /> **Selection Mode**: how the metrics used in the calculation are selected:
+  - **Service List**: you select the services and metrics manually after saving (see
+    [below](#select-the-metrics-manually));
+  - **SQL matching**: the services are selected automatically with an SQL `LIKE` expression on the service name:
+    - <ImageCounter num={8} disableMargin /> **SQL LIKE-clause expression**: the expression to search for, for example
+      `%WAN%`;
+    - <ImageCounter num={9} disableMargin /> **Metric**: the metric of the matching services used in the calculation.
 
-* The **Meta Service Name** field corresponds to the name of the meta-service Displayed in the interface.
-* The **Output format string (printf-style)** field corresponds to the output message (‘output’) visible in i-Vertix IT Monitoring.
-  The “%d” value corresponds to the value calculated by the meta-service
-* The **Warning level** and **Critical level** correspond to the “WARNING” and “CRITICAL” thresholds of the meta-service
-  respectively.
-* The **Calculation Type** and **Data source Type** fields correspond to the calculations and to the description of the
-  data source respectively
-* The **Selection Mode** field serves to select the services containing the metrics that will be used in the meta-service calculation.
+### Meta Service State
 
-If the **Service list** selection mode is selected the metrics chosen will be obtained from services selected manually.
+- <ImageCounter num={10} disableMargin /> **Check Period**: the time period during which the meta service is checked.
+- <ImageCounter num={11} disableMargin /> **Max Check Attempts**: the number of checks before a non-OK status is
+  confirmed and notifications are sent.
+- <ImageCounter num={12} disableMargin /> **Normal Check Interval** and <ImageCounter num={13} disableMargin />
+  **Retry Check Interval**: the check intervals, in minutes, while the status is OK and while a non-OK status is being
+  confirmed.
 
-If the **SQL matching** selection mode is selected the services used will be selected automatically by i-Vertix IT Monitoring via a search
-based on the LIKE type SQL expression to be searched field. The metric to be used in this case will be selected from the
-Metric drop down list.
+### Notification
 
-> More information on *[PRINTF formatting](http://en.wikipedia.org/wiki/Printf_format_string)*.
+- <ImageCounter num={14} disableMargin /> **Notification Enabled**: enables the notifications.
+- <ImageCounter num={15} disableMargin /> **Implied Contacts** and <ImageCounter num={16} disableMargin />
+  **Linked Contact Groups**: who is notified.
+- <ImageCounter num={17} disableMargin /> **Notification Interval**: the delay, in minutes, between two notifications.
+- <ImageCounter num={18} disableMargin /> **Notification Period**: the time period during which notifications are sent.
+- <ImageCounter num={19} disableMargin /> **Notification Type**: the statuses that trigger a notification.
 
-### Meta Service status
+### Additional Information
 
-* The **Check Period** field defines the time period during which the scheduler checks the status of the meta-service.
-* The **Max Check Attempts** field defines the number of checks to be made before confirming the status of the meta-service:
-  when the status is valid a notification is sent.
-* The **Normal Check Interval** field is expressed in minutes. It defines the interval between checks when the status of
-  the meta-service is OK.
-* The **Retry Check Interval** field is expressed in minutes. It defines the checking interval of the Not-OK status of
-  the meta-service.
+- <ImageCounter num={20} disableMargin /> **Geo coordinates**: the position of the meta service on geographic maps
+  (`Latitude,Longitude`).
+- <ImageCounter num={21} disableMargin /> **Graph Template**: the graph template used to draw the meta service.
+- <ImageCounter num={22} disableMargin /> **Status**: enables or disables the meta service.
+- <ImageCounter num={23} disableMargin /> **Comments**: a free comment.
 
-### Notification 
+## Select the metrics manually
 
-* The **Notification Enabled** field serves to enable the notifications.
-* The **Linked Contacts Groups** list serves to define the groups of contacts that will be alerted.
-* The **Notification Interval** field is expressed in minutes and can be used to define the time interval between the
-  sending of two notifications.
-* The **Notification Period** field can be used define the period of notification.
-* The **Notification Type** field defines the types of notification sent.
+If you chose the **Service List** selection mode:
 
-### Additional informations
+1. In the list of meta services, click the following icon on the line of your meta service to manage the metrics used
+   in the calculation (called *indicators*):
+   ![Indicators icon](../../assets/monitoring-resources/monitoring-basics/flechedirection.png)
+2. Click **Add**.
 
-* The **Graphic Template** list defines the graphic model used by this meta-service.
-* The **Status** and **Comments** fields serve to enable / disable or comment on the meta-service.
+   ![Meta service indicators](../../assets/monitoring-resources/monitoring-basics/metaservicesindicators.png)
 
-## Select services manually
+   - **Host**: the host of the service to add.
+   - **Service**: the service (first list) and the metric of this service (second list).
+   - **Status** and **Comment**: enable or disable the indicator and comment on it.
+3. Repeat the operation until you have added all the indicators needed for the calculation.
 
-If you have chosen the option **Service list**, in the screen containing all the meta-services:
+:::info[Export the configuration]
 
-1. Click on the following icon to select the metrics entering into the calculation of the meta-service. These
-  metrics are called indicators. ![image](../../assets/monitoring-resources/monitoring-basics/flechedirection.png)
-2. Click on **Add**
+A meta service is handled like a regular service: it is only computed after you have
+[exported the configuration](../export-configuration.mdx).
 
-![image](../../assets/monitoring-resources/monitoring-basics/metaservicesindicators.png)
-
-* The **Host** field serves to select the host to which the service to be selected belongs.
-* The **Service** field serves to choose the service (first list) as well as the metric in this service (second list).
-* The **Status** and **Comment** fields serve to enable / disable or comment on the indicator.
-
-3. Repeat the operation until you have added all the indicators necessary for the calculation of the meta-service.
-
-> A meta-service should be considered as a regular service. It is necessary to generate the configuration of the central
-> scheduler, to export it and then restart the scheduler.
+:::

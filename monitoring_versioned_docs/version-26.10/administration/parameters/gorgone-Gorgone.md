@@ -3,26 +3,41 @@ id: gorgone-Gorgone
 title: Gorgone
 ---
 
-This lets you set the parameters needed by Centreon to interact with Gorgone.
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-Go to **Administration > Parameters > Gorgone**.
+<Breadcrumb crumbs={["Administration", "Parameters", "Gorgone"]} />
 
-![image](../../assets/administration/gorgone/parameters-gorgone.png)
+**Gorgone** (`gorgoned`) is the daemon that the monitoring interface uses to communicate with the pollers: it deploys
+the configuration, restarts the monitoring engines, collects statistics and executes actions. This page defines how the
+web interface connects to the Gorgone API.
 
-- The **Enable Broker statistics collection** field enables the retrieval of
-statistics from the Centreon Broker.
-- The **Timeout value for Gorgone commands** field can be used to define a global
-timeout for commands run by Gorgone.
-- The **Illegal characters for Gorgone commands** field lets you define
-characters that will be removed from commands forwarded by the process.
-- The **IP address or hostname** field lets you define the IP Address or hostname
-to communicate with Gorgone API.
-- The **Port** field lets you define the port to communicate with Gorgone API.
-- The **Username** field lets you define the username used to connect to
-Gorgone API.
-- The **Password** field lets you define the password used to connect to
-Gorgone API.
-- **Use SSL/TLS** lets you define whether SSL/TLS must be used to communicate
-with Gorgone API.
-- **Allow self signed certificate** lets you define whether self-signed
-certificates are allowed.
+![Gorgone options](../../assets/administration/gorgone/gorgone-options-form.png)
+
+## Common options
+
+- <ImageCounter num={1} disableMargin /> **Enable Broker statistics collection**: enables the retrieval of statistics from
+  Centreon Broker (displayed in [Broker Statistics](../platform-status/platform-Status.md#broker-statistics)).
+- <ImageCounter num={2} disableMargin /> **Timeout value for Gorgone commands**: global timeout, in seconds, for the
+  commands run by Gorgone.
+- <ImageCounter num={3} disableMargin /> **Illegal characters for Gorgone commands**: characters that are removed from
+  the commands forwarded by the process.
+
+## API options
+
+- <ImageCounter num={4} disableMargin /> **IP address or hostname**: address used to communicate with the Gorgone API
+  (by default `127.0.0.1`).
+- <ImageCounter num={5} disableMargin /> **Port**: port of the Gorgone API (by default `8085`).
+- <ImageCounter num={6} disableMargin /> **Username** and <ImageCounter num={7} disableMargin /> **Password**: credentials
+  used to connect to the Gorgone API, if authentication is enabled on the API.
+- <ImageCounter num={8} disableMargin /> **Use SSL/TLS**: use SSL/TLS to communicate with the Gorgone API.
+- <ImageCounter num={9} disableMargin /> **Allow self signed certificate**: accept self-signed certificates for the SSL/TLS connection.
+
+:::warning
+
+Wrong API settings break the communication between the interface and Gorgone: configuration export, poller restarts
+and other actions will fail. Only change these values if you changed the Gorgone API configuration accordingly.
+
+:::
+
+Click **Save** to apply your changes.

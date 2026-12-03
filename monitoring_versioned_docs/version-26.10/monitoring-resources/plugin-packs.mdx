@@ -36,15 +36,42 @@ In case you did not already receive your personal credentials, contact the [i-Ve
 
 ## Browsing Plugin Packs
 
-To install a new Plugin Pack, visit the Plugin Store page at <Breadcrumb crumbs={["Administration", "Stores", "Plugin Store"]} />.
+To install a new Plugin Pack, open the Plugin Store in <Breadcrumb crumbs={["Administration", "Stores", "Plugin Store"]} />.
+The page shows a toolbar and a grid with one card per Plugin Pack (loading the cards can take a few seconds).
 
-![image](../assets/monitoring-resources/monitoring-basics/ps-list.png)
+![Plugin Store](../assets/monitoring-resources/plugin-store/plugin-store-overview.png)
 
-You can search by name or metadata, using the **Plugin Pack or Metadata** field
+### Toolbar
 
-![Central Plugin](../assets/monitoring-resources/monitoring-basics/central-pp.png)
+![Plugin Store toolbar](../assets/monitoring-resources/plugin-store/plugin-store-toolbar-annotated.png)
 
-A short and not comprehensive list of values for metadata:
+- <ImageCounter num={1} disableMargin /> **Plugin Pack or Metadata**: searches the Plugin Packs by name or by metadata.
+- <ImageCounter num={2} disableMargin /> **Category**: filters the Plugin Packs by category.
+- <ImageCounter num={3} disableMargin /> **NEW** / **NOT INSTALLED** / **INSTALLED**: filters the Plugin Packs by installation status.
+- <ImageCounter num={4} disableMargin /> **Version**: opens the *Version Overview* with the changes of the pending upgrade (see [below](#updatingupgrading-the-plugin-store)).
+- <ImageCounter num={5} disableMargin /> **Upgrade** and <ImageCounter num={6} disableMargin /> **Update**: install the available upgrade or update of the Plugin Store.
+- <ImageCounter num={7} disableMargin /> **Install**: installs all the selected Plugin Packs at once.
+- <ImageCounter num={8} disableMargin /> **Check all**: selects all the displayed Plugin Packs.
+
+### Plugin Pack cards
+
+The colored bar at the bottom of each card (and the ring around its logo) shows the status of the Plugin Pack.
+The example below shows the result of a search for `AWS`:
+
+![Plugin Pack cards](../assets/monitoring-resources/plugin-store/plugin-store-card-states-blue.png)
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **i**: appears when you hover over the logo of a card. Click it to open the details of the Plugin Pack (see [Install Plugin Packs](#install-plugin-packs)).
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Green**: the Plugin Pack is not installed.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Grey**: the Plugin Pack is new in the store and not installed yet.
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Dark blue**: the Plugin Pack is installed.
+
+### Search and filter
+
+You can search by name or metadata using the <ImageCounter color="#2E7D32" num={1} disableMargin /> **Plugin Pack or Metadata** field. For example, searching for `central` returns the Plugin Packs for the i-Vertix Central Manager:
+
+![Search by name](../assets/monitoring-resources/plugin-store/plugin-store-search-name-green.png)
+
+A short, non-exhaustive list of metadata values:
 
 ```text
 API
@@ -56,67 +83,70 @@ UPS
 VOIP
 ```
 
-For example, searching for UPS will return all the packs that have the UPS tag
+The metadata of a Plugin Pack is listed in its details panel. For example, searching for `UPS` returns all the packs that have the UPS tag:
 
-![UPS](../assets/monitoring-resources/monitoring-basics/metadata-filter.png)
+![Metadata search](../assets/monitoring-resources/plugin-store/plugin-store-search-metadata.png)
 
-It is also possible to refine the search using the **Category selector** (in the second image **Operating System**) selection
+You can refine the search with the <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Category** selector. The available categories are
+*Application*, *Cloud*, *Database*, *Hardware*, *Network*, *Notification*, *Operating System* and *Storage* (here **Operating System**):
 
-![Category](../assets/monitoring-resources/monitoring-basics/os-pp.png)
+![Category filter](../assets/monitoring-resources/plugin-store/plugin-store-filter-category-purple.png)
 
-or by installation status
+You can also filter by <ImageCounter color="#B45309" num={1} disableMargin /> installation status. By default all three statuses are selected (highlighted);
+click a status to hide or show the corresponding Plugin Packs. In the example below only **INSTALLED** is selected:
 
-![Status](../assets/monitoring-resources/monitoring-basics/status-selector.png)
+![Status filter](../assets/monitoring-resources/plugin-store/plugin-store-filter-status-orange.png)
 
-To get more information about a Plugin Pack, it is possible to show the Description tab, clicking on the **i** icon
+### Install Plugin Packs
 
-![image](../assets/monitoring-resources/monitoring-basics/info-pp.png)
+To get more information about a Plugin Pack, hover over its logo and click the **i** icon. A panel opens on the right of the page:
 
+![Plugin Pack details](../assets/monitoring-resources/plugin-store/plugin-store-pack-details-teal.png)
 
-To install a pack, hover over the icon with the mouse and click on the ``+``
+- <ImageCounter color="#00796B" num={1} disableMargin /> **Install**: installs this Plugin Pack. For a Plugin Pack that is already installed, the panel shows **Re-Install** instead.
+- <ImageCounter color="#00796B" num={2} disableMargin /> **Description**: what the Plugin Pack monitors, the protocols it uses, its services and discovery rules.
+- <ImageCounter color="#00796B" num={3} disableMargin /> **Metadata**: the tags you can search for with the **Plugin Pack or Metadata** field.
 
-![image](../assets/monitoring-resources/monitoring-basics/install-pp.png)
+Once a Plugin Pack is installed, its card turns dark blue.
 
-Once the pack is installed, it has a green outline and a green check mark.
+You can also select several Plugin Packs and install all of them in a single operation:
 
-| **Before installation**                                                      | **After installation**                                                             |
-|------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| ![image](../assets/monitoring-resources/monitoring-basics/install-pp.png) | ![image](../assets/monitoring-resources/monitoring-basics/after-install-pp.png) |
+![Install several Plugin Packs](../assets/monitoring-resources/plugin-store/plugin-store-select-multiple.png)
 
-It is possible to select a group of Plugin Packs for installation like in the screenshot at <ImageCounter num={1} /> :
-![image](../assets/monitoring-resources/monitoring-basics/multiple-install.png)
-and install all of them in a single operation clicking on <ImageCounter num={2} />
+1. <ImageCounter num={1} disableMargin /> Click the cards you want to install. A selected card shows a check mark over its logo and a dark outline; click it again to deselect it.
+2. Alternatively, select <ImageCounter num={3} disableMargin /> **Check all** to select all displayed Plugin Packs. Combine it with the search and filters to install, for example, all Plugin Packs of a category.
+3. Click <ImageCounter num={2} disableMargin /> **Install**.
 
-Please note that some Plugin Packs might require additional configuration to function correctly, particularly those involving Rest APIs, SNMP, SSH, and similar protocols.
+:::warning[Additional requirements]
 
-For example the AS400 monitoring plugin requires some packages to be installed in the Central Virtual Machine.
-Similarly, monitoring Windows Hosts via the i-Vertix agent, requires the package to be installed and configured for each monitored host.
+Some Plugin Packs require additional configuration to work, particularly those using REST APIs, SNMP, SSH and similar protocols.
+For example, the AS400 Plugin Pack requires additional packages on the central server, and monitoring Windows hosts with the
+i-Vertix agent requires the agent to be installed and configured on each monitored host.
 
-:::tip
+Always read the **Description** of the Plugin Pack for the installation procedure and the extra steps required.
 
-Always check the Description sidebar of the Plugin for more information about the installation procedure and the extra steps needed to complete the installation.
 :::
 
----
+## Updating/Upgrading the Plugin Store
 
-### Updating/Upgrading the Plugin Store
-
-The Plugin Stores receives updates directly from the internet, but user intervention is required for installation.
-Most of the time, new Plugin versions introduce new features or fix existing bug.
+The Plugin Store receives updates directly from the internet, but you decide when to install them.
+New versions usually introduce new features or fix bugs.
 
 Updates are handled through two different procedures, called **Update** and **Upgrade**.
 It is not uncommon that both of them are available at the same time.
 
-The changes brought by the upcoming *Update/Upgrade* are shown clicking on the
-Version button:
+The toolbar shows the <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Version** button and the <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Upgrade** and <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Update** buttons:
 
-![image](../assets/monitoring-resources/monitoring-basics/topbar_version.png)
+![Version, Upgrade and Update buttons](../assets/monitoring-resources/plugin-store/plugin-store-version-buttons-blue.png)
 
-which will show an overview like the following:
+Click **Version** to open the *Version Overview* panel:
 
-![image](../assets/monitoring-resources/monitoring-basics/ver_2-pp.png)
+![Version Overview](../assets/monitoring-resources/plugin-store/plugin-store-version-overview-green.png)
 
-<Tabs>
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> The pending upgrade, with its version and the list of changes (*News*, *Enhancements*, *Fixes*).
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> The previously released versions. Click an entry to expand its changes.
+
+<Tabs queryString="store-update">
 <TabItem value="update" label="Update" default>
 
 An **Update** involves changes limited to command or template configurations - for example the addition of a new parameter or the adjustment of a service threshold.
@@ -127,24 +157,20 @@ When installing a new *Plugin Pack*, any pending *Update* will be applied automa
 
 :::
 
-Usually, *Updates* can be performed at any time, since they do not involve operations that requires downtimes or that might disrupt, even temporarily, the monitoring.
+Usually, *Updates* can be performed at any time, since they do not involve operations that require downtime or that might disrupt, even temporarily, the monitoring.
 
-When an *Update* is available, the `Update` button is available and lights up in orange:
-
-![Update button](../assets/monitoring-resources/monitoring-basics/topbar_update.png)
+When an *Update* is available, the <ImageCounter color="#2E7D32" num={3} disableMargin /> `Update` button is enabled and lights up in orange (see the screenshot above).
 
 The procedure can be started by clicking on the button and, after its completion, we need to [export the monitoring configuration to the `Pollers`](./export-configuration.mdx).
 
 </TabItem>
 <TabItem value="upgrade" label="Upgrade">
 
-When you **Upgrade** the *Plugin Store*, a new *plugin version* is downloaded and installed to your monitoring system. New *plugin versions* , such as the support for new technologies.
+When you **Upgrade** the *Plugin Store*, a new *plugin version* is downloaded and installed to your monitoring system. New *plugin versions* bring new capabilities, such as the support for new technologies.
 
-Please note that, performing an **Upgrade**, will automatically execute any pending **Update**.
+Performing an **Upgrade** automatically executes any pending **Update**.
 
-When an **Upgrade** is available, the Upgrade button lights up in blue:
-
-![image](../assets/monitoring-resources/monitoring-basics/topbar_upgrade.png)
+When an **Upgrade** is available, the <ImageCounter color="#2E7D32" num={2} disableMargin /> `Upgrade` button is enabled and lights up in dark blue (see the screenshot above).
 
 The procedure can be started by clicking on the button.
 

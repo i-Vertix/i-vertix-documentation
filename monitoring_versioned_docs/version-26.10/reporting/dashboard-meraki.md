@@ -3,93 +3,176 @@ id: dashboard-meraki
 title: Meraki Dashboard
 ---
 
-The Cisco Meraki Dashboard provides insights into your Cisco wireless devices using data collected via the Meraki API.
-You can access the dashboard at:
+import Breadcrumb from "../../../src/components/Breadcrumb";
 
-**Reporting -> Meraki Dashboard -> Wireless**
+<Breadcrumb crumbs={["Reporting", "Meraki Dashboard", "Wireless"]} />
 
-![image](../assets/discovery/meraki11.png)
+The Cisco Meraki Dashboard gives you an overview of your Cisco Meraki wireless devices (access points) and of the
+quality of the wireless connections of their clients. The data is read directly from the Meraki API, using the same
+API tokens as the [Cisco Meraki discovery](../monitoring-resources/discovery/meraki-discovery.mdx).
+
+Navigate to <Breadcrumb crumbs={["Reporting", "Meraki Dashboard", "Wireless"]} /> to open the dashboard.
+
+![Meraki Dashboard](../assets/discovery/meraki11.png)
+
+:::info[Prerequisites]
+
+- A Meraki API token must be configured, for example while creating a
+  [Cisco Meraki discovery job](../monitoring-resources/discovery/meraki-discovery.mdx).
+- The monitoring central server must be able to reach the Meraki API.
+
+:::
+
+## Filters
+
+The dashboard is organized in two tabs, **List** and **Health**, which share the following filters:
+
+- **Token** *(required)*: the Meraki API token used to query the Meraki API.
+- **Organization** *(required)*: the Meraki organization to display.
+- **Network**: one or more Meraki networks. Selecting a network is required for the **Health** tab.
+
+Click the arrow on the left of the filters to collapse or expand the **Token** and **Organization** fields.
 
 ## List tab
 
-To view the list of devices, select the mandatory **Token** and **Organisation** fields in the filters. Other filters are available, including Networks, Search by Name, IP or Serial, Device Status.
+Select a **Token** and an **Organization** to display the list of wireless devices.
 
-![image](../assets/discovery/meraki12.png)
+![Meraki device list](../assets/discovery/meraki12.png)
 
-The list tab displays the hosts that were detected by the discovery, along with the following information:
+Additional filters are available above the list:
 
-* **Device status**: status can be online, offline, alerting, dormant
-* **Name**: Device name
-* **Serial**: serial number
-* **Model**: Host/device model
-* **Public ip**: Host IP Address
-* **Local ip**: Host IP Address
-* **Ethernet**:
-* **Monitored**:
-* **Status**: Host status
+- **Search (name, serial, ip)**: filters the devices by name, serial number or IP address.
+- **Device status** counters (**Online**, **Alerting**, **Offline**, **Dormant**): show the number of devices per status and let you
+  filter the list by device status.
 
-To see Host details, click on it:
+The list displays the following information for each device:
 
-![image](../assets/discovery/meraki13.png)
+| Column    | Description                                                         |
+| --------- | ------------------------------------------------------------------- |
+| Status    | Device status: online, offline, alerting or dormant                 |
+| Name      | Device name                                                         |
+| Serial    | Serial number of the device                                         |
+| Model     | Device model                                                        |
+| Public Ip | Public IP address of the device                                     |
+| Local Ip  | Local (LAN) IP address of the device                                |
+| Ethernet  | Ethernet information of the device (icon)                           |
+| Monitored | Whether the device is already monitored by the monitoring system    |
 
-![image](../assets/discovery/meraki14.png)
+### Device details
 
-![image](../assets/discovery/meraki15.png)
+Click a device in the list to open its details. The details panel contains several tabs:
 
-![image](../assets/discovery/meraki16.png)
+<details>
+<summary>Summary</summary>
 
-![image](../assets/discovery/meraki17.png)
+Device information (status, name, serial number, monitored state, model, location on a map, tags, firmware), Ethernet
+information (LAN IP, public IP, gateway, DNS) and the SSIDs broadcast by the device.
+
+![Device summary](../assets/discovery/meraki13.png)
+
+</details>
+
+<details>
+<summary>Connections</summary>
+
+The **Problematic Connection Steps** chart shows, for the selected **Timespan**, the percentage of clients that
+succeeded at each connection step (association, authentication, DHCP, DNS) and the share of clients that failed at each step.
+
+![Device connections](../assets/discovery/meraki14.png)
+
+</details>
+
+<details>
+<summary>Usage</summary>
+
+The **Device usage** chart shows the traffic of the device over the selected **Timespan**.
+
+![Device usage](../assets/discovery/meraki15.png)
+
+</details>
+
+<details>
+<summary>Clients</summary>
+
+The **Connected clients** chart shows the number of clients connected to the device over the selected **Timespan**, with
+the list of clients (description, usage, MAC address and IP address) below.
+
+![Device clients](../assets/discovery/meraki16.png)
+
+</details>
+
+<details>
+<summary>Channel</summary>
+
+![Device channel](../assets/discovery/meraki17.png)
+
+</details>
 
 ## Health tab
-Before selecting the tab, the function must select at least one available network.
 
-New search filters based on SSID and Timespan are available.
+The **Health** tab analyzes the connection problems of the wireless clients. Select at least one **Network** before
+opening the tab. Two additional filters are available:
 
-i-Vertix IT Monitoring offers various dashboard:
+- **Ssid**: restricts the analysis to one SSID (wireless network name).
+- **Timespan**: the period to analyze.
 
-**Problematic connection step**
+![Health tab filters](../assets/discovery/meraki18.png)
 
-A problematic connection step with the Cisco Meraki Dashboard refers to a specific stage or action in the process of connecting to and accessing the Dashboard that is encountering difficulties or issues. It indicates that there is a specific point in the connection flow where problems are arising, resulting in an inability to establish a successful connection or access the Dashboard's features and functionality.
+The tab contains the following views:
 
-When facing a problematic connection step with the Cisco Meraki Dashboard, it's important to identify the specific stage or action causing the issue in order to troubleshoot effectively.
+### Problematic connection steps
 
-![image](../assets/discovery/meraki18.png)
+A wireless connection goes through several steps: association, authentication, DHCP (IP address assignment) and DNS.
+This chart shows how many clients succeeded at each step and where connections fail. A large drop at one step points
+you to the component to check, for example the RADIUS server for authentication failures or the DHCP server for
+DHCP failures.
 
-**Connection issues by SSID**
+### Connection issues by SSID
 
-Connection issues by SSID in the Cisco Meraki Dashboard refer to problems encountered when attempting to establish a wireless network connection using a specific Service Set Identifier (SSID). An SSID is a unique identifier assigned to a wireless network to distinguish it from other nearby networks.
+Connection problems grouped by SSID. Use this view to find out whether problems are limited to one wireless network
+(for example a misconfigured guest network).
 
-**Connection issues by client or device type**
+### Connection issues by client
 
-Connection issues by client in the Cisco Meraki Dashboard refer to problems encountered by specific devices or clients when attempting to establish a connection to the network. It means that certain devices or users are experiencing difficulties connecting to the network, while other devices may connect without any issues.
+Connection problems grouped by client device. If only some clients fail to connect while others connect without problems,
+the cause is most likely on the client side (driver, configuration, credentials).
 
-![image](../assets/discovery/dash1.png)
+![Connection issues by client](../assets/discovery/dash1.png)
 
-**Connection issues by AP**
+### Connection issues by AP
 
-Connection issues by Access Point (AP) in the Cisco Meraki Dashboard refer to problems encountered with a specific AP or group of APs in the network. It means that certain APs are experiencing difficulties in establishing and maintaining connections with client devices, resulting in poor or inconsistent network connectivity.
+Connection problems grouped by access point (AP). If the failures are concentrated on one AP or a group of APs, check
+these APs (placement, interference, uplink, configuration).
 
-![image](../assets/discovery/dash2.png)
+For each client or AP, the tables show the percentage and number of failed connections and the **Primary failure stage**.
 
-![image](../assets/discovery/dash3.png)
+![Connection issues by AP](../assets/discovery/dash2.png)
 
-## Widgets
-It is possible to add widgets to **Home > Custom Views**, for example a widget for a problematic connection.
+### Connection issues by client device type
 
-1. Press on the button **Create widget on custom view**
+Connection problems grouped by type of client device (for example Apple iPhone, Android, Windows): number and percentage
+of affected clients and the **Primary failure stage**. Use it to find out whether a problem affects a specific device family.
 
-![image](../assets/discovery/meraki_widget1.png)
+![Connection issues by client device type](../assets/discovery/dash3.png)
 
-2. Select a **Custom view** or click on **Create new custom view**
+## Add a widget to a custom view
 
-![image](../assets/discovery/meraki_widget2.png)
+You can add the charts of the dashboard, for example the problematic connection steps, as widgets to a custom view
+(<Breadcrumb crumbs={["Home", "Custom Views"]} />).
 
-If you choose to create a new custom view select the number of column
+1. Click the **Create widget on custom view** icon next to the chart title.
 
-![image](../assets/discovery/meraki_widget3.png)
+   ![Create widget on custom view](../assets/discovery/meraki_widget1.png)
 
-3. Select the Timespan
+2. Select an existing **Custom view**, or click **Create new custom view**.
 
-4. Press ADD
+   ![Select a custom view](../assets/discovery/meraki_widget2.png)
 
-The custom view now is ready, follow this path: **Home -> Custom Views**
+   If you create a new custom view, select the number of columns:
+
+   ![New custom view](../assets/discovery/meraki_widget3.png)
+
+3. Select the **Timespan**.
+4. Click **Add**.
+
+The widget is now available in the selected custom view under <Breadcrumb crumbs={["Home", "Custom Views"]} />.

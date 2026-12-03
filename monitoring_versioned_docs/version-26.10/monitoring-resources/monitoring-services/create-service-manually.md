@@ -3,110 +3,192 @@ id: create-service-manually
 title: Creating services manually
 ---
 
-To create a service manually, go to **Configuration \> Services > Services by host** and then click **Add**.
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-![image](../../assets/service-template/add_service.png)
+<Breadcrumb crumbs={["Configuration", "Services", "Services by host"]} />
 
-## Configuration of the service
+A service is an indicator checked on a host (CPU, memory, a disk partition, an HTTP response time, ...).
+This page explains how to create a service by hand and describes every field of the service form, tab by tab.
 
-### General information tab
+:::tip
 
-#### Service Basic Information
+Most of the time you do not create services one by one: they are created automatically from the
+[host templates](../monitoring-hosts/host-templates.md) of a host or by the
+[service discovery](./create-service-automatically.md). Create a service manually when you need a single, specific
+check, and base it on a [service template](./service-template.md) so that you only have to set a few macros.
 
-* **Description**: define the name of the service.
-* **Linked with Hosts**: Host(s) to which the service is attached. We recommend that you link a service to only one host.
-* **Template**: indicates the service template to which the service is linked.
+:::
 
-#### Service Check Options
+## Create a service
 
-* **Check Command** indicates the command use to check the availability of the service.
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Services", "Services by host"]} /> and click **Add**.
+2. On the **General Information** tab, enter a **Name**, select the **Hosts** and a **Template**.
+3. Set the custom macros required by the check (thresholds, partition name, ...).
+4. Fill in the other tabs as needed, then click **Save**.
+5. [Export the configuration](../export-configuration.mdx) of the poller that monitors the host.
 
-* **Custom Macros**: add customized macros.
+:::info[Export the configuration]
 
-   - **macro name** and **macro value** allow to define the name and value of the macro. The **Password** box can be used to hide the value of the macro.
+A new or modified service is only monitored after the configuration of its poller has been
+[exported](../export-configuration.mdx).
 
-   - To reinitialize to the default value (defined in template) click on ![image](../../assets/create-host-manually/undo.png#thumbnail1)
+:::
 
-   - To view the description of the macro, click on ![image](../../assets/create-host-manually/description.png#thumbnail1)
+To edit an existing service, click its name in the list. The form has five tabs, described below.
 
-   - To delete the macro, click on ![image](../../assets/create-host-manually/delete.png#thumbnail1)
+## General Information tab
 
-   - To change the order of the macros, click on ![image](../../assets/create-host-manually/move.png#thumbnail1)
+![Service form - general information](../../assets/monitoring-resources/services/service-form-general-information.png)
 
-* **Args** table defines the arguments given for the check command (the number of arguments varies according to the
-  check command chosen).
+### Service Basic Information
 
-#### Service Scheduling Options
+- <ImageCounter num={1} disableMargin /> **Name**: the name of the service, as displayed in the monitoring views. It
+  must be unique on a host.
+- <ImageCounter num={2} disableMargin /> **Hosts**: the host(s) the service is attached to. We recommend linking a
+  service to only one host (see [Detach a service](#detach-a-service)).
+- <ImageCounter num={3} disableMargin /> **Template**: the [service template](./service-template.md) the service
+  inherits from. The icons next to the field let you view and edit the selected template.
 
-* **Check Period** defined the time period during which the scheduler checks the status of the service.
-* **Max Check Attempts** of the status field defined the number of checks to be carried out to confirm the status of the service. When the status is validated, the notification process is engaged
-* **Normal Check Interval** is expressed in minutes. It defined the interval between checks when the service status is OK.
-* **Retry Check Interval** is expressed in minutes. It defined the confirmation interval for the Not-OK service status
-* **Active Checks Enabled** and **Passive Checks Enabled** enable / disable the type of check on the service.
-* **Is Volatile** indicates if the service is volatile or not (normally only passive services are volatile).
+### Service Check Options
 
-### Notifications tab
+- <ImageCounter num={4} disableMargin /> **Check Command**: the [command](../generic-object-actions/commands.md) used
+  to check the service. Leave it empty to inherit it from the template. The info icon next to the field shows the
+  command line.
+- **Custom macros**: the service macros used by the check command, for example thresholds
+  (see [Macros](../generic-object-actions/macros.md#custom-macros)).
+  - <ImageCounter num={5} disableMargin /> **+ Add a new entry** adds a new macro.
+  - <ImageCounter num={6} disableMargin /> **Name** and <ImageCounter num={7} disableMargin /> **Value** of the macro.
+    Orange macros are inherited from a template, green ones are required by the command. The icons at the end of each
+    line work as in the [host form](../monitoring-hosts/create-host-manually.md#host-check-options-and-scheduling)
+    (password, reset to template value, description, reorder, delete).
+- <ImageCounter num={8} disableMargin /> **Args**: the arguments of the check command. The number of arguments depends
+  on the selected command; with templates from Plugin Packs, macros are used instead and the table stays empty.
 
-* **Notification Enabled** allows to enable or disable the notifications for the object.
-* If **Inherit only contacts/contact group from host** box is checked, then when generating the configuration, contact and/or host groups of contacts (or the following templates inheritance) will overwrite of the service or its service models. This function disables entering contacts and contact groups for this service.
-* **Implied Contacts** indicates the contacts that will receive the notifications.
-* In the **Implied Contact Groups** list all the contacts belonging to the contact groups defined will receive the notifications.
-  
-  If, on page **Administration > Parameters > Centreon UI**, the **Vertical inheritance only** option is enabled, two extra checkboxes appear:
+### Service Scheduling Options
 
-    * If the **Contact additive inheritance** box is checked, i-Vertix does not overwrite the configuration of the parent host template but adds the contacts in addition to the contacts defined in the parent template.
-    * If the **Contact group additive inheritance** box is checked, i-Vertix does not overwrite the configuration of the parent host template but adds the contact groups in addition to the contact groups defined in the parent template.
+- <ImageCounter num={9} disableMargin /> **Check Period**: the [time period](../generic-object-actions/timeperiods.md)
+  during which the service is checked.
+- <ImageCounter num={10} disableMargin /> **Max Check Attempts**: the number of checks performed before a non-OK status
+  is confirmed (hard state). The notification process starts once the status is confirmed.
+- <ImageCounter num={11} disableMargin /> **Normal Check Interval**: the interval between two checks while the service
+  is OK, in minutes.
+- <ImageCounter num={12} disableMargin /> **Retry Check Interval**: the interval between checks while a non-OK status is
+  not yet confirmed, in minutes.
+- <ImageCounter num={13} disableMargin /> **Active Checks Enabled** and <ImageCounter num={14} disableMargin />
+  **Passive Checks Enabled**: enable or disable active and passive checks.
+- <ImageCounter num={15} disableMargin /> **Is Volatile**: a volatile service raises an alert (and a notification) for
+  every non-OK result, not only on status changes. This is typically used for passive services such as
+  [SNMP traps](../passive-monitoring/monitoring-with-snmp-traps.md).
 
-* **Notification Interval** is expressed in minutes. It indicates the time between sending of notifications when the status is Not-OK. If the value is defined as 0 the scheduler sends a single notification per status change.
-* **Notification Period** defines the [time period](../generic-object-actions/timeperiods.md) during which notifications will be sent. No notifications will be sent outside this time period.
-* **Notification Type** define the statuses for which a notification will be sent.
-* **First notification delay** time is expressed in minutes. It refers to the time delay to be respected before sending the first notification when a Not-OK status is validated.
-* **Recovery notification delay** is the time that must pass before a recovery notification is sent (when the service goes back to an OK state).
+:::note
 
-### Relations tab
+For all **Yes / No / Default** options, **Default** means that the value is inherited from the service template.
 
-* **Servicegroups** allows to link the service to one or more service groups.
-* **Service Trap Relation** allows to define the SNMP traps that will be able to change the behavior of the service.
+:::
 
-### Data processing tab
+## Notifications tab
 
-* If the **Obsess over service** is enabled, the monitoring feedback command of the host will be enabled.
-* **Check freshness** allows to enable or disable the check on the freshness of the result.
-* **Freshness threshold** is expressed in seconds. If during this period no request for a change in the status of the service (passive command) is received the check command is executed.
-* **Flap Detection Enabled** allows to enable or disable the detection of disruption in the statuses (status value changing too often on a given period).
-* **Low flap threshold** and **High flap threshold** define the high and low thresholds for the detection of disruption in percentage of status change.
-* **Performance data processing** allows to enable or disable performance data processing (and hence the generation of performance graphics). This option is not necessary when Centreon Broker is use.
-* **Retain status information** and **Retention non status information** indicate if the information concerning or not concerning the status is saved after every time the check command is repeated.
-* **Stalking Options** defined the options to be recorded if retention is enabled.
-* **Event handler enabled** allows us to enable or disable the events manager.
-* **Event handler** defined the command to be executed if the event manager is enabled.
-* **Args** defined the arguments of the events handler command.
+![Service form - notifications](../../assets/monitoring-resources/services/service-form-notifications-blue.png)
 
-### Extended Info tab
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Notification Enabled**: enables or disables notifications for the service.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Inherit only contacts/contacts group from host**: when set to **Yes**, the
+  service uses the contacts and contact groups of its host (and host templates) and the two following fields are
+  ignored.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Implied Contacts**: the contacts that receive the notifications.
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Implied Contact Groups**: the contact groups whose members receive the
+  notifications.
+- <ImageCounter color="#1F5FA8" num={5} disableMargin /> **Notification Interval**: the delay, in minutes, between two notifications
+  while the service stays in a non-OK status. With `0`, only one notification is sent per status change.
+- <ImageCounter color="#1F5FA8" num={6} disableMargin /> **Notification Period**: the
+  [time period](../generic-object-actions/timeperiods.md) during which notifications are sent.
+- <ImageCounter color="#1F5FA8" num={7} disableMargin /> **Notification Type**: the statuses and events that trigger a notification
+  (**Warning**, **Unknown**, **Critical**, **Recovery**, **Flapping**, **Downtime Scheduled**, or **None**).
+- <ImageCounter color="#1F5FA8" num={8} disableMargin /> **First notification delay**: the delay, in minutes, before the first
+  notification is sent once a non-OK status is confirmed.
+- <ImageCounter color="#1F5FA8" num={9} disableMargin /> **Recovery notification delay**: the delay, in minutes, before a recovery
+  notification is sent when the service goes back to OK.
 
-* **Graph template**: Defines the graphics model to be use to present the performance data linked to the service.
-* **Categories**: Defines the category(s) to which the service belongs.
+<details>
+<summary>Contact inheritance options</summary>
 
-#### Monitoring engine
+If the **Vertical inheritance only** option is enabled in
+<Breadcrumb crumbs={["Administration", "Parameters", "Centreon UI"]} />, two extra checkboxes appear next to the
+contact lists:
 
-* **URL** defines a URL that can be used to give more information on the service.
-* **Note** permits us to add optional notes concerning the service.
-* **Action URL** defines a URL normally used for giving information on actions on the service (maintenance, etc.).
-* **Icon** indicates the icon use for the service.
-* **Alt icon** is the text use if the icon cannot be Displays.
-* **Service severity** indicates the criticality level of the service.
-* **Geographic coordinates** defines geographical coordinates used by the Centreon MAP module to position the resource on a map. Define "Latitude,Longitude", for example for Amsterdam coordinates set "52.37,4.89".
+- **Contact additive inheritance**: the contacts of this service are added to the contacts defined in the parent
+  template instead of replacing them.
+- **Contact group additive inheritance**: the same for contact groups.
 
-#### Additional information
+</details>
 
-* **Status**  allows to enable or disable the service.
-* **Comments** can be used to add a comment or a note.
+## Relations tab
 
-## Detachment of a service
+![Service form - relations](../../assets/monitoring-resources/services/service-form-relations-green.png)
 
-When a service is connected to multiple hosts, it remains the same for each of them, making it impossible to alter the service of an individual host to modify a specific attribute. Consequently, this is why it becomes feasible to transform this service, which is linked to multiple hosts, into a distinct service for each host:
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Service groups**: the
+  [service groups](../organizing-hosts-and-services/groups.md) the service belongs to.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Service Trap Relation**: the SNMP trap definitions that can change the
+  status of this service (see [Monitoring with SNMP traps](../passive-monitoring/monitoring-with-snmp-traps.md)).
 
-1. In the list of services, select the service linked to multiple hosts (this service is usually highlighted in orange)
-2. In the **More actions...** menu click on **Detach** and confirm
+## Data Processing tab
 
-There is now a single service per host.
+![Service form - data processing](../../assets/monitoring-resources/services/service-form-data-processing-purple.png)
+
+- <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Obsess Over Service**: when enabled, the engine runs the global "obsessive
+  compulsive" command after each check of the service (used for distributed setups).
+- <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Acknowledgement timeout**: the duration, in minutes, after which an
+  acknowledgement on this service is removed automatically.
+- <ImageCounter color="#6A1B9A" num={3} disableMargin /> **Check Freshness**: enables the freshness check of passive results.
+- <ImageCounter color="#6A1B9A" num={4} disableMargin /> **Freshness Threshold**: in seconds. If no result is received during this
+  period, the engine runs the active check command.
+- <ImageCounter color="#6A1B9A" num={5} disableMargin /> **Flap Detection Enabled**: enables the detection of flapping.
+- <ImageCounter color="#6A1B9A" num={6} disableMargin /> **Low Flap Threshold** and <ImageCounter color="#6A1B9A" num={7} disableMargin />
+  **High Flap Threshold**: the thresholds, in percent of status changes, used to detect flapping.
+- <ImageCounter color="#6A1B9A" num={8} disableMargin /> **Retain Status Information** and <ImageCounter color="#6A1B9A" num={9} disableMargin />
+  **Retain Non Status Information**: keep status and non-status information across restarts of the engine.
+- <ImageCounter color="#6A1B9A" num={10} disableMargin /> **Stalking Options**: the statuses for which every change in the output is
+  logged, even if the status does not change.
+- <ImageCounter color="#6A1B9A" num={11} disableMargin /> **Event Handler Enabled**: enables the event handler.
+- <ImageCounter color="#6A1B9A" num={12} disableMargin /> **Event Handler**: the command run when the status of the service changes.
+- <ImageCounter color="#6A1B9A" num={13} disableMargin /> **Args**: the arguments of the event handler command.
+
+## Extended Info tab
+
+![Service form - extended info](../../assets/monitoring-resources/services/service-form-extended-info-orange.png)
+
+- <ImageCounter color="#B45309" num={1} disableMargin /> **Graph Template**: the graph template used to display the performance data of
+  the service.
+- <ImageCounter color="#B45309" num={2} disableMargin /> **Service Categories**: the
+  [service categories](../organizing-hosts-and-services/categories.md) the service belongs to.
+- <ImageCounter color="#B45309" num={3} disableMargin /> **Note URL**: a URL giving more information about the service.
+- <ImageCounter color="#B45309" num={4} disableMargin /> **Note**: an optional note.
+- <ImageCounter color="#B45309" num={5} disableMargin /> **Action URL**: a URL to an action related to the service.
+- <ImageCounter color="#B45309" num={6} disableMargin /> **Icon** and <ImageCounter color="#B45309" num={7} disableMargin /> **Alt icon**: the icon of
+  the service and the text displayed if the icon cannot be shown.
+- <ImageCounter color="#B45309" num={8} disableMargin /> **Service severity**: the
+  [severity](../organizing-hosts-and-services/categories.md#severities) of the service.
+- <ImageCounter color="#B45309" num={9} disableMargin /> **Geographic coordinates**: used by the geographic maps, in the form
+  `Latitude,Longitude` (for example `52.37,4.89` for Amsterdam).
+- <ImageCounter color="#B45309" num={10} disableMargin /> **Enable/disable resource**: a disabled service is kept in the configuration
+  but is not monitored.
+- <ImageCounter color="#B45309" num={11} disableMargin /> **Comments**: a free comment.
+
+## Detach a service
+
+A service can be linked to several hosts. In that case it is one single object: changing it changes it for all hosts,
+and you cannot adapt it for one host only. To get an independent copy of the service for each host:
+
+1. In <Breadcrumb crumbs={["Configuration", "Services", "Services by host"]} />, select the service linked to several
+   hosts.
+2. In the **More actions...** menu, click **Detach** and confirm.
+
+There is now one service per host, which you can modify independently.
+
+## Related pages
+
+- [Service templates](./service-template.md)
+- [Creating services automatically](./create-service-automatically.md)
+- [Generic actions on services](./generic-actions-service.md)
+- [Update services dynamically](./updating-services-dynamically.mdx)
+- [Meta services](./meta-service.md)

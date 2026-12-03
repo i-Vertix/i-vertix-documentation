@@ -25,23 +25,29 @@ but port-to-port connectivity information won't be detected and therefore the ne
 
 ## Job settings
 
+To create a new Network Topology job, navigate to <Breadcrumb crumbs={["Configuration", "Hosts", "Discovery Jobs"]} />,
+open the [job creation dialog](./description.mdx#create-discovery-jobs) and select `Network Topology`.
+
+The job wizard consists of the steps *Settings*, *Rules*, *Entry Points* and *Finalize*.
+
 ### Main settings
 
 * **Job Name**: use a meaningful name
 * **Hostname Prefix**: optional hostname prefix for hosts created by the discovery (it can be used for example to “tag” discovered hosts)
-* **Nedi Configuration**: select an already existing configuration from the dropdown menu; to create a new configuration, click on the `Add Configuration` button 
+* **Nedi Configuration**: select an already existing configuration from the dropdown menu; to create a new configuration, click the `+` icon next to the field (the pencil icon edits the selected configuration)
 
 ### Add a new Nedi Configuration
 
 A *Nedi Configuration* holds the configuration to run the network device discovery.
+It is created in the *Add NeDi Configuration* dialog, which is organized in the tabs *SNMP*, *Filters*, *Cron Jobs* and *Advanced*.
 
-Select the Poller, from which the discovery should be executed.
+Select the **Poller** from which the discovery should be executed.
 
-#### SNMP Infos
+#### SNMP
 
 ![SNMP Infos](../../assets/discovery/nedi_community.png)
 
-Select or create all necessary SNMP credentials which can be used to access the devices in your network.
+In the **SNMP Credentials** section, select (`Select Credentials`) or create (`New Credential`) all necessary SNMP credentials which can be used to access the devices in your network.
 
 #### Filters
 
@@ -69,7 +75,7 @@ Click `Add Border` to enter a new *regular expression*. All separate entries are
 Specify patterns to match names of devices where the discovery should stop.
 When a device name matches the provided border patterns, the discovery does not proceed with the device's neighbours.
 
-##### Cron Jobs
+#### Cron Jobs
 
 ![Cron Jobs](../../assets/discovery/nedi_cron_job.png)
 
@@ -78,15 +84,15 @@ You can also modify, enable or disable already defined cron jobs.
 
 The default scan interval for a network discovery is is every 4 hours.
 
-##### Advanced
+#### Advanced
 
 ![Advanced](../../assets/discovery/nedi_advanced.png)
 
-You can specify, after how many days:
+In the **Retire** section you can specify after how many days:
 
-* no longer discovered nodes are deleted
-* inactive links are deleted
-* arp entries are deleted
+* no longer discovered nodes are deleted (**Retire Nodes (days)**)
+* inactive links are deleted (**Retire Links (days)**)
+* ARP/ND entries are deleted (**Retire ARP/ND (days)**)
 
 ---
 
@@ -96,9 +102,14 @@ After you have entered all information, you can `Save` the new *Nedi Configurati
 
 **Access Groups**: user group that can view and modify this job and all the hosts it will discover
 
-### Excluded Object
+### Host Search Scope
 
-List of hosts excluded from the discovery  
+**Pollers**: the pollers that are used to search for already existing hosts, see [host search scope](./cloud-discovery/cloud-discovery-wizard.mdx#basic-information).
+Select a *Nedi Configuration* first.
+
+### Excluded Objects
+
+List of hosts excluded from the discovery.
 
 Click on **Next** to move to the next configuration settings page
 
@@ -106,9 +117,10 @@ Click on **Next** to move to the next configuration settings page
 
 ### Template Rules
 
+The second step of the wizard, *Rules*, contains the template rules.
 Template rules are used to map found network devices to monitoring hosts.
 A template rule consists of conditions which are checked against a found device.
-When all conditions of a rule match a device, the template rule with it's host template,
+When all conditions of a rule match a device, the template rule with its host template,
 interface mapping and service discovery configuration will be assigned to the device.
 
 Some template rules are already preconfigured and maintained by the i-Vertix team.
@@ -121,7 +133,7 @@ They come along with the plugins installed from the [Plugin Store](../../monitor
 It can happen that some **Template Rules** are missing. In such a case:
 
 1. **Download the relevant plugin** from the [Plugin Store](../../monitoring-resources/plugin-packs.mdx) and install it
-2. Click on <ImageCounter num={1} /> **Load Defaults** to add Template Rules included in the plugin you have just installed to the Template Rule list
+2. Click on <ImageCounter num={1} disableMargin /> **Load Defaults** to add Template Rules included in the plugin you have just installed to the Template Rule list
 
 Should the desired template rule still not be available, contact support@i-vertix.com.
 
@@ -130,17 +142,17 @@ Should the desired template rule still not be available, contact support@i-verti
 To synchronize the default job's template rules with the latest available version click on <ImageCounter num={1} disableMargin /> **Load Defaults**.
 
 It is also possible to <ImageCounter num={2} disableMargin /> create new custom template rules, <ImageCounter num={4} disableMargin /> delete or to <ImageCounter num={5} disableMargin /> modify existing ones.
-When a default tempalte rule is modified it will not be reset when <ImageCounter num={1} disableMargin /> reloading the default rules.
-To reset a modified default template rule to match it's default configuration again, click the <ImageCounter num={3} disableMargin /> individual reset button.
+When a default template rule is modified it will not be reset when <ImageCounter color="#1F5FA8" num={1} disableMargin /> reloading the default rules.
+To reset a modified default template rule to match its default configuration again, click the <ImageCounter color="#1F5FA8" num={3} disableMargin /> individual reset button.
 
 ### Entry Points
 
 Configure IP addresses, IP ranges or whole subnets (CIDR notation), from which the discovery will start.
 
-![image](../../assets/discovery/nedi_entry_points.png)
+![image](../../assets/discovery/nedi_entry_points-blue.png)
 
-You can <ImageCounter num={1} /> add them manually, or you can <ImageCounter num={2} /> import them from an Excel or CSV file.
-When opening the button menu, you can <ImageCounter num={3} /> download a template-sheet.
+You can <ImageCounter color="#1F5FA8" num={1} disableMargin /> add them manually, or you can <ImageCounter color="#1F5FA8" num={2} disableMargin /> import them from an Excel or CSV file.
+When opening the button menu, you can <ImageCounter color="#1F5FA8" num={3} disableMargin /> download a template-sheet.
 
 ### Finalize
 
@@ -152,7 +164,7 @@ Configure the default *Sync Profiles*, which are used on a manual and automatic 
 
 :::info[Define Default Profiles]
 
-As an admin, you can define the default *Sync Profiles* in <Breadcrumb crumbs={["Administration", "Discovery", "Host Discovery"]} /> on the `Nedi` tab.
+As an admin, you can define the default *Sync Profiles* in <Breadcrumb crumbs={["Administration", "Discovery", "Host Discovery"]} /> on the `Network Topology` tab.
 
 :::
 
@@ -176,7 +188,7 @@ You can enable the discovery to start directly after saving the job configuratio
 
 :::info[Define Scan Modes]
 
-As an admin, you can define the default *Scan Modes* in <Breadcrumb crumbs={["Administration", "Discovery", "Host Discovery"]} /> on the `Nedi` tab.
+As an admin, you can define the default *Scan Modes* in <Breadcrumb crumbs={["Administration", "Discovery", "Host Discovery"]} /> on the `Network Topology` tab.
 
 :::
 
@@ -195,18 +207,18 @@ After the discovery job completes, you can open the job results from the job lis
 
 ### Discovered Devices
 
-![Devices](../../assets/discovery/nedi_results_1.png)
+![Devices](../../assets/discovery/nedi_results_1-green.png)
 
 #### Page navigation
 
 The result page is divided into following tabs:
 
-* <ImageCounter num={1} /> List (discovered devices)
-* <ImageCounter num={2} /> Map (network topology)
-* <ImageCounter num={3} /> Nodes (discovered nodes)
-* <ImageCounter num={4} /> Summary
+* <ImageCounter color="#2E7D32" num={1} disableMargin /> List (discovered devices)
+* <ImageCounter color="#2E7D32" num={2} disableMargin /> Map (network topology)
+* <ImageCounter color="#2E7D32" num={3} disableMargin /> Nodes (discovered nodes)
+* <ImageCounter color="#2E7D32" num={4} disableMargin /> Summary
 
-#### <ImageCounter num={5} /> Device filters 
+#### <ImageCounter color="#2E7D32" num={5} disableMargin /> Device filters 
 
 You can filter discovered devices by:
 
@@ -228,7 +240,7 @@ Possible statuses:
 * **new**: highlighted in green - SNMP connection established, host templates assigned, probably not already existing in the current monitoring configuration
 * **existing (ip)**: highlighted in red - a host in the current monitoring configuration was found with the **same IP address**, the host is likely already being monitored
 * **existing**: highlighted in green - the device is already linked to a host and thus is already being monitored
-* **conflict**: highlighted in red - a host with the **same hostname** already exists in the current monitoring configruation or the device does not have any hostname, resolve by modify the device's hostname
+* **conflict**: highlighted in red - a host with the **same hostname** already exists in the current monitoring configuration or the device does not have any hostname, resolve by modify the device's hostname
 * **excluded**: the device was excluded manually, if you want to add the device to the monitoring you have to include it manually
 * **no template assigned**: highlighted in red - the device did not receive any host templates by the rule engine, check and modify the job's template rules if needed
 
@@ -236,25 +248,25 @@ The highligt color indicates whether a device can be synced to the monitoring co
 
 #### Actions
 
-* <ImageCounter num={7} /> <strong>Sync with Monitoring</strong>: sync all or sync selected devices to the monitoring configuration
+* <ImageCounter color="#2E7D32" num={7} disableMargin /> <strong>Sync with Monitoring</strong>: sync all or sync selected devices to the monitoring configuration
   
   for devices with status *new*, a new host will be created - for devices with status *existing*, the linked host will be updated accordingly 
 
-  *to sync all devices, expand the button options by clicking on the <ImageCounter num={8} /> arrow*
+  *to sync all devices, expand the button options by clicking on the <ImageCounter color="#2E7D32" num={8} disableMargin /> arrow*
 
-  *to switch or view the currently selected Sync Profile, click on the <ImageCounter num={6} /> profile icon*
+  *to switch or view the currently selected Sync Profile, click on the <ImageCounter color="#2E7D32" num={6} disableMargin /> profile icon*
   ![Sync Profile](../../assets/discovery/nedi_results_sync_profile_1.png)
 
   *You can also temporarily customize the **Custom** Profile for the current session:*
   ![Customize Sync Profile](../../assets/discovery/nedi_results_sync_profile_2.png)
 
-* <ImageCounter num={9} /> <strong>Link existing Hosts</strong>: link all or link selected devices with already existing hosts
+* <ImageCounter color="#2E7D32" num={9} disableMargin /> <strong>Link existing Hosts</strong>: link all or link selected devices with already existing hosts
 
   only effective for devices with status *existing (ip)* and/or status *conflict (name)*
 
-  *to link all devices, expand the button options by clicking on the <ImageCounter num={10} /> arrow*
+  *to link all devices, expand the button options by clicking on the <ImageCounter color="#2E7D32" num={10} disableMargin /> arrow*
 
-* <ImageCounter num={11} /> <strong>Other actions</strong>
+* <ImageCounter color="#2E7D32" num={11} disableMargin /> <strong>Other actions</strong>
 
   * **Exclude devices**: exclude selected devices
   * **Include devices**: include selected devices
@@ -262,13 +274,13 @@ The highligt color indicates whether a device can be synced to the monitoring co
   * **Remove Relation Root**: removes "Relation Root" from selected devices
   * **Delete Proposals**: useful, when a device is outdated or not in sync with the current job configuration (template rules etc.)
 
-* <ImageCounter num={12} /> <strong>Refresh</strong>: manually refresh the device list
+* <ImageCounter color="#2E7D32" num={12} disableMargin /> <strong>Refresh</strong>: manually refresh the device list
 
-* <ImageCounter num={13} /> <strong>Configuration Links</strong>: open the job or nedi configuration page
+* <ImageCounter color="#2E7D32" num={13} disableMargin /> <strong>Configuration Links</strong>: open the job or nedi configuration page
 
-* <ImageCounter num={14} /> <strong>Regenerate Proposals</strong>: re-applies template rules to all devices, useful after changing template rules or including devices
+* <ImageCounter color="#2E7D32" num={14} disableMargin /> <strong>Regenerate Proposals</strong>: re-applies template rules to all devices, useful after changing template rules or including devices
 
-#### <ImageCounter num={16} /> Device List
+#### <ImageCounter color="#2E7D32" num={16} disableMargin /> Device List
 
 The discovered devices are filtered by the above filters and displayed in the table with following information:
 
@@ -289,11 +301,11 @@ The discovered devices are filtered by the above filters and displayed in the ta
 #### Monitor Devices
 
 Select the devices you want to monitor and click on **Sync with Monitoring**.
-The devices should now be present as dedicated host's in your monitoring configuration.
+The devices are now present as dedicated hosts in your monitoring configuration.
 
-:::note
+:::warning[Export the configuration]
 
-Don't forget to export the poller's configuration after you have synced the devices.
+The new hosts are only monitored once the configuration has been [exported](../export-configuration.mdx) to the poller(s).
 
 :::
 
@@ -380,7 +392,7 @@ Uplinks have the following attributes:
 
 #### Interfaces
 
-**<u>This tab shows all device Interfaces: both uplinks and interfaces not linked/connected to neighbour network devices</u>**
+This tab shows **all** device interfaces: both uplinks and interfaces that are not connected to neighbour network devices.
 
 ![image](../../assets/discovery/nedi_interfaces.png)
 
@@ -437,7 +449,11 @@ The ip address and the designated poller is used to find possible host candidate
 
 Template Rules are used to associate templates with hosts. They can also associate additional services, detected during the scan/discovery, with the Hosts. New services are shown with status = **<span style={{color:'#88b917'}}>new</span>**. Manual changes are applicable.
 
-**Note**: SERVICE DISCOVERY tab is available if job discovery template rules are configured so that to detect additional services (in addition to the default ones).
+:::note
+
+The *Service Discovery* tab is only available if the template rules of the job are configured to detect additional services (in addition to the default ones).
+
+:::
 
 ![image](../../assets/discovery/nedi_service_discovery.png)
 
@@ -449,30 +465,30 @@ This section is enabled only when the network device  discovered by “Network D
 
 ### Network Topology Map
 
-![Network topology map](../../assets/discovery/nedi_results_2.png)
+![Network topology map](../../assets/discovery/nedi_results_2-purple.png)
 
 The network topology map is designed to give you a graphical overview of your network devices and how the devices are connected to each other.
 
-The <ImageCounter num={2} /> items on the map are filtered by the <ImageCounter num={1} /> [device list filters](./nedi.mdx#-device-filters). 
+The <ImageCounter color="#6A1B9A" num={2} disableMargin /> items on the map are filtered by the <ImageCounter color="#B45309" num={1} disableMargin /> [device list filters](./nedi.mdx#-device-filters). 
 
 Possible actions on the map:
 
-* <ImageCounter num={3} /> <strong>Search devices and nodes</strong>
-* <ImageCounter num={4} /> <strong>Hide/Show nodes</strong>
-* <ImageCounter num={5} /> <strong>Refresh the map content</strong>
+* <ImageCounter color="#B45309" num={3} disableMargin /> <strong>Search devices and nodes</strong>
+* <ImageCounter color="#B45309" num={4} disableMargin /> <strong>Hide/Show nodes</strong>
+* <ImageCounter color="#B45309" num={5} disableMargin /> <strong>Refresh the map content</strong>
 * View the detail of a map item by clicking on it
 
 #### Detail and the Relation Root status
 
-![Map detail](../../assets/discovery/nedi_results_2_detail.png)
+![Map detail](../../assets/discovery/nedi_results_2_detail-orange.png)
 
 Using the map you get a better understanding of who the core devices in your network are.
 
 If you want to apply these relations also to your monitoring configuration, it is necessary to assign a device the status *Relation Root*.
-To assign such status, you need to open the map detail of the device by clicking on <ImageCounter num={1} /> the device's icon.
+To assign such status, you need to open the map detail of the device by clicking on <ImageCounter color="#B45309" num={1} disableMargin /> the device's icon.
 
-The device information is displayed in the top right corner of the map, as well as the possibility to <ImageCounter num={2} /> open the sidebar to edit the
-device, <ImageCounter num={3} /> set/remove the **Relation Root** status and <ImageCounter num={4} /> highlight the first device node.
+The device information is displayed in the top right corner of the map, as well as the possibility to <ImageCounter color="#B45309" num={2} disableMargin /> open the sidebar to edit the
+device, <ImageCounter color="#B45309" num={3} disableMargin /> set/remove the **Relation Root** status and <ImageCounter color="#B45309" num={4} disableMargin /> highlight the first device node.
 
 :::info
 
@@ -505,9 +521,9 @@ You can verify the **Relation Root** status also from the [network device list](
 
 ### Discovered Nodes & Shadow IT
 
-![Discovered Nodes](../../assets/discovery/nedi_results_3.png)
+![Discovered Nodes](../../assets/discovery/nedi_results_3-teal.png)
 
-#### <ImageCounter num={1} /> Node filters 
+#### <ImageCounter color="#00796B" num={1} disableMargin /> Node filters 
 
 You can filter discovered nodes by:
 
@@ -521,15 +537,15 @@ You can filter discovered nodes by:
 
 #### Actions
 
-* <ImageCounter num={2} /> <strong>Link existing Hosts</strong>: link all or link selected nodes to already monitored hosts
+* <ImageCounter color="#00796B" num={2} disableMargin /> <strong>Link existing Hosts</strong>: link all or link selected nodes to already monitored hosts
   
   linkable host candidates are searched by the current job search scope (poller) and the node ip address, 
   if more than one candidate is available the node will not be linked automatically and requires manual intervention
 
-* <ImageCounter num={3} /> <strong>Change Shadow IT Status</strong>: change the [shadow IT status](#shadow-it) of selected nodes
-* <ImageCounter num={4} /> show/hide additional columns
+* <ImageCounter color="#00796B" num={3} disableMargin /> <strong>Change Shadow IT Status</strong>: change the [shadow IT status](#shadow-it) of selected nodes
+* <ImageCounter color="#00796B" num={4} disableMargin /> show/hide additional columns
 
-#### <ImageCounter num={5} /> Node List
+#### <ImageCounter color="#00796B" num={5} disableMargin /> Node List
 
 The discovered nodes are filtered by the above filters and displayed in the table with following information:
 
@@ -612,4 +628,4 @@ Following information is available:
 * **Categorized nodes** (Shadow IT Status)
 * **Most present node vendors**
 
-It is possible to show more items by changing the <ImageCounter num={1} /> slider value.
+It is possible to show more items by changing the <ImageCounter num={1} disableMargin /> slider value.

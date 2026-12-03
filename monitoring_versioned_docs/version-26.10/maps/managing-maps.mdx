@@ -6,35 +6,44 @@ title: Add a new map
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import ImageCounter from "../../../src/components/ImageCounter";
+import Breadcrumb from "../../../src/components/Breadcrumb";
+
+This page explains how to create the different [map types](./map-types.md).
+Graphical (normal) and geographical maps are created in the configuration menu, while topology maps are created directly in the topology map view.
 
 ## Create a new graphical or geographical map
 
-To create a new map, navigate to `Configuration -> Maps`.
-The presented list shows all available maps. To add a new map, click the `Add` button above the list.
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Maps"]} />.
+   The list shows all maps you have access to, together with their type, status, lock state and creator.
+   You can filter the list by map name, type, status, lock state and access groups.
+2. Click the `Add` button above the list.
+3. Fill in the form. It is split into four tabs: [General](#general), [Defaults](#defaults), [Gadget Defaults](#gadget-defaults) and [Popup Information](#popup-information).
+4. Click `Save`.
 
-A new windows opens, where you need to define the map's name, type and access configuration.
-You can also define the default configuration for your map objects, which all map objects will inherit.
+Besides the map's name, type and access configuration, the form lets you define the default configuration for your map objects, which all new map objects inherit.
 
 :::note
 
-You can always overwrite single settings for every map object (icon, line, gadget, nested map) manually.
+The values defined in the tabs *Defaults*, *Gadget Defaults* and *Popup Information* are only defaults.
+You can always overwrite single settings for every map object (icon, line, gadget, nested map) manually while [editing the map](./edit-maps.mdx).
 
 :::
 
 ### General
 
-* **Map Name**: enter a meaningful name
-* **Type**
+![Map form - General tab](../assets/maps/map-form-general.png)
+
+- <ImageCounter num={1} disableMargin /> **Map Name** (required): enter a meaningful name. The name is shown in the map overview and in map widgets.
+- <ImageCounter num={2} disableMargin /> **Type**: choose between `normal` (graphical map with a custom background) and `geographical` (interactive world map).
 
 <Tabs groupId="type">
 <TabItem value="normal" label="Graphical (normal)">
 
-When selecting type *"Normal"*, the created map is like a static image where you can place hosts, services, groups, gadgets and nested maps.
+When selecting type `normal`, the created map is like a static image where you can place hosts, services, groups, gadgets and nested maps.
 
-* **Background**
-
-By default, the background is an all-white `1920x1080px` image.
-You can also upload a custom background image (`.png` or `.jpg`).
+- <ImageCounter num={3} disableMargin /> **Background**: by default, the background is an all-white `1920x1080px` image.
+  You can upload a custom background image instead (`.png` or `.jpg`). You can still zoom, drag and add objects to the map like on a geographical map.
+- <ImageCounter num={4} disableMargin /> **Use background as Thumbnail**: automatically generates a thumbnail from your custom map background (only for maps of type `normal`).
 
 :::info
 
@@ -42,143 +51,172 @@ The map automatically zooms and scales the background to fit the display size, b
 
 :::
 
-* **Use background as Thumbnail**: automatically generates a thumbnail using your customized map background
-
 </TabItem>
 <TabItem value="geo" label="Geographical">
 
-When selecting type *"Geographical"*, an interactive worldmap is created where you can place hosts, services, groups and nested maps.
+When selecting type `geographical`, an interactive world map is created where you can place hosts, services, groups and nested maps.
+The background options <ImageCounter num={3} disableMargin /> and <ImageCounter num={4} disableMargin /> only apply to maps of type `normal`.
+
+The visible area of a geographical map is saved as a [viewpoint](./edit-maps.mdx#viewpoints) while editing the map.
 
 </TabItem>
 </Tabs>
 
-* **Thumbnail**: upload a custom thumbnail to better distinguish the map in the map-overview
-* **Enable object popups**: clicking on an object will bring up a popup that displays multiple details about the object. These details can be configured in "Popup Information" and can be changed later for each individual object.
-* **Enable Labels**: display labels for placed objects
-* **Always enable map adjustment**: upon closing popups, the map will automatically re-adjust.
-    When this option is disabled by default, you can still re-align the map automatically when clicking the button on the top left corner of the map view
-* **Show Alerts**: highlight objects, whose status changes to warning, critical, or unknown
-* **Status**: enables or disables the map
+- <ImageCounter num={5} disableMargin /> **Thumbnail**: upload a custom thumbnail to better distinguish the map in the map overview. If no thumbnail is set, a default thumbnail is used.
+- <ImageCounter num={6} disableMargin /> **Enable object popups**: clicking an object opens a popup with details about the linked resource.
+  The displayed details are configured in the [Popup Information](#popup-information) tab and can be changed later for each individual object.
+- <ImageCounter num={7} disableMargin /> **Enable Labels**: display labels for placed objects. The label settings are defined in the [Defaults](#defaults) tab.
+- <ImageCounter num={8} disableMargin /> **Always enable map adjustment**: after closing a popup, the map automatically readjusts its view.
+  If you disable this option, you can still re-align the map manually using the control in the top left corner of the map view.
+- <ImageCounter num={9} disableMargin /> **Show Alerts**: objects are highlighted for 20 seconds when their status changes to warning, critical or unknown.
+- <ImageCounter num={10} disableMargin /> **Status**: enables or disables the map.
+- <ImageCounter num={11} disableMargin /> **Access groups** (required): users assigned to one of the selected access groups can access the map.
+  Whether these users can only view or also modify the map depends on the menu access (<Breadcrumb crumbs={["Configuration", "Maps"]} />) linked to their access group.
 
-### ACL
-
-* **Access groups**: Define access groups which are granted access to the map - only users assigned to a selected access groups will be able to access the map
+The remaining tabs <ImageCounter num={12} disableMargin /> **Defaults**, <ImageCounter num={13} disableMargin /> **Gadget Defaults** and
+<ImageCounter num={14} disableMargin /> **Popup Information** are described below.
 
 ### Defaults
 
-On this section you can define default settings for object labels and icon and line objects.
+In this tab you define the default settings for icon objects, line objects and object labels.
 
-* Default Icons Options
-* Default Line Options
-* Default Label Options
+![Map form - Defaults tab](../assets/maps/map-form-defaults-blue.png)
 
-:::note
+<details>
+<summary>Field reference: Defaults</summary>
 
-Every default settings can be overwritten manually on single map objects.
+| Section | Field | Description | Default |
+| ------- | ----- | ----------- | ------- |
+| <ImageCounter color="#1F5FA8" num={1} disableMargin /> Default Icon Options | **Icon size** | Size of new icon objects (`tiny`, `small`, `middle`, `big`) | `small` |
+| | **Icon pack** (required) | Icon pack used for new icon objects | `i-Vertix Iconpack 1 Advanced` |
+| | **Show service status on host icons** | Shows the most critical status of all services assigned to a host on the host's icon | `Yes` |
+| <ImageCounter color="#1F5FA8" num={2} disableMargin /> Default Line Options | **Line Height** (required) | Thickness of new line objects | `4` |
+| | **Line Appearance** | Style of new lines (`--------`, `------->`, `<-------`, `---><---`, `<------>`) | `<------>` |
+| | **Line info color** | Color of the additional information (e.g. metric values) displayed on lines | black |
+| <ImageCounter color="#1F5FA8" num={3} disableMargin /> Default Label Options | **Label information** | Content of object labels (`Name`, `Name + Description`, `Description`) | `Name` |
+| | **Label position** | Position of the label relative to the object (`lower`, `left`, `top`, `right`) | `lower` |
+| | **Label size** (required) | Font size of labels | `11` |
+| | **Label color** | Font color of labels | black |
 
-:::
+</details>
 
 ### Gadget Defaults
 
-On this section you can define default settings for gauge, graph, text and map gadgets.
+In this tab you define the default settings for the different [gadget types](./visualize-maps.mdx#gadgets).
 
-* Default Gauge-Gadget Options
-* Default Graph-Gadget Options
-* Default Text-Gadget Options
-* Default i-Vertix Map-Gadget Options
+![Map form - Gadget Defaults tab](../assets/maps/map-form-gadget-defaults-green.png)
 
-:::note
+<details>
+<summary>Field reference: Gadget Defaults</summary>
 
-Every default settings can be overwritten manually on single map objects.
+| Section | Field | Description | Default |
+| ------- | ----- | ----------- | ------- |
+| <ImageCounter color="#2E7D32" num={1} disableMargin /> Default Gauge-Gadget Options | **Gauge opacity** | Opacity of gauge gadgets (%) | `80` |
+| | **Gauge size** | `small`, `medium` or `big` | `medium` |
+| <ImageCounter color="#2E7D32" num={2} disableMargin /> Default Graph-Gadget Options | **Graph opacity** | Opacity of performance graph gadgets (%) | `80` |
+| | **Graph size** | `small`, `medium` or `big` | `medium` |
+| | **Graph interval** | Displayed time period, from `Last 3 Hours` up to `Last Year` | `Last 3 Hours` |
+| <ImageCounter color="#2E7D32" num={3} disableMargin /> Default Text-Gadget Options | **Text opacity** | Opacity of big text gadgets (%) | `80` |
+| | **Text size** | Font size of big text gadgets | `75` |
+| <ImageCounter color="#2E7D32" num={4} disableMargin /> Default i-Vertix Map-Gadget Options | **i-Vertix Map opacity** | Opacity of map gadgets (%) | `100` |
+| | **i-Vertix Map size** | `small`, `medium` or `big` | `medium` |
 
-:::
+</details>
 
 ### Popup Information
 
-On this section you can define which information is displayed by default on popups when clicking on objects (when not disabled).
+In this tab you define which information is displayed by default in the popup that opens when clicking an object (when [object popups](#general) are enabled).
+Every option can be set to `Yes` or `No`. The options are grouped by the type of resource they apply to:
 
-* Only for Hosts and services
-    > the provided information is only visible on host and service resources
-* Only for Hosts
-    > the provided information is only visible on host resources
-* Only for Services
-    > the provided information is only visible on service resources
-* Only for Maps
-    > the provided information is only visible on nested-map resources
-* Only for Hosts, Service Groups, Host Groups and Maps
-    > show a summary of contained/dependant resources - only for hosts, service groups, host groups and nested maps
-* Only for Host Groups, Service Groups and Maps
-    > show a detailed summary of contained/dependant resources - only for host groups, service groups and nested maps
+<details>
+<summary>Field reference: Popup Information</summary>
+
+| Group | Options |
+| ----- | ------- |
+| **Only for Hosts and Services** | Output, State, Last state change, Current state duration, State type, Tries, Performance data, Last check, In scheduled downtime, Acknowledge, Last notification, Last time in |
+| **Only for Hosts** | Polling instance, Timezone |
+| **Only for Services** | Next check, Latency, Execution time |
+| **Only for Maps** (nested maps) | Type (type of the linked map), Total objects (number of objects on the linked map) |
+| **Only for Hosts, Service Groups, Host Groups and Maps** | Summary: status summary of all monitoring objects belonging to the linked object |
+| **Only for Host Groups, Service Groups and Maps** | Detailed Summary: detailed status summary of all monitoring objects belonging to the linked object |
+
+</details>
 
 ---
 
-To save your map, click the `Save` button on the top right.
-To visualize and start placing objects on your map, navigate to `Monitoring -> Maps -> Maps`.
-We also have a guidance, on how to place objects on your map: [Place and modify objects on a map](./edit-maps.mdx)
+To save your map, click the `Save` button in the top right corner.
+
+To visualize the map and start placing objects on it, navigate to <Breadcrumb crumbs={["Monitoring", "Maps", "Maps"]} /> and open the map.
+The guide [Place and modify objects on a map](./edit-maps.mdx) explains how to edit the map.
 
 ## Create a new topology map
 
-To create a new topology map, navigate to `Monitoring -> Maps -> Topology Maps` and click the <ImageCounter num={1} /> `+` button next to the map-select.
+Topology maps are created directly in the topology map view.
+Navigate to <Breadcrumb crumbs={["Monitoring", "Maps", "Topology Maps"]} /> and click the <ImageCounter color="#6A1B9A" num={1} disableMargin /> `+` button next to the map select.
+A side panel with the map configuration opens on the right.
 
-![Add topology map](../assets/maps/add_topology_map.png)
+![Add topology map](../assets/maps/add_topology_map-purple.png)
 
-### <ImageCounter num={2} disableMargin /> General
+### <ImageCounter color="#6A1B9A" num={2} disableMargin /> General
 
-- **Map name**: enter a descriptive map name
+- **Map name** (required): enter a descriptive map name.
 
-### <ImageCounter num={3} disableMargin /> Host Appearance
+### <ImageCounter color="#6A1B9A" num={3} disableMargin /> Host Appearance
 
-- **Size**: define the size of displayed device nodes
-- **Label**: choose the label for displayed device nodes (none, host name, alias, address)
-- **Show Icon**: when enabled, the host icon is used to visualize the device on the map
+- **Size** (required): define the size of displayed device nodes.
+- **Label** (required): choose the label for displayed device nodes (none, host name, alias, address).
+- **Show icon**: when enabled, the host icon is used to visualize the device on the map.
 
-### <ImageCounter num={4} disableMargin /> Distance between hosts
+### <ImageCounter color="#6A1B9A" num={4} disableMargin /> Distance between hosts
 
-:::note
+Moving the slider to the left (*Short*) decreases the distance between the map nodes. Moving it to the right (*Long*) increases the distance.
 
-It is recommended to change this value after you have seen the map once.
+:::tip
 
-Change this setting when some nodes are not clearly visible because they overlap (distance too near) or if you think the nodes are too far away (distance too long).
+Adjust this value after you have seen the map once:
+decrease the distance if the nodes are too far away from each other, increase it when nodes overlap and are not clearly visible.
 
 :::
 
-Moving the slider to the left decreases the distance between different map nodes. Moving it to the right increases the distance.
+### <ImageCounter color="#6A1B9A" num={5} disableMargin /> Filters
 
-### <ImageCounter num={5} disableMargin /> Filters
+The filters define which hosts are part of the topology map.
 
-- **Pollers**: filter hosts by monitoring pollers - only hosts monitored by the selected pollers are shown on the map
-- **Hostgroups**: filter hosts by hostgroups - only hosts assigned to selected hostgroups are shown on the map
-- **Hostcategories**: filter hosts by host categories - only hosts assigned to selected host categories are shown on the map
+- **Pollers**: only hosts monitored by the selected pollers are shown on the map.
+- **Hostgroups**: only hosts assigned to the selected host groups are shown on the map.
+- **Hostcategories**: only hosts assigned to the selected host categories are shown on the map.
+- <ImageCounter color="#6A1B9A" num={6} disableMargin /> **Hide standalone hosts**: hide hosts which are not connected to any other host on the map
+  (visible as single floating devices, often located on the outer edge of the map).
 
-- <ImageCounter num={6} /> **Hide standalone hosts**: hide hosts which are not related to any other host on the map (visible as single floating devices, often located on the outer edge of the map)
+### <ImageCounter color="#6A1B9A" num={7} disableMargin /> Access
 
-### <ImageCounter num={7} disableMargin /> Access
-
-* **Access groups**: define who has access to the topology map - you need to specify at least one access group
+- **Access groups**: define who has access to the topology map. You need to specify at least one access group.
 
 ---
 
-Now you can save your new topology map by clicking the <ImageCounter num={8} /> `Save` button.
+Save the new topology map by clicking the <ImageCounter color="#6A1B9A" num={8} disableMargin /> `Save` button. `Reset` discards your changes.
 
 ### Other actions
 
-After the map is successfully saved, it is automatically displayed.
+After the map is saved, it is displayed automatically.
 
-![Topology Map](../assets/maps/topology_map_actions.png)
+![Topology Map](../assets/maps/topology_map_actions-orange.png)
 
-To edit the map again, click the <ImageCounter num={1} /> `Edit` button.
-If you'd like to delete the currently opened map, click the <ImageCounter num={2} /> `Delete` button.
-
-To view a different map, choose the map from the <ImageCounter num={3} /> select control.
-
-It is also possible to:
-
-- <ImageCounter num={4} /> Create a widget of the topology map
+- <ImageCounter color="#B45309" num={1} disableMargin /> **Edit**: open the configuration of the currently displayed map again.
+- <ImageCounter color="#B45309" num={2} disableMargin /> **Delete**: delete the currently displayed map.
+- <ImageCounter color="#B45309" num={3} disableMargin /> **Map select**: switch to a different topology map.
+- <ImageCounter color="#B45309" num={4} disableMargin /> **Create widget**: add the topology map as a widget to a custom view.
 
     ![Create Widget](../assets/maps/topology_map_widget.png)
 
     Select an already existing custom view or create a new one by providing a view name and the layout.
-    After clicking save, the widget is appended to the existing/new view.
+    After clicking save, the widget is appended to the existing or new view.
 
-- <ImageCounter num={5} /> Manually refresh the map
-- <ImageCounter num={6} /> Search hosts on the map (the map automatically zooms on to the selected host)
+- <ImageCounter color="#B45309" num={5} disableMargin /> **Refresh**: manually refresh the map.
+- <ImageCounter color="#B45309" num={6} disableMargin /> **Search**: search a host on the map. The map automatically zooms to the selected host.
+
+:::danger[Deleting a map]
+
+Deleting a topology map cannot be undone. Make sure you selected the right map before clicking **Delete**.
+
+:::

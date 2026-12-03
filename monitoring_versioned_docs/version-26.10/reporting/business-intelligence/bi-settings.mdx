@@ -6,8 +6,16 @@ title: Advanced settings
 import ImageCounter from "../../../../src/components/ImageCounter";
 import PowerGreen from "../../../../src/components/Icon/PowerGreen";
 import PowerRed from "../../../../src/components/Icon/PowerRed";
+import Breadcrumb from "../../../../src/components/Breadcrumb";
 
-This page is divided by the single tabs present on the Settings page.
+<Breadcrumb crumbs={["Administration", "Additional Modules", "BI Settings"]} />
+
+The BI settings page holds the global configuration of i-Vertix Business Intelligence: maintenance mode and versions,
+the data filters and retention of the data warehouse, the email receivers, the scheduling defaults, the connections
+to the i-Vertix BI server and the report timeouts.
+
+Navigate to <Breadcrumb crumbs={["Administration", "Additional Modules", "BI Settings"]} /> to open the page.
+This page is divided according to the tabs of the settings page.
 
 Here is a list of the most common settings:
 
@@ -24,11 +32,11 @@ Here is a list of the most common settings:
 ### <ImageCounter num={1} /> Maintenance status
 
 - <PowerRed spaceRight /> the red button indicates that the maintenance mode is <strong>deactivated</strong>
-- <PowerGreen spaceRight /> the green indicates that the maintenance mode is <strong>activated</strong>
+- <PowerGreen spaceRight /> the green button indicates that the maintenance mode is <strong>activated</strong>
 
 :::warning
 
-Please beware that **deactivating** the maintenance status during an actual system update or while reports are being built can lead to **inconsistent** or **suddendly aborted report job executions**
+Please beware that **deactivating** the maintenance status during an actual system update or while reports are being built can lead to **inconsistent** or **suddenly aborted report job executions**
 as well as a **severe data warehouse inconsistency**.
 
 :::
@@ -60,11 +68,11 @@ Premature cancellation of the ETL job will result in data warehouse inconsistenc
 :::
 
 If you are worried that the ETL job is taking longer than expected,
-please search the [Report generation failing troubleshooting section](./bi-troubleshooting.mdx#report-generation-is-failing) for *ETL job still running*`.
+please search the [Report generation failing troubleshooting section](./bi-troubleshooting.mdx#report-generation-is-failing) for *ETL job still running*.
 
 ### <ImageCounter num={3} /> Reports Building
 
-When a loading icons is present, it indicates that at the moment reports are being built.
+When a loading icon is present, it indicates that at the moment reports are being built.
 
 This information is especially useful before activating the maintenance mode.
 
@@ -121,14 +129,14 @@ the job duration and which days were synced.
 
 ### <ImageCounter num={1} /> Timeperiods
 
-`include filter` - which means, only selected items are **included** - everythign else is automatically **excluded**
+`include filter`: only selected items are **included** - everything else is automatically **excluded**
 
 Select all relevant timeperiods you want to use in your reports.
 Non-selected timeperiods will not be considered in the data warehouse thus not taken into account for calculations.
 
 ### <ImageCounter num={2} /> Pollers
 
-`exclude filter` - which means, only selected items are **excluded** - everything else is automatically **included**
+`exclude filter`: only selected items are **excluded** - everything else is automatically **included**
 
 Data from *excluded* pollers will not be synced to the data warehouse.
 This includes all data from hosts and services which are monitored by the excluded poller.
@@ -141,7 +149,7 @@ Excluding pollers may be useful to save hardware resources and computing power f
 
 ### <ImageCounter num={3} /> Hostgroups
 
-`exclude filter, regex` - which means, only selected or matched items are **excluded** - everything else is automatically **included**
+`exclude filter, regex`: only selected or matched items are **excluded** - everything else is automatically **included**
 
 - It is possible to directly select hostgroups from the select which will be excluded (only the selected hostgroup).
 - It is possible to write a custom regex which will exclude all hostgroups whose name match the provided pattern.
@@ -204,7 +212,7 @@ no data older than 3 months is available for a report.
 
 The sliders indicate how long generated reports remain saved on the i-Vertix Business Intelligence server.
 If the report creation-date is older than the set duration,
-it is automatically deleted on the i-Vertix BI server and can therefore no longer available for download.
+it is automatically deleted on the i-Vertix BI server and is therefore no longer available for download.
 
 :::
 
@@ -231,7 +239,7 @@ it is automatically deleted on the i-Vertix BI server and can therefore no longe
 :::note
 
 At the moment, reports can only be sent via email.
-More different *Receiver* options will follow in the future (S/FTP, Cloud services, Slack, Teams)..
+More different *Receiver* options will follow in the future (S/FTP, Cloud services, Slack, Teams).
 
 :::
 
@@ -282,7 +290,7 @@ In that case the execution takes longer, because more than 1 day of data has to 
 
 This input defines the default execution time of scheduled report jobs, using default scheduling options.
 
-When scheduling a report, multiple scheduling options are available (based on the type of report template used): daily, weekly, monthly or a custom schedling.
+When scheduling a report, multiple scheduling options are available (based on the type of report template used): daily, weekly, monthly or a custom scheduling.
 It is also possible to set a custom execution time for every job, but by default this default report execution time is selected.
 
 ### <ImageCounter num={3} /> Day of week for weekly reports
@@ -301,7 +309,7 @@ When selecting a report job to be scheduled monthly, the report job will execute
 
 ## Connections
 
-![Scheduling](../../assets/bi/settings_connection.png)
+![Connections](../../assets/bi/settings_connection.png)
 
 ### <ImageCounter num={1} /> Business Intelligence Server IP
 
@@ -314,7 +322,7 @@ Please make sure the monitoring central server is able to reach the i-Vertix BI 
 
 The Business Intelligence Server API token is used to authenticate with the i-Vertix Business Intelligence API.
 
-The API token was generated and presented during the [setup process of the i-Vertix BI server](./bi-setup.mdx#configure-bunsiness-intelligence-services-and-database).
+The API token was generated and presented during the [setup process of the i-Vertix BI server](./bi-setup.mdx#configure-business-intelligence-services-and-database).
 To re-generate a new API token, re-run the setup on the *i-Vertix Business Intelligence* machine (you will be asked if you want to generate a new token).
 After you have generated a new token, update the <ImageCounter num={2} disableMargin /> existing record.
 
@@ -337,7 +345,7 @@ The select holds the reference to the monitored Business Intelligence host creat
 [4th step of the module setup process](./bi-setup.mdx#4th-step-monitor-the-i-vertix-business-intelligence-server).
 
 If you did not create the host during the setup process you have here the possibility to create a new host with
-all interesting checks assigned for the i-Vertix Business Intelligence Server bny clicking on the `+` button next to the select input.
+all interesting checks assigned for the i-Vertix Business Intelligence Server by clicking on the `+` button next to the select input.
 
 If you already have a host to monitor the i-Vertix Business Intelligence server but the reference is missing in the settings you should select the host from the list.
 
@@ -351,7 +359,7 @@ Before creating a new host, make sure you have installed the `i-Vertix Business 
 
 ## Timeout
 
-![Scheduling](../../assets/bi/settings_timeout.png)
+![Timeout](../../assets/bi/settings_timeout.png)
 
 ### <ImageCounter num={1} /> Single Report Execution Timeout
 
@@ -373,7 +381,7 @@ The total execution timeout limits the duration of all reports that are being bu
 
 The recommended **default value is 3600 seconds** (1 hour).
 
-It is only recommended to increase this value if you schedule a lot of reports on a daily basis (and by a lot, I mean 250+).
+It is only recommended to increase this value if you schedule a lot of reports on a daily basis (more than about 250 reports per day).
 
 :::note
 

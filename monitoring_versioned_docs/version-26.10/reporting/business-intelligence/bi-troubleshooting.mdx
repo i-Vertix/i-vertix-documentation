@@ -6,6 +6,10 @@ title: Troubleshooting & FAQ
 import ImageCounter from "../../../../src/components/ImageCounter";
 import Breadcrumb from "../../../../src/components/Breadcrumb";
 
+This page lists the most common problems with i-Vertix Business Intelligence and how to solve them.
+If your problem is not listed or the proposed solutions do not help, contact our [Support team](mailto:support@i-vertix.com)
+and provide all relevant information, error messages and log files.
+
 ## Troubleshooting
 
 ### Unable to connect
@@ -17,7 +21,7 @@ There could be several reasons which may lead to connection issues to your i-Ver
 
 1. Make sure the virtual machine is running
 2. Make sure your firewall is not blocking requests to the server
-3. Verify the current ip address and dns settings configured on the server (visible on the `menu`)
+3. Verify the current IP address and DNS settings configured on the server (visible on the `menu`)
 4. Check the system logs to find any problematic logs regarding connection
 5. Verify if SSH is running (`systemctl status sshd`) - start/restart the ssh daemon with `systemctl restart sshd`
 6. Restart the server (`menu` option `2) Reboot i-Vertix BI`)
@@ -44,7 +48,7 @@ Here is a short checklist of possible problems:
 The ETL job is suspended during a system maintenance. You can verify the current maintenance status under <Breadcrumb crumbs={["Administration", "Additional Modules", "BI Settings"]} /> on the `Maintenance` tab.
 
 <details>
-<summary><ImageCounter>1</ImageCounter> Maintenance status</summary>
+<summary><ImageCounter num={1} disableMargin /> Maintenance status</summary>
 
 ![Maintenance](../../assets/bi/settings_maintenance.png)
 
@@ -70,8 +74,8 @@ as well as a **severe data warehouse inconsistency**.
 <details>
 <summary>The BI server IP address has changed recently</summary>
 
-If the i-Vertix BI server address has changed recently it is necessary to set the new IP address also in the monitoring module settings.
-After the ip address was updated on the settings, it is also required to reconnect the monitoring database to ensure that the daily
+If the i-Vertix BI server address has changed recently, it is necessary to set the new IP address also in the monitoring module settings.
+After the IP address was updated on the settings, it is also required to reconnect the monitoring database to ensure that the daily
 ETL job is able to sync data from the monitoring server to the data warehouse on the i-Vertix BI system.
 
 You can find more information in our dedicated [Connection-Settings](./bi-settings.mdx#-monitoring-database-connection) documentation.
@@ -81,11 +85,15 @@ You can find more information in our dedicated [Connection-Settings](./bi-settin
 <details>
 <summary>i-Vertix BI Rest API is not responding</summary>
 
-Cehck the below chapter dedicated to [REST API not responding](#rest-api-not-responding) for a possible solution to this problem.
+Check the chapter dedicated to [REST API not responding](#rest-api-not-responding) for a possible solution to this problem.
 
 </details>
 
-> Do not hesitate to contact our [Support team](mailto:support@i-vertix.com) in case you have failing ETL jobs. Please append the error logs in the incident description.
+:::note
+
+Do not hesitate to contact our [Support team](mailto:support@i-vertix.com) in case you have failing ETL jobs. Please append the error logs to the incident description.
+
+:::
 
 
 ### REST API not responding
@@ -101,13 +109,13 @@ The following steps may help you to re-activate the REST API:
 
 1. Restart the REST API service from the `menu` by entering option `4) Restart i-Vertix BI services` and option `1) rest api`
 2. Check the API logs from the `menu` by entering option `7) Logs` and option `2) i-VERTIX BI rest api`
-    1. Make sure your the backend server is starting on **Port 3000** using **HTTPS**
+    1. Make sure the backend server is starting on **Port 3000** using **HTTPS**
         - if the server was not started on port 3000, set the port to `3000` in file `/usr/share/ivertix-bi/backend/.env`
         - if the server was not started using HTTPS, the local SSL certificate was probably not found.
         The local certificate named `bi-backend.crt` should be located in `/etc/pki/tls/certs`.
         If the certificate does not exist you can re-run the setup program from the `menu` by entering option `9) Setup i-Vertix BI services`.
         A new certificate should be generated.
-    2. Check for other errors in the log - if any errors are display in the api log, please contact our [Support team](mailto:support@i-vertix.com) and
+    2. Check for other errors in the log - if any errors are displayed in the API log, please contact our [Support team](mailto:support@i-vertix.com) and
     provide all relevant information including the complete log file located in `/var/log/ivertix-bi/backend/ivertix-bi-backend.log`.
 
 </details>
@@ -135,7 +143,7 @@ Edit the failing report job and insert the newly added required report parameter
 Report jobs are suspended during a system maintenance. You can verify the current maintenance status under <Breadcrumb crumbs={["Administration", "Additional Modules", "BI Settings"]} /> on the `Maintenance` tab.
 
 <details>
-<summary><ImageCounter>1</ImageCounter> Maintenance status</summary>
+<summary><ImageCounter num={1} disableMargin /> Maintenance status</summary>
 
 ![Maintenance](../../assets/bi/settings_maintenance.png)
 
@@ -161,17 +169,17 @@ as well as a **severe data warehouse inconsistency**.
 <details>
 <summary>ETL job still running</summary>
 
-It is also possible that the daily etl sync-job is still running. You can verify the current etl job status under
+It is also possible that the daily ETL sync job is still running. You can verify the current etl job status under
 <Breadcrumb crumbs={["Administration", "Additional Modules", "BI Settings"]} /> on the `Maintenance` tab.
 
 <details>
-<summary><ImageCounter>2</ImageCounter> ETL Job Running & <ImageCounter>6</ImageCounter> ETL Job History</summary>
+<summary><ImageCounter num={2} disableMargin /> ETL Job Running & <ImageCounter num={6} disableMargin /> ETL Job History</summary>
 
 ![Maintenance](../../assets/bi/settings_maintenance.png)
 
 </details>
 
-If the ETL job is still running, you should also see a new, currently loading entry in the *ETL Job History* <ImageCounter>6</ImageCounter>,
+If the ETL job is still running, you should also see a new, currently loading entry in the *ETL Job History* <ImageCounter num={6} disableMargin />,
 indicating when the ETL job was started and how many days are synced.
 
 :::note
@@ -181,7 +189,7 @@ monitoring system and the hardware resources of the i-Vertix BI server.
 
 :::
 
-If the ETL job is taking longer as expected (*&lt;amount of days synced&gt;* x 30 (*estimated minutes for one day*)) you should check the ETL log files on the i-Vertix BI server.
+If the ETL job is taking longer than expected (*&lt;amount of days synced&gt;* x 30 (*estimated minutes for one day*)) you should check the ETL log files on the i-Vertix BI server.
 You can open them from the `menu` when entering option `7) Logs` and option `4) i-VERTIX BI ETL (latest)`.
 
 If you are encountering any errors in the log, please consider contacting our [Support team](mailto:support@i-vertix.com)
@@ -192,8 +200,8 @@ and provide all relevant information including the log files located in `/var/lo
 <details>
 <summary>The BI server IP address has changed recently</summary>
 
-If the i-Vertix BI server address has changed recently it is necessary to set the new IP address also in the monitoring module settings.
-After the ip address was updated on the settings, it is also required to reconnect the BI with the monitoring database to ensure that the daily
+If the i-Vertix BI server address has changed recently, it is necessary to set the new IP address also in the monitoring module settings.
+After the IP address was updated on the settings, it is also required to reconnect the BI with the monitoring database to ensure that the daily
 ETL job is able to sync data from the monitoring server to the data warehouse on the i-Vertix BI system.
 
 You can find more information in our dedicated [Connection-Settings](./bi-settings.mdx#-monitoring-database-connection) documentation.

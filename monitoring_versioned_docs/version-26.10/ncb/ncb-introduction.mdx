@@ -3,30 +3,55 @@ id: ncb-introduction
 title: Introduction
 ---
 
-NCB is an additional module for your i-Vertix IT Monitoring setup. It allows to easily backup the network configuration of devices in the network. 
+import Breadcrumb from "../../../src/components/Breadcrumb";
+
+**NCB** (*Network Configuration Backup*) is an additional module for your i-Vertix IT Monitoring setup.
+It regularly backs up the configuration of your network devices (switches, routers, firewalls, access points, ...),
+keeps a history of all configuration versions and shows you exactly what changed between two versions.
+
+Because NCB is integrated into the monitoring interface, it reuses the hosts, pollers, access groups and credentials you already manage there:
+no separate inventory has to be maintained.
 
 ## Key features
 
-* Automatic backup of network device configurations
-* Mass device onboarding
-* Multi vendor support
-* Configurations saved in a GIT repository
-* Versions comparison
-* Backup content search (contains, not contains or matches regex)
-* Integrated into i-Vertix IT Monitoring
-* Utilises i-Vertix Vault credentials
-* MSP ready
+- **Automatic backups** of network device configurations at a configurable interval
+- **Mass device onboarding**: add backup jobs for many monitored hosts at once
+- **Multi-vendor support**: the commands used to extract the configuration depend on the selected *Vendor* and *OS Model*
+- **Version history**: configurations are stored in a private Git repository
+- **Version comparison**: side-by-side diff of any two configuration versions
+- **Backup content search**: find devices whose configuration contains, does not contain or matches (regex) a given text
+- **Monitoring integration**: post configuration changes to the host timeline, monitor the age of the latest backup with a dedicated service
+  and trigger backups on monitoring alerts or config-change syslog messages
+- Uses the **i-Vertix credential vault** for device credentials
+- **MSP ready**: access to devices, backups and credentials is controlled by access groups
 
-![image](../assets/ncb/configuration_viewer_content_search.png)
+![Configuration content search](../assets/ncb/configuration_viewer_content_search.png)
 
 ## Technical diagram and data flow
 
-![image](../assets/ncb/data-flow.png)
+![NCB data flow](../assets/ncb/data-flow.png)
 
-**Central**: data visualisation via HTTPS, backup storage on GIT repository, monitored device configurations. Users can access data according to the type of permissions assigned to them via ACLs.
+| Component | Role |
+| --------- | ---- |
+| **Central** | Visualizes the data via HTTPS, stores the backups in a Git repository and holds the backup configuration of the monitored devices. Users access the data according to the permissions assigned to them via ACLs. |
+| **Git** | The repository is private and not accessible from the outside. Data is read and written only by the Central. |
+| **Poller** | Connects to the network devices and sends the configuration backups to the Central via [SSH](https://en.wikipedia.org/wiki/Secure_Shell). |
+| **Network device** (switch, firewall, router) | The poller connects via [SSH](https://en.wikipedia.org/wiki/Secure_Shell) and, depending on the configured *Vendor* + *OS Model* combination, executes the commands required to extract the configuration. The result is forwarded to the Central for backup. |
 
-**Git**: the repository is private and inaccessible from the outside, data is read and updated from and to Central.
+:::info[Network requirements]
 
-**Poller**: [SSH](https://en.wikipedia.org/wiki/Secure_Shell) is used to communicate with Central to send configuration backups.
+- The **poller** monitoring a device must be able to reach the device via SSH.
+- The **Central** and the **pollers** communicate via SSH, like for the regular monitoring configuration export.
 
-**Network device** (switch, firewall, router): Pollers connect via [SSH](https://en.wikipedia.org/wiki/Secure_Shell) and depending on the set Vendor + OS Model combination the required commands are executed on the network device to extract the network configuration and forward it to Central for backup.
+:::
+
+## How it works
+
+1. An administrator configures the backup engine (interval, timeouts, retention) in
+   <Breadcrumb crumbs={["Administration", "Additional Modules", "NCB"]} /> - see [Administration](./ncb-administration.mdx).
+2. Monitored hosts are added as backup jobs with their credential, vendor and OS model in
+   <Breadcrumb crumbs={["Configuration", "NCB", "Backups"]} /> - see [Backup Jobs](./ncb-config.mdx).
+3. The backup engine periodically connects to every active device and stores a new version whenever the configuration changed.
+   Every attempt creates an entry in <Breadcrumb crumbs={["Configuration", "NCB", "Event Logs"]} /> - see [Backup Event Logs](./ncb-events.mdx).
+4. Stored configurations are viewed, searched and compared in
+   <Breadcrumb crumbs={["Configuration", "NCB", "Configuration Versions"]} /> - see [View Network Configurations](./ncb-view-configuration.mdx).

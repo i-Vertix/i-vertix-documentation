@@ -2,100 +2,147 @@
 id: ldap
 title: LDAP
 ---
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
 
-When you connect i-Vertix to an LDAP directory, users in this directory can log in to i-Vertix using their LDAP credentials.
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-Connecting i-Vertix to an LDAP directory does not create [users](../../managing-users-contacts/contacts-users.md) automatically in i-Vertix. According to your configuration, users from the LDAP directory can be created automatically when they log in to i-Vertix, or you can import them manually.
+When you connect the i-Vertix monitoring interface to an LDAP directory (for example Microsoft Active Directory, OpenLDAP
+or Okta), users of this directory can log in with their LDAP credentials.
 
-You can [grant rights to these users](../../managing-users-contacts/acl.md) indirectly by adding them to a contact group (which in turn can be included in an [access group](../../managing-users-contacts/acl.md#creating-an-access-group)).
+Connecting the monitoring interface to an LDAP directory does not create [users](../../managing-users-contacts/contacts-users.md)
+automatically. Depending on your configuration, LDAP users are created automatically the first time they log in, or you
+import them manually.
 
-> If you want to use SSO for authentication, please read
-> [this procedure](../../administration/authentication/websso-WEBSSO.md).
+Rights are not granted by the LDAP configuration itself: [grant rights to these users](../../managing-users-contacts/acl.md)
+indirectly by adding them to a contact group, which in turn is linked to an
+[access group](../../managing-users-contacts/acl.md#creating-an-access-group).
 
-## Configuration
+:::tip
 
-Go to **Administration > Parameters > LDAP** and click on **Add**.
+If you want to use single sign-on, read [Configuring a Web SSO connection](./websso-WEBSSO.md),
+[OpenID Connect](./openid-OPENID.mdx) or [SAML](./saml.mdx).
 
-![image](../../assets/administration/ldap/parameters-ldap-add.png)
+:::
 
-- **Configuration name** and **Description**: define the name and the
-description of the LDAP server
-- **Enable LDAP authentication**: enable authentication via the
-LDAP server
-- **Store LDAP password**: can be used to store user passwords in the
-database, which is useful to authenticate users in the event of loss of connection
-with the LDAP server
-- **Auto import users**:
-  - **Yes**: All users in the directory will be able to log in to Centreon. The first time they log in, they will be created in Centreon, on the **Configuration > Contacts > Contacts/Users** page, with their LDAP parameters (last name, first name, email address, etc.).
-  - **No**: Users will only be able to log in to Centreon if their account has been imported manually into Centreon.
-  - **Import users manually**: Whether or not auto import is enabled, you can use this button to import some users to the list of contacts.
+## Add an LDAP configuration
 
-- **LDAP search size limit**: can be used to limit the number of users to search for (1000 users maximum).
-- **LDAP search timeout**: can be used define the maximum time for the
-LDAP search.
-- **Contact template**: defines the [contact template](../../managing-users-contacts/contact-templates.md) that will be linked
-to all users imported from this LDAP directory.
-- **Default contactgroup**: is used to add a new user to
-a default contactgroup. This allows you to [grant rights](../../managing-users-contacts/acl.md) indirectly to the LDAP users.
-- **Use service DNS**: indicates if it is necessary to use the DNS server
-to solve the IP address of the LDAP directory.
-- **Enable LDAP synchronization on login**: If enabled, a user LDAP
-synchronization will be performed on login to update the contact data and
-calculate new Centreon ACLs.
-- **LDAP synchronization interval (in hours)**: Displayed only if the previous
-option is enabled. This field is used to specify the time between two LDAP
-synchronizations.
+1. Navigate to <Breadcrumb crumbs={["Administration", "Parameters", "LDAP"]} />.
+2. Click **Add**.
+3. Fill in the form as described below.
+4. Click **Save**.
 
-> The contact's LDAP data won't be updated in Centreon until the next
-> synchronization is expected.
->
-> If needed, "on-demand" synchronization is
-> available from the **Administration > Session** page and from the
-> **Configuration > Users > Contact / Users** list.
->
-> The interval is expressed in hours. By default, this field is set to the lower
-> value: 1 hour.
+The list on this page shows all LDAP configurations with their name, description and status. Use **More actions...**
+to delete, enable or disable selected configurations.
 
-> We save a timestamp as reference date in the DB and use the CentAcl CRON to
-> update it.
->
-> The reference date is used to calculate the next expected LDAP synchronization.
->
-> If you modify one of these two fields, the reference timestamp will be reset to
-> your current time.
->
-> The reference date will not be updated, whether or not you make changes; only the other fields
-> / options are updated.
+### General information
 
-- **LDAP servers**: can be used to add one or more LDAP directories to
-which Centreon will connect.
+![LDAP configuration - general information](../../assets/administration/ldap/ldap-form-general.png)
 
-The table below summarizes the settings to add an LDAP server:
+- <ImageCounter num={1} disableMargin /> **Configuration name**: name of the LDAP configuration.
+- <ImageCounter num={2} disableMargin /> **Description**: description of the LDAP configuration.
+- <ImageCounter num={3} disableMargin /> **Enable LDAP authentication**: enables authentication via the LDAP server(s).
+- <ImageCounter num={4} disableMargin /> **Store LDAP password**: stores the user passwords in the database. This is useful
+  to authenticate users if the connection with the LDAP server is lost.
+- <ImageCounter num={5} disableMargin /> **Auto import users**:
+  - **Yes**: all users of the directory can log in. The first time they log in, they are created on the
+    <Breadcrumb crumbs={["Configuration", "Users", "Contacts / Users"]} /> page with their LDAP attributes (name, email address, etc.).
+  - **No**: users can only log in if their account has been imported manually.
+  - **Import users manually**: whether or not auto import is enabled, use this button to search the directory and import
+    selected users into the list of contacts.
+- <ImageCounter num={6} disableMargin /> **LDAP connection timeout**: maximum time (in seconds) to establish the connection with the LDAP server.
+- <ImageCounter num={7} disableMargin /> **LDAP search size limit**: limits the number of users returned by a search.
+- <ImageCounter num={8} disableMargin /> **LDAP search timeout**: maximum time (in seconds) for an LDAP search.
+- <ImageCounter num={9} disableMargin /> **Contact template**: the [contact template](../../managing-users-contacts/contact-templates.md)
+  linked to all users imported from this directory. It defines, among others, their default notification settings.
+- <ImageCounter num={10} disableMargin /> **Default contactgroup**: contact group to which new users are added. This allows
+  you to [grant rights](../../managing-users-contacts/acl.md) to LDAP users indirectly.
+- <ImageCounter num={11} disableMargin /> **Use service DNS**: indicates whether the DNS server must be used to resolve the
+  address of the LDAP directory.
+- <ImageCounter num={12} disableMargin /> **Enable LDAP synchronization on login**: if enabled, the user's LDAP data is
+  synchronized at login to update the contact data and to recalculate the user's ACLs.
+- <ImageCounter num={13} disableMargin /> **LDAP synchronization interval (in hours)**: minimum time between two LDAP
+  synchronizations of a user. By default, this field is set to the lowest value: 1 hour.
+- <ImageCounter num={14} disableMargin /> **LDAP servers**: click **+ Add a new entry** to add one or more LDAP servers to
+  which the monitoring interface will connect:
 
-| Column       | Description                                                            |
-| ------------ | ---------------------------------------------------------------------- |
-| Host address | Contains the IP address or DNS name of the LDAP server                 |
-| Port         | Indicates the connection port to access the LDAP                       |
-| SSL          | Indicates if the SSL protocol is used for the connection to the server |
-| TLS          | Indicates if the TLS protocol is used for the connection to the server |
+  | Column       | Description                                                       |
+  | ------------ | ----------------------------------------------------------------- |
+  | Host address | IP address or DNS name of the LDAP server                         |
+  | Port         | Connection port of the LDAP server                                |
+  | SSL          | Use the SSL protocol for the connection to the server             |
+  | TLS          | Use the TLS protocol for the connection to the server             |
 
-- **Bind user** and **Bind password**: define the user name and the
-password for logging on to the LDAP server
-- **Protocol version**: indicates the version of the protocol used to
-log in
-- **Template**: can be used to pre-configure the search filters for users
-on the LDAP directory. These filters are used to propose, by default, a search
-on the MS Active Directory, Okta, or Posix-type directories.
+  Use the arrows icon to change the order of the servers and the red cross to remove a server.
 
-> Before any import, check the default settings proposed. If you have not selected
-> a Model, you will need to define the search filters manually by filling in the
-> fields.
+<details>
+<summary>How the LDAP synchronization works</summary>
 
-> You can use **Okta** as LDAP server with [SWA
-> plugin](https://help.okta.com/en/prod/Content/Topics/Apps/Apps_Configure_Template_App.htm).
-> Please define:
->
-> - `uid=<USER\>,dc=<ORGANIZATION\>,dc=okta,dc=com` for the **Bind DN** field
-> - `ou=<OU\>,dc=<ORGANIZATION\>,dc=okta,dc=com` for the **Search groupbase DN** field.
+The contact's LDAP data is not updated in the monitoring configuration until the next synchronization is due.
+If needed, an on-demand synchronization is available from the <Breadcrumb crumbs={["Administration", "Sessions"]} />
+page (**Refresh LDAP**) and from the <Breadcrumb crumbs={["Configuration", "Users", "Contacts / Users"]} /> list
+(**More actions... > Synchronize LDAP**).
+
+A timestamp is saved in the database as reference date and updated by the CentAcl cron job. The reference date is used
+to calculate the next expected LDAP synchronization. If you modify one of the two synchronization fields, the reference
+timestamp is reset to the current time.
+
+</details>
+
+### LDAP information
+
+![LDAP configuration - LDAP information](../../assets/administration/ldap/ldap-form-information-blue.png)
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Bind user**: DN of the user used to connect to the LDAP server.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Bind password**: password of the bind user.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Protocol version**: version of the LDAP protocol (**3** or **2**).
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Template**: pre-fills the search filters and attributes below for
+  **Active Directory**, **Okta** or **Posix** directories.
+
+:::info
+
+Before importing users, check the values pre-filled by the template. If you do not select a template, you have to fill
+in the search filters and attributes manually.
+
+:::
+
+The remaining fields define where and how users and groups are searched in the directory:
+
+| #  | Field                      | Description                                                              |
+| -- | -------------------------- | ------------------------------------------------------------------------ |
+| 5  | Search user base DN        | Base DN under which users are searched                                   |
+| 6  | Search group base DN       | Base DN under which groups are searched                                  |
+| 7  | User filter                | LDAP filter used to find users                                           |
+| 8  | Login attribute            | Attribute used as login (alias) of the user                              |
+| 9  | User group attribute       | Attribute of a user that contains its groups                             |
+| 10 | User displayname attribute | Attribute used as the full name of the contact                           |
+| 11 | User firstname attribute   | Attribute containing the first name                                      |
+| 12 | User lastname attribute    | Attribute containing the last name                                       |
+| 13 | User email attribute       | Attribute containing the email address                                   |
+| 14 | User pager attribute       | Attribute containing the pager / phone number                            |
+| 15 | Group filter               | LDAP filter used to find groups                                          |
+| 16 | Group attribute            | Attribute used as the name of the group                                  |
+| 17 | Group member attribute     | Attribute of a group that lists its members                              |
+
+<details>
+<summary>Using Okta as LDAP server</summary>
+
+You can use **Okta** as LDAP server with the
+[SWA plugin](https://help.okta.com/en/prod/Content/Topics/Apps/Apps_Configure_Template_App.htm). Define:
+
+- `uid=<USER>,dc=<ORGANIZATION>,dc=okta,dc=com` for the **Bind user** field
+- `ou=<OU>,dc=<ORGANIZATION>,dc=okta,dc=com` for the **Search group base DN** field
+
+</details>
+
+## Troubleshooting
+
+<details>
+<summary>LDAP users cannot log in</summary>
+
+- Check that **Enable LDAP authentication** is set to **Yes** and that the configuration is enabled in the list.
+- Check that the monitoring server can reach the LDAP server on the configured port (firewall, SSL/TLS settings).
+- If **Auto import users** is set to **No**, make sure the user has been imported.
+- Enable **LDAP User Import debug** and **Authentication debug** in
+  <Breadcrumb crumbs={["Administration", "Parameters", "Debug"]} /> (see [Debug](../parameters/debug-Debug.md)) and check the logs.
+
+</details>

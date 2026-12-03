@@ -3,128 +3,109 @@ id: import-virtual-appliance
 title: How to import a Virtual appliance
 ---
 
-## i-Vertix OVAs (Central Management & Smart Poller)
+i-Vertix provides ready-to-use virtual appliances for the **Central Manager** and the **Smart Poller**.
+This page explains how to import them into VMware and how to size the virtual hardware before the first start.
 
-**i-Vertix** support provides a ready-to-use virtual machine.
-This virtual machine is available in **OVA** format for VMware environments.
+## i-Vertix appliances (Central Manager & Smart Poller)
 
-It's based on the **Oracle Linux 8** (and all required packages) operating system and includes a i-Vertix installation that allows you to easily start your first monitoring.
+The appliances are delivered in **OVA** format for VMware environments (other formats on request).
+They are based on **Oracle Linux 9** with all required packages and contain a pre-installed i-Vertix system, so you can start your first monitoring quickly.
+
+- The **Central Manager** appliance also contains the database (**MariaDB 11.8.x**).
+- The **Smart Poller** appliance contains the monitoring engine and Gorgone; it has no web interface.
 
 ### Requirements
 
-#### Server Requirements (VMs) for VMware
+| Requirement | Value |
+| ----------- | ----- |
+| Hypervisor | VMware 6.7 U2 or higher (see the [full list of compatible hypervisors](../../quick-start-guide/requirements.mdx#virtualization-compatibility)) |
+| Architecture | 64-bit (x86_64) |
+| Web browser | Latest Google Chrome, Mozilla Firefox, Apple Safari or Microsoft Edge, screen resolution of at least 1280x768 (see [Compatibility](../before-you-start/compatibility.md)) |
 
-The resources needed for optimal performance depend on the product configuration.
+<details>
+<summary>Recommended virtual hardware</summary>
 
-Adding more devices, monitors/services and other configuration options may increase the server and database workload.
-Therefore, server configuration adjustments may be necessary to optimize performance for your specific environment.
+The resources needed for optimal performance depend on the number of hosts and services, the check intervals and the data retention.
+Adding more devices, services and other configuration options increases the server and database workload, so adjustments may be necessary over time.
 
-#### Database
+**Central Manager** (starting point)
 
-The database used is **MariaDB** (10.11.x) and is already included in the Central Manager System Image.
+| Resource | Value |
+| -------- | ----- |
+| CPU | 4 vCPU (\*) |
+| RAM | 8 GB |
+| Disk | 150 GB or greater (\*\*) |
 
-#### Web browser to access the Central Manager web user interface**
+**Smart Poller** (starting point)
 
-i-Vertix Central Manager web interface is compatible with the following web browsers (see [Compatibility List](../before-you-start/compatibility.md)):
+| Resource | Value |
+| -------- | ----- |
+| CPU | 2 vCPU |
+| RAM | 8 GB (\*\*\*) |
+| Disk | 60 GB |
 
-- Google Chrome (latest versions)
+(\*) The exact number of CPUs depends on the frequency and type of checks.<br />
+(\*\*) The disk space needed to store status and performance data depends on the polling interval, the number and type of checks and the data retention period.<br />
+(\*\*\*) Memory depends on the frequency and type of checks.
 
-- Mozilla Firefox (latest versions)
+For sizing by number of services see [Prerequisites](../before-you-start/prerequisites.mdx) and the [storage consumption estimate](../before-you-start/prerequisites.mdx#storage-consumption).
 
-- Apple Safari (latest versions)
-
-- Microsoft Edge (latest versions)
-
-Screen resolution should be at least 1280x768
-
-#### i-Vertix Central Manager recommended specifications
-
-- Hypervisor: [Full list of compatible Hypervisor](../../quick-start-guide/requirements.mdx)
-- CPU: 4 vCPU (*)
-- RAM: 8 GB
-- HDD: 150 GB or greater (**)
-
-:::note
-
-(*) Exact number of required CPUs depends on frequency and type of monitors.
-
-(**) Disk space required to store collected status and performance data depends on several factors, such as: polling interval, number and type of monitors and data retention period.
-
-:::
-
-#### i-Vertix Smart Poller recommended specifications
-
-- Hypervisor: [Full list of compatible Hypervisor](../../quick-start-guide/requirements.mdx)
-- CPU: 2 vCPU
-- RAM: 8 GB (***)
-- HDD: 60 GB
+</details>
 
 :::note
 
-(***) Memory depends on frequency and type of monitors.
-
-The VM uses the **Thin Provision** option to save as much free space as possible on the disk (this is best practice).
+The disks of the appliances use **thin provisioning** to save as much free space as possible on the datastore (best practice).
 
 :::
 
 ## Steps to import a VM in VMware
 
-### VMware Requirements
+### Download the appliance
 
-i-Vertix Central and Pollers support multiple virtualisation and hyperscaling platforms. These are VMware requirements:
-
-| **Platform**   | **i-Vertix 4** |
-|-----------------|----------------|
-| **VMware**      | 6.7 or higher  |
-
-### Downloading the virtual machine
-
-1. Download the ".ova" files (as per email received); you can have an OVA for the Central Management, an On OVA for a poller or both.
-
-2. Import the ".ova" files on your VMware infrastructure.
+Download the `.ova` files using the link in the e-mail you received. Depending on your order you get an OVA for the Central Manager, an OVA for the Smart Poller, or both.
 
 ### Import the OVA in VMware
 
-Log in to your vCenter or VMWare infrastructure and:
+Log in to your vCenter or VMware host client and:
 
-1. Right-click Host in the VMware Host Client inventory and select Create/Register VM. The New Virtual Machine wizard opens.
-2. On the Select creation type page, select Deploy a virtual machine from an OVF or OVA file and click Next.
-3. On the Select OVF and VMDK files page, provide a unique name for the virtual machine.
-4. To select an OVF and VMDK, or an OVA file to deploy, click the blue panel. Your local system storage opens.
-5. Select the file that you want to deploy your virtual machine from and click Open. The file you selected appears in the blue pane. Then click Next.
-6. Click Next.
-7. On the Select storage page, select the storage type for the virtual machine. Select a datastore from the list and click Next.
-8. On the Deployment options page, select the network mappings, disk provisioning, and whether you want the virtual machine to power on after
-deployment.
-9. Click Next.
-10. On the Ready to complete page, review the details and click Finish.
+1. Right-click the host in the inventory and select **Create/Register VM**. The *New Virtual Machine* wizard opens.
+2. On the **Select creation type** page, select **Deploy a virtual machine from an OVF or OVA file** and click **Next**.
+3. On the **Select OVF and VMDK files** page, enter a unique name for the virtual machine.
+4. Click the blue panel to select the OVA file to deploy. Your local file browser opens.
+5. Select the downloaded `.ova` file and click **Open**. The file appears in the blue panel. Click **Next**.
+6. On the **Select storage** page, select a datastore and click **Next**.
+7. On the **Deployment options** page, select the network mapping, the disk provisioning (thin) and whether the virtual machine should power on after deployment. Click **Next**.
+8. On the **Ready to complete** page, review the details and click **Finish**.
 
 :::warning
 
-Be sure to place the VM in the correct VLAN of your infrastructure.
+Connect the VM to the correct network (port group/VLAN) of your infrastructure. The Central Manager and the Smart Pollers must be able to reach each other and the systems they monitor.
 
 :::
 
-### Virtual Hardware configuration (Central Manager & Smart Poller)
+:::tip
 
-Once the OVA has been imported into VMWare, Virtual Hardware (CPU and Memory) has to be configured.
+Do not power on the VM automatically after deployment: adjust the virtual hardware first (next step).
 
-![VMw_vm](../../assets/installation/VMW_machine.png)
+:::
+
+### Configure the virtual hardware
+
+Once the OVA has been imported, adjust CPU, memory and network to your requirements:
+
+![VMware - Edit Settings](../../assets/installation/VMW_machine.png)
 
 1. Browse to the virtual machine in the vSphere Client.
+2. Right-click it and select **Edit Settings**.
+3. Set the **CPU** resources.
+4. Set the **Memory** resources.
+5. Check the **Network adapter** (port group/VLAN).
+6. Click **OK**.
 
-2. Right-click and select **Edit Settings**.
+### Start the VM
 
-3. Edit the **CPU** Resources (as requirements).
+Start the VM and wait for the login prompt in the console.
 
-4. Edit the **Memory** Resources (as requirements).
+![Console login prompt](../../assets/setup-startup-central-poller/console-login.png)
 
-5. Edit **Network** (according to your network ).
-
-6. Click **OK**
-
-Start the vm and wait for the login screen.
-
-![First_login](../../assets/setup-startup-central-poller/first-login-v4.png)
-
-Now you can [login](first-login.md) via VMware console and configure the ip address.
+Now you can [log in via the VMware console](./first-login.md) and configure the network.

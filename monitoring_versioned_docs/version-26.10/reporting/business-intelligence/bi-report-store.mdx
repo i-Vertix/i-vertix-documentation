@@ -6,15 +6,19 @@ title: Install Report Templates
 import ImageCounter from "../../../../src/components/ImageCounter";
 import Breadcrumb from "../../../../src/components/Breadcrumb";
 
+<Breadcrumb crumbs={["Administration", "Stores", "Report Store"]} />
+
+The Report Store is the place where you install and update the *report templates* used by your [report jobs](./bi-job.mdx).
+
 ## About
 
 The Report Store is similar to our [Plugin Store](../../monitoring-resources/plugin-packs.mdx) which is used to install and update plugin packs.
-Also the report store is connected to the i-Vertix Server to provide the latest available packages and updates for your monitoring system.
+The Report Store is also connected to the i-Vertix Server to provide the latest available packages and updates for your monitoring system.
 
 Although the Report Store is delivering *Report Templates* instead of *Plugin Packs*, the main principle stays the same:
 you can install and update new or already installed report templates with just one click.
 
-This removes a lot of complexity for you when it comes down to install and update report templates to use them in report jobs.
+This removes a lot of complexity when it comes to installing and update report templates to use them in report jobs.
 
 To access the Report Store, make sure you already have [configured the i-Vertix Store credentials](../../quick-start-guide/plugin-store-configuration.mdx).
 The same credentials and connection parameters are also used for the Plugin Store.
@@ -59,13 +63,13 @@ On the detail panel you will find a screenshot-gallery of an example report usin
 
 Below the screenshot you find following information:
 
-- **Status:** `Installed` | `Install` | `Update to version x avaialble`
+- **Status:** `Installed` | `Install` | `Update to version x available`
 - **Compatible with:** displays the available report output formats for the selected report template
 - **Optimized for:** displays optimized report output formats for the selected report template -
 using an optimized format may include better graphs and overall layout and styling
-- **Etl:** displays the compatiblity with the currently installed version of the `ETL` package on the i-Vertix BI Server
-- **Library:** displays the compatiblity with the currently installed version of the `Report Library` package on the i-Vertix BI Server
-- **Modules:** displays the compatiblity with the currently installed monitoring modules installed on the monitoring server
+- **Etl:** displays the compatibility with the currently installed version of the `ETL` package on the i-Vertix BI Server
+- **Library:** displays the compatibility with the currently installed version of the `Report Library` package on the i-Vertix BI Server
+- **Modules:** displays the compatibility with the monitoring modules installed on the monitoring server
 
 Below the above information you find a short description what this report template does and what it's used for.
 This information is useful to understand if the selected report template fits your needs.
@@ -79,10 +83,10 @@ At the bottom you will find the changelog of the selected report template to und
 
 ![Install Report Templates](../../assets/bi/report_store_install.png)
 
-You have 3 possibilites to install report templates:
+You have 3 possibilities to install report templates:
 
-1. <ImageCounter num={1} /> Install from the report template grid view by hovering the desired report template and click <code>+ INSTALL</code>
-2. <ImageCounter num={2} /> Install from the report template detail by clicking the <code>+ Install</code> button below the report template name
+1. <ImageCounter num={1} disableMargin /> Install from the report template grid view by hovering the desired report template and click <code>+ INSTALL</code>
+2. <ImageCounter num={2} disableMargin /> Install from the report template detail by clicking the <code>+ Install</code> button below the report template name
 3. **Massive Install:** to install more than one template at the same time select all templates you want to install by clicking anywhere on
 the template card except the `+ INSTALL` and the `i`nfo button, then click the `+ Install` button located on the page header
 
@@ -97,7 +101,7 @@ with all relevant information and error messages.
 
 Report templates that are not available for install are also listed in the report store and are marked with red color and status `x PREREQUISITES`.
 
-This means, that some of the report template prerequisites are missing and therefore the report template would fail when used in report jobs.
+This means that some of the report template prerequisites are missing and therefore the report template would fail when used in report jobs.
 
 You can find the list of missing prerequisites in the [Report Template Detail](./bi-report-store.mdx#report-template-detail).
 
@@ -110,5 +114,5 @@ Possible missing prerequisites:
 | Prerequisite | Description                                                                                                                                                             | Steps to resolve                                             |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | Etl          | The `ETL` package version installed on the i-Vertix BI server does not satisfy the required `ETL` package version required by the report template                       | Update the `ETL` package on the i-Vertix BI server           |
-| Library      | The `Report Library` package version installed on the i-Vertix BI server does not satisfy the required `Report Library` package version required by the report template | Update the `Report Library`package on the i-Vertix BI server |
+| Library      | The `Report Library` package version installed on the i-Vertix BI server does not satisfy the required `Report Library` package version required by the report template | Update the `Report Library` package on the i-Vertix BI server |
 | Module: x    | The `Monitoring module x` is missing on the monitoring server and therefore does not satisfy the required module version by the report template                         | Install the required module on the monitoring server         |

@@ -3,158 +3,219 @@ id: create-snmp-traps-definitions
 title: Create SNMP Traps definitions
 ---
 
-## Add a manufacturer
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
 
-Within i-vertix, manufacturers file the root OIDs of the SNMP traps. To add a manufacturer, follow these steps:
+To process an SNMP trap, the monitoring must know its definition: its OID, the message to display and the status to set
+on the service. Trap definitions are grouped by vendor (manufacturer). You can import them from the MIB files of your
+vendors or create them manually.
 
-Go into the **Configuration > SNMP traps > Manufacturer** menu and click on **Add**
+The overall workflow is:
 
-![image](../../assets/monitoring-resources/passive-monitoring/06constructors.png)
+1. [Add the vendor](#add-a-vendor) (if it does not exist yet).
+2. [Import the traps from a MIB file](#import-snmp-traps-from-a-mib-file) or [create them manually](#create-a-trap-definition-manually).
+3. [Link the traps to a passive service](./monitoring-with-snmp-traps.md) and generate the trap database.
 
-* The fields for **Name** and **Alias** define the manufacturer's name and alternate name.
-* The **Description** field provides information about the manufacturer.
+## Add a vendor
+
+Vendors (manufacturers) group the trap definitions of the same origin.
+
+Navigate to <Breadcrumb crumbs={["Configuration", "SNMP Traps", "Manufacturer"]} /> and click **Add**.
+
+![Vendor form](../../assets/monitoring-resources/passive-monitoring/trap-vendor-form.png)
+
+- <ImageCounter num={1} disableMargin /> **Vendor Name**: the name of the vendor.
+- <ImageCounter num={2} disableMargin /> **Alias**: an alternate name of the vendor.
+- <ImageCounter num={3} disableMargin /> **Description**: information about the vendor.
 
 ## Import SNMP traps from a MIB file
 
-Go into the **Configuration > SNMP traps > MIBs** menu
+Navigate to <Breadcrumb crumbs={["Configuration", "SNMP Traps", "MIBs"]} />.
 
-![image](../../assets/monitoring-resources/passive-monitoring/import-mib.png)
+![Import a MIB](../../assets/monitoring-resources/passive-monitoring/trap-mib-import-blue.png)
 
-* The **Manufacturer** list allows you to select the manufacturer associated with the MIB that you are importing.
-* Use the **File (.mib)** field to load the MIB.
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Vendor Name**: the vendor the imported traps are associated with.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **File (.mib)**: the MIB file to import.
 
-Before importing a MiB file, it may require meeting various dependencies. To find these dependencies, open the MiB file with a standard text editor and:
+Click **Import**. The traps defined in the MIB are created under the selected vendor.
 
-* Locate the line that begins with **IMPORTS**.
-* Verify all necessary dependencies for importing your MIB file after the keyword **FROM**.
+### MIB dependencies
 
-![image](../../assets/monitoring-resources/passive-monitoring/kdependances.png)
+A MIB file often depends on other MIBs. To find these dependencies, open the MIB file with a text editor, locate the
+line starting with **IMPORTS** and check the MIB names listed after the keyword **FROM**.
 
-In the displayed MIB file, four dependencies are necessary for importing the MIB:
+![MIB dependencies](../../assets/monitoring-resources/passive-monitoring/kdependances.png)
 
-* SNMPv2-SMI
-* SNMPv2-TC
-* SNMPv2-CONF
-* SNMP-FRAMEWORK-MIB
+In this example, four dependencies are required to import the MIB:
+
+- SNMPv2-SMI
+- SNMPv2-TC
+- SNMPv2-CONF
+- SNMP-FRAMEWORK-MIB
 
 :::info
 
-The imported MIBS' dependencies must exist in the **/usr/share/snmp/mibs** directory. After completing the import, remove the previously copied dependencies.
+The dependencies of the imported MIB must exist in the **/usr/share/snmp/mibs** directory of the central server. Copy the
+missing ones there before the import, and remove the copied dependencies once the import is complete.
 
 :::
 
-## Manual configuration of traps
+## Create a trap definition manually
 
-### Basic configuration
+Navigate to <Breadcrumb crumbs={["Configuration", "SNMP Traps", "SNMP Traps"]} /> and click **Add**, or click an
+existing trap to modify it. The form has three tabs.
 
-It is possible to manually create definitions for SNMP traps:
+### Main tab
 
-Go into the **Configuration > SNMP traps > SNMP traps** menu and click on **Add**
+![Trap form - main](../../assets/monitoring-resources/passive-monitoring/trap-form-main-green.png)
 
-![image](../../assets/monitoring-resources/passive-monitoring/06addsnmptrap.png)
+**Main information**
 
-* The **Trap Name** field specifies the name of the trap
-* The **Mode** field specifies how to validate the received trap OID
-* The **OID** field defines the root OID that must be received for this trap to be considered received
-* The **Vendor name** field specifies the manufacturer name for selecting the trap in the drop-down menu. belongs
-* The **Output message** field contains the message to be displayed upon receiving a trap. OID.
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Trap name**: the name of the trap.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Mode**: how the received OID is compared with the **OID** field:
+  **Unique** (exact match) or **Regexp** (regular expression).
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **OID**: the root OID that identifies the trap.
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **Vendor Name**: the vendor the trap belongs to.
+
+**Convert Trap information**
+
+- <ImageCounter color="#2E7D32" num={5} disableMargin /> **Output Message**: the message displayed when the trap is received (see the
+  note below).
+- <ImageCounter color="#2E7D32" num={6} disableMargin /> **Default Status**: the status set on the service when the trap is received.
+- <ImageCounter color="#2E7D32" num={7} disableMargin /> **Default Severity**: the severity associated with the trap.
+- <ImageCounter color="#2E7D32" num={8} disableMargin /> **Advanced matching mode**: enables the advanced matching rules described
+  [below](#advanced-matching-rules).
+- <ImageCounter color="#2E7D32" num={9} disableMargin /> **Advanced matching behavior**: what happens when no rule matches (for
+  example *If no match, submit default status*).
+- <ImageCounter color="#2E7D32" num={10} disableMargin /> **Advanced matching rules**: the list of rules; **+ Add a new entry** adds a
+  rule.
+
+**Actions**
+
+- <ImageCounter color="#2E7D32" num={11} disableMargin /> **Submit result**: submits the result (status and output) to the monitoring
+  engine.
+- <ImageCounter color="#2E7D32" num={12} disableMargin /> **Reschedule associated services**: immediately schedules the next check of
+  the associated active service after the trap is received.
+- <ImageCounter color="#2E7D32" num={13} disableMargin /> **Execute special command** and <ImageCounter color="#2E7D32" num={14} disableMargin />
+  **Special Command**: runs the given command when the trap is received.
+
+**Trap description**
+
+- <ImageCounter color="#2E7D32" num={15} disableMargin /> **Comments**: by default, the description of the trap from the MIB. It usually
+  lists the variables contained in the trap, which is useful to build the output message.
+
+:::note[Building the output message]
+
+The MIB usually defines the message, for example `Link up on interface $2. State: $4.`, where `$2` is replaced by the
+2nd argument of the trap. Use `$*` to display all the arguments of the trap.
+
+You can build your own message: use the MIB to know which arguments the trap contains and retrieve them with `$n`.
+As each argument is identified by an OID, you can also insert it directly with `@{OID}`, without knowing its position.
+See [Variables](#variables) for all available variables.
+
+:::
+
+#### Advanced matching rules
+
+Nowadays, vendors often send one root OID per event category and put the details of the event in the arguments. With
+advanced matching, the status of the service is determined by analyzing the content of the trap instead of its root OID.
+
+Check **Advanced matching mode**, then click **+ Add a new entry** and create as many rules as needed. For each rule:
+
+- **String**: the element the search applies to (`@OUTPUT@` is the translated output message, see
+  [Variables](#variables));
+- **Regexp**: the regular expression to search for;
+- **Status**: the status of the service when the rule matches.
 
 :::note
 
-By default, the MIB contains the definition of this variable (E.g.: "Link up on interface `$2`. State: `$4`.", here `$2` will be replaced by the 2nd argument received in the event.). In the opposite situation, the variable `$` can be used to display all the arguments contained in the trap.
-It is possible to construct the output message yourself. For this, use the MIB to know the arguments that will be present in the body of the event and retrieve the arguments with the variables `$n`.
-As each argument is identified by a OID, it is possible to use this OID directly to place it in the output message without knowing its position via the variable `@{OID}`.
+The order of the rules matters: processing stops at the first matching rule.
 
 :::
 
-* The **Default status** field defines the **monitoring** status of the service in case of reception of the trap.
-* If the **Submit result** box is checked the result is submitted to the Network supervisor engine.
-* The **Comments** field (last field) contains by default the comment by the manufacturer of the SNMP trap. Most of the
-  time, this comment indicates the list of variables contained in the SNMP trap (see the next chapter on advanced configuration).
+### Relations tab
 
-### Advanced configuration of the traps
+![Trap form - relations](../../assets/monitoring-resources/passive-monitoring/trap-form-relations-purple.png)
 
-It is possible to determine service status by analyzing SNMP trap settings instead of the Root OID.
-In the past, manufacturers defined SNMP traps (Root OID) based on the type of event to be sent (linkUp / linkDown).
-Nowadays, Root OID is defined by event category with specific event configurations.
+- <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Linked services**: the services whose status is changed by this trap.
+- <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Linked service templates**: the services based on these templates are linked
+  to the trap.
 
-To do this, it is possible of define **Advanced Matching mode** by clicking on **Add a new entry** and creating as many rules as necessary.
-For each rule, define the settings:
-
-* **String** defines the element on which the search will be applied (@OUTPUT@ defined all the **Output messages**
-  translated).
-* **Regexp** defined the REGEXP type search to be applied.
-* **Status** defines the status of the service in the event of concordance.
-
-:::note
-
-The order is important in the rules of correspondence because the process will stop at the first rule of which the correspondence is assured.
-
-:::
-
-* The **Disable submit result if no matched rules** feature prevents the transmission of information to the scheduling engine unless a matching rule has been confirmed
-* If the **Reschedule associated services** checkbox is selected, promptly reprogram the next check on the "active" service after receiving the trap
-* If the **Execute special command** box is checked, the command defined in **Special command** is executed.
+The link can also be set from the service side, see [Monitoring with SNMP traps](./monitoring-with-snmp-traps.md).
 
 ### Advanced tab
 
-The **Advanced** tab configures how SNMP traps are handled upon reception.
+The **Advanced** tab configures how traps are processed on reception.
 
-![image](../../assets/monitoring-resources/passive-monitoring/06advancedconfiguration.png)
+![Trap form - advanced](../../assets/monitoring-resources/passive-monitoring/trap-form-advanced-orange.png)
 
-* **Enable routing** enable the routing of information
-* **Route definition** define the command to be used for routing.
+**Route parameters**
 
-Before processing the event (translating the **Output message**), it's possible to execute the PREEXEC command.
-Define the **PREEXEC command (SNMPTT type)** by selecting **Add a new entry** and creating as many rules as needed.
+- <ImageCounter color="#B45309" num={1} disableMargin /> **Enable routing**: enables the routing of the trap to another host (see
+  [Route/transfer SNMP traps](./monitoring-with-snmp-traps.md#routetransfer-snmp-traps)).
+- <ImageCounter color="#B45309" num={2} disableMargin /> **Route definition**: the value used to find the target host, for example `$2`.
+- <ImageCounter color="#B45309" num={3} disableMargin /> **Filter services**: limits the services the routed trap applies to.
 
-* **PREEXEC command** defines the command to be executed.
+**Pre execution commands**
 
-Here is an example of use with the linkUP trap:
+- <ImageCounter color="#B45309" num={4} disableMargin /> **PREEXEC command**: commands run before the trap is processed (before the
+  output message is translated). Click **+ Add a new entry** to add as many commands as needed. See the
+  [example below](#example-preexec-command).
 
-For a Cisco equipment, ```$2 == ifDescr``` contains the port number of the interface (GigabitEthernet0/1 for instance).
-The best description of the interface is in the SNMP if Alias field.
+**Misc**
 
-The following command can be used to retrieve this value:
+- <ImageCounter color="#B45309" num={5} disableMargin /> **Insert trap's information into database**: logs the received traps in the
+  database.
+- <ImageCounter color="#B45309" num={6} disableMargin /> **Timeout**: the maximum processing time of the trap, in seconds, including
+  the PREEXEC commands and the special command.
+- <ImageCounter color="#B45309" num={7} disableMargin /> **Execution interval**: the minimum time, in seconds, between two processings
+  of the same trap.
+- <ImageCounter color="#B45309" num={8} disableMargin /> **Execution type**: what "the same trap" means for the execution interval:
+  **None** (no restriction), **By OID**, **By OID and Host** or **By OID, Host and Service**.
+- <ImageCounter color="#B45309" num={9} disableMargin /> **Execution method**: whether identical traps are processed in **Parallel** or
+  **Sequential**ly.
+- <ImageCounter color="#B45309" num={10} disableMargin /> **Check Downtime**: whether a trap received during a downtime is submitted:
+  **None**, **Real-Time** or **History** (see
+  [Ignore SNMP traps during downtimes](./monitoring-with-snmp-traps.md#ignore-snmp-traps-when-the-resource-is-in-downtime)).
+- <ImageCounter color="#B45309" num={11} disableMargin /> **Output Transform**: a regular expression applied to the output (see
+  [Use a regular expression](./monitoring-with-snmp-traps.md#use-a-regular-expression)).
+- <ImageCounter color="#B45309" num={12} disableMargin /> **Custom code**: custom Perl code applied to the trap (see
+  [Custom code](#custom-code)).
 
-``` shell
+#### Example: PREEXEC command
+
+For a Cisco `linkUp` trap, `$2` (`ifDescr`) contains the name of the interface, for example `GigabitEthernet0/1`.
+The most useful description of the interface is its alias, which can be retrieved with:
+
+```shell
 snmpget -v 2c -Ovq -c <community> <cisco switch> ifAlias.$1
 ```
 
-To use the result of the PREEXEC command in the **Output message**, it is necessary to use the variable `$p{n}` where `n`
-corresponds to the order of definition of the command.
+To use the result of a PREEXEC command in the output message, use the variable `$p{n}`, where `n` is the position of
+the command in the list:
 
-Example:
-
-``` shell
+```shell
 "Interface $2 ( $p1 ) linkUP. State: $4." "$CA"
 ```
 
-The result will have the form:  **Interface GigabitEthernet0/1 ( NAS Server ) linkUP. State: up**
+The result looks like: **Interface GigabitEthernet0/1 ( NAS Server ) linkUP. State: up**
 
-* If the **Insert trap's information into database** box is checked, the SNMP trap information will be recorded in the database field. This can be used to determine whether or not to classify the traps by day in the database
-* The **Timeout field** expressed in seconds, specifies the maximum processing time of the event, including pre-processing commands (PREEXEC) and post-processing commands (special command)
-* The **Execution Interval** field, measured in seconds, defines the maximum wait time between two processing operations for an event
-* The **Execution Type** field enables the Execution interval by defining conditions using the Root OID, the Root OID and host combination or, to disable this restriction, None.
-* The **Execution Method** field determines whether multiple identical events (Root OID) are processed mode can be **Sequential** or **Parallel**.
+#### Custom code
 
-### Custom code
-
-The field **custom code** allows custom Perl processing.
-
-To enable this feature, you must set **secure_mode** to 0 in **/etc/centreon/centreontrapd.pm** file as:
+The **Custom code** field allows custom Perl processing of the trap. To enable this feature, set **secure_mode** to `0`
+in the **/etc/centreon/centreontrapd.pm** file:
 
 ```perl
 our %centreontrapd_config = (
     ...
     secure_mode => 0,
-    ....
+    ...
 );
 
 1;
 ```
 
-For example, to decode the 4 hexadecimal arguments, the custom code would be:
+For example, to decode the 4th argument from hexadecimal:
 
 ```perl
 if ($self->{trap_data}->{entvar}->[3] =~ /[[:xdigit:]]+/) {
@@ -166,38 +227,49 @@ if ($self->{trap_data}->{entvar}->[3] =~ /[[:xdigit:]]+/) {
 
 :::warning
 
-Beware the argument table starts at 0 for argument 1 of the SNMP trap.
+The argument table starts at index 0 for argument 1 of the SNMP trap.
 
 :::
 
-### Variables
+## Variables
 
-When adding a rule of correspondence or executing a special command it is possible to transmit arguments to the **String**
-or **Special command** fields. These arguments are listed in the table below:
+The following variables can be used in the **Output Message**, in the **String** of advanced matching rules and in the
+**Special Command**:
 
-| Macro name               | Description                                                                                                               |
-|--------------------------|---------------------------------------------------------------------------------------------------------------------------|
-| `@{NUMERIC_OID}`           | Retrieval of the value of an argument via its OID, e.g.: `@{.1.3.6.1.4.1.9.9.43.1.1.1}`                                     |
-| `$1, $2...`                | Retrieval of the value of an argument via its order of appearance                                                         |
-| `$p1, $p2,...`             | Value of the command: PREEXEC (`$p1` = at the first command, `$p2` at the second, ...)                                        |
-| `$*`                       | All the arguments separated by a space                                                                                    |
-| `@HOSTNAME@`               | Host name (in i-vertix) to which the service is attached                                                                  |
-| `@HOSTADDRESS@`            | IP address of the host sending the trap                                                                                   |
-| `@HOSTADDRESS2@`           | DNS name of the host sending the trap (if the server fails to effect a reverse DNS resolution we retrieve the IP address) |
-| `@SERVICEDESC@`            | Service name                                                                                                              |
-| `@TRAPOUTPUT@ ou @OUTPUT@` | Output of the traps                                                                                                       |
-| `@STATUS@`                 | Service state                                                                                                             |
-| `@SEVERITYNAME@`           | Criticality name                                                                                                          |
-| `@SEVERITYLEVEL@`          | Criticality level                                                                                                         |
-| `@TIME@`                   | Trap reception timestamp                                                                                                  |
-| `@POLLERID@`               | ID of the poller having received the trap                                                                                 |
-| `@POLLERADDRESS@`          | IP address of the poller having received the trap                                                                         |
-| `@CMDFILE@`                | Path to the command file of central or of centreon Engine (collector)                                          |
+<details>
+<summary>Available variables</summary>
 
-In addition, there are special variables that can be used in the **Routing settings** section at the level of the
-**Routing command** if the option Enable routing is selected:
+| Variable | Description |
+| --- | --- |
+| `@{NUMERIC_OID}` | Value of an argument retrieved by its OID, e.g. `@{.1.3.6.1.4.1.9.9.43.1.1.1}` |
+| `$1, $2, ...` | Value of an argument retrieved by its position |
+| `$p1, $p2, ...` | Result of the PREEXEC commands (`$p1` for the first command, `$p2` for the second, ...) |
+| `$*` | All the arguments, separated by a space |
+| `@HOSTNAME@` | Name (in i-Vertix) of the host the service is attached to |
+| `@HOSTADDRESS@` | IP address of the host sending the trap |
+| `@HOSTADDRESS2@` | DNS name of the host sending the trap (the IP address if the reverse DNS resolution fails) |
+| `@SERVICEDESC@` | Service name |
+| `@TRAPOUTPUT@` or `@OUTPUT@` | Output of the trap |
+| `@STATUS@` | Service status |
+| `@SEVERITYNAME@` | Severity name |
+| `@SEVERITYLEVEL@` | Severity level |
+| `@TIME@` | Timestamp of the trap reception |
+| `@POLLERID@` | ID of the poller that received the trap |
+| `@POLLERADDRESS@` | IP address of the poller that received the trap |
+| `@CMDFILE@` | Path to the command file of the central server or of the Centreon Engine poller |
 
-| Macro name          | Description                                                                                       |
-|---------------------|---------------------------------------------------------------------------------------------------|
-| `@GETHOSTBYADDR($1)@` | Reverse DNS resolution used to find the DNS name DNS from the IP address (127.0.0.1 -> localhost) |
-| `@GETHOSTBYNAME($1)@` | DNS resolution used to find the IP address from the DNS name (localhost -> 127.0.0.1)             |
+</details>
+
+The following special variables can be used in the **Route definition** when **Enable routing** is checked:
+
+| Variable | Description |
+| --- | --- |
+| `@GETHOSTBYADDR($1)@` | Reverse DNS resolution: finds the DNS name from the IP address (127.0.0.1 -> localhost) |
+| `@GETHOSTBYNAME($1)@` | DNS resolution: finds the IP address from the DNS name (localhost -> 127.0.0.1) |
+
+:::info[Apply the changes]
+
+New or modified trap definitions are only used after you have generated the trap database and exported the
+configuration, see [Apply the changes](./monitoring-with-snmp-traps.md#apply-the-changes).
+
+:::

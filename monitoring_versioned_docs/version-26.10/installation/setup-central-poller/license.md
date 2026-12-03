@@ -4,71 +4,83 @@ title: License activation
 hide_table_of_contents: true
 ---
 
+import ImageCounter from "../../../../src/components/ImageCounter";
+
+The i-Vertix license is bound to the unique identifier (UUID) of the Central Manager virtual machine.
+Activating it is a two-step process: you send the UUID to i-Vertix support, then you download the license on the Central Manager.
+
 :::warning
 
-The Central Manager must access the Internet so the license can be activated.
+The Central Manager must have Internet access (TCP 80 and 443) to download the license.
+If no Internet access is available, ask [i-Vertix support](mailto:support@i-vertix.com) for an offline procedure.
 
 :::
 
-## Obtain the UUID
+## Step 1: Obtain the UUID
 
-1. Access *Central Manager CLI* and authenticate via SSH
+1. Log in to the Central Manager console or via SSH (see [First CLI login](./first-login.md)).
+2. Run the `menu` command if the i-Vertix menu is not already displayed.
 
-2. Launch the command `menu` if you are not already viewing the menu
+    ![i-Vertix menu](../../assets/setup-startup-central-poller/central-menu.png)
 
-   ![iVertix menu](../../assets/setup-startup-central-poller/central4_menu.png)
+3. Choose `9) i-Vertix license management`.
 
-3. Choose `9) i-Vertix license management`
+    ![License management](../../assets/setup-startup-central-poller/menu-license.png)
 
-   ![License menu](../../assets/setup-startup-central-poller/central4_license.png)
+    The license management shows the license status, the company, the e-mail address and the <ImageCounter num={1} disableMargin /> **UUID** of the VM, and offers the following options:
 
-4. Copy the Unique Identifier (UUID) associatedwith the VM
+    | Option | Description |
+    | ------ | ----------- |
+    | `1` | See detailed license informations |
+    | `2` | Create a new license key request |
+    | `3` | <ImageCounter num={2} disableMargin /> Download license key informations |
+    | `0` | Return to main menu |
 
-5. Send an email to i-Vertix technical support [support@i-vertix.com](mailto:support@i-vertix.com) with:
+4. Copy the <ImageCounter color="#1F5FA8" num={1} disableMargin /> **UUID** associated with the VM.
 
-        • Subject: License request
-        • Email body that includes
-        • the UUID
-        • your company name
-        • the email address of the person/team the license has to be associated with
+## Step 2: Request the license
 
-        As in the example the informations will be:
-        1) UUID=df604d56-1dca-ed6f-851b-c84a680aec78
-        2) Company name=PGUM GmbH
-        3) E-mail=info@pgum.eu
+Send an e-mail to i-Vertix technical support at [support@i-vertix.com](mailto:support@i-vertix.com) with:
 
-## Activate the license
+- **Subject**: `License request`
+- **Body**:
+    - the UUID,
+    - your company name,
+    - the e-mail address of the person/team the license is associated with.
 
-You will receive an email from i-Vertix tech support that confirms the license activation (and also provides the credential to access the Plugin Store).
+```text
+UUID=df604d56-1dca-ed6f-851b-c84a680aec78
+Company name=Example GmbH
+E-mail=monitoring@example.com
+```
 
-Follow the instructions in the email and download the license using the following steps:
+## Step 3: Download and activate the license
 
-1. Access *Central Manager CLI* and authenticate via SSH
-2. Launch the command **menu**
+You will receive an e-mail from i-Vertix support confirming the license activation. The e-mail also contains the credentials for the Plugin Store.
 
-   ![iVertix menu](../../assets/setup-startup-central-poller/central4_menu.png)
+1. Log in to the Central Manager console or via SSH and run the `menu` command.
+2. Select `9) i-Vertix license management`.
+3. Select <ImageCounter color="#1F5FA8" num={2} disableMargin /> `3) Download license key informations` (see the screenshot in Step 1).
+   The system downloads and installs the license; some command output is displayed. Press `Enter` when it is finished.
+4. Type `0` to go back to the main menu.
+5. Check that the <ImageCounter color="#1F5FA8" num={1} disableMargin /> license status in the menu header has changed from `License [ INVALID ]` to `License [ VALID ]`.
 
-3. Select `9) i-Vertix license management`
+    ![License status VALID](../../assets/setup-startup-central-poller/central-menu-license-valid-blue.png)
 
-   ![License menu](../../assets/setup-startup-central-poller/central4_license.png)
+6. Select `2) Reboot i-Vertix` so that all services are restarted with the new license.
 
-4. Type `3) Download license key informations`
-5. If the vm can go on the internet (tcp 80, 443 enabled) it will download the license and install it. Command lines will appear and then press "Enter"
-6. Type `0` to go back to the main menu
-7. License status field will change from:
+:::tip
 
-        `License       [ INVALID ]`
-        to
-        `License       [ VALID ]`
+You can download the license again at any time with option `3) Download license key informations`, for example after a license renewal.
 
-8. Type 2 to reboot the VM so that all the services will be started
+:::
 
-The system is now ready. Proceed with the [first access to the web console](../first-web-access.md)
+The system is now ready. Proceed with the [first access to the web console](../first-web-access.md).
 
-:::note
+:::note[Plugin Store access]
 
-The current license configuration does not allow access to the Plugin Store yet.
-You can find the configuration steps in the [Plugin Store Configuration](../../quick-start-guide/plugin-store-configuration.mdx) section.
+The license does not configure the access to the Plugin Store automatically.
+Enter the Plugin Store credentials received with the license as described in [Authenticate the Plugin Store](../../quick-start-guide/plugin-store-configuration.mdx).
+If you have not received them, contact [i-Vertix support](mailto:support@i-vertix.com).
 
-If you haven't already, please contact i-Vertix Support at [support@i-vertix.com](mailto:support@i-vertix.com) to request access.
 :::

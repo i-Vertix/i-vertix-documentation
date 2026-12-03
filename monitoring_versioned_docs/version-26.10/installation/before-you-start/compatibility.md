@@ -3,29 +3,51 @@ id: compatibility
 title: Compatibility
 ---
 
-## Web browser to access the Central Manager web user interface
+This page lists the platforms, software versions and web browsers supported by i-Vertix IT Monitoring.
 
-The web interface is compatible with the following web browsers:
+## Virtualization platforms
+
+i-Vertix IT Monitoring (Central Manager and Smart Poller) is available as system images that contain the operating system and all required packages.
+
+| Platform | Support |
+| -------- | ------- |
+| VMware   | 6.7 U2 or higher |
+| Hyper-V  | yes |
+| KVM      | yes |
+| Nutanix  | yes |
+| Sangfor  | yes |
+| AWS EC2  | yes |
+| Azure VM | yes |
+
+See also the [Installation Requirements](../../quick-start-guide/requirements.mdx#virtualization-compatibility) and [How to import a Virtual appliance](../setup-central-poller/import-virtual-appliance.md).
+
+## Software
+
+### Operating system
+
+The system images are based on **Oracle Linux 9**; other operating systems or versions are not supported. Only 64-bit operating systems (x86_64) are supported.
+
+### DBMS
+
+The database is **MariaDB** and is already included in the Central Manager system image.
+
+| Software | Version |
+|----------|---------|
+| MariaDB  | 11.8.x  |
+
+## Web browsers
+
+The web interface of the Central Manager is compatible with the following web browsers:
 
 * Google Chrome (latest version)
 * Mozilla Firefox (latest version)
 * Apple Safari (latest version)
 * Microsoft Edge Chromium (latest version)
 
-Screen resolution should be at least 1280x768.
+The screen resolution should be at least 1280x768.
 
-## Software
+:::tip
 
-### Operating Systems
+Keep your browser up to date. Older browser versions are not tested and may display parts of the interface incorrectly.
 
-i-Vertix IT Monitoring (Central Manager and Smart Poller) are available as System Images including Oracle Linux 8 and all required packages. The images are available for VMware (min. 6.7), Hyper-V, KVM, Nutanix and Sangfor.
-
-Only 64-bit operating system (x86_64) is supported.
-
-### DBMS
-
-The database used is MariaDB (10.11.x) and is already included in the Central Manager System Image.
-
-| Software | Version |
-|----------|---------|
-| MariaDB  | 10.11.x |
+:::

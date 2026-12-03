@@ -3,49 +3,87 @@ id: graph-template
 title: Graph template
 ---
 
-## Definition
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
 
-Graph models are models which can be used to shape graph layouts. Graph models can be used to configure multiple
-presentation settings including the y-axis measurement, the width and the height of the graph, or colors, etc.
+<Breadcrumb crumbs={["Monitoring", "Performances", "Templates"]} />
 
-## Configuration
+Graph templates define the layout of a whole performance graph: the label of the y-axis, the size of the graph,
+the limits and the base used to scale the y-axis. A graph template is linked to a service (or service template), so all
+graphs of that service share the same layout. The look of the single curves inside the graph is defined with
+[curve templates](./chart-curves.md).
 
-Go to the **Monitoring \> Performances \> Templates** menu
+## Graph template list
 
-![image](../assets/performance-graphs/02addgraph_template.png)
+Navigate to <Breadcrumb crumbs={["Monitoring", "Performances", "Templates"]} /> to see all existing graph templates
+(for example *CPU*, *Memory*, *Storage* or *Traffic*). The list shows the **Name**, **Description**,
+**Base** and **Split Components** of each template.
 
-* The **Template name** field represents the name for the graph model
-* The **Vertical label** field contains the legend for the y-axis (type of data measured).
-* The **Width** and **Height** fields are expressed in pixels and express respectively the width and the height of the model.
-* The **Lower limit** field defines the minimum limit of the y-axis.
-* The **Upper limit** field defines the maximum limit of the y-axis.
-* The **Base** list defines the calculation base for the data during the scaling of the graph y-axis. Use 1024 for measurements like the Bytes (1 KB = 1 024 Bytes) and 1 000 for measurements like the volt (1 kV = 1 000 Volts).
-* The **Scale Graph Values** checkbox enable auto scale of the graph and bypass previous options
-* The **Default i-Vertix Graph Template** allows to display all chart without predefined template using these values
+- Use the **Graph template** search field to filter the list.
+- Click **Add** to create a new graph template, or click the name of an existing one to edit it.
+- Select one or more templates and use **More actions...** to **Duplicate** or **Delete** them.
+
+## Create or edit a graph template
+
+Click **Add** on the list page. The **Add a Graph Template** form opens.
+
+![Graph template form](../assets/performance-graphs/graph-template-form-annotated.png)
+
+- <ImageCounter num={1} disableMargin /> **Template Name** *(required)*: the name of the graph template.
+- <ImageCounter num={2} disableMargin /> **Vertical Label** *(required)*: the legend of the y-axis, i.e. the type of data
+  measured (for example `Traffic`, `%` or `Bytes`).
+- <ImageCounter num={3} disableMargin /> **Width** *(required)* and <ImageCounter num={4} disableMargin /> **Height** *(required)*:
+  size of the graph in pixels. These values are used when the graph is exported as an image.
+- <ImageCounter num={5} disableMargin /> **Lower Limit**: the minimum value of the y-axis.
+- <ImageCounter num={6} disableMargin /> **Upper Limit**: the maximum value of the y-axis.
+- <ImageCounter num={7} disableMargin /> **Size to max**: if checked, the y-axis is automatically scaled to the maximum
+  value shown in the selected period.
+- <ImageCounter num={8} disableMargin /> **Base**: the calculation base used to scale the y-axis values (`1000` or `1024`).
+  Use `1024` for measurements like bytes (1 KB = 1024 Bytes) and `1000` for measurements like volts (1 kV = 1000 Volts).
+- <ImageCounter num={9} disableMargin /> **Scale Graph Values**: enables the automatic scaling of the graph and bypasses
+  the limit options above.
+- <ImageCounter num={10} disableMargin /> **Default Centreon Graph Template**: sets this template as the default graph
+  template. Its values are used for all graphs that have no graph template assigned.
+- <ImageCounter num={11} disableMargin /> **Comments**: free text to document the graph template.
+
+Click **Save** to store the graph template.
 
 :::note
 
-Regardless of the selected value, base 1024 will be used on following metric units:
+Regardless of the selected **Base**, base 1024 is always used for the following metric units:
 
-* B
-* bytes
-* bytespersecond
-* B/s
-* B/sec
-* o
-* octets
-
-:::
-
-:::info
-
-If the box **Size to max** is checked, the graph will automatically be scaled to the scale of the maximum value ordinates shown on the given period.
+- `B`
+- `bytes`
+- `bytespersecond`
+- `B/s`
+- `B/sec`
+- `o`
+- `octets`
 
 :::
 
-## Using a graph template
+## Use a graph template
 
-You can add this layout model on edition a service (or a template of service) by going into the **Service Extended Info**
-tab in configuration form:
+A graph template is assigned to a service or, preferably, to a service template so that all services inheriting from it
+use the same graph layout.
 
-![image](../assets/performance-graphs/02linkgraph_template.png)
+1. Open the service (<Breadcrumb crumbs={["Configuration", "Services", "Services by host"]} />) or the service template
+   (<Breadcrumb crumbs={["Configuration", "Services", "Templates"]} />) you want to edit.
+2. Open the <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Extended Info** tab.
+3. Select the graph template in the <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Graph Template** field.
+4. Save the form.
+
+![Graph Template field on the Extended Info tab](../assets/performance-graphs/service-template-graph-template-annotated-blue.png)
+
+:::tip
+
+Assign graph templates on service templates rather than on single services: the setting is inherited by every service
+using the template, which keeps your graphs consistent.
+
+:::
+
+## Related pages
+
+- [Charts management](./charts-management.md)
+- [Curves](./chart-curves.md)
+- [Virtual metrics](./virtual-metrics.md)
