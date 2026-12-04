@@ -129,10 +129,13 @@ This step performs the following actions:
 
 - sets the system crypto policy to `DEFAULT:SHA1`
 - removes the temporary upgrade repositories
+- switches the i-Vertix and MariaDB repositories to Oracle Linux 9 and checks that MariaDB is still installed from the MariaDB repository
 - resets DNF module streams left over from Oracle Linux 8
 - reinstalls the Remi repositories for Oracle Linux 9
 - restores `/root/.ssh` if the upgrade changed it (the changed version is kept as `/root/.ssh.postupgrade-<timestamp>`)
 - if the *Network Configuration Backup* module is installed and the upgrade brought a new minor version of the configuration backup service (oxidized), runs its update script and restarts the service
+- adds the Centreon 24.10 repository for Oracle Linux 9
+- replaces the Oracle Linux 8 EPEL repository package (`oracle-epel-release-el8`) with the Oracle Linux 9 one
 - restarts the services `php-fpm`, `httpd`, `cbd` and `gorgoned`
 - reboots the system 1 minute after completion if the crypto policy was changed
 
@@ -143,6 +146,14 @@ If the process yields errors, please check the leapp upgrade logs and if necessa
 :::note
 
 You can find the leapp upgrade logs here: `/var/log/leapp/leapp-upgrade.log` and the upgrade report here `/var/log/leapp/leapp-report.txt`
+
+:::
+
+:::warning
+
+Step 2 does **not** remove the Oracle Linux 8 packages that are still installed after the leapp upgrade.
+They have to be cleaned up manually as described in [Clean up Oracle Linux 8 Packages](#clean-up-oracle-linux-8-packages),
+**after** the [Application Upgrade](#application-upgrade) is complete.
 
 :::
 
@@ -180,6 +191,85 @@ Then, login with an administrator account and navigate to <Breadcrumb crumbs={["
 - <ImageCounter num={1} /> Click the `Update all` button to update all installed *Modules*
     > The modules are updated simultaneously, it may take some time until every module is updated.
 - <ImageCounter num={2} /> Click the `Install all` button to install all available *Modules*
+
+### Clean up Oracle Linux 8 Packages
+
+Packages for which leapp found no Oracle Linux 9 replacement stay installed with their Oracle Linux 8 version
+(release `el8`, e.g. `leapp-upgrade-el8toel9-0.23.0-2.el8.noarch` or old `kernel-*.el8*` packages).
+They are not needed anymore, are never updated again and can block later updates, so they have to be removed manually.
+
+Perform the cleanup only after the [Application Upgrade](#application-upgrade) is complete:
+the module update installs the Oracle Linux 9 versions of the i-Vertix modules, which reduces the list of remaining `el8` packages.
+
+:::danger
+
+Removing a package with `dnf remove` also removes **every package that depends on it**.
+A single leftover `el8` package can therefore pull i-Vertix, MariaDB or PHP packages into the removal
+and break the monitoring system. Never run the removal with `-y` and check the transaction carefully before confirming it.
+
+:::
+
+1. List all remaining Oracle Linux 8 packages:
+
+    ```bash
+    rpm -qa | grep -E '\.el8' | sort
+    ```
+
+    If the list is empty, there is nothing to clean up.
+
+2. Check the list. Most entries are leapp packages, old kernels and libraries without an Oracle Linux 9 successor.
+   If the list contains a package that is still needed, for example a package whose name starts with
+   `ivertix`, `MariaDB`, `php` or `httpd`, check whether an Oracle Linux 9 version is available
+   and install it before continuing:
+
+    ```bash
+    sudo dnf distro-sync <package-name>
+    ```
+
+    If no Oracle Linux 9 version is available, do not remove the package and contact i-Vertix Support.
+
+3. Start the removal of all remaining `el8` packages **without** confirming it automatically:
+
+    ```bash
+    sudo dnf remove $(rpm -qa | grep -E '\.el8' | grep -vE '^gpg-pubkey')
+    ```
+
+4. **Before** answering the prompt `Is this ok [y/N]`, check the transaction summary carefully:
+
+    - The section **Removing** must only contain the packages listed in step 1.
+    - The section **Removing dependent packages** must be empty or only contain packages you know are not needed anymore.
+    - No i-Vertix, Centreon, MariaDB, PHP or Apache (`httpd`) package may be listed.
+
+    If the transaction contains any package you are not sure about, answer `N` (or press `Enter`) to abort.
+    Nothing is removed in this case. Remove the packages from the command one by one or contact i-Vertix Support.
+
+    Only if the transaction contains nothing but obsolete packages, answer `y` to remove them.
+
+5. Remove the leapp packages and data left over from the upgrade. Again check the transaction before confirming it:
+
+    ```bash
+    sudo dnf remove leapp-deps-el9 leapp-repository-deps-el9
+    ```
+
+    ```bash
+    sudo rm -rf /lib/modules/*.el8* /var/lib/leapp
+    ```
+
+    If `/etc/dnf/dnf.conf` still contains an `exclude=` line with leapp packages (check with `grep ^exclude /etc/dnf/dnf.conf`),
+    remove these packages from the line.
+
+6. Verify the result. Both commands should not return any output:
+
+    ```bash
+    rpm -qa | grep -E '\.el8'
+    sudo dnf check
+    ```
+
+    Finally make sure the services are running again:
+
+    ```bash
+    sudo systemctl status cbd centengine gorgoned httpd php-fpm --no-pager
+    ```
 
 ## Upgrade Pollers
 
@@ -267,7 +357,7 @@ Check the following properties:
 
 - <ImageCounter num={1} /> is the poller running?
 - <ImageCounter num={2} /> is the poller sending data to the central monitoring server?
-- <ImageCounter num={3} /> is the poller updated to the new version (Centreon Engine 24.10.x)?
+- <ImageCounter num={3} /> is the poller updated to the new version?
 
 :::note
 
@@ -298,3 +388,27 @@ If not every <ImageCounter num={2} /> *Last Update* is up-to-date during your in
 By then, all data should be synced.
 
 :::
+
+### Clean up Oracle Linux 8 Packages on the Pollers
+
+The Poller playbook does not remove the Oracle Linux 8 packages left over from the upgrade either.
+After the Pollers have been verified, clean them up on every Poller.
+
+To get an overview of the remaining `el8` packages of all Pollers, run on the Central server:
+
+```bash
+sudo ansible poller -m shell -a "rpm -qa | grep -E '\.el8' | sort"
+```
+
+Pollers without any remaining `el8` packages are reported as `FAILED` with `rc=1` (no match); they need no cleanup.
+
+The removal itself must be done **interactively on each Poller**, so that the transaction can be checked before it is confirmed.
+Log in to the Poller using ssh and follow the steps of [Clean up Oracle Linux 8 Packages](#clean-up-oracle-linux-8-packages)
+with the same care as on the Central server. On a Poller, no package whose name starts with `ivertix`, `centreon`
+or `centreon-plugin` may be listed in the removal transaction.
+
+Verify the services of the Poller afterwards:
+
+```bash
+sudo systemctl status centengine gorgoned --no-pager
+```
