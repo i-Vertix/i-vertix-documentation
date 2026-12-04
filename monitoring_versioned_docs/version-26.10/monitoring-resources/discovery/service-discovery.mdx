@@ -1,0 +1,186 @@
+---
+id: service-discovery
+title: Service Discovery
+---
+
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
+
+The service discovery finds additional services you can monitor on any existing host, which are not added out-of-the-box by the host's monitoring template
+(for example additional disks, network interfaces or storage volumes).
+
+There are two ways to use the service discovery:
+
+- **[Manual Discovery](#manual-discovery)**: scan a single host on demand, review the results and choose which services to create.
+- **[Auto Discovery Service Jobs](#auto-discovery-service-jobs)**: scan hosts or host groups periodically and keep their services up to date automatically.
+
+Both use *discovery templates*, which define the discovery command to execute as well as the resulting service name and service macros.
+
+:::info
+
+The discovery templates are installed with the plugins from the [Plugin Store](../plugin-packs.mdx).
+They are listed in <Breadcrumb crumbs={["Configuration", "Services", "Discovery Templates"]} />.
+
+:::
+
+## Manual Discovery
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Services", "Manual Discovery"]} />.
+
+![Manual discovery](../../assets/discovery/sd-manual-controls.png)
+
+1. Optionally pre-filter the host list by <ImageCounter num={1} disableMargin /> **Poller** and <ImageCounter num={2} disableMargin /> **Hostgroup**, which is useful if you have a lot of hosts.
+2. Select the <ImageCounter num={3} disableMargin /> **Host** you want to scan for additional services.
+3. Select a <ImageCounter num={5} disableMargin /> **Discovery Template**. After selecting a host, the available discovery templates are shown in this lookup.
+4. Click <ImageCounter num={9} disableMargin /> **Scan**.
+
+The scan may take a few seconds to complete, depending on the discovery template and the host's response time.
+While scanning, you can cancel the scan, for example if the scan configuration is not correct or the scan takes too long.
+
+The icons next to the lookups give quick access to related settings:
+
+- <ImageCounter num={4} disableMargin /> **Host configuration** (gear icon next to *Host*): opens the configuration of the selected host in a new browser tab,
+  for example to check its address, SNMP settings or templates.
+- <ImageCounter num={6} disableMargin /> **Discovery template configuration** (gear icon next to *Discovery Template*): opens the selected discovery template
+  (<Breadcrumb crumbs={["Configuration", "Services", "Discovery Templates"]} />) in a new browser tab. There you can review or adapt the discovery command,
+  its macros, the filters and the generated service name.
+- <ImageCounter num={7} disableMargin /> **Filter**: by default, only discovery templates matching the monitoring templates assigned to the selected host are listed.
+  Click the filter icon to switch the filter off and list all discovery templates.
+- <ImageCounter num={8} disableMargin /> **Process timeout** (stopwatch icon): sets the maximum duration of the scan command, between `1s` and `5m` (default: `10s`).
+  The selected value is shown next to the icon; **Reset** restores the default.
+
+:::tip[Scan timeout]
+
+If the scan fails because of a timeout, increase the timeout using the <ImageCounter num={8} disableMargin /> stopwatch icon and run the scan again.
+
+:::
+
+### Scan results
+
+After the scan is completed, the results are shown in a table below the scan controls.
+
+![Scan results](../../assets/discovery/sd-manual-results-blue.png)
+
+Every scan result (service) has a **Status** (1st column), which indicates its current monitoring situation, a key value (2nd column),
+a generated **Service Name** (3rd column, defined by the discovery template) and further values reported by the scan.
+
+| Status | Meaning |
+| ------ | ------- |
+| **New** | The service is not yet monitored and can be created. |
+| **Existing** | The service is already present in your monitoring configuration for the given host. |
+| **Excluded** | The service was excluded by the discovery template. This is usually a default configuration set by the i-Vertix team to prevent creating unnecessary services (e.g. loopback interfaces). |
+
+Results can be filtered using the <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Search** and the <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Status** filters:
+
+- **Search**: filters results by service name and all other values returned by the scan.
+- **Status**: filters results by their status (`new`, `existing`, `excluded`). By default, only `new` results are shown.
+
+Show and hide columns using the <ImageCounter color="#1F5FA8" num={5} disableMargin /> **Toggle columns** icon.
+
+### Add services to the monitoring
+
+- **Selected services**: check the services you want to add to your monitoring configuration and click <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Update Monitoring Configuration**
+  (*Update selected services*). All checked services are created shortly after.
+- **All services**: click the <ImageCounter color="#1F5FA8" num={4} disableMargin /> arrow on the right of **Update Monitoring Configuration** and choose **Update all services**.
+  **All** services are created, including services with status *Excluded*.
+
+If a service cannot be created, expand the results of the update to identify the problem.
+
+:::warning[Export the configuration]
+
+The new services are only monitored once the configuration has been [exported](../export-configuration.mdx) to the poller(s).
+
+:::
+
+To review the created services, navigate to <Breadcrumb crumbs={["Configuration", "Services", "Services by host"]} />.
+Use the page's filters to find them: enter the host name in the **Hosts** filter and choose the service template in the **Template** lookup.
+
+![Services by host](../../assets/discovery/sd_manual6.png)
+
+### Troubleshooting
+
+<details>
+<summary>Debug a failed scan</summary>
+
+Enable the <ImageCounter num={10} disableMargin /> **Debug** switch next to the **Scan** button (see the [first screenshot](#manual-discovery)) and run the scan again.
+A movable popup (*Debug*) opens and displays the executed command as well as the command output.
+Use this information to analyze and identify the problem of a failed scan. The copy button next to the command copies it to the clipboard.
+
+![Debug](../../assets/discovery/sd_manual2.png)
+
+Click the *Open in new window* icon next to the close button in the top right corner of the debug popup to show the debug information in a new browser window.
+This is useful if you need to compare several scans with different configurations.
+
+</details>
+
+## Auto Discovery Service Jobs
+
+An auto discovery service job periodically runs a discovery template against a set of hosts and adds the discovered services to the monitoring configuration.
+It is the right choice for services that change over time, such as interfaces or file systems.
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Services", "Auto Discovery Service Jobs"]} />.
+The list shows all jobs with their linked hosts and host groups, discovery template, last discovery and status,
+and can be filtered by host, host group, poller, discovery service template and status.
+
+### Create a job
+
+Click the **Add** button above the list and fill in the form:
+
+![Auto discovery service job](../../assets/discovery/sd-auto-job-form-green.png)
+
+#### General Information
+
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Job Name** (required): descriptive name to identify the job.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Linked Hosts**: the hosts on which the discovery is executed.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Linked Host Groups**: the host groups on whose hosts the discovery is executed.
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **Discovery Service Template** (required): the discovery template used for the scan.
+  It defines the command that is executed, the service name and the relevant service macros.
+- <ImageCounter color="#2E7D32" num={5} disableMargin /> **Obsolete service action**: the action carried out when a configured service is no longer available in the scan results:
+  `None`, `Disable`, `Remove` or `Default`. *Default* uses the global discovery settings defined in
+  <Breadcrumb crumbs={["Configuration", "Services", "Auto Discovery Defaults"]} />.
+
+:::warning[Obsolete service action "Remove"]
+
+With `Remove`, services that are no longer found by the discovery are removed from the monitoring configuration.
+If a service may only be missing temporarily, prefer `Disable`, which keeps the service configuration.
+
+:::
+
+#### Additional Information
+
+- <ImageCounter color="#2E7D32" num={6} disableMargin /> **Status**: enable or disable the job.
+- <ImageCounter color="#2E7D32" num={7} disableMargin /> **Comments**: notes to further describe the job.
+
+#### Periods
+
+- <ImageCounter color="#2E7D32" num={8} disableMargin /> **Periods**: set the days and hours at which the discovery runs.
+  Leave days and hours empty to use the *Auto Discovery Defaults*.
+- <ImageCounter color="#2E7D32" num={9} disableMargin /> **Add new period**: add further periods to schedule the job over several time periods.
+
+Click **Save** to create the job.
+
+### Job execution
+
+Jobs run automatically according to their configured periods.
+
+To force an immediate execution, select one or more jobs in the list and choose **Schedule immediate discovery (Forced)** from the **More actions...** drop-down.
+The same drop-down also lets you **Delete**, **Enable** and **Disable** the selected jobs.
+
+![More actions](../../assets/discovery/sd_auto2.png)
+
+### Auto Discovery Defaults
+
+The global defaults for all auto discovery service jobs are defined in <Breadcrumb crumbs={["Configuration", "Services", "Auto Discovery Defaults"]} />:
+
+| Setting | Description |
+| ------- | ----------- |
+| **Default obsolete service action** | Action executed when a discovery job no longer finds a service: `None`, `Disable` or `Remove`. Used by jobs whose *Obsolete service action* is `Default`. |
+| **Default poller config action** | Poller configuration action executed on the poller at the end of the discovery jobs: `None`, `Reload` or `Restart`. |
+| **Periods** | Default days and hours for the auto discovery. Used by jobs without their own periods. |
+
+:::info
+
+With *Default poller config action* set to `None`, services created by auto discovery service jobs are only monitored after the next
+[configuration export](../export-configuration.mdx).
+
+:::

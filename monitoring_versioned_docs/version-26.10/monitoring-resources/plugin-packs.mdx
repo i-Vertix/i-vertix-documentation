@@ -1,0 +1,193 @@
+---
+id: plugin-packs
+title: Plugin Store and Plugin Packs
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
+
+## What is a Plugin Pack? {/* #plugin-pack */}
+
+A Plugin Pack is a downloadable package that contains a set of configuration templates that make monitoring your IT infrastructure fast and easy.
+
+Following monitoring configuration items are included in a plugin pack:
+
+- Host Templates
+- Service Templates
+- Commands
+- Discovery rules
+
+Each template or rule is ready-to-use and for most use-cases no custom configuration is required.
+The core of each plugin pack are the included host templates, which combine commands and service templates together.
+Once applied to a host, all technology-common services and checks are automatically added to a host.
+
+The *Discovery rules*, as the name already mentions, are used by the different integrated *host and service discoveries*.
+
+:::tip
+
+In case you did not follow the Quick Start Guide, you must configure the *Plugin Store* credentials before accessing the store itself,
+as explained in the [Plugin Store Configuration Guide](../quick-start-guide/plugin-store-configuration.mdx).
+
+In case you did not already receive your personal credentials, contact the [i-Vertix support](mailto:support@i-vertix.com).
+
+:::
+
+## Browsing Plugin Packs
+
+To install a new Plugin Pack, open the Plugin Store in <Breadcrumb crumbs={["Administration", "Stores", "Plugin Store"]} />.
+The page shows a toolbar and a grid with one card per Plugin Pack (loading the cards can take a few seconds).
+
+![Plugin Store](../assets/monitoring-resources/plugin-store/plugin-store-overview.png)
+
+### Toolbar
+
+![Plugin Store toolbar](../assets/monitoring-resources/plugin-store/plugin-store-toolbar-annotated.png)
+
+- <ImageCounter num={1} disableMargin /> **Plugin Pack or Metadata**: searches the Plugin Packs by name or by metadata.
+- <ImageCounter num={2} disableMargin /> **Category**: filters the Plugin Packs by category.
+- <ImageCounter num={3} disableMargin /> **NEW** / **NOT INSTALLED** / **INSTALLED**: filters the Plugin Packs by installation status.
+- <ImageCounter num={4} disableMargin /> **Version**: opens the *Version Overview* with the changes of the pending upgrade (see [below](#updatingupgrading-the-plugin-store)).
+- <ImageCounter num={5} disableMargin /> **Upgrade** and <ImageCounter num={6} disableMargin /> **Update**: install the available upgrade or update of the Plugin Store.
+- <ImageCounter num={7} disableMargin /> **Install**: installs all the selected Plugin Packs at once.
+- <ImageCounter num={8} disableMargin /> **Check all**: selects all the displayed Plugin Packs.
+
+### Plugin Pack cards
+
+The colored bar at the bottom of each card (and the ring around its logo) shows the status of the Plugin Pack.
+The example below shows the result of a search for `AWS`:
+
+![Plugin Pack cards](../assets/monitoring-resources/plugin-store/plugin-store-card-states-blue.png)
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **i**: appears when you hover over the logo of a card. Click it to open the details of the Plugin Pack (see [Install Plugin Packs](#install-plugin-packs)).
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Green**: the Plugin Pack is not installed.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Grey**: the Plugin Pack is new in the store and not installed yet.
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Dark blue**: the Plugin Pack is installed.
+
+### Search and filter
+
+You can search by name or metadata using the <ImageCounter color="#2E7D32" num={1} disableMargin /> **Plugin Pack or Metadata** field. For example, searching for `central` returns the Plugin Packs for the i-Vertix Central Manager:
+
+![Search by name](../assets/monitoring-resources/plugin-store/plugin-store-search-name-green.png)
+
+A short, non-exhaustive list of metadata values:
+
+```text
+API
+HTTP
+HTTPS
+SNMP
+SSH
+UPS
+VOIP
+```
+
+The metadata of a Plugin Pack is listed in its details panel. For example, searching for `UPS` returns all the packs that have the UPS tag:
+
+![Metadata search](../assets/monitoring-resources/plugin-store/plugin-store-search-metadata.png)
+
+You can refine the search with the <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Category** selector. The available categories are
+*Application*, *Cloud*, *Database*, *Hardware*, *Network*, *Notification*, *Operating System* and *Storage* (here **Operating System**):
+
+![Category filter](../assets/monitoring-resources/plugin-store/plugin-store-filter-category-purple.png)
+
+You can also filter by <ImageCounter color="#B45309" num={1} disableMargin /> installation status. By default all three statuses are selected (highlighted);
+click a status to hide or show the corresponding Plugin Packs. In the example below only **INSTALLED** is selected:
+
+![Status filter](../assets/monitoring-resources/plugin-store/plugin-store-filter-status-orange.png)
+
+### Install Plugin Packs
+
+To get more information about a Plugin Pack, hover over its logo and click the **i** icon. A panel opens on the right of the page:
+
+![Plugin Pack details](../assets/monitoring-resources/plugin-store/plugin-store-pack-details-teal.png)
+
+- <ImageCounter color="#00796B" num={1} disableMargin /> **Install**: installs this Plugin Pack. For a Plugin Pack that is already installed, the panel shows **Re-Install** instead.
+- <ImageCounter color="#00796B" num={2} disableMargin /> **Description**: what the Plugin Pack monitors, the protocols it uses, its services and discovery rules.
+- <ImageCounter color="#00796B" num={3} disableMargin /> **Metadata**: the tags you can search for with the **Plugin Pack or Metadata** field.
+
+Once a Plugin Pack is installed, its card turns dark blue.
+
+You can also select several Plugin Packs and install all of them in a single operation:
+
+![Install several Plugin Packs](../assets/monitoring-resources/plugin-store/plugin-store-select-multiple.png)
+
+1. <ImageCounter num={1} disableMargin /> Click the cards you want to install. A selected card shows a check mark over its logo and a dark outline; click it again to deselect it.
+2. Alternatively, select <ImageCounter num={3} disableMargin /> **Check all** to select all displayed Plugin Packs. Combine it with the search and filters to install, for example, all Plugin Packs of a category.
+3. Click <ImageCounter num={2} disableMargin /> **Install**.
+
+:::warning[Additional requirements]
+
+Some Plugin Packs require additional configuration to work, particularly those using REST APIs, SNMP, SSH and similar protocols.
+For example, the AS400 Plugin Pack requires additional packages on the central server, and monitoring Windows hosts with the
+i-Vertix agent requires the agent to be installed and configured on each monitored host.
+
+Always read the **Description** of the Plugin Pack for the installation procedure and the extra steps required.
+
+:::
+
+## Updating/Upgrading the Plugin Store
+
+The Plugin Store receives updates directly from the internet, but you decide when to install them.
+New versions usually introduce new features or fix bugs.
+
+Updates are handled through two different procedures, called **Update** and **Upgrade**.
+It is not uncommon that both of them are available at the same time.
+
+The toolbar shows the <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Version** button and the <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Upgrade** and <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Update** buttons:
+
+![Version, Upgrade and Update buttons](../assets/monitoring-resources/plugin-store/plugin-store-version-buttons-blue.png)
+
+Click **Version** to open the *Version Overview* panel:
+
+![Version Overview](../assets/monitoring-resources/plugin-store/plugin-store-version-overview-green.png)
+
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> The pending upgrade, with its version and the list of changes (*News*, *Enhancements*, *Fixes*).
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> The previously released versions. Click an entry to expand its changes.
+
+<Tabs queryString="store-update">
+<TabItem value="update" label="Update" default>
+
+An **Update** involves changes limited to command or template configurations - for example the addition of a new parameter or the adjustment of a service threshold.
+
+:::note
+
+When installing a new *Plugin Pack*, any pending *Update* will be applied automatically before installation.
+
+:::
+
+Usually, *Updates* can be performed at any time, since they do not involve operations that require downtime or that might disrupt, even temporarily, the monitoring.
+
+When an *Update* is available, the <ImageCounter color="#2E7D32" num={3} disableMargin /> `Update` button is enabled and lights up in orange (see the screenshot above).
+
+The procedure can be started by clicking on the button and, after its completion, we need to [export the monitoring configuration to the `Pollers`](./export-configuration.mdx).
+
+</TabItem>
+<TabItem value="upgrade" label="Upgrade">
+
+When you **Upgrade** the *Plugin Store*, a new *plugin version* is downloaded and installed to your monitoring system. New *plugin versions* bring new capabilities, such as the support for new technologies.
+
+Performing an **Upgrade** automatically executes any pending **Update**.
+
+When an **Upgrade** is available, the <ImageCounter color="#2E7D32" num={2} disableMargin /> `Upgrade` button is enabled and lights up in dark blue (see the screenshot above).
+
+The procedure can be started by clicking on the button.
+
+:::warning[Mandatory]
+
+After an **Upgrade**, it is recommended to manually synchronize the new plugins with the Pollers. Otherwise, the Central Manager will perform the synchronization automatically every 4 hours, and the Pollers will not be able to use the new plugins until then.
+
+:::
+
+To manually synchronize the new monitoring plugins, log on to the *Central Management* through SSH and launch
+
+```bash
+sudo /opt/i-vertix/scripts/i-vertix/sync_poller.sh
+```
+
+To complete the procedure, we need to export the configuration to the *Pollers*, while selecting `Restart` as the given `Restart monitoring Engine` Method.
+See the link [Deploy the configuration](./export-configuration.mdx) for the full explanation on how to export the configuration to the *Pollers*.
+
+</TabItem>
+</Tabs>

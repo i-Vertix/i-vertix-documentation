@@ -1,0 +1,57 @@
+---
+id: ncb-view-configuration
+title: View Network Configurations
+---
+
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
+
+<Breadcrumb crumbs={["Configuration", "NCB", "Configuration Versions"]} />
+
+On this page you can view the current and past configurations for your backed up devices. Using several filter options with regex matching you can find the devices of interest and view their configuration.
+The number of stored versions per device is set by the administrator on the [Administration](./ncb-administration.mdx#retention) page.
+
+![Configuration viewer](../assets/ncb/configuration_viewer.png)
+
+## Device list
+
+On the left-hand side you see a **collapsible** list of devices that have at least one configuration backup.
+
+:::tip[Device missing?]
+
+If you cannot find your host in this list, make sure its [backup job](./ncb-config.mdx) has the correct credential, vendor and OS model set, and is active.
+An inactive host is never backed up, even if the backup of said host is enabled. Check the [event logs](./ncb-events.mdx) for failed backups.
+
+:::
+
+The list can be filtered by different parameters. Clicking the **Device Filter** <ImageCounter num={1} disableMargin /> button reveals the available filter options in a popover. Click the reset icon of the **Device Filter** button or inside the popover to reload the list without those filters.
+
+Below the **Device Filter** button you find the **Configuration content filter** <ImageCounter num={2} disableMargin />. Use it to search the latest version of all backed-up configurations for the entered content. Click the icon button beside the text field to change the search behaviour:
+
+- **Contains**: devices whose configuration contains the text
+- **Not contains**: devices whose configuration does not contain the text
+- **Matches**: devices whose configuration matches the entered regular expression
+
+After clicking the **Search** button, the list of devices <ImageCounter num={3} disableMargin /> is refreshed.
+
+## <ImageCounter num={4} disableMargin /> Configuration viewer mode
+
+On the right-hand side you see the backed-up configuration of the selected device. By default, the latest version is shown when selecting a device; use the **Version** select in the top right corner to show an older version.
+If you reached this page by clicking *Show configuration* in the [event logs](./ncb-events.mdx), the selected version is shown instead.
+
+When the *Configuration content filter* is set to *Contains* or *Matches*, the matching lines are highlighted and you can jump between the hits.
+
+![Content search](../assets/ncb/configuration_viewer_content_search.png)
+
+If at least two versions are available, switch to the diff view using the **Diff** button in the top right corner.
+
+## Diff viewer mode
+
+![Diff viewer](../assets/ncb/configuration_changes-blue.png)
+
+The diff view compares two selected configuration versions:
+
+- <ImageCounter color="#1F5FA8" num={5} disableMargin /> the older version on the left,
+- <ImageCounter color="#1F5FA8" num={6} disableMargin /> the newer version on the right.
+
+By default only the changed parts are shown. To view the remaining configuration, click the expand buttons <ImageCounter color="#1F5FA8" num={7} disableMargin /> above and below the leftmost line numbers.

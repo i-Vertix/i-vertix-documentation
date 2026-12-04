@@ -1,0 +1,98 @@
+---
+id: netflow-flow-history
+title: Flow History
+---
+
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
+
+<Breadcrumb crumbs={["Monitoring", "NetFlow", "Historical Flow Analysis"]} />
+
+The *Historical Flow Analysis* can be used to search for older flows that are no longer present in the [*Live Flows*](./netflow-live-flows.mdx#live-flows) list.
+The age of the flows that can be displayed depends on the retention settings. By default, flows are stored for 180 days.
+
+## Query settings and filters
+
+Every view of the flow history is separated into two parts: a timeseries graph and a list displaying the flows or the relevant information.
+The view is controlled by the settings at the top of the page:
+
+![Flows Throughput](../assets/i-vertix-netflow/flow-history-numbered.png)
+
+- <ImageCounter num={1} disableMargin /> **Query**: the view to display (see the sections below)
+- <ImageCounter num={2} disableMargin /> **Device**: the exporter whose flows are displayed
+- <ImageCounter num={3} disableMargin /> **Period**: a pre-defined period - when using a pre-defined period, the data always ranges to the beginning of the current hour
+- <ImageCounter num={4} disableMargin /> **From** / **To**: a custom time range
+- <ImageCounter num={5} disableMargin /> **Filter**: narrows down the flows (see the available filters below)
+- <ImageCounter num={6} disableMargin /> timeseries graph of the selected query
+- <ImageCounter num={7} disableMargin /> selects the columns displayed in the list
+- <ImageCounter num={8} disableMargin /> list of the flows or aggregated results
+
+<details>
+<summary>Available filters</summary>
+
+A lot of filters are available to get specific flows and results:
+
+- *IP*: filter by client or server ip
+- *Client IP*: filter by client ip
+- *Server IP*: filter by server ip
+- *Network*: filter by client or server IP using the network CIDR notation
+- *Client Network*: filter by client IP using the network CIDR notation
+- *Server Network*: filter by server IP using the network CIDR notation
+- *ASN*: filter client or server by asn number
+- *Client ASN*: filter client by asn number
+- *Server ASN*: filter server by asn number
+- *Country*: filter by client or server country
+- *Client Country*: filter by client country
+- *Server Country*: filter by server country
+- *Port*: filter by client or server port
+- *Client Port*: filter by client port
+- *Server Port*: filter by server port
+- *Application*: filter by application (L7) protocol
+- *Protocol*: filter by transport (L4) protocol
+- *Vlan*: filter by vlan
+- *Interface*: filter by input or output interface
+- *Input Interface*: filter by input interface
+- *Output Interface*: filter by output interface
+
+</details>
+
+## Flows (Throughput)
+
+Shows the single flows of the selected period, with *Begin*, *End*, *Score (Avg)*, *Protocol*, *Application*, *Flow*, *Total Flows*, *Packets*, *Total Bytes*, *ASN*, *Input Interface* and *Output Interface*.
+The graph shows the throughput over time (see the screenshot above).
+
+## Conversations
+
+![Conversations](../assets/i-vertix-netflow/flow-history-2.png)
+
+Lists the combinations of *Client* and *Server* with the count of flows and the total bytes exchanged.
+
+## Flows (Bytes)
+
+![Flows Bytes](../assets/i-vertix-netflow/flow-history-3.png)
+
+Shows the single flows of the selected period, like *Flows (Throughput)*, sorted by *Total Bytes* by default.
+
+## L7 Contacts
+
+![L7 Contacts](../assets/i-vertix-netflow/flow-history-4.png)
+
+Lists the combinations of *Client*, *Server*, *Protocol* (L4) and *Application* (L7) with the count of flows and the total bytes exchanged.
+
+## Server Contacts
+
+![Server Contacts](../assets/i-vertix-netflow/flow-history-5.png)
+
+Lists the combinations of *Client*, *Server*, *Protocol* and *Server Port* with the count of flows and the total bytes exchanged.
+
+## Server Ports
+
+![Server Ports](../assets/i-vertix-netflow/flow-history-6.png)
+
+Lists the server ports and protocols used, with the count of flows.
+
+## Server
+
+![Server](../assets/i-vertix-netflow/flow-history-7.png)
+
+Lists the servers with their *Server Country* and the total bytes they exchanged.

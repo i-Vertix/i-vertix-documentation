@@ -1,0 +1,221 @@
+---
+id: cloud-discovery-prerequisites
+title: "Cloud discovery: prerequisites"
+sidebar_label: Prerequisites
+---
+
+import ImageCounter from "../../../../../src/components/ImageCounter";
+import Breadcrumb from "../../../../../src/components/Breadcrumb";
+
+:::info
+The features described in this section require a recent version of the monitoring system.
+If they are not visible in your installation, please update to the latest available release.
+
+Also it may be required to update to the latest plugin version in the [Plugin Store](../../../monitoring-resources/plugin-packs.mdx)
+to get access to the individual job types.
+:::
+
+Before you [create a cloud discovery job](./cloud-discovery-wizard.mdx), prepare the account, permissions and tokens required by the technology you want to discover. The sections below describe the preparation for each technology that needs it.
+
+## AWS
+
+To use AWS discovery features and later also AWS monitoring, you need to prepare a dedicated AWS user, which has the following permissions, 
+depending on what you want to discover/monitor:
+
+<details>
+<summary><h4 id="aws-api-gateway">API Gateway</h4></summary>
+| Privilege                      | Description                                          |
+|--------------------------------|------------------------------------------------------|
+| apigateway:GetRestApis         | Display API Gateway REST APIs details                |
+| cloudwatch:GetMetricStatistics | Get metrics from the S3 namespace on Cloudwatch      |
+</details>
+
+<details>
+<summary><h4 id="aws-ebs">EBS</h4></summary>
+| Privilege                      | Description                                          |
+|--------------------------------|------------------------------------------------------|
+| ec2:DescribeVolumes            | Display EBS volumes details                          |
+| cloudwatch:GetMetricStatistics | Get metrics from the EBS namespace on Cloudwatch     |
+</details>
+
+<details>
+<summary><h4 id="aws-ec2">EC2</h4></summary>
+| Privilege                      | Description                                          |
+|--------------------------------|------------------------------------------------------|
+| ec2:DescribeInstances          | Display EC2 instances & ASG details                  |
+| ec2:DescribeSpotFleetRequests  | Display EC2 Spot Fleet Requests details              |
+| cloudwatch:GetMetricStatistics | Get metrics from the EC2 namespace on Cloudwatch     |
+</details>
+
+<details>
+<summary><h4 id="aws-elasticache">ElastiCache</h4></summary>
+| Privilege                      | Description                                              |
+|--------------------------------|----------------------------------------------------------|
+| ec2:DescribeCacheClusters      | Display ElastiCache clusters details                     |
+| cloudwatch:GetMetricStatistics | Get metrics from the ElastiCache namespace on Cloudwatch |
+</details>
+
+<details>
+<summary><h4 id="aws-elb">ELB (Load Balancer)</h4></summary>
+| Privilege                      | Description                                              |
+|--------------------------------|----------------------------------------------------------|
+| elb:DescribeLoadBalancers      | Display ELB details                                      |
+| cloudwatch:GetMetricStatistics | Get metrics from the ELB namespace on Cloudwatch         |
+</details>
+
+<details>
+<summary><h4 id="aws-lambda">Lambda</h4></summary>
+| Privilege                      | Description                                              |
+|--------------------------------|----------------------------------------------------------|
+| lambda:ListFunctions           | Display Lambda functions details                         |
+| cloudwatch:GetMetricStatistics | Get metrics from the Lambda namespace on Cloudwatch      |
+</details>
+
+<details>
+<summary><h4 id="aws-rds">RDS (Relational Databases)</h4></summary>
+| Privilege                      | Description                                              |
+|--------------------------------|----------------------------------------------------------|
+| rds:DescribeDBInstances        | Display RDS instances & cluster details                  |
+| cloudwatch:GetMetricStatistics | Get metrics from the RDS namespace on Cloudwatch         |
+</details>
+
+<details>
+<summary><h4 id="aws-s3">S3</h4></summary>
+| Privilege                      | Description                                          |
+|--------------------------------|------------------------------------------------------|
+| s3api:ListBuckets              | Display S3 buckets details                           |
+| cloudwatch:GetMetricStatistics | Get metrics from the S3 namespace on Cloudwatch      |
+</details>
+
+<details>
+<summary><h4 id="aws-sqs">SQS</h4></summary>
+| Privilege                      | Description                                          |
+|--------------------------------|------------------------------------------------------|
+| sqs:ListQueues                 | Display Messaging Queue Services                     |
+| cloudwatch:GetMetricStatistics | Get metrics statistics from the SQS on Cloudwatch    |
+| cloudwatch:listMetrics         | List metrics from the SQS on Cloudwatch              |
+</details>
+
+Once you created the user with the required permissions, you can move to the discovery wizard
+and [create the new *AWS credential*](./cloud-discovery-wizard.mdx#configuration-parameters).
+
+---
+
+## Azure
+
+To use Azure discovery features and later also the Azure monitoring, you must prepare a new *Application* in Azure
+to obtain following following credentials:
+
+* Subscription ID
+* Tenant ID
+* Client ID
+* Client Secret
+
+The below walkthrough helps you preparing the Azure application and roles, required for the monitoring and discovery:
+
+1. Log in to the Azure Portal
+2. Switch to **Azure Active Directory**
+3. Navigate to **App registrations** using the left sidebar
+4. Click `+ New registration` and choose a name for the application (e.g. *i-Vertix Monitoring*)
+5. Return to the main page of the Azure Portal
+6. Switch to **Resource groups**
+7. Choose or create a resource group containing the resources you want to monitor/discover
+8. Click on `Access Control (IAM)` and `+ Add`, `Add role assignment`
+9. Select the built-in **Monitoring Reader** role and click `Next`
+10. Select the new application you previously created as a member for this resource group by clicking `+ Select members`
+11. Review and assign the changes
+
+Now you need to obtain the above mentioned credential information, needed for the *Azure monitoring credential* in i-Veritx:
+
+12. Retrieve the *Subscription ID*
+  * Switch to **Subscriptions** in the Azure Portal
+  * Copy the *Subscription ID* next to the name of your subscription
+13. Retrieve the *Tenant ID*
+  * Switch to **Azure Active Directory**
+  * Navigate to **Overview** and copy the *Tenant ID*
+14. Retrieve the *Client ID*
+  * Switch to **Azure Active Directory**
+  * Navigate to **App registrations** using the left sidebar
+  * Select **Overview** and copy the *Application ID* (*Client ID*)
+15. Retrieve the *Client ID*
+  * Switch to **Azure Active Directory**
+  * Navigate to **App registrations** using the left sidebar
+  * Select **Certificates & Secrets**
+  * Click on `+ New client secret` and choose a description and expiration date for the new secret
+  * Add the new secret and copy and temporarily store the generated *Client Secret* (only shown once)
+
+With roles assigned and credential information retrieved, you can proceed to the discovery wizard
+and [create the new *Azure credential*](./cloud-discovery-wizard.mdx#configuration-parameters).
+
+---
+
+## Cisco Webex
+
+### Retrieve credentials and tokens
+
+To discover and monitor **Cisco Webex**, you must first create a new **Service App** in the **Webex Developer Portal**.
+
+Please refer to the [Cisco Developer Documentation](https://developer.webex.com/admin/docs/service-apps) for a 
+step-by-step guide on how to create the Service App and retrieve the required information:
+
+* Client ID
+* Client Secret
+* Access Token
+* Refresh Token
+
+These credentials are required to authenticate against the Cisco Webex API and allow the monitoring system to
+access Webex-related information.
+
+### Create Webex API Cache Host
+
+In addition, you must configure a dedicated monitoring host that is responsible for maintaining the **Webex API Cache**.
+
+The public Cisco Webex API enforces request rate limits. To avoid exceeding these limits,
+the monitoring system continuously retrieves all required Webex information through a centralized cache mechanism.
+The collected data is stored locally and reused by discover and monitoring processes.
+
+This approach provides several advantages:
+
+- Significantly reduces the number of API requests sent to Cisco Webex.
+- Prevents rate-limit issues in larger environments.
+- Improves monitoring performance and response times.
+- Allows you to monitor and discover an unlimited number of Webex-related hosts and services without
+  generating additional API requests for each individual object.
+
+You can find more information about the API rate limit on the [Webex Developer Docs](https://developer.webex.com/meeting/docs/basics#rate-limiting).
+
+:::warning
+You need to create a dedicated cache host on every poller on which you want to perform *Webex* monitoring/discovery.
+:::
+
+Please use the following configuration-preset to create the required Host:
+
+* **Host Name**: `Cisco-Webex-Cache-{Poller Name}`
+* **Host Alias**: `Cisco Webex Cache {Poller Name}`
+* **Host Address**: `127.0.0.1`
+* **Host Template**: `Webex-API-cache`
+* Make sure that you select *Create Services linked to the Template too* when creating the host
+
+---
+
+After you have retrieved the credential information and created the cache host, you can proceed to the discovery wizard
+and [create the new *Cisco Webex credential*](./cloud-discovery-wizard.mdx#configuration-parameters).
+
+## Proxmox Virtual Environment
+
+To monitor and discovery any resources from *Proxmox VE (Virtual Environment)* you must prepare a user with the following permissions:
+
+* VM Monitor
+* VM Audit
+* Datastore Audit
+* Sys Audit
+* Sys Syslog
+
+To assign the above permissions to the requested user, create a new role with these permissions and assign the role to the user.
+
+After you created the user with the new role, you can proceed to the discovery wizard and 
+[create the new *Proxmox VE credential*](./cloud-discovery-wizard.mdx#configuration-parameters) using the new user credentials.
+
+---
+
+Previous: [Job results](./cloud-discovery-results.mdx)

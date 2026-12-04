@@ -1,0 +1,347 @@
+---
+id: prerequisites
+title: Prerequisites
+hide_table_of_contents: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+This page lists the minimum hardware resources of the i-Vertix systems, depending on the number of monitored **services**
+(not hosts: the number of services and metrics per host is what drives the load). Choose the tab that matches the size of your platform.
+
+The resources needed for optimal performance depend on the product configuration. Adding more hosts, services and other
+configuration options may increase the server and database workload. Therefore, server configuration adjustments may be
+necessary to optimize performance for your specific environment.
+
+:::info
+
+The same sizing tables are summarized in the [Installation Requirements](../../quick-start-guide/requirements.mdx) of the Quick Start Guide, together with the supported hypervisors.
+To decide which architecture you need, read [Architectures](./architecture.mdx). For the network ports between the components see [Table of network flows](./technical-information.md).
+
+:::
+
+## Hardware resources
+
+<Tabs queryString="services">
+<TabItem value="5" label="< 5.000 Services" default>
+
+Considered architecture: [***Basic***](./architecture.mdx#basic)
+
+* 1 *i-Vertix Central server*
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 250 GB           |
+
+---
+
+When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 250 GB           |
+
+**Database server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU    |
+| RAM      | 4 GB      |
+| Storage  | 250 GB    |
+
+</TabItem>
+<TabItem value="10" label="< 10.000 Services">
+
+Considered architecture: [***Distributed***](./architecture.mdx#distributed)
+
+* 1 *i-Vertix Central server*
+* 1 *i-Vertix Poller*
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 250 GB           |
+
+**i-Vertix Poller**
+
+Assumed to handle production environments (up to 7.000 services with checks every 5 minutes)
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 60 GB            |
+
+---
+
+When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 250 GB           |
+
+**Database server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU    |
+| RAM      | 4 GB      |
+| Storage  | 250 GB    |
+
+</TabItem>
+<TabItem value="15" label="< 15.000 Services">
+
+Considered architecture: [***Distributed***](./architecture.mdx#distributed)
+
+* 1 *i-Vertix Central server*
+* 2 *i-Vertix Pollers*
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 250 GB           |
+
+**i-Vertix Poller**
+
+Assumed to handle production environments (up to 7.000 services with checks every 5 minutes)
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 60 GB            |
+
+---
+
+When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 250 GB           |
+
+**Database server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU    |
+| RAM      | 4 GB      |
+| Storage  | 250 GB    |
+
+</TabItem>
+<TabItem value="20" label="< 20.000 Services">
+
+Considered architecture: [***Distributed***](./architecture.mdx#distributed)
+
+* 1 *i-Vertix Central server*
+* 3 *i-Vertix Pollers*
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 350 GB           |
+
+**i-Vertix Poller**
+
+Assumed to handle production environments (up to 7.000 services with checks every 5 minutes)
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 60 GB            |
+
+---
+
+When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 250 GB           |
+
+**Database server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU    |
+| RAM      | 4 GB      |
+| Storage  | 350 GB    |
+
+</TabItem>
+<TabItem value="50" label="< 50.000 Services">
+
+Considered architecture: [***Distributed***](./architecture.mdx#distributed)
+
+* 1 *i-Vertix Central server*
+* 7 *i-Vertix Pollers*
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 8 vCPU           |
+| RAM      | 8 GB             |
+| Storage  | 650 GB           |
+
+**i-Vertix Poller**
+
+Assumed to handle production environments (up to 7.000 services with checks every 5 minutes)
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 60 GB            |
+
+---
+
+When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 250 GB           |
+
+**Database server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU    |
+| RAM      | 4 GB      |
+| Storage  | 550 GB    |
+
+</TabItem>
+<TabItem value="100" label="< 100.000 Services">
+
+Considered architecture: [***Distributed***](./architecture.mdx#distributed)
+
+* 1 *i-Vertix Central server*
+* 15 *i-Vertix Pollers*
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 8 vCPU           |
+| RAM      | 8 GB             |
+| Storage  | 1.25 TB          |
+
+**i-Vertix Poller**
+
+Assumed to handle production environments (up to 7.000 services with checks every 5 minutes)
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 60 GB            |
+
+---
+
+When using the [***Remote DBMS***](./architecture.mdx#dbms) architecture:
+
+**i-Vertix Central server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU           |
+| RAM      | 4 GB             |
+| Storage  | 350 GB           |
+
+**Database server**
+
+| Resource | Required minimum |
+| -------- | ---------------- |
+| CPU      | 4 vCPU    |
+| RAM      | 4 GB      |
+| Storage  | 1 TB      |
+
+</TabItem>
+<TabItem value="100+" label="> 100.000 Services">
+
+Our [support team](mailto:support@i-vertix.com) is glad to help you find the right architecture and hardware specs for your system.
+
+</TabItem>
+</Tabs>
+
+:::tip
+
+**Database server**
+
+The database can also be installed in a **highly available** (cluster) configuration upon request. This effectively
+prevents potential data loss.
+
+**i-Vertix Poller**
+
+To effectively handle the load of monitoring, it is recommended to have a **dedicated Poller** for every 500 hosts or
+7.000 services.
+
+:::
+
+## Storage consumption
+
+The space used to store collected performance data depends on several criteria:
+
+* Frequency of checks (check interval)
+* Number of checks (services) and metrics per service
+* Retention time of the performance data
+
+<details>
+<summary>Estimated disk space by number of services</summary>
+
+The following table provides an estimate of disk space required for your platform assuming:
+
+* Data is collected every 5 minutes
+* The retention period is 6 months
+* Each performance graph has 2 curves
+
+| Number of Services | /var/lib/mysql (in GB) | /var/lib/centreon (in GB) |
+| ------------------ | ---------------------- | ------------------------- |
+| 500                | 10                     | 2,5                       |
+| 2.000              | 42                     | 10                        |
+| 10.000             | 93                     | 27                        |
+| 20.000             | 186                    | 54                        |
+| 50.000             | 465                    | 135                       |
+| 100.000            | 930                    | 270                       |
+
+`/var/lib/mysql` contains the database (configuration, events and performance data), `/var/lib/centreon` contains the RRD files used to draw the graphs.
+
+</details>
+
+:::tip
+
+The disk space grows with the retention period. Plan additional storage if you need to keep the performance data for longer than 6 months.
+
+:::

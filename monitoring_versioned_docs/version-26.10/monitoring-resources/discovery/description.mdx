@@ -1,0 +1,139 @@
+---
+id: description
+title: Overview
+---
+
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
+
+i-Vertix offers several discovery types to speed up the onboarding of new hosts into the monitoring, and to make sure that already monitored hosts and services stay up to date.
+
+There are two main discovery types:
+
+- [Host Discovery](#host-discovery): finds devices (network devices, servers, virtual machines, cloud resources, ...) and creates monitored hosts for them.
+- [Service Discovery](#service-discovery): finds additional services (disks, interfaces, ...) on hosts that are already monitored.
+
+## Host Discovery
+
+When starting with a new system, the host discovery is one of your first stops to onboard your infrastructure into the monitoring.
+The host discovery is based on *jobs*, which you are free to create, modify and run at any time.
+A *discovery job* holds the information **what** is to be discovered and **how** to discover it.
+Once a job is created, it can be run at any time, and its results are stored for later review.
+
+The following discovery types are supported:
+
+### Network
+
+- **[Network Topology](./nedi.mdx)**: layer 2 & 3 device discovery that creates comprehensive network topology maps
+- **[Network Scan](./host-discovery.md)**: scans any network, subnet or IP address for reachable hosts and retrieves basic information such as hostname, open ports and operating system
+- **[Cisco Meraki](./meraki-discovery.mdx)**: finds the Cisco Meraki devices of your organization
+
+### Virtualization
+
+- **[VMware](./vmware-discovery.mdx)**: scans VMware environments for datacenters, clusters, ESX hosts, datastores, VMs and NICs
+    - **[Extended operating system discovery](./vmware-os-discovery.md)**: maps operating system related templates to discovered VMs
+
+### Cloud
+
+The following technologies share a common job wizard, described in [Cloud discovery](./cloud-discovery/cloud-discovery-wizard.mdx):
+
+- **AWS**
+- **Azure**
+- **Cisco Webex**
+- **VMware VeloCloud**
+- **ExtremeCloud IQ**
+- **Proxmox VE**
+
+:::tip[Missing a discovery type?]
+
+The list of supported discoveries is constantly growing.
+If you have a discovery type in mind that you would like to see implemented, submit a feature request on our [helpdesk](https://helpdesk.i-vertix.cloud/).
+
+:::
+
+### How it works
+
+Each discovery type has its own configuration options, but the general workflow is the same for all of them:
+
+1. **Create** a discovery job and configure it to your needs.
+2. **Run** the job. The discovery retrieves the results and stores them for later review.
+3. **Review** the results. Every discovery result is matched with preconfigured monitoring templates (*template rules*),
+   enabling a consistent and automated monitoring configuration for all discovered hosts.
+4. **Add** the selected results to the monitoring configuration.
+5. **Export** the configuration to the pollers to start monitoring the new hosts.
+
+:::note
+
+Discoveries never create any host configuration automatically: you always review the results and select which hosts you want to monitor.
+This mechanism is in place to avoid monitoring unnecessary hosts.
+
+:::
+
+:::info[Template mappings]
+
+If a template mapping is missing, make sure you have installed the required plugin packs from the [Plugin Store](../plugin-packs.mdx).
+They contain not only the monitoring templates, but also the discovery mappings for all discovery types.
+
+:::
+
+### Create discovery jobs
+
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Hosts", "Discovery Jobs"]} />.
+   You find a list of all existing discovery jobs.
+2. Click the `+ Create Job` button above the list.
+3. The opened dialog lists all available discovery types. Use the search field to find a type quickly.
+   Selecting an item reveals a brief description of the discovery and its purpose. You may also find a link to a prerequisite guideline for the selected discovery type.
+4. Click the `Create +` button at the bottom of the dialog, or double-click the list item.
+
+![Create discovery Job](../../assets/discovery/create_job.png)
+
+You are redirected to the job wizard of the selected discovery type.
+To find out how to configure each type of discovery job, refer to the documentation of the individual [discovery type](#network).
+
+<details>
+<summary>Unavailable discovery types</summary>
+
+Grayed-out items are not yet available because of missing prerequisites.
+Enable the `Show only available` switch to hide them.
+When hovering over an unavailable type, the tooltip shows which plugin pack needs to be installed to enable the discovery type.
+
+![Discovery not available](../../assets/discovery/create_job_unavailable.png)
+
+After [installing the required plugin pack](../plugin-packs.mdx), refresh the list using the refresh icon in the top right corner of the dialog.
+The discovery type is now available for selection.
+
+</details>
+
+### Manage discovery jobs
+
+To manage or run existing discovery jobs, navigate to <Breadcrumb crumbs={["Configuration", "Hosts", "Discovery Jobs"]} />.
+The list can be filtered by name (search), type, status, poller and access groups, and shows for every job its target, poller, the start and end time of the last run,
+and the number of results that can be added (*To Add*) or should be reviewed (*To Review*).
+
+Manage each job individually using the action buttons, revealed by hovering over a list row:
+
+![Job list](../../assets/discovery/jobs-list-actions.png)
+
+- <ImageCounter num={1} disableMargin /> **Start Job**: starts the discovery job. Some job types request additional information when starting a job.
+- <ImageCounter num={2} disableMargin /> **Modify Job**: opens the job wizard. Some job types do not allow modifications while the job is running.
+- <ImageCounter num={3} disableMargin /> **Show Results**: opens the results of the job. This is also the default behavior when clicking a list row.
+  Some job types do not allow viewing results while the job is running.
+- <ImageCounter num={4} disableMargin /> **Delete**: deletes the discovery job.
+
+:::danger[Deleting a job]
+
+Deleting a discovery job cannot be undone. Make sure you selected the right job before confirming.
+
+:::
+
+Each discovery job has a status, which indicates whether the job is *New*, *Running*, *Finished* or *Failed*.
+If a job has failed, hover over the status to get more information about the error.
+If you need further assistance, contact our support team by submitting a new ticket on our [helpdesk](https://helpdesk.i-vertix.cloud/).
+
+## Service Discovery
+
+The service discovery finds additional services for any existing host.
+It is especially useful to monitor services that are not created automatically by the host's monitoring template, for example additional disks or interfaces.
+
+Services can be discovered manually for a single host, or periodically by *Auto Discovery Service Jobs*.
+Read the [Service Discovery](./service-discovery.mdx) documentation to learn how to use it.

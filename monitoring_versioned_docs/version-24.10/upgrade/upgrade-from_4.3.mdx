@@ -1,0 +1,414 @@
+---
+id: upgrade-from-4-3
+title: Upgrade Oracle Linux 8 to Oracle Linux 9
+---
+
+
+import ImageCounter from "../../../src/components/ImageCounter";
+import Breadcrumb from "../../../src/components/Breadcrumb";
+
+
+:::info
+
+This guide requires your system to be on version 4.3 (Oracle Linux 8). If you need to upgrade from an older version, please contact us via support@i-vertix.com.
+
+:::
+
+This guide performs an in-place upgrade of the operating system from Oracle Linux 8 to Oracle Linux 9 using leapp
+and upgrades i-Vertix to 24.10.
+The upgrade consists of:
+
+- **Step 1**: updating all system packages and running the leapp upgrade to Oracle Linux 9
+- **Step 2**: post-upgrade tasks on the upgraded Oracle Linux 9 system
+- **Application Upgrade**: running the upgrade wizard in the web interface and updating the modules (Central only)
+
+Upgrade the Central server first, then the Pollers. All playbooks are started on the Central server:
+the Central playbooks upgrade the Central itself, the Poller playbook upgrades the Pollers remotely over SSH.
+
+## Prerequisites
+
+:::warning
+
+Before attempting any upgrade, please make sure to create a snapshot or a backup
+of your i-Vertix Central Virtual Machine and any other Machine involved.
+
+To upgrade the systems, a stable internet connection is required on the Central and on each Poller.
+
+Additionally temporarily remove all antivirus or similar software that might interfere with the upgrade process.
+You can install the software again after the upgrade.
+
+15GB of free space on your root partition are also required.
+
+:::
+
+The upgrade playbooks check these requirements before changing anything and abort if
+
+- the playbook is not run as `root` (use `sudo`),
+- the system is not running Oracle Linux 8,
+- less than 15GB are free on the root partition,
+- a development setup is detected (installed PHP Xdebug extension or `APP_ENV=dev` configured in `/usr/share/centreon`).
+
+The Poller playbook additionally skips every host of the inventory that is not a Poller (for example a Central server added by mistake)
+and reports it as failed: a Central server must be upgraded with the Central playbooks.
+
+### Prepare the Upgrade
+
+Log into the Central server using ssh.
+The user needs to be able to run commands with sudo.
+
+Make sure that the version reported in the login banner is `4.3.0`.
+![login banner](../assets/upgrade/upgrade-from_4.3/central_version.png)
+
+Install the automated upgrade scripts with following command:
+```bash
+sudo dnf clean all && sudo dnf install --repo=i-vertix-monitoring-stable ivertix-ansible-playbooks -y
+```
+
+If the scripts are already installed, make sure you are using the latest version:
+```bash
+sudo dnf clean all && sudo dnf update --repo=i-vertix-monitoring-stable ivertix-ansible-playbooks -y
+```
+
+## Upgrade Central Server
+
+### Upgrade Step 1
+
+Launch the first step of the Central system upgrade with following command:
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-central-step1.yml
+```
+
+This step performs the following actions:
+
+- updates all system packages and reboots the system if required
+- removes old kernel packages
+- installs and prepares leapp (a tested version of `leapp-upgrade-el8toel9` is installed and kept during the update)
+- replaces the 22.10 package repositories with the Oracle Linux 9 upgrade repositories
+- backs up `/root/.ssh`
+- runs the leapp upgrade to Oracle Linux 9 and reboots into the upgrade environment
+
+Depending on hardware resources and time since last update this step can take up to 30 minutes.
+
+:::warning
+
+Pay close attention to the output of the ansible playbook execution.
+If packages were updated or a reboot is required, the system reboots immediately after the update
+and the playbook stops.
+
+![reboot required](../assets/upgrade/upgrade-from_4.3/step1_reboot_required.png)
+
+In that case you have to log in using ssh again as before and execute
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-central-step1.yml
+```
+
+a second time. This time the OS major version upgrade will be executed.
+
+:::
+
+![leapp upgrade](../assets/upgrade/upgrade-from_4.3/step1_leapp.png)
+
+After the leapp upgrade step the machine will reboot into a temporary boot environment.
+Please do not select a different boot kernel. The necessary environment will be booted automatically after the leapp upgrade command is finished.
+The system will now apply all updates. Make sure the system does not get shut down during this step. You cannot login via ssh while the system is in this state.
+
+If any errors occur during this step, the system is in a broken state. Reboot and use a regular working kernel for troubleshooting and if necessary contact i-Vertix Support.
+
+If no errors occur the system will reboot automatically and you are ready for the next step.
+
+### Upgrade Step 2
+
+After the first upgrade step is complete log in using ssh again and execute
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-central-step2.yml
+```
+
+This step performs the following actions:
+
+- sets the system crypto policy to `DEFAULT:SHA1`
+- removes the temporary upgrade repositories
+- switches the i-Vertix and MariaDB repositories to Oracle Linux 9 and checks that MariaDB is still installed from the MariaDB repository
+- resets DNF module streams left over from Oracle Linux 8
+- reinstalls the Remi repositories for Oracle Linux 9
+- restores `/root/.ssh` if the upgrade changed it (the changed version is kept as `/root/.ssh.postupgrade-<timestamp>`)
+- if the *Network Configuration Backup* module is installed and the upgrade brought a new minor version of the configuration backup service (oxidized), runs its update script and restarts the service
+- adds the Centreon 24.10 repository for Oracle Linux 9
+- replaces the Oracle Linux 8 EPEL repository package (`oracle-epel-release-el8`) with the Oracle Linux 9 one
+- restarts the services `php-fpm`, `httpd`, `cbd` and `gorgoned`
+- reboots the system 1 minute after completion if the crypto policy was changed
+
+This step should not take more than a few minutes.
+
+If the process yields errors, please check the leapp upgrade logs and if necessary contact i-Vertix Support.
+
+:::note
+
+You can find the leapp upgrade logs here: `/var/log/leapp/leapp-upgrade.log` and the upgrade report here `/var/log/leapp/leapp-report.txt`
+
+:::
+
+:::warning
+
+Step 2 does **not** remove the Oracle Linux 8 packages that are still installed after the leapp upgrade.
+They have to be cleaned up manually as described in [Clean up Oracle Linux 8 Packages](#clean-up-oracle-linux-8-packages),
+**after** the [Application Upgrade](#application-upgrade) is complete.
+
+:::
+
+### Application Upgrade
+
+After the second upgrade step is complete (and the system has rebooted) you need to perform the application upgrade.
+
+#### Upgrade Wizard
+
+Open the Monitoring Interface in your Browser and step through the displayed upgrade wizard.
+
+:::note
+
+You must be **logged out** to access the wizard.
+
+:::
+
+<details>
+<summary>Application Upgrade Wizard</summary>
+
+![webui_1](../assets/upgrade/upgrade-from_4.3/webui_step1.png)
+![webui_2](../assets/upgrade/upgrade-from_4.3/webui_step2.png)
+![webui_3](../assets/upgrade/upgrade-from_4.3/webui_step3.png)
+![webui_4](../assets/upgrade/upgrade-from_4.3/webui_step4.png)
+![webui_5](../assets/upgrade/upgrade-from_4.3/webui_step5.png)
+
+</details>
+
+#### Update Modules
+
+Then, login with an administrator account and navigate to <Breadcrumb crumbs={["Administration", "Extensions", "Manager"]} />.
+
+![extensions update](../assets/upgrade/upgrade-from_4.3/update_extensions.png)
+
+- <ImageCounter num={1} /> Click the `Update all` button to update all installed *Modules*
+    > The modules are updated simultaneously, it may take some time until every module is updated.
+- <ImageCounter num={2} /> Click the `Install all` button to install all available *Modules*
+
+### Clean up Oracle Linux 8 Packages
+
+Packages for which leapp found no Oracle Linux 9 replacement stay installed with their Oracle Linux 8 version
+(release `el8`, e.g. `leapp-upgrade-el8toel9-0.23.0-2.el8.noarch` or old `kernel-*.el8*` packages).
+They are not needed anymore, are never updated again and can block later updates, so they have to be removed manually.
+
+Perform the cleanup only after the [Application Upgrade](#application-upgrade) is complete:
+the module update installs the Oracle Linux 9 versions of the i-Vertix modules, which reduces the list of remaining `el8` packages.
+
+:::danger
+
+Removing a package with `dnf remove` also removes **every package that depends on it**.
+A single leftover `el8` package can therefore pull i-Vertix, MariaDB or PHP packages into the removal
+and break the monitoring system. Never run the removal with `-y` and check the transaction carefully before confirming it.
+
+:::
+
+1. List all remaining Oracle Linux 8 packages:
+
+    ```bash
+    rpm -qa | grep -E '\.el8' | sort
+    ```
+
+    If the list is empty, there is nothing to clean up.
+
+2. Check the list. Most entries are leapp packages, old kernels and libraries without an Oracle Linux 9 successor.
+   If the list contains a package that is still needed, for example a package whose name starts with
+   `ivertix`, `MariaDB`, `php` or `httpd`, check whether an Oracle Linux 9 version is available
+   and install it before continuing:
+
+    ```bash
+    sudo dnf distro-sync <package-name>
+    ```
+
+    If no Oracle Linux 9 version is available, do not remove the package and contact i-Vertix Support.
+
+3. Start the removal of all remaining `el8` packages **without** confirming it automatically:
+
+    ```bash
+    sudo dnf remove $(rpm -qa | grep -E '\.el8' | grep -vE '^gpg-pubkey')
+    ```
+
+4. **Before** answering the prompt `Is this ok [y/N]`, check the transaction summary carefully:
+
+    - The section **Removing** must only contain the packages listed in step 1.
+    - The section **Removing dependent packages** must be empty or only contain packages you know are not needed anymore.
+    - No i-Vertix, Centreon, MariaDB, PHP or Apache (`httpd`) package may be listed.
+
+    If the transaction contains any package you are not sure about, answer `N` (or press `Enter`) to abort.
+    Nothing is removed in this case. Remove the packages from the command one by one or contact i-Vertix Support.
+
+    Only if the transaction contains nothing but obsolete packages, answer `y` to remove them.
+
+5. Remove the leapp packages and data left over from the upgrade. Again check the transaction before confirming it:
+
+    ```bash
+    sudo dnf remove leapp-deps-el9 leapp-repository-deps-el9
+    ```
+
+    ```bash
+    sudo rm -rf /lib/modules/*.el8* /var/lib/leapp
+    ```
+
+    If `/etc/dnf/dnf.conf` still contains an `exclude=` line with leapp packages (check with `grep ^exclude /etc/dnf/dnf.conf`),
+    remove these packages from the line.
+
+6. Verify the result. Both commands should not return any output:
+
+    ```bash
+    rpm -qa | grep -E '\.el8'
+    sudo dnf check
+    ```
+
+    Finally make sure the services are running again:
+
+    ```bash
+    sudo systemctl status cbd centengine gorgoned httpd php-fpm --no-pager
+    ```
+
+## Upgrade Pollers
+
+The poller upgrade should be performed **after** the Central server upgrade is complete and is relying on the same
+[Prerequisites](#prerequisites) as the Central server upgrade.
+
+:::info
+
+The Pollers are upgraded **from the Central server**: run the following commands in the CLI of the Central server.
+The playbook connects to every Poller as `root` over SSH and upgrades several Pollers in parallel.
+You do not need to install the upgrade scripts on the Pollers.
+
+:::
+
+### Prepare the Upgrade
+
+The playbook upgrades all hosts of the `poller` group of the Ansible inventory `/etc/ansible/hosts` on the Central server.
+This inventory is generated automatically every hour from the list of **enabled** Pollers of the monitoring configuration.
+
+1. Update the inventory, so that it contains the current list of Pollers:
+
+    ```bash
+    sudo /opt/i-vertix/scripts/i-vertix/update_ansible-hosts.sh
+    ```
+
+2. Check that all Pollers to upgrade are listed in the `[poller]` group:
+
+    ```bash
+    sudo cat /etc/ansible/hosts
+    ```
+
+3. Check that the Central server can reach every Poller:
+
+    ```bash
+    sudo ansible poller -m ping
+    ```
+
+    Every Poller must answer with `SUCCESS` / `"ping": "pong"`. Otherwise check the network connection and the SSH port of the Poller,
+    and make sure the `root` user of the Central server can log in to the Poller as `root` with its SSH key.
+
+### Upgrade the Pollers
+
+Launch the Poller upgrade with the following command:
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-poller.yml
+```
+
+The playbook asks for the number of Pollers to upgrade in parallel (`Enter number of hosts to upgrade in parallel`).
+Press `Enter` to accept the default of `5`, or enter another number.
+
+To upgrade only one Poller (for example to test the upgrade first), add the option `--limit` with the name of the Poller as listed in the inventory:
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/upgrade-i-vertix-5.0/upgrade-poller.yml --limit Poller1
+```
+
+For every Poller the playbook performs the whole upgrade in one run, including all reboots:
+
+1. the same checks and preparation as [step 1](#upgrade-step-1) on the Central server: update of all packages (with a reboot if required),
+   removal of old kernels, installation of leapp, temporary upgrade repositories, backup of `/root/.ssh` and the leapp upgrade
+2. a reboot into the leapp upgrade environment. The playbook waits until the Poller is back on Oracle Linux 9 (up to 2 hours)
+3. the post-upgrade tasks of [step 2](#upgrade-step-2): the crypto policy is set to `LEGACY`, the temporary repositories are removed,
+   module streams left over from Oracle Linux 8 are reset, `/root/.ssh` is restored if the upgrade changed it and the services are restarted.
+   If the crypto policy was changed, the Poller reboots once more
+
+:::warning
+
+The leapp upgrade of a Poller can take well over 30 minutes. The Poller cannot be reached and does not monitor during this time.
+Do not interrupt the playbook and do not reboot the Poller manually.
+
+:::
+
+If the upgrade of a Poller fails after the leapp upgrade (the Poller already runs Oracle Linux 9), run the playbook again for this Poller with `--limit`:
+it skips the leapp upgrade and only repeats the post-upgrade tasks.
+
+### Verify Poller Upgrade
+
+To verify that the pollers are working after the upgrade, log in to the monitoring system with an administrator account
+and navigate to <Breadcrumb crumbs={["Configuration", "Pollers"]} />.
+
+![Pollers](../assets/upgrade/upgrade-from_4.2/verify_pollers.png)
+
+Check the following properties:
+
+- <ImageCounter num={1} /> is the poller running?
+- <ImageCounter num={2} /> is the poller sending data to the central monitoring server?
+- <ImageCounter num={3} /> is the poller updated to the new version?
+
+:::note
+
+You can verify that the *Poller* runs the new major OS release version (Oracle Linux 9.x) by executing
+
+```bash
+cat /etc/os-release | grep ^VERSION=
+```
+
+:::
+
+If the poller is not running, check the output of the upgrade playbooks and the upgrade log for any errors.
+
+:::note
+
+You can find the leapp upgrade logs here: `/var/log/leapp/leapp-upgrade.log` and the upgrade report here `/var/log/leapp/leapp-report.txt`
+
+:::
+
+You can also try to [export the monitoring configuration to the poller](../monitoring-resources/export-configuration.mdx).
+When doing so, make sure to select `Restart` instead of `Reload` for the *Restart Monitoring Engine* option.
+
+:::note
+
+Each *Poller* may take some time to send the collected monitoring data after the upgrade.
+
+If not every <ImageCounter num={2} /> *Last Update* is up-to-date during your initial check, wait a few minutes and verify again.
+By then, all data should be synced.
+
+:::
+
+### Clean up Oracle Linux 8 Packages on the Pollers
+
+The Poller playbook does not remove the Oracle Linux 8 packages left over from the upgrade either.
+After the Pollers have been verified, clean them up on every Poller.
+
+To get an overview of the remaining `el8` packages of all Pollers, run on the Central server:
+
+```bash
+sudo ansible poller -m shell -a "rpm -qa | grep -E '\.el8' | sort"
+```
+
+Pollers without any remaining `el8` packages are reported as `FAILED` with `rc=1` (no match); they need no cleanup.
+
+The removal itself must be done **interactively on each Poller**, so that the transaction can be checked before it is confirmed.
+Log in to the Poller using ssh and follow the steps of [Clean up Oracle Linux 8 Packages](#clean-up-oracle-linux-8-packages)
+with the same care as on the Central server. On a Poller, no package whose name starts with `ivertix`, `centreon`
+or `centreon-plugin` may be listed in the removal transaction.
+
+Verify the services of the Poller afterwards:
+
+```bash
+sudo systemctl status centengine gorgoned --no-pager
+```

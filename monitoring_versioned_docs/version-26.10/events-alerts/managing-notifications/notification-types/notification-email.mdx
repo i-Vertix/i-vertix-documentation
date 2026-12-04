@@ -1,0 +1,80 @@
+---
+id: notification-email
+title: Email notifications
+---
+
+import Breadcrumb from "../../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../../src/components/ImageCounter";
+
+Email is the standard way to receive notifications from the i-Vertix monitoring system. This page explains the
+prerequisites on the pollers, how to enable email notifications for contacts, and how to change the sender address.
+
+:::note
+
+Email notifications are sent by the **poller that monitors the host or service**, through its local SMTP relay. As a
+result, every poller you want to use for email notifications must have a working SMTP configuration.
+
+:::
+
+## Prerequisite: SMTP configuration on the pollers
+
+Before configuring email notifications, you **must enable** SMTP on every poller that sends email notifications.
+Follow the procedure [Enable SMTP on a Poller](../../../installation/setup-central-poller/smtp-configuration.md) if
+you have not configured it yet.
+
+## Set up email notifications for contacts and contact groups
+
+Follow the general [Configuring notification](../configuring-notification.md) procedure. When you configure the
+contacts (or their contact templates) in <Breadcrumb crumbs={["Configuration", "Users", "Contacts / Users"]} />:
+
+1. Make sure the **Email** field of the contact contains a valid address.
+2. In **Host Notification Commands**, select `host-notify-by-email` to receive host notifications by email.
+3. In **Service Notification Commands**, select `service-notify-by-email` to receive service notifications by email.
+
+![Email notification commands](../../../assets/managing-alarms/email_notifications.png)
+
+:::tip
+
+Define the notification commands in a **contact template** and link your contacts to it: all contacts using the
+template then receive email notifications without further configuration.
+
+:::
+
+## Change the sender of email notifications
+
+In some cases you need to change the sender address of email notifications, for example when the SMTP relay only
+accepts emails from a given sender. The sender address is configured individually for each poller, in the
+configuration of its monitoring engine.
+
+:::info
+
+The sender address can be customized for each poller, and **must be** customized if your SMTP relay requires a
+specific sender.
+
+:::
+
+1. Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Engine configuration"]} />.
+2. Click the engine configuration of the poller whose sender address you want to change.
+
+    ![Engine configuration list](../../../assets/managing-alarms/poller_selection.png)
+
+3. Go to the **Admin** tab and change the **Administrator Email Address** field.
+
+    ![Administrator email address](../../../assets/managing-alarms/engine-admin-email.png)
+
+    - <ImageCounter num={1} disableMargin /> **Admin** tab of the engine configuration.
+    - <ImageCounter num={2} disableMargin /> **Administrator Email Address**: the address used as sender for the email notifications sent by this poller.
+
+4. Click **Save**.
+
+:::warning[Restart the monitoring engine]
+
+To apply the change, [export the configuration](../../../monitoring-resources/export-configuration.mdx) of each
+modified poller and select the **Restart** method for the monitoring engine.
+
+:::
+
+## Related pages
+
+- [How notifications work](../how-notifications-works.md)
+- [Configuring notification](../configuring-notification.md)

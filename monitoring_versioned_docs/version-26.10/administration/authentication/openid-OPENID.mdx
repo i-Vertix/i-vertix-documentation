@@ -1,0 +1,413 @@
+---
+id: openid-OPENID
+title: Configuring connection via OpenId Connect
+---
+
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Breadcrumb crumbs={["Administration", "Authentication"]} />
+
+i-Vertix IT Monitoring supports OAuth 2.0 / OpenID Connect authentication. Users are authenticated by an external
+identity provider (IdP) such as Microsoft Entra ID (Azure AD), Okta, Keycloak, LemonLDAP::NG or any other IdP that
+supports the **Authorization Code Flow**. Optionally, users, their access groups and their contact groups can be
+created and assigned automatically from the information returned by the IdP.
+
+## Prerequisites
+
+- An application (client) registered in your identity provider, with its **Client ID** and **Client secret**
+  (see [Configure your identity provider](#configure-your-identity-provider-idp)).
+- The monitoring server must be able to reach the IdP endpoints over HTTPS.
+
+## Configure OpenID Connect authentication
+
+Navigate to <Breadcrumb crumbs={["Administration", "Authentication"]} /> and open the **OpenID Connect Configuration**
+tab. The form is divided into collapsible sections; the links at the top of the form jump directly to a section.
+When you are done, click **Save** at the bottom of the form (**Reset** discards your changes).
+
+### Activation
+
+![OpenID Connect - activation](../../assets/administration/authentication/openid-activation.png)
+
+- <ImageCounter num={1} disableMargin /> **Enable OpenID Connect authentication**: enables or disables OpenID Connect authentication.
+- <ImageCounter num={2} disableMargin /> **Authentication mode**:
+  - **OpenID Connect only**: users can only log in through the identity provider.
+  - **Mixed**: users created manually in the monitoring interface (and not identified via OpenID Connect) can also log in
+    with their local credentials.
+
+:::tip[Keep access to the local admin account]
+
+While you set up the configuration, use the **Mixed** mode. This way you keep access to the local `admin` account in
+case of a misconfiguration.
+
+:::
+
+### Identity provider
+
+![OpenID Connect - identity provider](../../assets/administration/authentication/openid-identity-provider-blue.png)
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Base URL** (mandatory): the identity provider's base URL for the OpenID Connect endpoints.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Authorization endpoint** (mandatory): for example `/authorize`.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Token endpoint** (mandatory): for example `/token`.
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Client ID** (mandatory): the client ID of the application registered in the IdP.
+- <ImageCounter color="#1F5FA8" num={5} disableMargin /> **Client secret** (mandatory): the client secret. Click the eye icon to display it.
+- <ImageCounter color="#1F5FA8" num={6} disableMargin /> **Scopes**: the scopes requested from the identity provider, for example `openid`.
+  Depending on the IdP, several scopes may be required to retrieve the claim that identifies users; check the IdP's documentation.
+- <ImageCounter color="#1F5FA8" num={7} disableMargin /> **Login attribute path**: which of the variables returned by the
+  **Introspection token endpoint** or the **User information endpoint** is used as the user's login, for example `sub` or `email`.
+- <ImageCounter color="#1F5FA8" num={8} disableMargin /> **End session endpoint**: the logout endpoint, for example `/logout`.
+- <ImageCounter color="#1F5FA8" num={9} disableMargin /> **Redirect URL**: the URL to which the IdP redirects users after authentication.
+  See [Configure your identity provider](#configure-your-identity-provider-idp) for the expected value.
+
+At least one of the two following endpoints must be filled, depending on your identity provider:
+
+- <ImageCounter color="#1F5FA8" num={10} disableMargin /> **Introspection token endpoint**: for example `/introspect`.
+- <ImageCounter color="#1F5FA8" num={11} disableMargin /> **User information endpoint**: for example `/userinfo`.
+
+Additional options:
+
+- <ImageCounter color="#1F5FA8" num={12} disableMargin /> **Use basic authentication for token endpoint authentication**: the
+  `Authorization: Basic` method is used. Enable this option if your identity provider requires it.
+- <ImageCounter color="#1F5FA8" num={13} disableMargin /> **Disable verify peer**: disables the validation of the IdP's SSL certificate.
+
+:::warning
+
+Use **Disable verify peer** for test purposes only: the identity provider's certificate is not checked.
+
+:::
+
+:::note
+
+You can enter a full URL for an endpoint if its base differs from the **Base URL**. To understand authentication
+failures, enable **Authentication debug** in <Breadcrumb crumbs={["Administration", "Parameters", "Debug"]} />.
+
+:::
+
+### Authentication conditions
+
+![OpenID Connect - authentication conditions](../../assets/administration/authentication/openid-authentication-conditions-green.png)
+
+You can allow or block IP addresses. If you leave both fields empty, all IP addresses are allowed to access the interface.
+
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Trusted client addresses**: if you enter IP addresses here, only these
+  addresses are allowed to access the monitoring interface; all others are blocked.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Blacklist client addresses**: these IP addresses are blocked; all others are allowed.
+
+You can also define conditions that users must fulfill to log in, based on the data returned by the IdP:
+
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Enable conditions on identity provider**: enables the conditions.
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **Conditions attribute path**: the attribute whose value is checked.
+- <ImageCounter color="#2E7D32" num={5} disableMargin /> **Which endpoint does the conditions attribute path come from?**:
+  **Introspection endpoint**, **User information** or **Other** (a custom endpoint).
+- <ImageCounter color="#2E7D32" num={6} disableMargin /> **Condition value** (under **Define authorized conditions values**): the
+  authorized values. If you enter several values, all of them must be met. Users with other values cannot log in.
+
+<details>
+<summary>Example of authentication condition</summary>
+
+In this example, the **Conditions attribute path** is `status` and the authorized condition value is `activated`.
+If the **Introspection endpoint** returns the following response, the user is allowed to log in:
+
+```json
+{
+ "name": "OpenId Connect OIDC",
+ "given_name": "OpenId Connect",
+ "family_name": "OIDC",
+ "preferred_username": "oidc",
+ "email": "oidc@localhost",
+ "email_verified": false,
+ "status": "activated"
+}
+```
+
+Currently, only character string values can be used.
+
+</details>
+
+### Auto import users
+
+<Tabs groupId="sync">
+<TabItem value="Users automatic management" label="Automatic management">
+
+![OpenID Connect - auto import users](../../assets/administration/authentication/openid-auto-import-purple.png)
+
+If you turn on **Enable auto import**, users who log in for the first time are created in the monitoring configuration.
+
+:::info
+
+Turning this option on does **not** import all users of your infrastructure: users are only created when they log in for the first time.
+
+:::
+
+- <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Enable auto import**: enables or disables the automatic import of users. If it
+  is disabled, you have to [create each user manually](../../managing-users-contacts/create-users-manually.md) before they can log in.
+- <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Contact template**: the [contact template](../../managing-users-contacts/contact-templates.md)
+  applied to newly imported users. It defines, among others, the default configuration of the
+  [notifications](../../events-alerts/managing-notifications/configuring-notification.md).
+- <ImageCounter color="#6A1B9A" num={3} disableMargin /> **Email attribute path**: which variable returned by the IdP contains the user's email address.
+- <ImageCounter color="#6A1B9A" num={4} disableMargin /> **Fullname attribute path**: which variable returned by the IdP contains the user's full name.
+
+</TabItem>
+<TabItem value="Users manual management" label="Manual management">
+
+On the <Breadcrumb crumbs={["Configuration", "Users", "Contacts / Users"]} /> page,
+[create the users](../../managing-users-contacts/create-users-manually.md) that will log in using OpenID Connect.
+Their **Alias / Login** must match the value of the **Login attribute path**.
+
+</TabItem>
+</Tabs>
+
+### Roles mapping
+
+<Tabs groupId="sync">
+<TabItem value="Role automatic management" label="Automatic management">
+
+![OpenID Connect - roles mapping](../../assets/administration/authentication/openid-roles-mapping-orange.png)
+
+If you turn on **Enable automatic management**, users who log in are automatically
+[granted rights](../../managing-users-contacts/acl.md): they are linked to
+[access groups](../../managing-users-contacts/acl.md#creating-an-access-group) according to the rules you define.
+
+- <ImageCounter color="#B45309" num={1} disableMargin /> **Enable automatic management**: enables the automatic assignment of access groups.
+- <ImageCounter color="#B45309" num={2} disableMargin /> **Apply only first role**: if several roles are found for a user, only the first
+  one is applied. If the option is turned off, all roles are applied.
+- <ImageCounter color="#B45309" num={3} disableMargin /> **Roles attribute path**: the attribute that contains the user's roles.
+- <ImageCounter color="#B45309" num={4} disableMargin /> **Which endpoint does the roles attribute path come from?**:
+  **Introspection endpoint**, **User information** or **Other**.
+- <ImageCounter color="#B45309" num={5} disableMargin /> **Role value** and <ImageCounter color="#B45309" num={6} disableMargin /> **ACL access group**:
+  under **Define the relation between roles and ACL access groups**, match each role value returned by the IdP with the
+  access group the user must belong to.
+
+<details>
+<summary>Example of roles mapping</summary>
+
+The **Introspection endpoint** returns the following response and **Apply only first role** is enabled. The
+**Roles attribute path** is `realm_access.roles`, and a relation is defined between the role value `ivertix-editor`
+and an access group of the monitoring interface:
+
+```json
+{
+ "realm_access": {
+  "roles": ["ivertix-editor", "ivertix-admin", "ivertix-user"]
+ }
+}
+```
+
+</details>
+
+:::note
+
+Each time the user logs in, the authorizations are reinitialized to take into account any new information from the identity provider.
+
+:::
+
+</TabItem>
+<TabItem value="Role manual management" label="Manual management">
+
+If you turn off **Enable automatic management**, you have to [grant rights](../../managing-users-contacts/acl.md)
+manually by linking users to [access groups](../../managing-users-contacts/acl.md#creating-an-access-group).
+
+</TabItem>
+</Tabs>
+
+### Groups mapping
+
+<Tabs groupId="sync">
+<TabItem value="Groups automatic management" label="Automatic management">
+
+![OpenID Connect - groups mapping](../../assets/administration/authentication/openid-groups-mapping-teal.png)
+
+If you turn on **Enable automatic management**, users who log in are attached to the
+[contact groups](../../managing-users-contacts/contact-groups.md) you define.
+
+- <ImageCounter color="#00796B" num={1} disableMargin /> **Enable automatic management**: enables the automatic assignment of contact groups.
+- <ImageCounter color="#00796B" num={2} disableMargin /> **Groups attribute path**: the attribute that contains the user's groups.
+- <ImageCounter color="#00796B" num={3} disableMargin /> **Which endpoint does the groups attribute path come from?**:
+  **Introspection endpoint**, **User information** or **Other**.
+- <ImageCounter color="#00796B" num={4} disableMargin /> **Group value** and <ImageCounter color="#00796B" num={5} disableMargin /> **Contact group**:
+  under **Define the relation between groups and contact groups**, match each group value returned by the IdP with a
+  contact group of the monitoring interface.
+
+<details>
+<summary>Example of groups mapping</summary>
+
+If the **Introspection endpoint** returns the following response, the **Groups attribute path** is `groups`. You can
+then define a relation between the value `Windows` and one contact group, between `Linux` and another contact group, etc.
+
+```json
+{
+ "groups": ["Windows", "Linux", "DBA"]
+}
+```
+
+</details>
+
+:::note
+
+Each time the user logs in, the contact groups are reinitialized to take into account any new information from the identity provider.
+
+:::
+
+</TabItem>
+<TabItem value="Groups manual management" label="Manual management">
+
+If you turn off **Enable automatic management**, you have to manage the relations between contacts and
+[contact groups](../../managing-users-contacts/contact-groups.md) manually.
+
+</TabItem>
+</Tabs>
+
+## Configure your identity provider (IdP)
+
+Register the i-Vertix monitoring application in your IdP so that it uses the OpenID Connect protocol to authenticate
+your users, and authorize the following **redirect URI** to forward connected users to the monitoring interface:
+
+```shell
+{protocol}://{server}:{port}/centreon/authentication/providers/configurations/openid
+```
+
+:::note
+
+Replace `{protocol}`, `{server}` and `{port}` with the URI used to access your monitoring server.
+For example: `https://i-vertix.domain.net/centreon/authentication/providers/configurations/openid`
+
+:::
+
+## Examples of configuration
+
+<Tabs groupId="sync">
+<TabItem value="Microsoft Azure AD" label="Microsoft Azure AD">
+
+Here is an example configuration for Microsoft Azure Active Directory:
+
+| Fields                    | Values                                                      |
+| ------------------------- | ----------------------------------------------------------- |
+| Base Url                  | `https://login.microsoftonline.com/${tenantId}/oauth2/v2.0` |
+| Authorization Endpoint    | `/authorize`                                                |
+| Token Endpoint            | `/token`                                                    |
+| User Information Endpoint | `https://graph.microsoft.com/oidc/userinfo`                 |
+| End Session Endpoint      |                                                             |
+| Scope                     | `openid`                                                    |
+| Login attribute path       | `email`                                                     |
+| Client ID                 | `${clientId}`                                               |
+| Client Secret             | `${clientSecret}`                                           |
+
+Replace `${tenantId}`, `${clientId}` and `${clientSecret}` with your own values.
+
+</TabItem>
+<TabItem value="Okta" label="Okta">
+
+Here is an example configuration for Okta:
+
+| Fields                       | Values                              |
+| ---------------------------- | ----------------------------------- |
+| Base Url                     | `https://${theIdPdomain}/oauth2/v1` |
+| Authorization Endpoint       | `/authorize`                        |
+| Token Endpoint               | `/token`                            |
+| Introspection Token Endpoint | `/introspect`                       |
+| User Information Endpoint    | `/userinfo`                         |
+| End Session Endpoint         | `/logout`                           |
+| Scope                        | `profile openid`                    |
+| Login attribute path          | `username`                          |
+| Client ID                    | `${clientId}`                       |
+| Client Secret                | `${clientSecret}`                   |
+
+Replace `${theIdPdomain}`, `${clientId}` and `${clientSecret}` with your own values.
+
+</TabItem>
+<TabItem value="Keycloak" label="Keycloak">
+
+Here is an example configuration for Keycloak:
+
+| Fields                       | Values                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Base Url                     | `https://${theIdPdomain}:8080/auth/realms/master/protocol/openid-connect` |
+| Authorization Endpoint       | `/auth`                                                                   |
+| Token Endpoint               | `/token`                                                                  |
+| Introspection Token Endpoint | `/token/introspect`                                                       |
+| User Information Endpoint    |                                                                           |
+| End Session Endpoint         | `/logout`                                                                 |
+| Scope                        | `openid`                                                                  |
+| Login attribute path          | `email`                                                                   |
+| Client ID                    | `${clientId}`                                                             |
+| Client Secret                | `${clientSecret}`                                                         |
+
+Replace `${theIdPdomain}`, `${clientId}` and `${clientSecret}` with your own values.
+
+</TabItem>
+<TabItem value="LemonLDAP::NG" label="LemonLDAP::NG">
+
+Here is an example configuration for LemonLDAP::NG:
+
+| Fields                       | Values                           |
+| ---------------------------- | -------------------------------- |
+| Base Url                     | `http://auth.example.com/oauth2` |
+| Authorization Endpoint       | `/authorize`                     |
+| Token Endpoint               | `/token`                         |
+| Introspection Token Endpoint | `/introspect`                    |
+| User Information Endpoint    | `/userinfo`                      |
+| End Session Endpoint         |                                  |
+| Scope                        | `openid`                         |
+| Login attribute path          | `email`                          |
+| Client ID                    | `${clientId}`                    |
+| Client Secret                | `${clientSecret}`                |
+
+Replace `auth.example.com`, `${clientId}` and `${clientSecret}` with your own values.
+
+</TabItem>
+<TabItem value="Others" label="Others">
+
+Most of the service providers have one URL presenting the configuration parameters configuration as defined by
+[the protocol](https://openid.net/specs/openid-connect-discovery-1_0#ProviderConfig).
+
+```json
+{
+ "issuer": "https://server.example.com",
+ "authorization_endpoint": "https://server.example.com/connect/authorize",
+ "token_endpoint": "https://server.example.com/connect/token",
+ "token_endpoint_auth_methods_supported": ["client_secret_basic", "private_key_jwt"],
+ "token_endpoint_auth_signing_alg_values_supported": ["RS256", "ES256"],
+ "userinfo_endpoint": "https://server.example.com/connect/userinfo",
+ "check_session_iframe": "https://server.example.com/connect/check_session",
+ "end_session_endpoint": "https://server.example.com/connect/end_session",
+ "jwks_uri": "https://server.example.com/jwks.json",
+ "registration_endpoint": "https://server.example.com/connect/register",
+ "scopes_supported": ["openid", "profile", "email", "address", "phone", "offline_access"],
+ "response_types_supported": ["code", "code id_token", "id_token", "token id_token"],
+ "acr_values_supported": ["urn:mace:incommon:iap:silver", "urn:mace:incommon:iap:bronze"],
+ "subject_types_supported": ["public", "pairwise"],
+ "userinfo_signing_alg_values_supported": ["RS256", "ES256", "HS256"],
+ "userinfo_encryption_alg_values_supported": ["RSA1_5", "A128KW"],
+ "userinfo_encryption_enc_values_supported": ["A128CBC-HS256", "A128GCM"],
+ "id_token_signing_alg_values_supported": ["RS256", "ES256", "HS256"],
+ "id_token_encryption_alg_values_supported": ["RSA1_5", "A128KW"],
+ "id_token_encryption_enc_values_supported": ["A128CBC-HS256", "A128GCM"],
+ "request_object_signing_alg_values_supported": ["none", "RS256", "ES256"],
+ "display_values_supported": ["page", "popup"],
+ "claim_types_supported": ["normal", "distributed"],
+ "claims_supported": ["sub", "iss", "auth_time", "acr",
+  "name", "given_name", "family_name", "nickname",
+  "profile", "picture", "website",
+  "email", "email_verified", "locale", "zoneinfo",
+  "http://example.info/claims/groups"
+ ],
+ "claims_parameter_supported": true,
+ "service_documentation": "http://server.example.com/connect/service_documentation",
+ "ui_locales_supported": ["en-US", "en-GB", "en-CA", "fr-FR", "fr-CA"]
+}
+```
+
+Retrieve the following parameters to configure your i-Vertix IT Monitoring:
+
+- issuer (Base Url)
+- authorization_endpoint
+- token_endpoint
+- userinfo_endpoint
+- end_session_endpoint
+- scopes_supported
+- claims_supported (Login attribute path)
+
+</TabItem>
+</Tabs>

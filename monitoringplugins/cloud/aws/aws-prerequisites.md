@@ -3,7 +3,7 @@ title: "AWS Prerequisites"
 ---
 
 The AWS plugin packs retrieve their data through the AWS API (metrics from *Amazon CloudWatch*). To monitor AWS resources
-(and to use the [AWS cloud discovery](/monitoring/monitoring-resources/discovery/common-discovery#aws)), you need a
+(and to use the [AWS cloud discovery](/monitoring/monitoring-resources/discovery/cloud-discovery/cloud-discovery-prerequisites#aws)), you need a
 dedicated AWS user, which provides the following credentials:
 
 * Access Key ID

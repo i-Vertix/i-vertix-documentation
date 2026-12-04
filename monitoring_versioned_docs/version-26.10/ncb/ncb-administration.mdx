@@ -1,0 +1,126 @@
+---
+id: ncb-administration
+title: Administration
+---
+
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
+
+<Breadcrumb crumbs={["Administration", "Additional Modules", "NCB"]} />
+
+On this page an administrator configures the backup service itself, the retention of events and configuration versions,
+the integration of NCB into the monitoring, and can inspect the logs of the backup service.
+
+![NCB administration](../assets/ncb/ncb-administration-overview.png)
+
+The page contains two forms, each with its own `Save` and `Reset` buttons:
+
+- the **backup engine settings** ([Retention](#retention) and [Network Configuration Backup engine](#network-configuration-backup-engine)) at the top,
+- the [Monitoring integration](#monitoring-integration) settings below.
+
+:::warning[Restart the backup service]
+
+Changes in the *Network Configuration Backup engine* section are only applied after the backup service has been restarted.
+Enable <ImageCounter num={8} disableMargin /> **Restart service on save** before clicking `Save` to restart the service automatically.
+
+Restarting the service triggers a backup of all configured devices.
+
+:::
+
+## Retention
+
+<ImageCounter num={1} disableMargin /> *Retention* section of the page.
+
+- <ImageCounter num={2} disableMargin /> **Events**: retention time for the backup service events (from `1d` to `12m`).
+  Every event older than the selected period is periodically discarded and is no longer available in the [event logs](./ncb-events.mdx).
+  **The configuration versions themselves are not affected.**
+- <ImageCounter num={3} disableMargin /> **Versions to keep**: number of configuration versions (newest first) that are kept for each device
+  and are available for viewing and comparing in [Configuration Versions](./ncb-view-configuration.mdx).
+  This setting does not depend on time. Increase it if the configuration of your network devices changes often, e.g. because of automated mechanisms.
+
+## Network Configuration Backup engine
+
+<ImageCounter num={4} disableMargin /> *Network Configuration Backup engine* section of the page.
+
+The badge next to the title shows the current state of the backup service (e.g. *Active* or *Inactive*).
+
+| Setting | Description |
+| ------- | ----------- |
+| **Backup interval** | Interval of the backup job, from `1h` to `1m` (one month) |
+| **Command Timeout** | Maximum time to wait for a single operation while fetching the configuration |
+| **Timeout** | Maximum total time allowed for the entire fetch job |
+| **Retries** | Number of attempts to retrieve the configuration before the job finishes with an error |
+| **Remove secrets** | Strips secrets from configurations before storing them |
+
+## Monitoring integration
+
+<ImageCounter num={9} disableMargin /> *Monitoring integration* section of the page.
+
+These settings connect NCB with the monitoring. They are saved with the `Save` button next to the *Monitoring integration* title.
+
+### Host timeline comments
+
+<ImageCounter num={10} disableMargin /> *Host timeline comments* section of the page.
+
+- **Post config changes to host timeline**: adds a comment to the host in the monitoring timeline whenever a backup detects a configuration change.
+- **Centreon URL**: used to make the link in the host comment clickable. When empty, the comment contains a relative link.
+  Click `Use current URL` to fill in the URL you are currently using to access the monitoring interface.
+- **Ignore changed lines matching**: one regular expression per line. Changed lines matching any of these patterns are not counted.
+  If all changed lines are ignored, no comment is posted.
+
+:::tip
+
+Use *Ignore changed lines matching* to suppress comments for changes you are not interested in,
+for example lines containing timestamps or counters that change on every backup.
+
+:::
+
+### Backup health service
+
+<ImageCounter num={11} disableMargin /> *Backup health service* section of the page.
+
+A passive service on each device host that reports how old the latest successful backup is.
+To use it, attach the service template **NCB-Backup** to the device hosts.
+
+- **Warning (hours)** / **Critical (hours)**: age of the latest successful backup at which the service turns WARNING or CRITICAL.
+  The critical threshold must be greater than or equal to the warning threshold.
+  Override the thresholds per device with the service macros `NCB_WARNING_HOURS` and `NCB_CRITICAL_HOURS`.
+- **Unplanned change warning (hours)**: a configuration change detected outside a host downtime sets the service to WARNING for this many hours.
+  `0` turns this off.
+
+:::info
+
+Changes to the host configuration (attaching the **NCB-Backup** service template) only take effect after
+the configuration has been exported to the pollers.
+
+:::
+
+### Automatic backups
+
+<ImageCounter num={12} disableMargin /> *Automatic backups* section of the page.
+
+Trigger a backup outside the regular interval, so configuration changes are detected sooner.
+
+- **Back up device when a host or interface alert fires**: a monitoring alert triggers a backup of the affected device.
+  - **Service name pattern**: regular expression. Service alerts whose description matches trigger a backup.
+    Host alerts always do. Leave empty to react to host alerts only.
+- **Back up device on config-change syslog message**: a config-change syslog message sent by the device triggers a backup.
+  This requires remote syslog reception to be enabled in rsyslog.
+- **Cooldown between triggered backups (minutes)**: minimum time between two triggered backups of the same device.
+
+## Backup engine logs
+
+At the bottom of the page you find a graphical representation of the logs generated by the backup service.
+
+- Pause/resume the live log stream and refresh it using the buttons on the left.
+- <ImageCounter num={5} disableMargin /> Filter the logs by content.
+- <ImageCounter num={6} disableMargin /> Filter the logs by severity (`info`, `warn`, `error`, `fatal`, `debug`).
+- Enable **Auto-scroll** to always follow the newest log entries.
+- <ImageCounter num={7} disableMargin /> Download the raw logs for local inspection or archival.
+
+:::tip
+
+The [event logs](./ncb-events.mdx) show the result of every backup attempt per device.
+If you notice an error related to the backup service itself rather than to a single device, check these logs.
+
+:::

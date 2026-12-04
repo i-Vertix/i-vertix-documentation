@@ -3,7 +3,7 @@ title: "Azure Prerequisites"
 ---
 
 The Azure plugin packs retrieve their data through the Azure Rest API. To monitor Azure resources (and to use the
-[Azure cloud discovery](/monitoring/monitoring-resources/discovery/common-discovery#azure)), you need an *Application* in Azure,
+[Azure cloud discovery](/monitoring/monitoring-resources/discovery/cloud-discovery/cloud-discovery-prerequisites#azure)), you need an *Application* in Azure,
 which provides the following credentials:
 
 * Subscription ID

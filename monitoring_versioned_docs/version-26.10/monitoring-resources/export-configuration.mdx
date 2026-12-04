@@ -1,0 +1,96 @@
+---
+id: export-configuration
+title: Export the configuration
+---
+
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
+
+Changes made in the **Configuration** menu (hosts, services, templates, commands, groups, ...) are stored in the
+database of the central server, but the monitoring engines of the pollers only use them once the configuration has
+been **exported**. Exporting generates the configuration files of the engines, copies them to the pollers and reloads
+the engines.
+
+Export the configuration after every configuration change, including after discovery jobs (Host Discovery, Network
+Topology Discovery, VMware Discovery, Cisco Meraki Discovery, ...) have created new hosts or services.
+
+## Find the pollers with pending changes
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Pollers"]} />.
+
+![Pollers list](../assets/export-configuration/pollers-list-conf-changed.png)
+
+- <ImageCounter num={1} disableMargin /> select the poller(s) to export.
+- <ImageCounter num={2} disableMargin /> **Conf Changed**: **YES** means that the configuration of hosts, services,
+  host groups or service groups monitored by this poller was changed and the changes are not yet active.
+- <ImageCounter num={3} disableMargin /> in this example, the **Central** poller has pending changes.
+- <ImageCounter num={4} disableMargin /> **Export configuration**: opens the export page for the selected pollers.
+
+:::note
+
+The **Conf Changed** indicator only takes services, service groups, hosts and host groups into account. A change made
+to a template, a command or a time period is not detected: export the configuration of the affected pollers anyway.
+
+:::
+
+## Export the configuration
+
+1. Select the poller(s) in the list and click **Export configuration**, or navigate directly to
+   <Breadcrumb crumbs={["Configuration", "Pollers", "Export configuration"]} />.
+2. Check the following actions:
+
+   ![Export configuration](../assets/export-configuration/export-configuration-form-blue.png)
+
+   - <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Pollers**: the pollers to export (pre-filled when you come from the list).
+   - <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Generate Configuration Files**: generates the configuration files of the
+     monitoring engine on the central server.
+   - <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Run monitoring engine debug (-v)**: checks the generated configuration and
+     shows detailed information about errors and warnings.
+   - <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Move Export Files**: copies the generated files to the pollers.
+   - <ImageCounter color="#1F5FA8" num={5} disableMargin /> **Restart Monitoring Engine**, with the <ImageCounter color="#1F5FA8" num={6} disableMargin />
+     **Method** **Reload**: reloads the engines so that they use the new configuration.
+   - <ImageCounter color="#1F5FA8" num={7} disableMargin /> **Post generation command**: runs the post generation command defined for
+     the poller, if any.
+
+3. Click <ImageCounter color="#1F5FA8" num={8} disableMargin /> **Export**.
+
+The progress bar and the result below the form report any problem that occurred during the export. If all steps are
+**OK**, the new configuration is active on the selected pollers.
+
+![Export result](../assets/export-configuration/export.png)
+
+:::warning[Errors during the export]
+
+If the debug step reports errors, the configuration is not valid and the engine would refuse it. Fix the reported
+objects and export again. Warnings do not block the export but should be reviewed.
+
+:::
+
+:::tip
+
+Use the **Reload** method for daily changes: the engine keeps running and no check is lost. Use **Restart** only when
+required, for example after a [Plugin Store upgrade](./plugin-packs.mdx#updatingupgrading-the-plugin-store).
+
+:::
+
+## Quick export of all pollers
+
+Administrators, and users with the [appropriate rights](#activate-the-quick-export), can use a quick export button in
+the page header to export the configuration of **all** pollers at once.
+
+![Quick export](../assets/export-configuration/quick-export.png)
+
+:::warning
+
+Do **not** use the quick export if you have a large number of pollers.
+
+It is also not suitable for MSP systems when you are logged in as an administrator.
+
+:::
+
+### Activate the quick export
+
+To make the quick export available to a **non-administrator** user, give them the
+[**Deploy Configuration**](../managing-users-contacts/acl.md#poller-configuration-actions--poller-management) permission
+and the [**Display Top Counter Pollers Statistics**](../managing-users-contacts/acl.md#global-functionalities-access)
+permission in their ACLs.
