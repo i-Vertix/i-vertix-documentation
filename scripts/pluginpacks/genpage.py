@@ -172,8 +172,9 @@ class Page:
         self.undescribed = set()  # metrics without an entry in metric-descriptions.json
 
     def used(self, macro, scope, command_names):
-        """True if one of the commands passes the macro (unknown commands count as using it)."""
-        lines = [self.command_lines[n] for n in command_names if n in self.command_lines]
+        """True if one of the commands passes the macro (unknown commands count as using it); event handler commands
+        (evt-handler-*) do not count, see event_handler_use."""
+        lines = [self.command_lines[n] for n in command_names if n in self.command_lines and not n.startswith('evt-handler')]
         if not lines:
             return True
         return any(f'$_{scope}{bare(macro["name"])}$' in line for line in lines)
@@ -192,15 +193,23 @@ class Page:
                     return text
         return FREE_MACROS.get(bare(macro['name']))
 
+    def event_handler_use(self, macro, scope):
+        """True if a self-healing event handler command of the pack (evt-handler-*) passes the macro."""
+        return any(n.startswith('evt-handler') and f'$_{scope}{bare(macro["name"])}$' in line
+                   for n, line in self.command_lines.items())
+
     def macro_table(self, macros, scope, command_names):
         rows = ['| Macro | Default value | Description |', '|-------|---------------|-------------|']
         for m in macros:
             used = self.used(m, scope, command_names)
-            if not used and m.get('defined_on') == 'command':
+            handler = self.event_handler_use(m, scope)
+            if not used and not handler and m.get('defined_on') == 'command':
                 continue  # stale macro definition of a command that its command line no longer uses
             default = '*(password)*' if m['is_password'] else code(m['default_value'])
             desc = cell(self.describe(m, scope, command_names))
-            if not used:
+            if handler and not used:
+                desc = (desc + ' ' if desc else '') + '*(used by the self-healing event handler)*'
+            elif not used:
                 desc = (desc + ' ' if desc else '') + '*(not used by the check command)*'
             rows.append(f"| `{bare(m['name'])}` | {default} | {desc} |")
         return nowrap_table(rows)
@@ -352,10 +361,13 @@ class Page:
                 info.append('Parent template: ' + ', '.join(f'`{p}`' for p in h['parent_templates']))
             if info:
                 lines += [' · '.join(info), '']
-            # host macros are passed by the commands of the linked service templates
+            # host macros are passed by the commands of the linked service templates first (for the macro
+            # descriptions), but count as used when any command of the pack passes them: the checks are often
+            # assigned to the pack directly, not to the host template (AWS Cloudwatch: NAMESPACE)
             host_cmds = [h['check_command']] if h['check_command'] else []
             host_cmds += [self.stpls[s['name']]['check_command'] for s in h['service_templates']
                           if s['name'] in self.stpls and self.stpls[s['name']]['check_command']]
+            host_cmds += [n for n in self.command_lines if n not in host_cmds]
             lines += [DETAILS_OPEN, f'<summary>Macros ({len(h["macros"])})</summary>', '',
                       self.macro_table(h['macros'], 'HOST', host_cmds), '']
             if any(m['defined_on'] == 'command' for m in h['macros']):
