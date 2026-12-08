@@ -17,6 +17,31 @@ const db = await load("db.js");
 export const { resolveVersion, listVersions, listPluginPacks, getReleaseNotes } = queries;
 export const closeDb = () => db.pool.end();
 
+// sentence that portal-doc-links.sql appends to the pack descriptions in the portal
+const DOC_LINK = /\s*For more information, see the <a href="[^"]*"[^>]*>[^<]*<\/a>\.\s*$/;
+const withoutDocLink = (text) => (text ?? "").replace(DOC_LINK, "").trim();
+
+async function description(uniqueId, versionId) {
+    const [row] = await db.query(
+        "SELECT description FROM plugin_pack WHERE unique_id = ? AND version_id = ?", [uniqueId, versionId]);
+    return row?.description;
+}
+
+/** Drops "Description updated" from the changelog where only the link to these docs was added or changed. */
+async function dropDocLinkOnlyDescriptionChanges(uniqueId, changelog) {
+    for (const entry of changelog.entries) {
+        const i = entry.changes.findIndex((c) => c.object === "plugin_pack" && c.change === "Description updated");
+        if (i < 0) continue;
+        const [prev] = await db.query(
+            `SELECT MAX(v.id) AS id FROM version v JOIN plugin_pack p ON p.version_id = v.id AND p.unique_id = ?
+             WHERE v.id < ? AND v.status = 'published'`, [uniqueId, entry.version.id]);
+        if (prev?.id == null) continue;
+        if (withoutDocLink(await description(uniqueId, prev.id)) === withoutDocLink(await description(uniqueId, entry.version.id)))
+            entry.changes.splice(i, 1);
+    }
+    changelog.entries = changelog.entries.filter((e) => e.changes.length);
+}
+
 /** get_plugin_pack JSON of one pack (all sections) plus its changelog up to `version` under "changelog". */
 export async function fetchPack(ref, version) {
     const pack = await queries.getPluginPack(
@@ -27,6 +52,7 @@ export async function fetchPack(ref, version) {
     // changelog of the published releases up to the requested one
     const changelog = await getPluginPackChangelog(pack.unique_id, { includeOpen: version.status === "open" });
     changelog.entries = changelog.entries.filter((e) => e.version.id <= version.id);
+    await dropDocLinkOnlyDescriptionChanges(pack.unique_id, changelog);
     const [oldest] = await db.query("SELECT id, plugin_version, config_version FROM version ORDER BY id LIMIT 1");
     return { ...pack, changelog: { ...changelog, oldest_version: oldest } };
 }

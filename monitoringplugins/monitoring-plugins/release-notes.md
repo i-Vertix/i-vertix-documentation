@@ -8,7 +8,7 @@ On this page, you can find the release notes of all published *Plugin Store* ver
 Each version is labeled as `<plugin version> - <configuration version>`, as shown in the *Version Overview* of the *Plugin Store*. For the update and upgrade procedure, see [Updating/Upgrading the Plugin Store](/monitoring/monitoring-resources/plugin-packs#updatingupgrading-the-plugin-store).
 
 <details open>
-<summary><h3 id="20261100-20261207-devel">20261100 - 20261207-devel</h3></summary>
+<summary><h3 id="20261100-20261207">20261100 - 20261207</h3></summary>
 
 #### News
 
