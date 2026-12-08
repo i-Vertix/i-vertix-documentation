@@ -43,7 +43,7 @@ See [AWS Prerequisites](/monitoringplugins/cloud/aws/aws-prerequisites) for a st
 | `AWS-SECRET-KEY` | *(password)* | Set AWS secret key. |
 | `AWS-ACCESS-KEY` |  | Set AWS access key. |
 | `REGION` |  | Set the region name (required). |
-| `STREAM-NAME` |  |  |
+| `STREAM-NAME` |  | Set the stream name (required) (can be defined multiple times). |
 
 </div>
 
@@ -140,13 +140,13 @@ These service templates are linked to the host template: the services are create
 | Macro | Default value | Description |
 |-------|---------------|-------------|
 | `CRITICAL-INCOMING-RECORDS` |  | Critical threshold incoming records |
-| `CRITICAL-INCOMING-VOLUME` |  | Critical threshold incoming volume |
+| `CRITICAL-INCOMING-BYTES` |  | Critical threshold incoming volume |
 | `CRITICAL-OUTGOING-RECORDS` |  | Critical threshold outgoing records |
-| `CRITICAL-OUTGOING-VOLUME` |  | Critical threshold outgoing volume |
+| `CRITICAL-OUTGOING-BYTES` |  | Critical threshold outgoing volume |
 | `WARNING-INCOMING-RECORDS` |  | Warning threshold incoming records |
-| `WARNING-INCOMING-VOLUME` |  | Warning threshold incoming volume |
+| `WARNING-INCOMING-BYTES` |  | Warning threshold incoming volume |
 | `WARNING-OUTGOING-RECORDS` |  | Warning threshold outgoing records |
-| `WARNING-OUTGOING-VOLUME` |  | Warning threshold outgoing volume |
+| `WARNING-OUTGOING-BYTES` |  | Warning threshold outgoing volume |
 
 </div>
 
@@ -156,13 +156,10 @@ These service templates are linked to the host template: the services are create
 
 | Metric | Unit | Description | Threshold macros |
 |--------|------|-------------|------------------|
-| `kinesis.stream.records.get.iteratorage.milliseconds` | `ms` | Age of the iterator for retrieved records |  |
-| `kinesis.stream.records.get.volume.bytes` | `B` | Data volume of retrieved records |  |
-| `kinesis.stream.records.get.latency.milliseconds` | `ms` | Latency of retrieving records |  |
-| `kinesis.stream.records.get.success.count` |  | Successful record retrievals |  |
-| `kinesis.stream.records.put.latency.milliseconds` | `ms` | Latency of putting records |  |
-| `kinesis.stream.records.put.volume.bytes` | `B` | Data volume of put records |  |
-| `kinesis.stream.records.put.success.count` |  | Successful record puts |  |
+| `kinesis.stream.incoming.volume.bytes` | `B` | Data volume written to the stream |  |
+| `kinesis.stream.incoming.records.count` |  | Records written to the stream | `WARNING-INCOMING-RECORDS`, `CRITICAL-INCOMING-RECORDS` |
+| `kinesis.stream.outgoing.volume.bytes` | `B` | Data volume read from the stream |  |
+| `kinesis.stream.outgoing.records.count` |  | Records read from the stream | `WARNING-OUTGOING-RECORDS`, `CRITICAL-OUTGOING-RECORDS` |
 
 </div>
 
@@ -207,6 +204,30 @@ These service templates are linked to the host template: the services are create
 Changes of the plugin pack per release, compared with the previous release.
 
 <details className="plugin-pack-details" open>
+<summary>20261100 - 20261207-devel</summary>
+
+- Command `cloud-aws-kinesis-streams`
+    - Option `--mode` changed from `--mode=records-stats` to `--mode=streams`
+    - Option `--warning-incoming-bytes=$_SERVICEWARNING-INCOMING-BYTES$` added
+    - Option `--warning-outgoing-bytes=$_SERVICEWARNING-OUTGOING-BYTES$` added
+    - Option `--critical-incoming-bytes=$_SERVICECRITICAL-INCOMING-BYTES$` added
+    - Option `--critical-outgoing-bytes=$_SERVICECRITICAL-OUTGOING-BYTES$` added
+    - Option `--warning-incoming-volume=$_SERVICEWARNING-INCOMING-VOLUME$` removed
+    - Option `--warning-outgoing-volume=$_SERVICEWARNING-OUTGOING-VOLUME$` removed
+    - Option `--critical-incoming-volume=$_SERVICECRITICAL-INCOMING-VOLUME$` removed
+    - Option `--critical-outgoing-volume=$_SERVICECRITICAL-OUTGOING-VOLUME$` removed
+    - Macro `CRITICAL-INCOMING-BYTES` added
+    - Macro `CRITICAL-OUTGOING-BYTES` added
+    - Macro `WARNING-INCOMING-BYTES` added
+    - Macro `WARNING-OUTGOING-BYTES` added
+    - Macro `CRITICAL-INCOMING-VOLUME` removed
+    - Macro `CRITICAL-OUTGOING-VOLUME` removed
+    - Macro `WARNING-INCOMING-VOLUME` removed
+    - Macro `WARNING-OUTGOING-VOLUME` removed
+
+</details>
+
+<details className="plugin-pack-details">
 <summary>20230810 - 20231011</summary>
 
 - Command `cloud-aws-kinesis-records-stats`

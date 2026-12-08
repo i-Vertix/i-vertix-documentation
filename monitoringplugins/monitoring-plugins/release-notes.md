@@ -8,6 +8,38 @@ On this page, you can find the release notes of all published *Plugin Store* ver
 Each version is labeled as `<plugin version> - <configuration version>`, as shown in the *Version Overview* of the *Plugin Store*. For the update and upgrade procedure, see [Updating/Upgrading the Plugin Store](/monitoring/monitoring-resources/plugin-packs#updatingupgrading-the-plugin-store).
 
 <details open>
+<summary><h3 id="20261100-20261207-devel">20261100 - 20261207-devel</h3></summary>
+
+#### News
+
+* Aruba Instant On Switches
+* AWS Cloudwatch Logs
+* Cisco standard network devices: add new mode Port Security
+* Mikrotik network devices: add new mode SFP ports
+* Proxmox Backup Server
+* Zerto Virtual Manager
+* Windows WinRM: add list-certificates mode
+
+#### Enhancements
+
+* Lenovo XCC: add raidcontroller to components
+* Windows WinRM: compatibility with *CbtHardeningLevel\=Strict* flag
+
+#### Fixes
+
+* AWS Kinesis: Kinesis - Streams now uses the correct streams mode with corresponding thresholds
+* Palo Alto - List interfaces: remove double / in plugin path
+* Azure Public IP - cloud discovery job template: the template rule now uses the correct host template
+* Windows WinRM certificates: skip certificate stores that cannot be opened
+
+#### i-Vertix agent
+
+* download [i-Vertix Agent x64 28.1 - 20261100](https://i-vertix-downloads.s3.eu-west-1.amazonaws.com/i-Vertix+agent/mon/iVertix-NSClient-0.28.1-20261100-x64.exe)
+* download [i-Vertix Agent x86 28.1 - 20261100](https://i-vertix-downloads.s3.eu-west-1.amazonaws.com/i-Vertix+agent/mon/iVertix-NSClient-0.28.1-20261100-Win32.exe)
+
+</details>
+
+<details>
 <summary><h3 id="20261000-20261116">20261000 - 20261116</h3></summary>
 
 #### News

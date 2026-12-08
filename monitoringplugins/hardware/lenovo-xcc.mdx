@@ -35,12 +35,12 @@ The plugin pack provides these checks:
 |-------|---------------|-------------|
 | `SNMPVERSION` |  | SNMP version |
 | `SNMPCOMMUNITY` |  | SNMP community |
-| `SNMPUSERNAME` |  | SNMP v3 only: User name (`securityName`). |
-| `SNMPAUTH-PASSPHRASE` |  | SNMP v3 only: Pass phrase hashed using the authentication protocol defined in the --authprotocol option. |
-| `SNMPAUTH-PROTOCOL` |  | SNMP v3 only: Authentication protocol: MD5\|SHA. Since net-snmp 5.9.1: SHA224\|SHA256\|SHA384\|SHA512. |
-| `SNMPPRIV-PASSPHRASE` |  | SNMP v3 only: Privacy pass phrase (`privPassword`) to encrypt messages using the protocol defined in the --privprotocol option. |
-| `SNMPPRIV-PROTOCOL` |  | SNMP v3 only: Privacy protocol (`privProtocol`) used to encrypt messages. Supported protocols are: DES\|AES and since net-snmp 5.9.1: AES192\|AES192C\|AES256\|AES256C. |
-| `SNMPTIMEOUT` |  | Time to wait before sending the request again if no reply has been received, in seconds (default: 1). See also --snmp-retries. |
+| `SNMPUSERNAME` |  | Identifier used in SNMPv3 for authentication. |
+| `SNMPAUTH-PASSPHRASE` |  | Authentication password used in SNMPv3 for secure communication. |
+| `SNMPAUTH-PROTOCOL` |  | Authentication protocol used in SNMPv3 for securing communication (MD5, SHA). |
+| `SNMPPRIV-PASSPHRASE` |  | Encryption password used in SNMPv3 to secure data transmission. |
+| `SNMPPRIV-PROTOCOL` |  | Encryption protocol used in SNMPv3 to protect data confidentiality. |
+| `SNMPTIMEOUT` |  | Duration that an SNMP manager waits for a response (in seconds). |
 
 </div>
 
@@ -88,10 +88,10 @@ These service templates are linked to the host template: the services are create
 
 | Macro | Default value | Description |
 |-------|---------------|-------------|
-| `COMPONENT` |  | Which component to check (default: '.*'). Can be: 'temperature', 'voltage', 'fan', 'psu', 'disk', 'raidvolume', 'health', 'cpu', 'memory' |
-| `FILTER` |  | Exclude some parts (comma seperated list) (Example: --filter=fan --filter=temperature) Can also exclude specific instance: --filter=fan,1 |
-| `WARNING` |  | Set warning threshold for 'temperature', 'fan', 'voltage' (syntax: type,regexp,threshold) Example: --warning='temperature,.*,30' |
-| `CRITICAL` |  | Set critical threshold for temperature', 'fan', 'voltage' (syntax: type,regexp,threshold) Example: --critical='temperature,.*,40' |
+| `COMPONENT` |  | Components to check, as a regular expression (default: all). Possible components: temperature, voltage, fan, psu, disk, raidvolume, raidcontroller, health, cpu, memory. |
+| `FILTER` |  | Component or component instance to exclude (syntax: component[,instance], for example: fan or disk,3). Further exclusions can be added with --filter in EXTRA-OPTS. |
+| `WARNING` |  | Warning threshold for temperature, fan or voltage sensors (syntax: type,regexp,threshold, for example: temperature,.*,30). |
+| `CRITICAL` |  | Critical threshold for temperature, fan or voltage sensors (syntax: type,regexp,threshold, for example: temperature,.*,40). |
 
 </div>
 

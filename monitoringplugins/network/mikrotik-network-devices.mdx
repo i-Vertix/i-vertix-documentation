@@ -25,6 +25,7 @@ The plugin pack provides these checks:
 * [LTE status](#network-mikrotik-snmp-lte)
 * [Memory](#network-mikrotik-snmp-memory)
 * [NTP-time](#network-mikrotik-snmp-time)
+* [SFP](#network-mikrotik-snmp-sfp)
 * [Signal](#network-mikrotik-snmp-singal)
 * [Uptime](#network-mikrotik-snmp-uptime)
 
@@ -46,6 +47,7 @@ The service discovery creates one service per discovered object, with these rule
 |------------------|--------------|
 | [Interfaces](#network-mikrotik-snmp-interfaces) | `Interface - <name>` |
 | [LTE interfaces](#network-mikrotik-snmp-lte-interfaces) | `Interface - <name>` |
+| [SFP](#network-mikrotik-snmp-sfp) | `SFP - <name>` |
 
 </div>
 
@@ -113,6 +115,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | [Interfaces](#network-mikrotik-snmp-interfaces) | `network-mikrotik-snmp-interfaces` |
 | [LTE interfaces](#network-mikrotik-snmp-lte-interfaces) | `network-mikrotik-snmp-lte-interfaces` |
 | [LTE status](#network-mikrotik-snmp-lte) | `network-mikrotik-snmp-lte` |
+| [SFP](#network-mikrotik-snmp-sfp) | `network-mikrotik-snmp-sfp` |
 | [Signal](#network-mikrotik-snmp-singal) | `network-mikrotik-snmp-singal` |
 
 </div>
@@ -181,6 +184,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | [Interfaces](#network-mikrotik-snmp-interfaces) | `network-mikrotik-snmp-interfaces` |
 | [LTE interfaces](#network-mikrotik-snmp-lte-interfaces) | `network-mikrotik-snmp-lte-interfaces` |
 | [LTE status](#network-mikrotik-snmp-lte) | `network-mikrotik-snmp-lte` |
+| [SFP](#network-mikrotik-snmp-sfp) | `network-mikrotik-snmp-sfp` |
 
 </div>
 
@@ -685,11 +689,62 @@ These service templates are part of the plugin pack, but not linked to the host 
 
 </details>
 
+<details className="plugin-pack-details">
+<summary>
+
+### SFP {/* #network-mikrotik-snmp-sfp */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `CRITICAL-STATUS` | `%{rx_loss} eq "true" \|\| %{tx_fault} eq "true"` | Define the conditions to match for the status to be CRITICAL (default: %\{rx_loss\} eq "true" \|\| %\{tx_fault\} eq "true"). You can use the following variables: "%\{name\}", "%\{rx_loss\}", "%\{tx_fault\}", "%\{vendor\}", "%\{serial\}". Add \|\| %\{serial\} ne "&lt;serial>" to alert when the module is replaced. |
+| `WARNING-TEMPERATURE` | `60` | Warning threshold for the module temperature (in C). |
+| `CRITICAL-TEMPERATURE` | `70` | Critical threshold for the module temperature (in C). |
+| `WARNING-VOLT` | `3.13:3.47` | Warning threshold for the module supply voltage (in V). |
+| `CRITICAL-VOLT` | `3.0:3.6` | Critical threshold for the module supply voltage (in V). |
+| `WARNING-BIAS-CURRENT` | `2:70` | Warning threshold for the transmit bias current (in mA). |
+| `CRITICAL-BIAS-CURRENT` | `1:90` | Critical threshold for the transmit bias current (in mA). |
+| `WARNING-TX-OUTPUT-POWER-DBM` | `-10:-2` | Warning threshold for the transmit power (in dBm). The values are negative: use for instance -9: to alert below -9 dBm. |
+| `CRITICAL-TX-OUTPUT-POWER-DBM` | `-12:0` | Critical threshold for the transmit power (in dBm). |
+| `WARNING-RX-INPUT-POWER-DBM` | `-16:-3` | Warning threshold for the receive power (in dBm). The values are negative: use for instance -20: to alert below -20 dBm. |
+| `CRITICAL-RX-INPUT-POWER-DBM` | `-19:0` | Critical threshold for the receive power (in dBm). |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-NAME` |  | Only check the modules whose interface name matches this regular expression (example: ^sfp-sfpplus1$). |
+| `EXCLUDE-NAME` |  | Exclude the modules whose interface name matches this regular expression. |
+| `INCLUDE-SERIAL` |  | Only check the modules whose serial number matches this regular expression. |
+| `EXCLUDE-SERIAL` |  | Exclude the modules whose serial number matches this regular expression. |
+| `WARNING-STATUS` |  | Define the conditions to match for the status to be WARNING. You can use the following variables: "%\{name\}", "%\{rx_loss\}", "%\{tx_fault\}", "%\{vendor\}", "%\{serial\}". |
+| `WARNING-TX-OUTPUT-POWER` |  | Warning threshold for the transmit power (in mW). |
+| `CRITICAL-TX-OUTPUT-POWER` |  | Critical threshold for the transmit power (in mW). |
+| `WARNING-RX-INPUT-POWER` |  | Warning threshold for the receive power (in mW). |
+| `CRITICAL-RX-INPUT-POWER` |  | Critical threshold for the receive power (in mW). |
+
+</div>
+
+</details>
+
 ## Changelog
 
 Changes of the plugin pack per release, compared with the previous release.
 
 <details className="plugin-pack-details" open>
+<summary>20261100 - 20261207-devel</summary>
+
+- Plugin pack `Mikrotik network devices`
+    - Description updated
+- Service template [`network-mikrotik-snmp-sfp`](#network-mikrotik-snmp-sfp)
+    - Service template added
+- Command `network-mikrotik-snmp-sfp`
+    - Command added
+
+</details>
+
+<details className="plugin-pack-details">
 <summary>20261000 - 20261116</summary>
 
 - Service template [`network-mikrotik-snmp-lte-interfaces`](#network-mikrotik-snmp-lte-interfaces)
