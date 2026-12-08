@@ -6,8 +6,9 @@
 
 -- docs host without trailing slash: dev https://i-vertix-docs-dev.netlify.app, productive https://i-vertix.guide
 SET @docs_host = 'https://i-vertix-docs-dev.netlify.app';
--- release to update: the release in preparation (status 'open'); set a version id to update another release
-SET @version_id = (SELECT id FROM version WHERE status = 'open' ORDER BY id DESC LIMIT 1);
+-- release to update (version.id): the release the docs were generated for (packs.json),
+-- 20261100 / 20261207; set another version id to update another release
+SET @version_id = 159;
 
 -- plugin packs (unique_id):
 --   1: Linux SNMP
@@ -335,7 +336,6 @@ SET @version_id = (SELECT id FROM version WHERE status = 'open' ORDER BY id DESC
 --   323: HPE OneView
 --   324: Oracle ZS (SNMP)
 --   325: Oracle ZS (Rest API)
---   326: SMSEagle notification
 --   327: Cambium cnPilot
 --   328: NVIDIA GPU
 --   329: OpenManage Enterprise (OME)
@@ -352,7 +352,6 @@ SET @version_id = (SELECT id FROM version WHERE status = 'open' ORDER BY id DESC
 --   340: ADVA FSP 150
 --   341: ADVA FSP 3000
 --   342: Cisco Umbrella
---   343: HTML e-mail notification
 --   344: Barco Clickshare
 --   345: Teldat
 --   346: Juniper SRX Firewall
@@ -364,9 +363,6 @@ SET @version_id = (SELECT id FROM version WHERE status = 'open' ORDER BY id DESC
 --   352: VerneMQ
 --   353: Avaya AES
 --   354: Avaya Media Gateway
---   355: Slack notification
---   356: Teams notification (deprecated)
---   357: Telegram notification
 --   358: i-Vertix4 Monitoring Central
 --   359: Emerson PDU
 --   360: Alpha UPS
@@ -381,7 +377,6 @@ SET @version_id = (SELECT id FROM version WHERE status = 'open' ORDER BY id DESC
 --   369: Aruba Orchestrator
 --   370: Cisco Catalyst Center (DNA)
 --   371: Varnish cache
---   372: Teams notification (workflow api)
 --   373: HPE Primera
 --   374: HMS Netbiter Argos
 --   375: Hashicorp Vault
@@ -402,7 +397,6 @@ SET @version_id = (SELECT id FROM version WHERE status = 'open' ORDER BY id DESC
 --   390: Eclipse Mosquitto MQTT
 --   391: SMSEagle
 --   392: Huawei WLC
---   393: SMSEagle notification v2
 --   394: IBM Informix database
 --   395: HAProxy (Web API)
 --   396: Nortel network devices
@@ -453,7 +447,6 @@ SET @version_id = (SELECT id FROM version WHERE status = 'open' ORDER BY id DESC
 --   442: AWS SNS (Simple Notification Service)
 --   443: AWS SES (Simple Email Service)
 --   444: Securepoint UTM Firewall
---   445: Signl4 notification
 --   446: Openshift
 --   447: Network path - MTR
 --   448: Veeam VBR (Rest API)
@@ -462,6 +455,10 @@ SET @version_id = (SELECT id FROM version WHERE status = 'open' ORDER BY id DESC
 --   451: Azure API Management
 --   452: Azure Key Vault
 --   453: Azure Kubernetes Service
+--   454: AWS Cloudwatch Logs
+--   455: Zerto Virtual Manager
+--   456: Aruba Instant On switch
+--   457: Proxmox Backup Server
 DROP TEMPORARY TABLE IF EXISTS tmp_plugin_pack_doc;
 CREATE TEMPORARY TABLE tmp_plugin_pack_doc (
     unique_id INT NOT NULL PRIMARY KEY,
@@ -793,7 +790,6 @@ INSERT INTO tmp_plugin_pack_doc (unique_id, doc_path) VALUES
     (323, '/monitoringplugins/hardware/hpe-oneview'),
     (324, '/monitoringplugins/storage/oracle-zs-snmp'),
     (325, '/monitoringplugins/storage/oracle-zs-rest-api'),
-    (326, '/monitoringplugins/notification/smseagle-notification'),
     (327, '/monitoringplugins/network/cambium-cnpilot'),
     (328, '/monitoringplugins/hardware/nvidia-gpu'),
     (329, '/monitoringplugins/hardware/openmanage-enterprise-ome'),
@@ -810,7 +806,6 @@ INSERT INTO tmp_plugin_pack_doc (unique_id, doc_path) VALUES
     (340, '/monitoringplugins/network/adva-fsp-150'),
     (341, '/monitoringplugins/network/adva-fsp-3000'),
     (342, '/monitoringplugins/network/cisco-umbrella'),
-    (343, '/monitoringplugins/notification/html-e-mail-notification'),
     (344, '/monitoringplugins/hardware/barco-clickshare'),
     (345, '/monitoringplugins/network/teldat'),
     (346, '/monitoringplugins/network/juniper-srx-firewall'),
@@ -822,9 +817,6 @@ INSERT INTO tmp_plugin_pack_doc (unique_id, doc_path) VALUES
     (352, '/monitoringplugins/applications/vernemq'),
     (353, '/monitoringplugins/hardware/avaya-aes'),
     (354, '/monitoringplugins/hardware/avaya-media-gateway'),
-    (355, '/monitoringplugins/notification/slack-notification'),
-    (356, '/monitoringplugins/notification/teams-notification-deprecated'),
-    (357, '/monitoringplugins/notification/telegram-notification'),
     (358, '/monitoringplugins/applications/i-vertix4-monitoring-central'),
     (359, '/monitoringplugins/hardware/emerson-pdu'),
     (360, '/monitoringplugins/hardware/alpha-ups'),
@@ -839,7 +831,6 @@ INSERT INTO tmp_plugin_pack_doc (unique_id, doc_path) VALUES
     (369, '/monitoringplugins/network/aruba-orchestrator'),
     (370, '/monitoringplugins/applications/cisco-catalyst-center-dna'),
     (371, '/monitoringplugins/applications/varnish-cache'),
-    (372, '/monitoringplugins/notification/teams-notification-workflow-api'),
     (373, '/monitoringplugins/storage/hpe-primera'),
     (374, '/monitoringplugins/hardware/hms-netbiter-argos'),
     (375, '/monitoringplugins/applications/hashicorp-vault'),
@@ -860,7 +851,6 @@ INSERT INTO tmp_plugin_pack_doc (unique_id, doc_path) VALUES
     (390, '/monitoringplugins/applications/eclipse-mosquitto-mqtt'),
     (391, '/monitoringplugins/network/smseagle'),
     (392, '/monitoringplugins/network/huawei-wlc'),
-    (393, '/monitoringplugins/notification/smseagle-notification-v2'),
     (394, '/monitoringplugins/database/ibm-informix-database'),
     (395, '/monitoringplugins/applications/haproxy-web-api'),
     (396, '/monitoringplugins/network/nortel-network-devices'),
@@ -911,7 +901,6 @@ INSERT INTO tmp_plugin_pack_doc (unique_id, doc_path) VALUES
     (442, '/monitoringplugins/cloud/aws/aws-sns-simple-notification-service'),
     (443, '/monitoringplugins/cloud/aws/aws-ses-simple-email-service'),
     (444, '/monitoringplugins/network/securepoint-utm-firewall'),
-    (445, '/monitoringplugins/notification/signl4-notification'),
     (446, '/monitoringplugins/cloud/openshift'),
     (447, '/monitoringplugins/applications/network-path-mtr'),
     (448, '/monitoringplugins/applications/veeam-vbr-rest-api'),
@@ -919,7 +908,11 @@ INSERT INTO tmp_plugin_pack_doc (unique_id, doc_path) VALUES
     (450, '/monitoringplugins/cloud/azure/azure-container-registry'),
     (451, '/monitoringplugins/cloud/azure/azure-api-management'),
     (452, '/monitoringplugins/cloud/azure/azure-key-vault'),
-    (453, '/monitoringplugins/cloud/azure/azure-kubernetes-service');
+    (453, '/monitoringplugins/cloud/azure/azure-kubernetes-service'),
+    (454, '/monitoringplugins/cloud/aws/aws-cloudwatch-logs'),
+    (455, '/monitoringplugins/applications/zerto-virtual-manager'),
+    (456, '/monitoringplugins/network/aruba-instant-on-switch'),
+    (457, '/monitoringplugins/applications/proxmox-backup-server');
 
 -- new descriptions: earlier link sentence and trailing whitespace removed, link sentence with the pack name appended
 DROP TEMPORARY TABLE IF EXISTS tmp_plugin_pack_doc_new;

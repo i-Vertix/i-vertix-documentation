@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const { packs } = JSON.parse(fs.readFileSync(path.join(dir, "packs.json"), "utf8"));
+const { release, packs } = JSON.parse(fs.readFileSync(path.join(dir, "packs.json"), "utf8"));
 
 const sql = (s) => `'${s.replace(/\\/g, "\\\\").replace(/'/g, "''")}'`;
 const rows = Object.entries(packs)
@@ -32,8 +32,9 @@ fs.writeFileSync(out, `-- Appends the link to the documentation page to the desc
 
 -- docs host without trailing slash: dev https://i-vertix-docs-dev.netlify.app, productive https://i-vertix.guide
 SET @docs_host = 'https://i-vertix-docs-dev.netlify.app';
--- release to update: the release in preparation (status 'open'); set a version id to update another release
-SET @version_id = (SELECT id FROM version WHERE status = 'open' ORDER BY id DESC LIMIT 1);
+-- release to update (version.id): the release the docs were generated for (packs.json),
+-- ${release.plugin_version} / ${release.config_version}; set another version id to update another release
+SET @version_id = ${release.id};
 
 -- plugin packs (unique_id):
 ${names.join("\n")}
