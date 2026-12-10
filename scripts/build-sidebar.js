@@ -53,6 +53,9 @@ const addCategory = (obj, categoryPath, category) => {
         type: "category",
         collapsed: true,
         label: category.label,
+        // "link: <doc id>" (relative to the category folder): clicking the category opens this doc,
+        // which is then not listed again among its items
+        ...(category.link ? { link: { type: "doc", id: `${categoryPath}${category.link}` } } : {}),
         items: []
     });
 
