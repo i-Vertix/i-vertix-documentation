@@ -11,7 +11,7 @@ and the centreon-plugins sources.
 | `fetch-pack.mjs` | Writes the JSON of one plugin pack (description, host/service templates with macros, commands, changelog) |
 | `genpage.py` | Renders the MDX page from that JSON |
 | `plugininfo.py` | Reads option help (POD) and metrics (perfdata) of a plugin mode from centreon-plugins, starting from a command line |
-| `prerequisites/*.md` | Content of the *Prerequisites* section, shared by the packs of one technology (absolute links only) |
+| `prerequisites/*.md` | Content of the *Prerequisites* section. Shared by the packs of one technology (`technologies.<tech>.prerequisites`): a short text linking to the technology's own prerequisites page, absolute links only. For a single pack (`packs.<id>.prerequisites`, takes precedence): the full content with `###` sub-headings, rendered as a collapsed section on the pack page (`genpage.py --prerequisites-collapsed`); links relative to that page |
 | `portal-doc-links.mjs` | Writes `portal-doc-links.sql`: for every pack of `packs.json` it sets `plugin_pack.documentation_url` and appends the documentation link to `plugin_pack.description` in the portal DB (release `packs.json` -> `release.id`, docs host as variable `@docs_host`). Run it after every release run |
 | `descriptions.json` | Intro sentence of the *Description* section per pack (`unique_id` -> `name`, `intro`); a pack without one gets a generic sentence and a warning. The checks listed below it and the *Discovery* section are generated from the portal data (cloud/common host discoveries, NeDi, Network Scan, Meraki and VMware host discovery rules, service discovery rules; parts without data are left out), the portal description is not used |
 

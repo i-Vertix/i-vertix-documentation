@@ -333,7 +333,7 @@ class Page:
         out += ['</TabItem>', '</Tabs>']
         return out
 
-    def render(self, image_path, prereq, host_hint):
+    def render(self, image_path, prereq, host_hint, prereq_collapsed=False):
         d = self.d
         lines = [
             '---',
@@ -349,7 +349,11 @@ class Page:
             f'<PluginPackHeader name="{d["name"]}" image={{image}} category="{d["category"]}" metadata={{{json.dumps(d["metadata"])}}} />',
             '',
         ] + self.description() + ['']
-        if prereq:
+        if prereq and prereq_collapsed:
+            # prerequisites of a single pack: full content in a collapsed section (### sub-headings),
+            # the heading inside <summary> keeps the TOC entry
+            lines += [DETAILS_OPEN, '<summary>', '', '## Prerequisites', '', '</summary>', '', prereq.strip(), '', '</details>', '']
+        elif prereq:
             lines += ['## Prerequisites', '', prereq.strip(), '']
         lines += self.discovery() + ['']
         lines += ['## Host Templates', '']
@@ -442,6 +446,8 @@ def main():
     p.add_argument('out', help='MDX file to write')
     p.add_argument('--image', required=True, help='image import path, relative to the MDX file')
     p.add_argument('--prerequisites', help='Markdown file with the content of the Prerequisites section')
+    p.add_argument('--prerequisites-collapsed', action='store_true',
+                   help='render the Prerequisites section collapsed (prerequisites of a single pack)')
     p.add_argument('--host-macro-hint', default='', help='hint appended to the note about host macros without default value')
     p.add_argument('--plugins-src', default=os.environ.get('CENTREON_PLUGINS_SRC', os.path.join(REPO_ROOT, '..', 'centreon-plugins', 'src')),
                    help='src folder of the centreon-plugins checkout')
@@ -452,7 +458,7 @@ def main():
     pack = json.load(open(a.pack_json, encoding='utf-8'))
     prereq = open(a.prerequisites, encoding='utf-8').read() if a.prerequisites else ''
     page = Page(pack, a.plugins_src)
-    text, count = page.render(a.image, prereq, a.host_macro_hint)
+    text, count = page.render(a.image, prereq, a.host_macro_hint, a.prerequisites_collapsed)
     # Windows: the dev server's file watcher or a virus scanner can hold the page for a moment (OSError 22/13)
     for attempt in range(10):
         try:

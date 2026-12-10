@@ -144,7 +144,10 @@ try {
         const py = spawnSync(process.env.PYTHON ?? "python", [
             "-I", path.join(here, "genpage.py"), json, pageFile,
             "--image", posix(path.relative(path.dirname(pageFile), path.join(assetsDir, image ?? "missing.png"))),
-            ...(tech.prerequisites ? ["--prerequisites", path.join(here, tech.prerequisites)] : []),
+            // a pack's own prerequisites (full content, collapsed section) take precedence over the short
+            // section of its technology, which links to the technology's own prerequisites page
+            ...(entry.prerequisites ? ["--prerequisites", path.join(here, entry.prerequisites), "--prerequisites-collapsed"]
+                : tech.prerequisites ? ["--prerequisites", path.join(here, tech.prerequisites)] : []),
             ...(tech.host_macro_hint ? ["--host-macro-hint", tech.host_macro_hint] : []),
             "--plugins-src", pluginsSrc,
         ], { encoding: "utf8" });
