@@ -12,6 +12,7 @@ and the centreon-plugins sources.
 | `genpage.py` | Renders the MDX page from that JSON |
 | `plugininfo.py` | Reads option help (POD) and metrics (perfdata) of a plugin mode from centreon-plugins, starting from a command line |
 | `prerequisites/*.md` | Content of the *Prerequisites* section, shared by the packs of one technology (absolute links only) |
+| `portal-doc-links.mjs` | Writes `portal-doc-links.sql`: for every pack of `packs.json` it sets `plugin_pack.documentation_url` and appends the documentation link to `plugin_pack.description` in the portal DB (release `packs.json` -> `release.id`, docs host as variable `@docs_host`). Run it after every release run |
 | `descriptions.json` | Intro sentence of the *Description* section per pack (`unique_id` -> `name`, `intro`); a pack without one gets a generic sentence and a warning. The checks listed below it and the *Discovery* section are generated from the portal data (cloud/common host discoveries, NeDi, Network Scan, Meraki and VMware host discovery rules, service discovery rules; parts without data are left out), the portal description is not used |
 
 The Claude Code skill `.claude/skills/pluginpack-docs-release` describes the whole release workflow.
@@ -43,6 +44,9 @@ Options: `--no-fetch` (no `git fetch` in centreon-plugins), `--skip-notes` (leav
   and run `node scripts/build-sidebar.js --docs=monitoringplugins`.
 - Release notes of published releases newer than the newest entry of `monitoring-plugins/release-notes.md` are prepended.
 - Do not run `npm run build` while the dev server runs: both write `.docusaurus/`.
+- Afterwards regenerate the portal SQL with `node scripts/pluginpacks/portal-doc-links.mjs` (writes the file itself as UTF-8)
+  and run `portal-doc-links.sql` in `ivertix_portal` with `@docs_host` set for the dev or productive portal: it sets
+  `documentation_url` and the description link together.
 
 ## Single page by hand
 
