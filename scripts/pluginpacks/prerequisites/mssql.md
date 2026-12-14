@@ -4,9 +4,11 @@ it only reads performance counters, the list of databases and a few tables of `m
 
 The setup script creates this login and grants exactly the permissions the checks need.
 
-* Supported versions: Microsoft SQL Server **2022** (16.x) and **2025**
+* Supported versions: Microsoft SQL Server **2014** (12.x) to **2025**; 2022 and later get the narrower permission
+  `VIEW SERVER PERFORMANCE STATE`, see [Granted permissions](#granted-permissions)
 * Run it as `sysadmin` (e.g. in SQL Server Management Studio or with `sqlcmd`)
-* It can be run again at any time, e.g. after changing its options: existing logins, users, roles and permissions are kept
+* It can be run again at any time, e.g. after changing its options or after an upgrade of SQL Server: existing logins,
+  users, roles and permissions are kept
 
 :::tip
 
@@ -60,7 +62,8 @@ The permissions are granted to roles, the login is made a member of them.
 
 | Permission | Granted to | Needed by |
 |------------|------------|-----------|
-| `VIEW SERVER PERFORMANCE STATE` | Server role | Cache hitratio, Dead locks, Locks wait, Page Life Expectancy, Transactions, Blocked processes, Connected users |
+| `VIEW SERVER PERFORMANCE STATE` (SQL Server 2022 and later) | Server role | Cache hitratio, Dead locks, Locks wait, Page Life Expectancy, Transactions, Blocked processes, Connected users |
+| `VIEW SERVER STATE` (SQL Server 2014 – 2019) | Server role | The same checks: older versions do not have `VIEW SERVER PERFORMANCE STATE` |
 | `VIEW ANY DATABASE` | Server role | Backup age, service discovery (list of databases). Usually already granted to `public` |
 | `CONNECT ANY DATABASE` | Server role | Databases size, Tables: access to every database, also to databases created later, without a user in each database |
 | `VIEW ANY DEFINITION` | Server role | Tables (only with `@mode_tables = 1`) |
@@ -71,12 +74,17 @@ The permissions are granted to roles, the login is made a member of them.
 *MS SQL Connection time* needs no permission besides the login. The services *MS SQL custom SQL* and *MS SQL collection*
 run your own statements: grant the login read access to the objects they query.
 
-The script no longer grants `ALTER TRACE`, `EXECUTE` on whole databases, `VIEW SERVER STATE`, `VIEW DATABASE STATE`
-or `VIEW DEFINITION` per database.
+The script no longer grants `ALTER TRACE`, `EXECUTE` on whole databases, `VIEW DATABASE STATE` or `VIEW DEFINITION`
+per database, and no `VIEW SERVER STATE` on SQL Server 2022 and later.
 
-:::info
+:::info[SQL Server 2014 – 2019]
 
-`VIEW SERVER PERFORMANCE STATE` exists since SQL Server 2022: on older versions the script stops with an error.
+`VIEW SERVER PERFORMANCE STATE` exists since SQL Server 2022, so on older versions the script grants
+`VIEW SERVER STATE` instead. It is wider: besides the performance counters, the login can also see the sessions, the
+statements and the query plans of other users (still no table data). After an upgrade to SQL Server 2022 or later, run
+the script again: it grants `VIEW SERVER PERFORMANCE STATE` and revokes `VIEW SERVER STATE`.
+
+SQL Server 2012 and older are not supported: they have no `CONNECT ANY DATABASE`, the script stops with an error.
 
 :::
 
@@ -105,19 +113,24 @@ other tasks in these databases.
 
 ```sql title="ivertix_mssql_monitoring_login.sql"
 /*******************************************************************
-  i-Vertix monitoring login for Microsoft SQL Server 2022 / 2025
+  i-Vertix monitoring login for Microsoft SQL Server 2014 - 2025
   (replaces the setup script from 2020)
 
   Run as sysadmin. The script is idempotent: it can be run again,
-  e.g. after changing the options below.
+  e.g. after changing the options below or after an upgrade of
+  SQL Server to 2022 or later.
 
   Permissions given (read-only, no access to table data):
 
     server role [iVertix]
       VIEW SERVER PERFORMANCE STATE  sys.dm_os_performance_counters, sysprocesses
-                                     (cache-hitratio, dead-locks, locks-waits,
+        (SQL Server 2022 and later)  (cache-hitratio, dead-locks, locks-waits,
                                      page-life-expectancy, transactions,
                                      blocked-processes, connected-users)
+      VIEW SERVER STATE              the same on SQL Server 2014 - 2019, which
+        (SQL Server 2014 - 2019)     have no VIEW SERVER PERFORMANCE STATE; also
+                                     shows the statements and query plans of
+                                     other sessions
       VIEW ANY DATABASE              sys.databases (list-databases, backup-age;
                                      normally already granted to public)
       CONNECT ANY DATABASE           USE <database> without a user in every
@@ -136,7 +149,8 @@ other tasks in these databases.
                                      (@underlying_disk = 1)
 
   Not given any more: ALTER TRACE, GRANT EXECUTE (database wide),
-  VIEW SERVER STATE, VIEW DATABASE STATE, VIEW DEFINITION per database.
+  VIEW DATABASE STATE, VIEW DEFINITION per database, and
+  VIEW SERVER STATE on SQL Server 2022 and later.
 
   It is strongly recommended to use Windows authentication.
 *******************************************************************/
@@ -158,12 +172,18 @@ DECLARE @exec    nvarchar(400);
 DECLARE @db      sysname;
 DECLARE @user    sysname;
 DECLARE @grants  nvarchar(max);
+DECLARE @major   int           = ISNULL(CAST(SERVERPROPERTY('ProductMajorVersion') AS int), 0); -- NULL before 2012
+-- VIEW SERVER PERFORMANCE STATE exists since SQL Server 2022 (16.x), older versions need VIEW SERVER STATE
+DECLARE @state   nvarchar(40)  = CASE WHEN @major >= 16 THEN N'VIEW SERVER PERFORMANCE STATE' ELSE N'VIEW SERVER STATE' END;
 
-IF CAST(SERVERPROPERTY('ProductMajorVersion') AS int) < 16
+IF @major < 12
 BEGIN
-    RAISERROR(N'SQL Server 2022 (16.x) or later is required for VIEW SERVER PERFORMANCE STATE.', 16, 1);
+    RAISERROR(N'SQL Server 2014 (12.x) or later is required for CONNECT ANY DATABASE.', 16, 1);
     RETURN;
 END;
+IF @major < 16
+    PRINT N'SQL Server ' + CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(40))
+        + N': VIEW SERVER STATE is granted, VIEW SERVER PERFORMANCE STATE needs SQL Server 2022 or later.';
 
 /* 1. login */
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = @login)
@@ -189,7 +209,10 @@ ELSE
 /* 2. server role and server permissions (must run in master) */
 SET @sql = N'IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = @r AND type = ''R'')
     CREATE SERVER ROLE ' + @qrole + N';
-GRANT VIEW SERVER PERFORMANCE STATE TO ' + @qrole + N';
+GRANT ' + @state + N' TO ' + @qrole + N';'
+    -- after an upgrade to SQL Server 2022 or later: replace the wider VIEW SERVER STATE of an earlier run
+    + CASE WHEN @major >= 16 THEN N'
+REVOKE VIEW SERVER STATE FROM ' + @qrole + N';' ELSE N'' END + N'
 GRANT VIEW ANY DATABASE TO ' + @qrole + N';
 GRANT CONNECT ANY DATABASE TO ' + @qrole + N';'
     + CASE WHEN @mode_tables = 1 THEN N'
@@ -202,7 +225,7 @@ IF NOT EXISTS (
 )
     ALTER SERVER ROLE ' + @qrole + N' ADD MEMBER ' + @qlogin + N';';
 EXEC master.sys.sp_executesql @sql, N'@l sysname, @r sysname', @l = @login, @r = @role;
-PRINT N'Server role ' + @qrole + N' granted and ' + @qlogin + N' added.';
+PRINT N'Server role ' + @qrole + N' granted (' + @state + N') and ' + @qlogin + N' added.';
 
 /* 3. database role in msdb (and master for xp_fixeddrives) */
 DECLARE @targets TABLE (db sysname, grants nvarchar(max));
