@@ -1,17 +1,22 @@
 /*******************************************************************
-  i-Vertix monitoring login for Microsoft SQL Server 2022 / 2025
+  i-Vertix monitoring login for Microsoft SQL Server 2014 - 2025
   (replaces the setup script from 2020)
 
   Run as sysadmin. The script is idempotent: it can be run again,
-  e.g. after changing the options below.
+  e.g. after changing the options below or after an upgrade of
+  SQL Server to 2022 or later.
 
   Permissions given (read-only, no access to table data):
 
     server role [iVertix]
       VIEW SERVER PERFORMANCE STATE  sys.dm_os_performance_counters, sysprocesses
-                                     (cache-hitratio, dead-locks, locks-waits,
+        (SQL Server 2022 and later)  (cache-hitratio, dead-locks, locks-waits,
                                      page-life-expectancy, transactions,
                                      blocked-processes, connected-users)
+      VIEW SERVER STATE              the same on SQL Server 2014 - 2019, which
+        (SQL Server 2014 - 2019)     have no VIEW SERVER PERFORMANCE STATE; also
+                                     shows the statements and query plans of
+                                     other sessions
       VIEW ANY DATABASE              sys.databases (list-databases, backup-age;
                                      normally already granted to public)
       CONNECT ANY DATABASE           USE <database> without a user in every
@@ -30,7 +35,8 @@
                                      (@underlying_disk = 1)
 
   Not given any more: ALTER TRACE, GRANT EXECUTE (database wide),
-  VIEW SERVER STATE, VIEW DATABASE STATE, VIEW DEFINITION per database.
+  VIEW DATABASE STATE, VIEW DEFINITION per database, and
+  VIEW SERVER STATE on SQL Server 2022 and later.
 
   It is strongly recommended to use Windows authentication.
 *******************************************************************/
@@ -52,12 +58,18 @@ DECLARE @exec    nvarchar(400);
 DECLARE @db      sysname;
 DECLARE @user    sysname;
 DECLARE @grants  nvarchar(max);
+DECLARE @major   int           = ISNULL(CAST(SERVERPROPERTY('ProductMajorVersion') AS int), 0); -- NULL before 2012
+-- VIEW SERVER PERFORMANCE STATE exists since SQL Server 2022 (16.x), older versions need VIEW SERVER STATE
+DECLARE @state   nvarchar(40)  = CASE WHEN @major >= 16 THEN N'VIEW SERVER PERFORMANCE STATE' ELSE N'VIEW SERVER STATE' END;
 
-IF CAST(SERVERPROPERTY('ProductMajorVersion') AS int) < 16
+IF @major < 12
 BEGIN
-    RAISERROR(N'SQL Server 2022 (16.x) or later is required for VIEW SERVER PERFORMANCE STATE.', 16, 1);
+    RAISERROR(N'SQL Server 2014 (12.x) or later is required for CONNECT ANY DATABASE.', 16, 1);
     RETURN;
 END;
+IF @major < 16
+    PRINT N'SQL Server ' + CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(40))
+        + N': VIEW SERVER STATE is granted, VIEW SERVER PERFORMANCE STATE needs SQL Server 2022 or later.';
 
 /* 1. login */
 IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = @login)
@@ -83,7 +95,10 @@ ELSE
 /* 2. server role and server permissions (must run in master) */
 SET @sql = N'IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = @r AND type = ''R'')
     CREATE SERVER ROLE ' + @qrole + N';
-GRANT VIEW SERVER PERFORMANCE STATE TO ' + @qrole + N';
+GRANT ' + @state + N' TO ' + @qrole + N';'
+    -- after an upgrade to SQL Server 2022 or later: replace the wider VIEW SERVER STATE of an earlier run
+    + CASE WHEN @major >= 16 THEN N'
+REVOKE VIEW SERVER STATE FROM ' + @qrole + N';' ELSE N'' END + N'
 GRANT VIEW ANY DATABASE TO ' + @qrole + N';
 GRANT CONNECT ANY DATABASE TO ' + @qrole + N';'
     + CASE WHEN @mode_tables = 1 THEN N'
@@ -96,7 +111,7 @@ IF NOT EXISTS (
 )
     ALTER SERVER ROLE ' + @qrole + N' ADD MEMBER ' + @qlogin + N';';
 EXEC master.sys.sp_executesql @sql, N'@l sysname, @r sysname', @l = @login, @r = @role;
-PRINT N'Server role ' + @qrole + N' granted and ' + @qlogin + N' added.';
+PRINT N'Server role ' + @qrole + N' granted (' + @state + N') and ' + @qlogin + N' added.';
 
 /* 3. database role in msdb (and master for xp_fixeddrives) */
 DECLARE @targets TABLE (db sysname, grants nvarchar(max));
