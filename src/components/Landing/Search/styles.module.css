@@ -6,45 +6,70 @@
 }
 
 .searchContainer {
+    position: relative;
     display: flex;
     flex-direction: row;
     align-items: center;
+    width: min(560px, 100%);
     border: 2px solid var(--ivertix-primary-color);
     border-radius: 32px;
-    padding: 8px;
+    padding: 8px 16px 8px 8px;
     gap: 8px;
     color: var(--ifm-color-content-secondary);
 }
 
-.searchInput {
-    min-width: auto;
+.searchContainer > svg {
+    flex-shrink: 0;
+}
+
+/* the search bar of docusaurus-search-local, restyled from navbar to landing size */
+.searchContainer :global(.navbar__search) {
+    position: static;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+/* static, so that the result list is positioned against the whole field */
+.searchContainer :global(.navbar__search) > span {
+    position: static !important;
+    display: block !important;
+    width: 100%;
+}
+
+.searchContainer :global(.navbar__search-input) {
+    width: 100% !important;
+    height: auto;
+    padding: 0;
     border: none;
+    border-radius: 0;
     font-size: 1.6rem;
+    color: var(--ifm-font-color-base);
     background: none;
+    outline: none !important;
 }
 
-.searchInput:focus-visible {
-    border: none;
-    outline: none;
-}
-
-.searchInput::placeholder {
+.searchContainer :global(.navbar__search-input)::placeholder {
     color: var(--ifm-color-content-secondary);
     opacity: 1;
 }
 
-.searchIcon {
-    color: var(--ifm-color-content-secondary);
+/* no ctrl+K hint and no loading ring inside the large field */
+.searchContainer :global(.navbar__search) kbd,
+.searchContainer :global(.navbar__search) > div:last-child {
+    display: none;
+}
+
+/* results open below the field, as wide as the field (incl. its 2px border) */
+.searchContainer :global(.navbar__search) [class*="dropdownMenu"] {
+    left: -2px !important;
+    right: auto !important;
+    width: calc(100% + 4px);
+    max-width: none;
+    margin-top: 8px;
 }
 
 @media screen and (max-width: 780px) {
-    .productContainer {
-        flex-basis: 100%;
-        max-width: 100%;
-    }
-    .searchInput {
-        width: 100%;
-    }
     .container {
         padding: 16px;
     }
