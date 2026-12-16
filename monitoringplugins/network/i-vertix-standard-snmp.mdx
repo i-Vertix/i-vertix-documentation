@@ -548,6 +548,8 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `CRITICAL-USAGE-FREE` |  | Threshold critical usage free (B) |
 | `CRITICAL-INODES` |  | Threshold critical inodes |
 | `CRITICAL-COUNT` |  | Threshold critical count |
+| `EXCLUDE-DISK-PATH` |  | Exclude disks according to their path (can be a regexp). |
+| `EXCLUDE-DISK-DEVICE` |  | Exclude disks according to their device name (can be a regexp). |
 
 </div>
 
@@ -703,6 +705,21 @@ These service templates are part of the plugin pack, but not linked to the host 
 Changes of the plugin pack per release, compared with the previous release.
 
 <details className="plugin-pack-details" open>
+<summary>20261100 - 20261207</summary>
+
+- Command `ivertix-standard-snmp-disk-usage`
+    - Option `--include-disk-path=$_SERVICEFILTER-DISK-PATH$` added
+    - Option `--include-disk-device=$_SERVICEFILTER-DISK-DEVICE$` added
+    - Option `--exclude-disk-path=$_SERVICEEXCLUDE-DISK-PATH$` added
+    - Option `--exclude-disk-device=$_SERVICEEXCLUDE-DISK-DEVICE$` added
+    - Option `--filter-disk-path=$_SERVICEFILTER-DISK-PATH$` removed
+    - Option `--filter-disk-device=$_SERVICEFILTER-DISK-DEVICE$` removed
+    - Macro `EXCLUDE-DISK-PATH` added
+    - Macro `EXCLUDE-DISK-DEVICE` added
+
+</details>
+
+<details className="plugin-pack-details">
 <summary>20260600 - 20260708</summary>
 
 - Plugin pack `i-Vertix Standard SNMP`

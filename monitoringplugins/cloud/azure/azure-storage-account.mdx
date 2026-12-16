@@ -59,7 +59,7 @@ The service discovery creates one service per discovered object, with these rule
 
 | Service template | Service name |
 |------------------|--------------|
-| [File share quota](#cloud-azure-storage-storageaccount-file-share-quota) | `File share quota - <name>` |
+| [File share quota](#cloud-azure-storage-storageaccount-file-share-quota) | `File share quota - <fileshare>` |
 
 </div>
 
@@ -1168,11 +1168,10 @@ These service templates are part of the plugin pack, but not linked to the host 
 | Macro | Default value | Description |
 |-------|---------------|-------------|
 | `UNITS` | `%` | Units of thresholds. Can be : '%', 'B'. Default: '%' |
-| `WARNING-CAPACITY-USAGE` | `90` | Warning threshold for fileshare capacity usage. Threshold is in percentage by default. To specify it in Bytes please set the units option '--units=B' |
-| `CRITICAL-CAPACITY-USAGE` | `95` | Critical threshold for fileshare capacity usage. Threshold is in percentage by default. To specify it in Bytes please set the units option '--units=B' |
-| `EXTRAOPTS` |  | Additional options appended to the plugin command line (service level). |
-| `AGGREGATION` |  | Define how the data must be aggregated. Available aggregations: 'minimum', 'maximum', 'average', 'total' and 'count'. Can be called multiple times. |
-| `FILESHARE` |  | Set fileshare to monitor (Required) |
+| `WARNING-CAPACITY-USAGE` | `95` | Warning threshold for fileshare capacity usage. Threshold is in percentage by default. To specify it in Bytes please set the units option '--units=B' |
+| `CRITICAL-CAPACITY-USAGE` | `97.5` | Critical threshold for fileshare capacity usage. Threshold is in percentage by default. To specify it in Bytes please set the units option '--units=B' |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `FILESHARE` |  | Name of the file share to check (required). Set by the discovery. |
 
 </div>
 
@@ -1193,6 +1192,28 @@ These service templates are part of the plugin pack, but not linked to the host 
 Changes of the plugin pack per release, compared with the previous release.
 
 <details className="plugin-pack-details" open>
+<summary>20261100 - 20261207</summary>
+
+- Service template [`cloud-azure-storage-storageaccount-file-share-quota`](#cloud-azure-storage-storageaccount-file-share-quota)
+    - Macro `WARNING-CAPACITY-USAGE`: default changed from `90` to `95`
+    - Macro `CRITICAL-CAPACITY-USAGE`: default changed from `95` to `97.5`
+- Command `cloud-azure-storage-storageaccount-file-share-quota`
+    - Option `--units` changed from `--units=$_SERVICEUNITS$` to `--units='$_SERVICEUNITS$'`
+    - Option `--fileshare` changed from `--fileshare=$_SERVICEFILESHARE$` to `--fileshare='$_SERVICEFILESHARE$'`
+    - Option `--resource=$_HOSTRESOURCE$` removed
+    - Option `--resource-namespace=$_HOSTRESOURCE-NAMESPACE$` removed
+    - Option `--timeframe=$_HOSTTIMEFRAME$` removed
+    - Option `--zeroed` removed
+    - Option `--aggregation=$_SERVICEAGGREGATION$` removed
+    - Macro `EXTRAOPTS` removed
+    - Macro `RESOURCE` removed
+    - Macro `RESOURCE-NAMESPACE` removed
+    - Macro `TIMEFRAME` removed
+    - Macro `AGGREGATION` removed
+
+</details>
+
+<details className="plugin-pack-details">
 <summary>20260300 - 20260401</summary>
 
 - Host template `Azure-StorageAccount-File`

@@ -30,7 +30,9 @@ The plugin pack provides these checks:
 * [Load](#network-stormshield-snmp-load)
 * [Memory](#network-stormshield-snmp-memory)
 * [Memory detailed](#network-stormshield-snmp-memory-detailed)
+* [Network stats](#network-stormshield-snmp-network-stats)
 * [QoS](#network-stormshield-snmp-qos)
+* [Router objects](#network-stormshield-snmp-router-objects)
 * [SD-WAN/VPN routes](#network-stormshield-snmp-router-disco)
 * [Storage](#network-stormshield-snmp-storage)
 * [Swap](#network-stormshield-snmp-swap)
@@ -103,7 +105,9 @@ These service templates are linked to the host template: the services are create
 | [Load](#network-stormshield-snmp-load) | `network-stormshield-snmp-load` |
 | [Memory](#network-stormshield-snmp-memory) | `network-stormshield-snmp-memory` |
 | [Memory detailed](#network-stormshield-snmp-memory-detailed) | `network-stormshield-snmp-memory-detailed` |
+| [Network stats](#network-stormshield-snmp-network-stats) | `network-stormshield-snmp-network-stats` |
 | [QoS](#network-stormshield-snmp-qos) | `network-stormshield-snmp-qos` |
+| [Router objects](#network-stormshield-snmp-router-objects) | `network-stormshield-snmp-router-objects` |
 | [Storage](#network-stormshield-snmp-storage) | `network-stormshield-snmp-storage` |
 | [Swap](#network-stormshield-snmp-swap) | `network-stormshield-snmp-swap` |
 | [Uptime](#network-stormshield-snmp-uptime) | `network-stormshield-snmp-uptime` |
@@ -181,7 +185,9 @@ These service templates are linked to the host template: the services are create
 | [Load](#network-stormshield-snmp-load) (inherited from `Stormshield-FW`) | `network-stormshield-snmp-load` |
 | [Memory](#network-stormshield-snmp-memory) (inherited from `Stormshield-FW`) | `network-stormshield-snmp-memory` |
 | [Memory detailed](#network-stormshield-snmp-memory-detailed) (inherited from `Stormshield-FW`) | `network-stormshield-snmp-memory-detailed` |
+| [Network stats](#network-stormshield-snmp-network-stats) (inherited from `Stormshield-FW`) | `network-stormshield-snmp-network-stats` |
 | [QoS](#network-stormshield-snmp-qos) (inherited from `Stormshield-FW`) | `network-stormshield-snmp-qos` |
+| [Router objects](#network-stormshield-snmp-router-objects) (inherited from `Stormshield-FW`) | `network-stormshield-snmp-router-objects` |
 | [Storage](#network-stormshield-snmp-storage) (inherited from `Stormshield-FW`) | `network-stormshield-snmp-storage` |
 | [Swap](#network-stormshield-snmp-swap) (inherited from `Stormshield-FW`) | `network-stormshield-snmp-swap` |
 | [Uptime](#network-stormshield-snmp-uptime) (inherited from `Stormshield-FW`) | `network-stormshield-snmp-uptime` |
@@ -408,6 +414,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `EXTRA-OPTS` | `--verbose` | Additional options appended to the plugin command line (host level). |
 | `FILTER-SERIAL` |  | Filter by firewall serial (can be a regexp) |
 | `UNKNOWN-SERVICE-STATUS` |  | Set unknown threshold for status. Can used special variables like: %\{health\}, %\{service\} |
+| `EXCLUDE-SERIAL` |  | Exclude firewalls by serial (can be a regexp) |
 
 </div>
 
@@ -571,6 +578,66 @@ These service templates are part of the plugin pack, but not linked to the host 
 <details className="plugin-pack-details">
 <summary>
 
+### Network stats {/* #network-stormshield-snmp-network-stats */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `EXCLUDE-NAME` | `'^mgmt'` | Exclude interfaces by name (can be a regexp) (default: '^mgmt') |
+| `EXTRA-OPTS` |  | Additional options appended to the plugin command line (host level). |
+| `INCLUDE-NAME` |  | Filter interfaces by name (can be a regexp) |
+| `WARNING-THROUGHPUT-IN` |  | Set the warning threshold for throughput in (bytes per second) |
+| `CRITICAL-THROUGHPUT-IN` |  | Set the critical threshold for throughput in (bytes per second) |
+| `WARNING-THROUGHPUT-OUT` |  | Set the warning threshold for throughput out (bytes per second) |
+| `CRITICAL-THROUGHPUT-OUT` |  | Set the critical threshold for throughput out (bytes per second) |
+| `WARNING-CURRENT-TCP` |  | Set the warning threshold for current TCP connections |
+| `CRITICAL-CURRENT-TCP` |  | Set the critical threshold for current TCP connections |
+| `WARNING-CURRENT-UDP` |  | Set the warning threshold for current UDP connections |
+| `CRITICAL-CURRENT-UDP` |  | Set the critical threshold for current UDP connections |
+| `WARNING-TCP-IN` |  | Set the warning threshold for TCP in traffic (bytes) |
+| `CRITICAL-TCP-IN` |  | Set the critical threshold for TCP in traffic (bytes) |
+| `WARNING-TCP-OUT` |  | Set the warning threshold for TCP out traffic (bytes) |
+| `CRITICAL-TCP-OUT` |  | Set the critical threshold for TCP out traffic (bytes) |
+| `WARNING-UDP-IN` |  | Set the warning threshold for UDP in traffic (bytes) |
+| `CRITICAL-UDP-IN` |  | Set the critical threshold for UDP in traffic (bytes) |
+| `WARNING-UDP-OUT` |  | Set the warning threshold for UDP out traffic (bytes) |
+| `CRITICAL-UDP-OUT` |  | Set the critical threshold for UDP out traffic (bytes) |
+| `WARNING-PACKETS-ACCEPTED` |  | Set the warning threshold for packets accepted |
+| `CRITICAL-PACKETS-ACCEPTED` |  | Set the critical threshold for packets accepted |
+| `WARNING-PACKETS-BLOCKED` |  | Set the warning threshold for packets blocked. |
+| `CRITICAL-PACKETS-BLOCKED` |  | Set the critical threshold for packets blocked |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `interface.throughput.in.bytespersecond` | `B/s` | Inbound throughput of the interface | `WARNING-THROUGHPUT-IN`, `CRITICAL-THROUGHPUT-IN` |
+| `interface.throughput.out.bytespersecond` | `B/s` | Outbound throughput of the interface | `WARNING-THROUGHPUT-OUT`, `CRITICAL-THROUGHPUT-OUT` |
+| `interface.connections.tcp.count` |  | Current TCP connections of the interface | `WARNING-CURRENT-TCP`, `CRITICAL-CURRENT-TCP` |
+| `interface.connections.udp.count` |  | Current UDP connections of the interface | `WARNING-CURRENT-UDP`, `CRITICAL-CURRENT-UDP` |
+| `interface.traffic.tcp.in.bytes` | `B` | Inbound TCP traffic of the interface | `WARNING-TCP-IN`, `CRITICAL-TCP-IN` |
+| `interface.traffic.tcp.out.bytes` | `B` | Outbound TCP traffic of the interface | `WARNING-TCP-OUT`, `CRITICAL-TCP-OUT` |
+| `interface.traffic.udp.in.bytes` | `B` | Inbound UDP traffic of the interface | `WARNING-UDP-IN`, `CRITICAL-UDP-IN` |
+| `interface.traffic.udp.out.bytes` | `B` | Outbound UDP traffic of the interface | `WARNING-UDP-OUT`, `CRITICAL-UDP-OUT` |
+| `interface.packets.accepted.count` |  | Number of accepted packets | `WARNING-PACKETS-ACCEPTED`, `CRITICAL-PACKETS-ACCEPTED` |
+| `interface.packets.blocked.count` |  | Number of blocked packets | `WARNING-PACKETS-BLOCKED`, `CRITICAL-PACKETS-BLOCKED` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
 ### QoS {/* #network-stormshield-snmp-qos */}
 
 </summary>
@@ -596,6 +663,7 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `WARNING-TRAFFIC-OUT-PEAK` |  | Threshold warning traffic out peak |
 | `CRITICAL-TRAFFIC-OUT` |  | Threshold critical traffic out |
 | `CRITICAL-TRAFFIC-OUT-PEAK` |  | Threshold critical traffic out peak |
+| `EXCLUDE-NAME` |  | Exclude QoS by name (can be a regexp) |
 
 </div>
 
@@ -611,6 +679,51 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `qos.traffic.out.bitspersecond` | `b/s` | Outbound QoS traffic | `WARNING-TRAFFIC-OUT`, `CRITICAL-TRAFFIC-OUT` |
 | `qos.traffic.out.percentage` | `%` | Outbound QoS traffic in percent | `WARNING-TRAFFIC-OUT-PRCT`, `CRITICAL-TRAFFIC-OUT-PRCT` |
 | `qos.traffic.out.peak.bitspersecond` | `b/s` | Peak outbound QoS traffic | `WARNING-TRAFFIC-OUT-PEAK`, `CRITICAL-TRAFFIC-OUT-PEAK` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Router objects {/* #network-stormshield-snmp-router-objects */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `EXTRA-OPTS` |  | Additional options appended to the plugin command line (host level). |
+| `INCLUDE-NAME` |  | Filter router objects by name (can be a regexp) |
+| `EXCLUDE-NAME` |  | Exclude router objects by name (can be a regexp) |
+| `WARNING-PRINCIPAL-COUNT` |  | Warning threshold on the number of Principal gateways currently DOWN for the router |
+| `CRITICAL-PRINCIPAL-COUNT` |  | Critical threshold on the number of Principal gateways currently DOWN for the router |
+| `WARNING-BACKUP-COUNT` |  | Warning threshold on the number of Backup gateways currently DOWN for the router |
+| `CRITICAL-BACKUP-COUNT` |  | Critical threshold on the number of Backup gateways currently DOWN for the router |
+| `WARNING-PACKET-LOSS` |  | Warning threshold on packet loss (in percent), applied to "snsRoutePacketLossPrctRaw" / "snsRoutePacketLossPrctOld" for each gateway of the router |
+| `CRITICAL-PACKET-LOSS` |  | Critical threshold on packet loss (in percent), applied to "snsRoutePacketLossPrctRaw" / "snsRoutePacketLossPrctOld" for each gateway of the router |
+| `WARNING-LATENCY` |  | Warning threshold on latency (in milliseconds), applied to "snsRouteLatency" for each gateway of the router. Gateways with a latency of 0 (unreachable) are excluded from this check, since they are already covered by the down logic above |
+| `CRITICAL-LATENCY` |  | Critical threshold on latency (in milliseconds), applied to "snsRouteLatency" for each gateway of the router. Gateways with a latency of 0 (unreachable) are excluded from this check, since they are already covered by the down logic above |
+| `WARNING-JITTER` |  | Warning threshold on jitter (in milliseconds), applied to "snsRouteJitter" for each gateway of the router |
+| `CRITICAL-JITTER` |  | Critical threshold on jitter (in milliseconds), applied to "snsRouteJitter" for each gateway of the router |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `router.gateway.packetloss.percentage` | `%` | Packet loss of the gateway | `WARNING-PACKET-LOSS`, `CRITICAL-PACKET-LOSS` |
+| `router.gateway.latency.milliseconds` | `ms` | Latency of the gateway | `WARNING-LATENCY`, `CRITICAL-LATENCY` |
+| `router.gateway.jitter.milliseconds` | `ms` | Jitter of the gateway | `WARNING-JITTER`, `CRITICAL-JITTER` |
+| `router.gateway.principal.down.count` |  | Principal gateways down |  |
+| `router.gateway.backup.down.count` |  | Backup gateways down |  |
 
 </div>
 
@@ -747,6 +860,9 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `CRITICAL-VPN-DETECTED` |  | Threshold on the number of detected VPN. |
 | `CRITICAL-TRAFFIC-IN` |  | Threshold in b/s. |
 | `CRITICAL-TRAFFIC-OUT` |  | Threshold in b/s. |
+| `EXCLUDE-DST-IP` |  | Exclude VPN by destination IP address (regexp can be used) |
+| `EXCLUDE-ID` |  | Exclude VPN by ID (regexp can be used) |
+| `EXCLUDE-SRC-IP` |  | Exclude VPN by source IP address (regexp can be used) |
 
 </div>
 
@@ -854,10 +970,11 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `WARNING-HEALTH` | `90:` | Threshold warning on health level. (e.g --warning-health=90:) |
 | `CRITICAL-STATE` | `'%{state} =~ /offline/i'` | Set critical threshold for state. (Default: '%\{state\} =~ /offline/i'). Can used special variables like: %\{state\}, %\{role\} |
 | `CRITICAL-HEALTH` | `80:` | Threshold critical on health level. (e.g --critical-health=90:) |
-| `FILTER-NODE` |  | Filter name with regexp (based on serial) |
+| `FILTER-NODE` |  | Filter nodes by serial (regexp can be used) |
 | `WARNING-STATE` |  | Set warning threshold for state. Can used special variables like: %\{state\}, %\{role\} |
 | `WARNING-DEAD-NODES` |  | Threshold warning dead nodes in percent |
 | `CRITICAL-DEAD-NODES` |  | Threshold critical dead nodes in percent |
+| `EXCLUDE-NODE` |  | Exclude nodes by serial (regexp can be used) |
 
 </div>
 
@@ -1017,6 +1134,56 @@ These service templates are part of the plugin pack, but not linked to the host 
 Changes of the plugin pack per release, compared with the previous release.
 
 <details className="plugin-pack-details" open>
+<summary>20261100 - 20261207</summary>
+
+- Plugin pack `Stormshield Firewall (SNMP)`
+    - Description updated
+- Host template `Stormshield-FW`
+    - Service template `network-stormshield-snmp-network-stats` linked
+    - Service template `network-stormshield-snmp-router-objects` linked
+- Service template [`network-stormshield-snmp-network-stats`](#network-stormshield-snmp-network-stats)
+    - Service template added
+- Service template [`network-stormshield-snmp-router-objects`](#network-stormshield-snmp-router-objects)
+    - Service template added
+- Command `network-stormshield-snmp-ha-nodes`
+    - Option `--include-node=$_SERVICEFILTER-NODE$` added
+    - Option `--exclude-node=$_SERVICEEXCLUDE-NODE$` added
+    - Option `--filter-node=$_SERVICEFILTER-NODE$` removed
+    - Macro `EXCLUDE-NODE` added
+    - Macro `SNMPTIMEOUT` removed
+- Command `network-stormshield-snmp-health`
+    - Option `--include-serial=$_SERVICEFILTER-SERIAL$` added
+    - Option `--exclude-serial=$_SERVICEEXCLUDE-SERIAL$` added
+    - Option `--filter-serial=$_SERVICEFILTER-SERIAL$` removed
+    - Macro `EXCLUDE-SERIAL` added
+    - Macro `SNMPTIMEOUT` removed
+- Command `network-stormshield-snmp-network-stats`
+    - Command added
+- Command `network-stormshield-snmp-qos`
+    - Option `--include-name=$_SERVICEFILTER-NAME$` added
+    - Option `--exclude-name=$_SERVICEEXCLUDE-NAME$` added
+    - Option `--filter-name=$_SERVICEFILTER-NAME$` removed
+    - Macro `EXCLUDE-NAME` added
+    - Macro `SNMPTIMEOUT` removed
+- Command `network-stormshield-snmp-router-objects`
+    - Command added
+- Command `network-stormshield-snmp-vpn-status`
+    - Option `--include-id=$_SERVICEFILTER-ID$` added
+    - Option `--include-src-ip=$_SERVICEFILTER-SRC-IP$` added
+    - Option `--include-dst-ip=$_SERVICEFILTER-DST-IP$` added
+    - Option `--exclude-id=$_SERVICEEXCLUDE-ID$` added
+    - Option `--exclude-src-ip=$_SERVICEEXCLUDE-SRC-IP$` added
+    - Option `--exclude-dst-ip=$_SERVICEEXCLUDE-DST-IP$` added
+    - Option `--filter-id=$_SERVICEFILTER-ID$` removed
+    - Option `--filter-src-ip=$_SERVICEFILTER-SRC-IP$` removed
+    - Option `--filter-dst-ip=$_SERVICEFILTER-DST-IP$` removed
+    - Macro `EXCLUDE-DST-IP` added
+    - Macro `EXCLUDE-ID` added
+    - Macro `EXCLUDE-SRC-IP` added
+
+</details>
+
+<details className="plugin-pack-details">
 <summary>20260800 - 20260827</summary>
 
 - Plugin pack `Stormshield Firewall (SNMP)`

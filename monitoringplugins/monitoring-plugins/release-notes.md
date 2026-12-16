@@ -12,24 +12,35 @@ Each version is labeled as `<plugin version> - <configuration version>`, as show
 
 #### News
 
+* New [Monitoring plugin pack documentation](/monitoringplugins/monitoring-plugins/plugin-store)
 * Aruba Instant On Switches
 * AWS Cloudwatch Logs
+* Azure Storage Account: add new service discovery for File share quotas
 * Cisco standard network devices: add new mode Port Security
 * Mikrotik network devices: add new mode SFP ports
 * Proxmox Backup Server
-* Zerto Virtual Manager
+* Stormshield SNMP: add new mode network-stats
+* Stormshield SNMP: add new mode router-objects
 * Windows WinRM: add list-certificates mode
+* Zerto Virtual Manager
 
 #### Enhancements
 
 * Lenovo XCC: add raidcontroller to components
+* Dell OS10: Added --include-\* and --exclude-\* filtering options to the Disk usage mode
+* i-Vertix Standard SNMP: Added --include-\* and --exclude-\* filtering options to the Disk usage mode
+* Stormshield SNMP - Added --include-\* and --exclude-\* filtering options to the ha-nodes, health, qos and vpn-status modes (the former --filter-\* options still work but are deprecated).
+* Stormshield SNMP - The qos mode now reports actual traffic rates in b/s: values and graphs will drop to their real level after the update. The ha-nodes mode metrics are renamed (dead\_nodes becomes ha.dead\_nodes.count, health\_\<serial> becomes \<serial>#ha.node.health.percentage): graphs based on the old names will be split. The memory-detailed mode no longer reports the total memory usage metric (memory.usage.percentage), which added up independent memory pools and was meaningless: the --warning-total and --critical-total options are now ignored
+* Ubiquiti Unifi WLAN Controller: Added --include-\* and --exclude-\* filtering options to the Disk usage mode
 * Windows WinRM: compatibility with *CbtHardeningLevel\=Strict* flag
 
 #### Fixes
 
 * AWS Kinesis: Kinesis - Streams now uses the correct streams mode with corresponding thresholds
-* Palo Alto - List interfaces: remove double / in plugin path
 * Azure Public IP - cloud discovery job template: the template rule now uses the correct host template
+* FortiGate REST API "Certificates": fix broken command
+* Palo Alto - List interfaces: remove double / in plugin path
+* Stormshield SNMP - Fixed the hardware mode that returned CRITICAL: No components are checked. on HA clusters running SNS 4.7.x. CPUs reported at 0 °C are now ignored in the average temperature. Fixed the health mode, where services with no value are now skipped instead of being evaluated. In hardware mode, a disk with no name now uses its instance label instead of an empty name. Fixed the status variables listed in the help of the vpn-status mode (%\{ipSrc\} and %\{ipDst\}). Fixed the --snmp-tls-trust-cert option, which was silently ignored: SNMPv3 over TLS/DTLS checks relying on a trusted CA failed with unable to get local issuer certificate
 * Windows WinRM certificates: skip certificate stores that cannot be opened
 
 #### i-Vertix agent
