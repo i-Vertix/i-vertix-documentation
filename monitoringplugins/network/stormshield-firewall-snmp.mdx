@@ -532,7 +532,6 @@ These service templates are part of the plugin pack, but not linked to the host 
 | Macro | Default value | Description |
 |-------|---------------|-------------|
 | `EXTRA-OPTS` |  | Additional options appended to the plugin command line (host level). |
-| `WARNING-TOTAL` |  | Warning threshold total |
 | `WARNING-HOST` |  | Warning threshold host |
 | `WARNING-FRAG` |  | Warning threshold fragmented |
 | `WARNING-CONN` |  | Warning threshold connection |
@@ -540,7 +539,6 @@ These service templates are part of the plugin pack, but not linked to the host 
 | `WARNING-DTRACK` |  | Warning threshold DTrack |
 | `WARNING-DYN` |  | Warning threshold Dyn |
 | `WARNING-ETHERSTATE` |  | Warning threshold Etherstate |
-| `CRITICAL-TOTAL` |  | Critical threshold total |
 | `CRITICAL-HOST` |  | Critical threshold host |
 | `CRITICAL-FRAG` |  | Critical threshold fragmented |
 | `CRITICAL-CONN` |  | Critical threshold connection |
@@ -1157,6 +1155,11 @@ Changes of the plugin pack per release, compared with the previous release.
     - Option `--filter-serial=$_SERVICEFILTER-SERIAL$` removed
     - Macro `EXCLUDE-SERIAL` added
     - Macro `SNMPTIMEOUT` removed
+- Command `network-stormshield-snmp-memory-detailed`
+    - Option `--warning-total=$_SERVICEWARNING-TOTAL$` removed
+    - Option `--critical-total=$_SERVICECRITICAL-TOTAL$` removed
+    - Macro `WARNING-TOTAL` removed
+    - Macro `CRITICAL-TOTAL` removed
 - Command `network-stormshield-snmp-network-stats`
     - Command added
 - Command `network-stormshield-snmp-qos`
