@@ -1,0 +1,1017 @@
+---
+title: "Zerto Virtual Manager"
+hide_title: true
+---
+
+import PluginPackHeader from "@site/src/components/PluginPackHeader";
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import image from "../assets/pluginpacks/Infrastructure/Zerto.png";
+
+<PluginPackHeader name="Zerto Virtual Manager" image={image} category="Application" metadata={["API", "HTTPS"]} />
+
+## Description
+
+Monitors Zerto Virtual Manager through its REST API: virtual protection groups with status, RPO, failover tests and throughput, protected VMs, virtual replication appliances, datastores, peer sites, alerts, tasks, volumes and the license.
+
+The plugin pack provides these checks:
+
+* [Alerts](#apps-backup-zerto-zvm-restapi-alerts)
+* [Datastores](#apps-backup-zerto-zvm-restapi-datastores)
+* [License](#apps-backup-zerto-zvm-restapi-license)
+* [Peer sites](#apps-backup-zerto-zvm-restapi-peer-sites)
+* [Protected VMs](#apps-backup-zerto-zvm-restapi-vms)
+* [Tasks](#apps-backup-zerto-zvm-restapi-tasks)
+* [Volumes](#apps-backup-zerto-zvm-restapi-volumes)
+* [VPG alerts](#apps-backup-zerto-zvm-restapi-vpg-alerts)
+* [VPG protected VMs](#apps-backup-zerto-zvm-restapi-vpg-vms)
+* [VPG status](#apps-backup-zerto-zvm-restapi-vpg-status)
+* [VPG tasks](#apps-backup-zerto-zvm-restapi-vpg-tasks)
+* [VPG volumes](#apps-backup-zerto-zvm-restapi-vpg-volumes)
+* [VPGs](#apps-backup-zerto-zvm-restapi-vpgs)
+* [VRAs](#apps-backup-zerto-zvm-restapi-vras)
+
+## Discovery
+
+### Host Discovery
+
+The hosts of this plugin pack are found by these host discoveries:
+
+* [Zerto Virtual Manager](/monitoring/monitoring-resources/discovery/common-discovery)
+* [Zerto Virtual Manager VPG](/monitoring/monitoring-resources/discovery/common-discovery)
+
+### Service Discovery
+
+The service discovery creates one service per discovered object, with these rules:
+
+<div className="plugin-pack-templates">
+
+| Service template | Service name |
+|------------------|--------------|
+| [Datastores](#apps-backup-zerto-zvm-restapi-datastores) | `Datastore - <name>` |
+| [Peer sites](#apps-backup-zerto-zvm-restapi-peer-sites) | `Peer site - <name>` |
+| [Protected VMs](#apps-backup-zerto-zvm-restapi-vms) | `VM - <name>` |
+| [VPGs](#apps-backup-zerto-zvm-restapi-vpgs) | `VPG - <name>` |
+
+</div>
+
+See [Service Discovery](/monitoring/monitoring-resources/discovery/service-discovery) for how to run it.
+
+## Host Templates
+
+### Zerto-Virtual-Manager
+
+*Zerto Virtual Manager (ZVM)* · Parent template: `generic-host`
+
+<details className="plugin-pack-details">
+<summary>Macros (11)</summary>
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `AUTH-TYPE` | `keycloak` | Authentication method. Can be 'keycloak' for the ZVM Appliance (Zerto 10.x) or 'session' for a Windows ZVM (default: keycloak). |
+| `PROTO` | `https` | Protocol used to reach the Zerto Virtual Manager API. Can be 'http' or 'https' (default: https). |
+| `REALM` | `zerto` | Keycloak realm used for authentication (default: zerto). |
+| `TIMEOUT` | `30` | Timeout in seconds for the API requests (default: 30). |
+| `CLIENT-SECRET` | *(password)* | Keycloak client secret. Without a username, the client credentials grant is used (keycloak only). |
+| `PASSWORD` | *(password)* | Password of the user. |
+| `PORT` |  | TCP port of the Zerto Virtual Manager API. Leave empty for 443 (keycloak) or 9669 (session). |
+| `API-PATH` |  | Path prefix of the REST API. Leave empty to reach the API on /v1. |
+| `CLIENT-ID` |  | Keycloak client ID used for authentication (keycloak only). |
+| `USERNAME` |  | Keycloak user for the password grant, or the Windows or hypervisor manager user that opens the Zerto session (session). Leave empty to use the Keycloak client credentials grant. |
+| `EXTRA-OPTS` |  | Additional plugin options for all services of this host. |
+
+</div>
+
+Macros without a default value are only defined in the check commands. Set them on the host where needed.
+
+</details>
+
+#### Service Templates
+
+<Tabs>
+<TabItem value="linked" label="Linked to the host template" default>
+
+These service templates are linked to the host template: the services are created automatically on every host using it.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Alerts](#apps-backup-zerto-zvm-restapi-alerts) | `apps-backup-zerto-zvm-restapi-alerts` |
+| [License](#apps-backup-zerto-zvm-restapi-license) | `apps-backup-zerto-zvm-restapi-license` |
+| [Tasks](#apps-backup-zerto-zvm-restapi-tasks) | `apps-backup-zerto-zvm-restapi-tasks` |
+| [Volumes](#apps-backup-zerto-zvm-restapi-volumes) | `apps-backup-zerto-zvm-restapi-volumes` |
+| [VPGs](#apps-backup-zerto-zvm-restapi-vpgs) | `apps-backup-zerto-zvm-restapi-vpgs` |
+| [VRAs](#apps-backup-zerto-zvm-restapi-vras) | `apps-backup-zerto-zvm-restapi-vras` |
+| [Ping](#ping-lan) (inherited from `generic-host`) | `Ping-LAN` |
+
+</div>
+
+</TabItem>
+<TabItem value="others" label="Other service templates">
+
+These service templates are part of the plugin pack, but not linked to the host template. Create the services manually or by a service discovery.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Datastores](#apps-backup-zerto-zvm-restapi-datastores) | `apps-backup-zerto-zvm-restapi-datastores` |
+| [Peer sites](#apps-backup-zerto-zvm-restapi-peer-sites) | `apps-backup-zerto-zvm-restapi-peer-sites` |
+| [Protected VMs](#apps-backup-zerto-zvm-restapi-vms) | `apps-backup-zerto-zvm-restapi-vms` |
+| [VPG alerts](#apps-backup-zerto-zvm-restapi-vpg-alerts) | `apps-backup-zerto-zvm-restapi-vpg-alerts` |
+| [VPG protected VMs](#apps-backup-zerto-zvm-restapi-vpg-vms) | `apps-backup-zerto-zvm-restapi-vpg-vms` |
+| [VPG status](#apps-backup-zerto-zvm-restapi-vpg-status) | `apps-backup-zerto-zvm-restapi-vpg-status` |
+| [VPG tasks](#apps-backup-zerto-zvm-restapi-vpg-tasks) | `apps-backup-zerto-zvm-restapi-vpg-tasks` |
+| [VPG volumes](#apps-backup-zerto-zvm-restapi-vpg-volumes) | `apps-backup-zerto-zvm-restapi-vpg-volumes` |
+
+</div>
+
+</TabItem>
+</Tabs>
+
+### Zerto-Virtual-Manager-VPG
+
+*Zerto Virtual Manager (ZVM) VPG* · Parent template: `generic-host`
+
+<details className="plugin-pack-details">
+<summary>Macros (12)</summary>
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `AUTH-TYPE` | `keycloak` | Authentication method. Can be 'keycloak' for the ZVM Appliance (Zerto 10.x) or 'session' for a Windows ZVM (default: keycloak). |
+| `PROTO` | `https` | Protocol used to reach the Zerto Virtual Manager API. Can be 'http' or 'https' (default: https). |
+| `REALM` | `zerto` | Keycloak realm used for authentication (default: zerto). |
+| `TIMEOUT` | `30` | Timeout in seconds for the API requests (default: 30). |
+| `CLIENT-SECRET` | *(password)* | Keycloak client secret. Without a username, the client credentials grant is used (keycloak only). |
+| `PASSWORD` | *(password)* | Password of the user. |
+| `PORT` |  | TCP port of the Zerto Virtual Manager API. Leave empty for 443 (keycloak) or 9669 (session). |
+| `API-PATH` |  | Path prefix of the REST API. Leave empty to reach the API on /v1. |
+| `CLIENT-ID` |  | Keycloak client ID used for authentication (keycloak only). |
+| `USERNAME` |  | Keycloak user for the password grant, or the Windows or hypervisor manager user that opens the Zerto session (session). Leave empty to use the Keycloak client credentials grant. |
+| `EXTRA-OPTS` |  | Additional plugin options for all services of this host. |
+| `VPG-ID` |  | ID of the Zerto VPG monitored by this host (filled by the host discovery). |
+
+</div>
+
+Macros without a default value are only defined in the check commands. Set them on the host where needed.
+
+</details>
+
+#### Service Templates
+
+<Tabs>
+<TabItem value="linked" label="Linked to the host template" default>
+
+These service templates are linked to the host template: the services are created automatically on every host using it.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [VPG alerts](#apps-backup-zerto-zvm-restapi-vpg-alerts) | `apps-backup-zerto-zvm-restapi-vpg-alerts` |
+| [VPG status](#apps-backup-zerto-zvm-restapi-vpg-status) | `apps-backup-zerto-zvm-restapi-vpg-status` |
+| [VPG tasks](#apps-backup-zerto-zvm-restapi-vpg-tasks) | `apps-backup-zerto-zvm-restapi-vpg-tasks` |
+| [VPG protected VMs](#apps-backup-zerto-zvm-restapi-vpg-vms) | `apps-backup-zerto-zvm-restapi-vpg-vms` |
+| [VPG volumes](#apps-backup-zerto-zvm-restapi-vpg-volumes) | `apps-backup-zerto-zvm-restapi-vpg-volumes` |
+| [Ping](#ping-lan) (inherited from `generic-host`) | `Ping-LAN` |
+
+</div>
+
+</TabItem>
+<TabItem value="others" label="Other service templates">
+
+These service templates are part of the plugin pack, but not linked to the host template. Create the services manually or by a service discovery.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Alerts](#apps-backup-zerto-zvm-restapi-alerts) | `apps-backup-zerto-zvm-restapi-alerts` |
+| [Datastores](#apps-backup-zerto-zvm-restapi-datastores) | `apps-backup-zerto-zvm-restapi-datastores` |
+| [License](#apps-backup-zerto-zvm-restapi-license) | `apps-backup-zerto-zvm-restapi-license` |
+| [Peer sites](#apps-backup-zerto-zvm-restapi-peer-sites) | `apps-backup-zerto-zvm-restapi-peer-sites` |
+| [Protected VMs](#apps-backup-zerto-zvm-restapi-vms) | `apps-backup-zerto-zvm-restapi-vms` |
+| [Tasks](#apps-backup-zerto-zvm-restapi-tasks) | `apps-backup-zerto-zvm-restapi-tasks` |
+| [Volumes](#apps-backup-zerto-zvm-restapi-volumes) | `apps-backup-zerto-zvm-restapi-volumes` |
+| [VPGs](#apps-backup-zerto-zvm-restapi-vpgs) | `apps-backup-zerto-zvm-restapi-vpgs` |
+| [VRAs](#apps-backup-zerto-zvm-restapi-vras) | `apps-backup-zerto-zvm-restapi-vras` |
+
+</div>
+
+</TabItem>
+</Tabs>
+
+## Service Templates
+
+<details className="plugin-pack-details">
+<summary>
+
+### Alerts {/* #apps-backup-zerto-zvm-restapi-alerts */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{level} =~ /warning/i` | Condition for the WARNING status of an alert. Variables: %\{level\}, %\{entity\}, %\{help_id\}, %\{vpg_ids\}, %\{description\}, %\{since\}. |
+| `CRITICAL-STATUS` | `%{level} =~ /error/i` | Condition for the CRITICAL status of an alert. Variables: %\{level\}, %\{entity\}, %\{help_id\}, %\{vpg_ids\}, %\{description\}, %\{since\}. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-ENTITY` |  | Filter alerts by entity (can be a regexp). Entities are: Zvm, Vra, Vpg, CloudConnector, Storage, License, Zcm, FileRecoveryComponent. |
+| `EXCLUDE-ENTITY` |  | Exclude alerts by entity (can be a regexp). |
+| `INCLUDE-HELP-ID` |  | Filter alerts by help identifier (can be a regexp), e.g. VPG0009\|VRA0005. |
+| `EXCLUDE-HELP-ID` |  | Exclude alerts by help identifier (can be a regexp), e.g. ZVM0006 (upgrade available). |
+| `INCLUDE-VPG-ID` |  | Filter alerts by the ID of an affected VPG (can be a regexp). |
+| `EXCLUDE-VPG-ID` |  | Exclude alerts by the ID of an affected VPG (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of an alert. Variables: %\{level\}, %\{entity\}, %\{help_id\}, %\{vpg_ids\}, %\{description\}, %\{since\}. |
+| `WARNING-ALERTS-TOTAL` |  | Warning threshold for the number of alerts. |
+| `CRITICAL-ALERTS-TOTAL` |  | Critical threshold for the number of alerts. |
+| `WARNING-ALERTS-WARNING` |  | Warning threshold for the number of alerts with the Warning level. |
+| `CRITICAL-ALERTS-WARNING` |  | Critical threshold for the number of alerts with the Warning level. |
+| `WARNING-ALERTS-ERROR` |  | Warning threshold for the number of alerts with the Error level. |
+| `CRITICAL-ALERTS-ERROR` |  | Critical threshold for the number of alerts with the Error level. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `alerts.total.count` |  | Total number of alerts | `WARNING-ALERTS-TOTAL`, `CRITICAL-ALERTS-TOTAL` |
+| `alerts.warning.count` |  | Alerts with warning level | `WARNING-ALERTS-WARNING`, `CRITICAL-ALERTS-WARNING` |
+| `alerts.error.count` |  | Alerts with error level | `WARNING-ALERTS-ERROR`, `CRITICAL-ALERTS-ERROR` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### License {/* #apps-backup-zerto-zvm-restapi-license */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `CRITICAL-STATUS` | `%{is_expired} eq "true"` | Condition for the CRITICAL status of the license. Variables: %\{type\}, %\{is_expired\}, %\{expiry_date\}. |
+| `WARNING-EXPIRES` | `@0:30` | Warning threshold for the number of days before the license expires. |
+| `CRITICAL-EXPIRES` | `@0:7` | Critical threshold for the number of days before the license expires. |
+| `WARNING-VMS-USAGE-PRCT` | `80` | Warning threshold for the license VM usage (in %). |
+| `CRITICAL-VMS-USAGE-PRCT` | `95` | Critical threshold for the license VM usage (in %). |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of the license. Variables: %\{type\}, %\{is_expired\}, %\{expiry_date\}. |
+| `WARNING-STATUS` |  | Condition for the WARNING status of the license. Variables: %\{type\}, %\{is_expired\}, %\{expiry_date\}. |
+| `WARNING-VMS-USAGE` |  | Warning threshold for the number of protected VMs. |
+| `CRITICAL-VMS-USAGE` |  | Critical threshold for the number of protected VMs. |
+| `WARNING-VMS-USAGE-FREE` |  | Warning threshold for the number of VMs that can still be protected. |
+| `CRITICAL-VMS-USAGE-FREE` |  | Critical threshold for the number of VMs that can still be protected. |
+| `WARNING-SITE-PROTECTED-VMS` |  | Warning threshold for the number of protected VMs of each site using the license. |
+| `CRITICAL-SITE-PROTECTED-VMS` |  | Critical threshold for the number of protected VMs of each site using the license. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `license.expires.days` | `d` | Days until the license expires | `WARNING-EXPIRES`, `CRITICAL-EXPIRES` |
+| `license.vms.usage.count` |  | Used licensed VMs | `WARNING-VMS-USAGE`, `CRITICAL-VMS-USAGE` |
+| `license.vms.free.count` |  | Free licensed VMs | `WARNING-VMS-USAGE-FREE`, `CRITICAL-VMS-USAGE-FREE` |
+| `license.vms.usage.percentage` | `%` | Used licensed VMs in percent | `WARNING-VMS-USAGE-PRCT`, `CRITICAL-VMS-USAGE-PRCT` |
+| `license.site.vms.protected.count` |  | Protected VMs of the site | `WARNING-SITE-PROTECTED-VMS`, `CRITICAL-SITE-PROTECTED-VMS` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Tasks {/* #apps-backup-zerto-zvm-restapi-tasks */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `TIMEFRAME` | `86400` | Define the timeframe in seconds to check the ended tasks (default: 86400). Set it to an empty value to check all the tasks returned by the API. |
+| `WARNING-STATUS` | `%{state} =~ /Stopped\|Cancelling/i` | Condition for the WARNING status of a task. Variables: %\{id\}, %\{type\}, %\{state\}, %\{complete_reason\}, %\{initiated_by\}, %\{vpg_ids\}, %\{progress\}, %\{elapsed\}. %\{state\} can be: InProgress, WaitingForUserInput, Paused, Failed, Stopped, Completed, Cancelling. |
+| `CRITICAL-STATUS` | `%{state} =~ /Failed/i` | Condition for the CRITICAL status of a task. Variables: %\{id\}, %\{type\}, %\{state\}, %\{complete_reason\}, %\{initiated_by\}, %\{vpg_ids\}, %\{progress\}, %\{elapsed\}. %\{state\} can be: InProgress, WaitingForUserInput, Paused, Failed, Stopped, Completed, Cancelling. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-TYPE` |  | Filter tasks by type (can be a regexp), e.g. FailOverTest\|FailOver\|Move. |
+| `EXCLUDE-TYPE` |  | Exclude tasks by type (can be a regexp). |
+| `INCLUDE-VPG-ID` |  | Filter tasks by the ID of a related VPG (can be a regexp). |
+| `EXCLUDE-VPG-ID` |  | Exclude tasks by the ID of a related VPG (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of a task. Variables: %\{id\}, %\{type\}, %\{state\}, %\{complete_reason\}, %\{initiated_by\}, %\{vpg_ids\}, %\{progress\}, %\{elapsed\}. %\{state\} can be: InProgress, WaitingForUserInput, Paused, Failed, Stopped, Completed, Cancelling. |
+| `WARNING-TASKS-TOTAL` |  | Warning threshold for the number of tasks. |
+| `CRITICAL-TASKS-TOTAL` |  | Critical threshold for the number of tasks. |
+| `WARNING-TASKS-RUNNING` |  | Warning threshold for the number of running tasks. |
+| `CRITICAL-TASKS-RUNNING` |  | Critical threshold for the number of running tasks. |
+| `WARNING-TASKS-COMPLETED` |  | Warning threshold for the number of completed tasks. |
+| `CRITICAL-TASKS-COMPLETED` |  | Critical threshold for the number of completed tasks. |
+| `WARNING-TASKS-FAILED` |  | Warning threshold for the number of failed tasks. |
+| `CRITICAL-TASKS-FAILED` |  | Critical threshold for the number of failed tasks. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `tasks.total.count` |  | Total number of tasks | `WARNING-TASKS-TOTAL`, `CRITICAL-TASKS-TOTAL` |
+| `tasks.running.count` |  | Running tasks | `WARNING-TASKS-RUNNING`, `CRITICAL-TASKS-RUNNING` |
+| `tasks.completed.count` |  | Completed tasks | `WARNING-TASKS-COMPLETED`, `CRITICAL-TASKS-COMPLETED` |
+| `tasks.failed.count` |  | Failed tasks | `WARNING-TASKS-FAILED`, `CRITICAL-TASKS-FAILED` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Volumes {/* #apps-backup-zerto-zvm-restapi-volumes */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `VOLUME-TYPE` |  | Only check one type of volume, filtered by the API. Can be: Protected, Recovery, Journal, Scratch, Appliances, Unknown. |
+| `INCLUDE-NAME` |  | Filter volumes by full path (can be a regexp). |
+| `EXCLUDE-NAME` |  | Exclude volumes by full path (can be a regexp). |
+| `INCLUDE-VM` |  | Filter volumes by the name of the protected or owning VM (can be a regexp). |
+| `EXCLUDE-VM` |  | Exclude volumes by the name of the protected or owning VM (can be a regexp). |
+| `INCLUDE-VPG` |  | Filter volumes by VPG name (can be a regexp). |
+| `EXCLUDE-VPG` |  | Exclude volumes by VPG name (can be a regexp). |
+| `INCLUDE-VPG-ID` |  | Filter volumes by VPG ID (can be a regexp). |
+| `EXCLUDE-VPG-ID` |  | Exclude volumes by VPG ID (can be a regexp). |
+| `INCLUDE-DATASTORE` |  | Filter volumes by datastore name (can be a regexp). |
+| `EXCLUDE-DATASTORE` |  | Exclude volumes by datastore name (can be a regexp). |
+| `WARNING-TYPE-VOLUMES` |  | Warning threshold for the number of volumes of each type. |
+| `CRITICAL-TYPE-VOLUMES` |  | Critical threshold for the number of volumes of each type. |
+| `WARNING-TYPE-USED` |  | Warning threshold for the space used by the volumes of each type (in B). |
+| `CRITICAL-TYPE-USED` |  | Critical threshold for the space used by the volumes of each type (in B). |
+| `WARNING-TYPE-PROVISIONED` |  | Warning threshold for the space provisioned for the volumes of each type (in B). |
+| `CRITICAL-TYPE-PROVISIONED` |  | Critical threshold for the space provisioned for the volumes of each type (in B). |
+| `WARNING-USED` |  | Warning threshold for the space used by each volume (in B). |
+| `CRITICAL-USED` |  | Critical threshold for the space used by each volume (in B). |
+| `WARNING-PROVISIONED` |  | Warning threshold for the space provisioned for each volume (in B). |
+| `CRITICAL-PROVISIONED` |  | Critical threshold for the space provisioned for each volume (in B). |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `volumes.total.count` |  | Total number of volumes | `WARNING-TYPE-VOLUMES`, `CRITICAL-TYPE-VOLUMES` |
+| `volumes.space.used.bytes` | `B` | Used space of all volumes | `WARNING-TYPE-USED`, `CRITICAL-TYPE-USED` |
+| `volumes.space.provisioned.bytes` | `B` | Provisioned space of all volumes | `WARNING-TYPE-PROVISIONED`, `CRITICAL-TYPE-PROVISIONED` |
+| `volume.space.used.bytes` | `B` | Used space of the volume | `WARNING-USED`, `CRITICAL-USED` |
+| `volume.space.provisioned.bytes` | `B` | Provisioned space of the volume | `WARNING-PROVISIONED`, `CRITICAL-PROVISIONED` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### VPGs {/* #apps-backup-zerto-zvm-restapi-vpgs */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{status} =~ /RpoNotMeetingSLA\|HistoryNotMeetingSLA/i \|\| %{substatus} =~ /Paused\|DisconnectedFromPeer\|BeforeCommit/i` | Condition for the WARNING status of a VPG. Variables: %\{name\}, %\{id\}, %\{status\}, %\{substatus\}, %\{priority\}. %\{status\} can be: Initializing, MeetingSLA, NotMeetingSLA, RpoNotMeetingSLA, HistoryNotMeetingSLA, FailingOver, Moving, Deleting, Recovered. %\{substatus\} can be for example: None, InitialSync, DeltaSync, BitmapSync, NeedsConfiguration, Error, ReplicationPausedUserInitiated, ReplicationPausedSystemInitiated, DisconnectedFromPeer, FailingOverBeforeCommit, JournalStorageError, RecoveryStorageError. |
+| `CRITICAL-STATUS` | `%{status} eq "NotMeetingSLA" \|\| %{substatus} =~ /Error\|NeedsConfiguration/i` | Condition for the CRITICAL status of a VPG. Variables: %\{name\}, %\{id\}, %\{status\}, %\{substatus\}, %\{priority\}. %\{status\} can be: Initializing, MeetingSLA, NotMeetingSLA, RpoNotMeetingSLA, HistoryNotMeetingSLA, FailingOver, Moving, Deleting, Recovered. %\{substatus\} can be for example: None, InitialSync, DeltaSync, BitmapSync, NeedsConfiguration, Error, ReplicationPausedUserInitiated, ReplicationPausedSystemInitiated, DisconnectedFromPeer, FailingOverBeforeCommit, JournalStorageError, RecoveryStorageError. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-ID` |  | Filter VPGs by ID (can be a regexp). |
+| `EXCLUDE-ID` |  | Exclude VPGs by ID (can be a regexp). |
+| `INCLUDE-NAME` |  | Filter VPGs by name (can be a regexp). |
+| `EXCLUDE-NAME` |  | Exclude VPGs by name (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of a VPG. Variables: %\{name\}, %\{id\}, %\{status\}, %\{substatus\}, %\{priority\}. %\{status\} can be: Initializing, MeetingSLA, NotMeetingSLA, RpoNotMeetingSLA, HistoryNotMeetingSLA, FailingOver, Moving, Deleting, Recovered. %\{substatus\} can be for example: None, InitialSync, DeltaSync, BitmapSync, NeedsConfiguration, Error, ReplicationPausedUserInitiated, ReplicationPausedSystemInitiated, DisconnectedFromPeer, FailingOverBeforeCommit, JournalStorageError, RecoveryStorageError. |
+| `WARNING-VPGS-TOTAL` |  | Warning threshold for the total number of VPGs. |
+| `CRITICAL-VPGS-TOTAL` |  | Critical threshold for the total number of VPGs. |
+| `WARNING-VPGS-MEETING-SLA` |  | Warning threshold for the number of VPGs meeting the SLA. |
+| `CRITICAL-VPGS-MEETING-SLA` |  | Critical threshold for the number of VPGs meeting the SLA. |
+| `WARNING-VPGS-NOT-MEETING-SLA` |  | Warning threshold for the number of VPGs not meeting the SLA. |
+| `CRITICAL-VPGS-NOT-MEETING-SLA` |  | Critical threshold for the number of VPGs not meeting the SLA. |
+| `WARNING-VPGS-INITIALIZING` |  | Warning threshold for the number of initializing VPGs. |
+| `CRITICAL-VPGS-INITIALIZING` |  | Critical threshold for the number of initializing VPGs. |
+| `WARNING-ACTUAL-RPO` |  | Warning threshold for the actual RPO (in seconds). |
+| `CRITICAL-ACTUAL-RPO` |  | Critical threshold for the actual RPO (in seconds). |
+| `WARNING-ACTUAL-HISTORY` |  | Warning threshold for the actual journal history (in seconds). |
+| `CRITICAL-ACTUAL-HISTORY` |  | Critical threshold for the actual journal history (in seconds). |
+| `WARNING-LAST-FAILOVER-TEST` |  | Warning threshold for the time since the last failover test (in seconds). |
+| `CRITICAL-LAST-FAILOVER-TEST` |  | Critical threshold for the time since the last failover test (in seconds). |
+| `WARNING-PROGRESS` |  | Warning threshold for the progress of the current operation, such as a synchronization (in %). |
+| `CRITICAL-PROGRESS` |  | Critical threshold for the progress of the current operation, such as a synchronization (in %). |
+| `WARNING-IOPS` |  | Warning threshold for the IO operations per second. |
+| `CRITICAL-IOPS` |  | Critical threshold for the IO operations per second. |
+| `WARNING-THROUGHPUT` |  | Warning threshold for the replication throughput (in B/s). |
+| `CRITICAL-THROUGHPUT` |  | Critical threshold for the replication throughput (in B/s). |
+| `WARNING-STORAGE-USED` |  | Warning threshold for the storage used at the recovery site (in B). |
+| `CRITICAL-STORAGE-USED` |  | Critical threshold for the storage used at the recovery site (in B). |
+| `WARNING-PROTECTED-VMS` |  | Warning threshold for the number of VMs protected by the VPG. |
+| `CRITICAL-PROTECTED-VMS` |  | Critical threshold for the number of VMs protected by the VPG. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `vpgs.total.count` |  | Total number of VPGs | `WARNING-VPGS-TOTAL`, `CRITICAL-VPGS-TOTAL` |
+| `vpgs.sla.meeting.count` |  | VPGs meeting the SLA | `WARNING-VPGS-MEETING-SLA`, `CRITICAL-VPGS-MEETING-SLA` |
+| `vpgs.sla.notmeeting.count` |  | VPGs not meeting the SLA | `WARNING-VPGS-NOT-MEETING-SLA`, `CRITICAL-VPGS-NOT-MEETING-SLA` |
+| `vpgs.initializing.count` |  | Initializing VPGs | `WARNING-VPGS-INITIALIZING`, `CRITICAL-VPGS-INITIALIZING` |
+| `vpg.rpo.actual.seconds` | `s` | Actual RPO of the VPG | `WARNING-ACTUAL-RPO`, `CRITICAL-ACTUAL-RPO` |
+| `vpg.history.actual.seconds` | `s` | Actual journal history of the VPG | `WARNING-ACTUAL-HISTORY`, `CRITICAL-ACTUAL-HISTORY` |
+| `vpg.failovertest.last.seconds` | `s` | Time since the last failover test | `WARNING-LAST-FAILOVER-TEST`, `CRITICAL-LAST-FAILOVER-TEST` |
+| `vpg.operation.progress.percentage` | `%` | Progress of the current VPG operation | `WARNING-PROGRESS`, `CRITICAL-PROGRESS` |
+| `vpg.io.operations.persecond` | `iops` | I/O operations per second of the VPG | `WARNING-IOPS`, `CRITICAL-IOPS` |
+| `vpg.throughput.bytespersecond` | `B/s` | Throughput of the VPG | `WARNING-THROUGHPUT`, `CRITICAL-THROUGHPUT` |
+| `vpg.storage.used.bytes` | `B` | Recovery storage used by the VPG | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
+| `vpg.vms.protected.count` |  | Protected VMs of the VPG | `WARNING-PROTECTED-VMS`, `CRITICAL-PROTECTED-VMS` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### VRAs {/* #apps-backup-zerto-zvm-restapi-vras */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{alert_status} =~ /Warning/i \|\| %{status} =~ /MaintenanceMode\|Installing\|Removing/i` | Condition for the WARNING status of a VRA. Variables: %\{name\}, %\{status\}, %\{alert_status\}, %\{vra_version\}, %\{host_version\}, %\{group\}, %\{ip_address\}. %\{status\} can be: Installed, UnsupportedEsxVersion, NotInstalled, Installing, Removing, InstallationError, HostPasswordChanged, UpdatingIpSettings, DuringChangeHost, HostInMaintenanceMode, HostEnteringMaintenanceMode. %\{alert_status\} can be: Normal, Warning, Error. |
+| `CRITICAL-STATUS` | `%{alert_status} =~ /Error/i \|\| %{status} =~ /InstallationError\|HostPasswordChanged\|UnsupportedEsxVersion\|NotInstalled/i` | Condition for the CRITICAL status of a VRA. Variables: %\{name\}, %\{status\}, %\{alert_status\}, %\{vra_version\}, %\{host_version\}, %\{group\}, %\{ip_address\}. %\{status\} can be: Installed, UnsupportedEsxVersion, NotInstalled, Installing, Removing, InstallationError, HostPasswordChanged, UpdatingIpSettings, DuringChangeHost, HostInMaintenanceMode, HostEnteringMaintenanceMode. %\{alert_status\} can be: Normal, Warning, Error. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-NAME` |  | Filter VRAs by name (can be a regexp). |
+| `EXCLUDE-NAME` |  | Exclude VRAs by name (can be a regexp). |
+| `INCLUDE-GROUP` |  | Filter VRAs by VRA group (can be a regexp). |
+| `EXCLUDE-GROUP` |  | Exclude VRAs by VRA group (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of a VRA. Variables: %\{name\}, %\{status\}, %\{alert_status\}, %\{vra_version\}, %\{host_version\}, %\{group\}, %\{ip_address\}. %\{status\} can be: Installed, UnsupportedEsxVersion, NotInstalled, Installing, Removing, InstallationError, HostPasswordChanged, UpdatingIpSettings, DuringChangeHost, HostInMaintenanceMode, HostEnteringMaintenanceMode. %\{alert_status\} can be: Normal, Warning, Error. |
+| `WARNING-VRAS-TOTAL` |  | Warning threshold for the total number of VRAs. |
+| `CRITICAL-VRAS-TOTAL` |  | Critical threshold for the total number of VRAs. |
+| `WARNING-PROTECTED-VMS` |  | Warning threshold for the number of VMs protected through the VRA. |
+| `CRITICAL-PROTECTED-VMS` |  | Critical threshold for the number of VMs protected through the VRA. |
+| `WARNING-PROTECTED-VPGS` |  | Warning threshold for the number of VPGs protected through the VRA. |
+| `CRITICAL-PROTECTED-VPGS` |  | Critical threshold for the number of VPGs protected through the VRA. |
+| `WARNING-PROTECTED-VOLUMES` |  | Warning threshold for the number of volumes protected through the VRA. |
+| `CRITICAL-PROTECTED-VOLUMES` |  | Critical threshold for the number of volumes protected through the VRA. |
+| `WARNING-RECOVERY-VMS` |  | Warning threshold for the number of VMs recovered to the VRA host. |
+| `CRITICAL-RECOVERY-VMS` |  | Critical threshold for the number of VMs recovered to the VRA host. |
+| `WARNING-RECOVERY-VPGS` |  | Warning threshold for the number of VPGs recovered to the VRA host. |
+| `CRITICAL-RECOVERY-VPGS` |  | Critical threshold for the number of VPGs recovered to the VRA host. |
+| `WARNING-RECOVERY-VOLUMES` |  | Warning threshold for the number of volumes recovered to the VRA host. |
+| `CRITICAL-RECOVERY-VOLUMES` |  | Critical threshold for the number of volumes recovered to the VRA host. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `vras.total.count` |  | Total number of VRAs | `WARNING-VRAS-TOTAL`, `CRITICAL-VRAS-TOTAL` |
+| `vra.vms.protected.count` |  | Protected VMs of the VRA | `WARNING-PROTECTED-VMS`, `CRITICAL-PROTECTED-VMS` |
+| `vra.vpgs.protected.count` |  | Protected VPGs of the VRA | `WARNING-PROTECTED-VPGS`, `CRITICAL-PROTECTED-VPGS` |
+| `vra.volumes.protected.count` |  | Protected volumes of the VRA | `WARNING-PROTECTED-VOLUMES`, `CRITICAL-PROTECTED-VOLUMES` |
+| `vra.vms.recovery.count` |  | Recovery VMs of the VRA | `WARNING-RECOVERY-VMS`, `CRITICAL-RECOVERY-VMS` |
+| `vra.vpgs.recovery.count` |  | Recovery VPGs of the VRA | `WARNING-RECOVERY-VPGS`, `CRITICAL-RECOVERY-VPGS` |
+| `vra.volumes.recovery.count` |  | Recovery volumes of the VRA | `WARNING-RECOVERY-VOLUMES`, `CRITICAL-RECOVERY-VOLUMES` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Ping {/* #ping-lan */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `PING_NUMBER` | `5` | number of packets to send |
+| `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
+| `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### VPG alerts {/* #apps-backup-zerto-zvm-restapi-vpg-alerts */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{level} =~ /warning/i` | Condition for the WARNING status of an alert. Variables: %\{level\}, %\{entity\}, %\{help_id\}, %\{vpg_ids\}, %\{description\}, %\{since\}. |
+| `CRITICAL-STATUS` | `%{level} =~ /error/i` | Condition for the CRITICAL status of an alert. Variables: %\{level\}, %\{entity\}, %\{help_id\}, %\{vpg_ids\}, %\{description\}, %\{since\}. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-ENTITY` |  | Filter alerts by entity (can be a regexp). Entities are: Zvm, Vra, Vpg, CloudConnector, Storage, License, Zcm, FileRecoveryComponent. |
+| `EXCLUDE-ENTITY` |  | Exclude alerts by entity (can be a regexp). |
+| `INCLUDE-HELP-ID` |  | Filter alerts by help identifier (can be a regexp), e.g. VPG0009\|VRA0005. |
+| `EXCLUDE-HELP-ID` |  | Exclude alerts by help identifier (can be a regexp), e.g. ZVM0006 (upgrade available). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of an alert. Variables: %\{level\}, %\{entity\}, %\{help_id\}, %\{vpg_ids\}, %\{description\}, %\{since\}. |
+| `WARNING-ALERTS-TOTAL` |  | Warning threshold for the number of alerts. |
+| `CRITICAL-ALERTS-TOTAL` |  | Critical threshold for the number of alerts. |
+| `WARNING-ALERTS-WARNING` |  | Warning threshold for the number of alerts with the Warning level. |
+| `CRITICAL-ALERTS-WARNING` |  | Critical threshold for the number of alerts with the Warning level. |
+| `WARNING-ALERTS-ERROR` |  | Warning threshold for the number of alerts with the Error level. |
+| `CRITICAL-ALERTS-ERROR` |  | Critical threshold for the number of alerts with the Error level. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `alerts.total.count` |  | Total number of alerts | `WARNING-ALERTS-TOTAL`, `CRITICAL-ALERTS-TOTAL` |
+| `alerts.warning.count` |  | Alerts with warning level | `WARNING-ALERTS-WARNING`, `CRITICAL-ALERTS-WARNING` |
+| `alerts.error.count` |  | Alerts with error level | `WARNING-ALERTS-ERROR`, `CRITICAL-ALERTS-ERROR` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### VPG status {/* #apps-backup-zerto-zvm-restapi-vpg-status */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{status} =~ /RpoNotMeetingSLA\|HistoryNotMeetingSLA/i \|\| %{substatus} =~ /Paused\|DisconnectedFromPeer\|BeforeCommit/i` | Condition for the WARNING status of the VPG. Variables: %\{name\}, %\{id\}, %\{status\}, %\{substatus\}, %\{priority\}. %\{status\} can be: Initializing, MeetingSLA, NotMeetingSLA, RpoNotMeetingSLA, HistoryNotMeetingSLA, FailingOver, Moving, Deleting, Recovered. %\{substatus\} can be for example: None, InitialSync, DeltaSync, BitmapSync, NeedsConfiguration, Error, ReplicationPausedUserInitiated, ReplicationPausedSystemInitiated, DisconnectedFromPeer, FailingOverBeforeCommit, JournalStorageError, RecoveryStorageError. |
+| `CRITICAL-STATUS` | `%{status} eq "NotMeetingSLA" \|\| %{substatus} =~ /Error\|NeedsConfiguration/i` | Condition for the CRITICAL status of the VPG. Variables: %\{name\}, %\{id\}, %\{status\}, %\{substatus\}, %\{priority\}. %\{status\} can be: Initializing, MeetingSLA, NotMeetingSLA, RpoNotMeetingSLA, HistoryNotMeetingSLA, FailingOver, Moving, Deleting, Recovered. %\{substatus\} can be for example: None, InitialSync, DeltaSync, BitmapSync, NeedsConfiguration, Error, ReplicationPausedUserInitiated, ReplicationPausedSystemInitiated, DisconnectedFromPeer, FailingOverBeforeCommit, JournalStorageError, RecoveryStorageError. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of the VPG. Variables: %\{name\}, %\{id\}, %\{status\}, %\{substatus\}, %\{priority\}. %\{status\} can be: Initializing, MeetingSLA, NotMeetingSLA, RpoNotMeetingSLA, HistoryNotMeetingSLA, FailingOver, Moving, Deleting, Recovered. %\{substatus\} can be for example: None, InitialSync, DeltaSync, BitmapSync, NeedsConfiguration, Error, ReplicationPausedUserInitiated, ReplicationPausedSystemInitiated, DisconnectedFromPeer, FailingOverBeforeCommit, JournalStorageError, RecoveryStorageError. |
+| `WARNING-ACTUAL-RPO` |  | Warning threshold for the actual RPO (in seconds). |
+| `CRITICAL-ACTUAL-RPO` |  | Critical threshold for the actual RPO (in seconds). |
+| `WARNING-ACTUAL-HISTORY` |  | Warning threshold for the actual journal history (in seconds). |
+| `CRITICAL-ACTUAL-HISTORY` |  | Critical threshold for the actual journal history (in seconds). |
+| `WARNING-LAST-FAILOVER-TEST` |  | Warning threshold for the time since the last failover test (in seconds). |
+| `CRITICAL-LAST-FAILOVER-TEST` |  | Critical threshold for the time since the last failover test (in seconds). |
+| `WARNING-PROGRESS` |  | Warning threshold for the progress of the current operation, such as a synchronization (in %). |
+| `CRITICAL-PROGRESS` |  | Critical threshold for the progress of the current operation, such as a synchronization (in %). |
+| `WARNING-IOPS` |  | Warning threshold for the IO operations per second. |
+| `CRITICAL-IOPS` |  | Critical threshold for the IO operations per second. |
+| `WARNING-THROUGHPUT` |  | Warning threshold for the replication throughput (in B/s). |
+| `CRITICAL-THROUGHPUT` |  | Critical threshold for the replication throughput (in B/s). |
+| `WARNING-STORAGE-USED` |  | Warning threshold for the storage used at the recovery site (in B). |
+| `CRITICAL-STORAGE-USED` |  | Critical threshold for the storage used at the recovery site (in B). |
+| `WARNING-PROTECTED-VMS` |  | Warning threshold for the number of VMs protected by the VPG. |
+| `CRITICAL-PROTECTED-VMS` |  | Critical threshold for the number of VMs protected by the VPG. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `vpgs.total.count` |  | Total number of VPGs |  |
+| `vpgs.sla.meeting.count` |  | VPGs meeting the SLA |  |
+| `vpgs.sla.notmeeting.count` |  | VPGs not meeting the SLA |  |
+| `vpgs.initializing.count` |  | Initializing VPGs |  |
+| `vpg.rpo.actual.seconds` | `s` | Actual RPO of the VPG | `WARNING-ACTUAL-RPO`, `CRITICAL-ACTUAL-RPO` |
+| `vpg.history.actual.seconds` | `s` | Actual journal history of the VPG | `WARNING-ACTUAL-HISTORY`, `CRITICAL-ACTUAL-HISTORY` |
+| `vpg.failovertest.last.seconds` | `s` | Time since the last failover test | `WARNING-LAST-FAILOVER-TEST`, `CRITICAL-LAST-FAILOVER-TEST` |
+| `vpg.operation.progress.percentage` | `%` | Progress of the current VPG operation | `WARNING-PROGRESS`, `CRITICAL-PROGRESS` |
+| `vpg.io.operations.persecond` | `iops` | I/O operations per second of the VPG | `WARNING-IOPS`, `CRITICAL-IOPS` |
+| `vpg.throughput.bytespersecond` | `B/s` | Throughput of the VPG | `WARNING-THROUGHPUT`, `CRITICAL-THROUGHPUT` |
+| `vpg.storage.used.bytes` | `B` | Recovery storage used by the VPG | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
+| `vpg.vms.protected.count` |  | Protected VMs of the VPG | `WARNING-PROTECTED-VMS`, `CRITICAL-PROTECTED-VMS` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### VPG tasks {/* #apps-backup-zerto-zvm-restapi-vpg-tasks */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `TIMEFRAME` | `86400` | Define the timeframe in seconds to check the ended tasks (default: 86400). Set it to an empty value to check all the tasks returned by the API. |
+| `WARNING-STATUS` | `%{state} =~ /Stopped\|Cancelling/i` | Condition for the WARNING status of a task. Variables: %\{id\}, %\{type\}, %\{state\}, %\{complete_reason\}, %\{initiated_by\}, %\{vpg_ids\}, %\{progress\}, %\{elapsed\}. %\{state\} can be: InProgress, WaitingForUserInput, Paused, Failed, Stopped, Completed, Cancelling. |
+| `CRITICAL-STATUS` | `%{state} =~ /Failed/i` | Condition for the CRITICAL status of a task. Variables: %\{id\}, %\{type\}, %\{state\}, %\{complete_reason\}, %\{initiated_by\}, %\{vpg_ids\}, %\{progress\}, %\{elapsed\}. %\{state\} can be: InProgress, WaitingForUserInput, Paused, Failed, Stopped, Completed, Cancelling. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-TYPE` |  | Filter tasks by type (can be a regexp), e.g. FailOverTest\|FailOver\|Move. |
+| `EXCLUDE-TYPE` |  | Exclude tasks by type (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of a task. Variables: %\{id\}, %\{type\}, %\{state\}, %\{complete_reason\}, %\{initiated_by\}, %\{vpg_ids\}, %\{progress\}, %\{elapsed\}. %\{state\} can be: InProgress, WaitingForUserInput, Paused, Failed, Stopped, Completed, Cancelling. |
+| `WARNING-TASKS-TOTAL` |  | Warning threshold for the number of tasks. |
+| `CRITICAL-TASKS-TOTAL` |  | Critical threshold for the number of tasks. |
+| `WARNING-TASKS-RUNNING` |  | Warning threshold for the number of running tasks. |
+| `CRITICAL-TASKS-RUNNING` |  | Critical threshold for the number of running tasks. |
+| `WARNING-TASKS-COMPLETED` |  | Warning threshold for the number of completed tasks. |
+| `CRITICAL-TASKS-COMPLETED` |  | Critical threshold for the number of completed tasks. |
+| `WARNING-TASKS-FAILED` |  | Warning threshold for the number of failed tasks. |
+| `CRITICAL-TASKS-FAILED` |  | Critical threshold for the number of failed tasks. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `tasks.total.count` |  | Total number of tasks | `WARNING-TASKS-TOTAL`, `CRITICAL-TASKS-TOTAL` |
+| `tasks.running.count` |  | Running tasks | `WARNING-TASKS-RUNNING`, `CRITICAL-TASKS-RUNNING` |
+| `tasks.completed.count` |  | Completed tasks | `WARNING-TASKS-COMPLETED`, `CRITICAL-TASKS-COMPLETED` |
+| `tasks.failed.count` |  | Failed tasks | `WARNING-TASKS-FAILED`, `CRITICAL-TASKS-FAILED` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### VPG protected VMs {/* #apps-backup-zerto-zvm-restapi-vpg-vms */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{status} =~ /RpoNotMeetingSLA\|HistoryNotMeetingSLA/i \|\| %{substatus} =~ /Paused\|DisconnectedFromPeer\|BeforeCommit/i` | Condition for the WARNING status of a protected VM. Variables: %\{name\}, %\{id\}, %\{vpg\}, %\{status\}, %\{substatus\}. %\{status\} and %\{substatus\} have the same values as in the vpgs mode. |
+| `CRITICAL-STATUS` | `%{status} eq "NotMeetingSLA" \|\| %{substatus} =~ /Error\|NeedsConfiguration/i` | Condition for the CRITICAL status of a protected VM. Variables: %\{name\}, %\{id\}, %\{vpg\}, %\{status\}, %\{substatus\}. %\{status\} and %\{substatus\} have the same values as in the vpgs mode. |
+| `WARNING-JOURNAL-USAGE-PRCT` | `80` | Warning threshold for the journal storage used against the journal hard limit (in %). Only available when the hard limit is defined as a size. |
+| `CRITICAL-JOURNAL-USAGE-PRCT` | `90` | Critical threshold for the journal storage used against the journal hard limit (in %). Only available when the hard limit is defined as a size. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-NAME` |  | Filter VMs by name (can be a regexp). |
+| `EXCLUDE-NAME` |  | Exclude VMs by name (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of a protected VM. Variables: %\{name\}, %\{id\}, %\{vpg\}, %\{status\}, %\{substatus\}. %\{status\} and %\{substatus\} have the same values as in the vpgs mode. |
+| `WARNING-VMS-TOTAL` |  | Warning threshold for the total number of protected VMs. |
+| `CRITICAL-VMS-TOTAL` |  | Critical threshold for the total number of protected VMs. |
+| `WARNING-VMS-MEETING-SLA` |  | Warning threshold for the number of VMs meeting the SLA. |
+| `CRITICAL-VMS-MEETING-SLA` |  | Critical threshold for the number of VMs meeting the SLA. |
+| `WARNING-VMS-NOT-MEETING-SLA` |  | Warning threshold for the number of VMs not meeting the SLA. |
+| `CRITICAL-VMS-NOT-MEETING-SLA` |  | Critical threshold for the number of VMs not meeting the SLA. |
+| `WARNING-ACTUAL-RPO` |  | Warning threshold for the actual RPO (in seconds). |
+| `CRITICAL-ACTUAL-RPO` |  | Critical threshold for the actual RPO (in seconds). |
+| `WARNING-JOURNAL-USAGE` |  | Warning threshold for the journal storage used (in B). |
+| `CRITICAL-JOURNAL-USAGE` |  | Critical threshold for the journal storage used (in B). |
+| `WARNING-IOPS` |  | Warning threshold for the IO operations per second. |
+| `CRITICAL-IOPS` |  | Critical threshold for the IO operations per second. |
+| `WARNING-THROUGHPUT` |  | Warning threshold for the replication throughput (in B/s). |
+| `CRITICAL-THROUGHPUT` |  | Critical threshold for the replication throughput (in B/s). |
+| `WARNING-OUTGOING-BANDWIDTH` |  | Warning threshold for the outgoing bandwidth (in b/s). |
+| `CRITICAL-OUTGOING-BANDWIDTH` |  | Critical threshold for the outgoing bandwidth (in b/s). |
+| `WARNING-STORAGE-USED` |  | Warning threshold for the storage used at the recovery site (in B). |
+| `CRITICAL-STORAGE-USED` |  | Critical threshold for the storage used at the recovery site (in B). |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `vms.total.count` |  | Total number of VMs | `WARNING-VMS-TOTAL`, `CRITICAL-VMS-TOTAL` |
+| `vms.sla.meeting.count` |  | VMs meeting the SLA | `WARNING-VMS-MEETING-SLA`, `CRITICAL-VMS-MEETING-SLA` |
+| `vms.sla.notmeeting.count` |  | VMs not meeting the SLA | `WARNING-VMS-NOT-MEETING-SLA`, `CRITICAL-VMS-NOT-MEETING-SLA` |
+| `vm.rpo.actual.seconds` | `s` | Actual RPO of the VM | `WARNING-ACTUAL-RPO`, `CRITICAL-ACTUAL-RPO` |
+| `vm.journal.usage.bytes` | `B` | Journal space used by the VM | `WARNING-JOURNAL-USAGE`, `CRITICAL-JOURNAL-USAGE` |
+| `vm.journal.usage.percentage` | `%` | Journal space used by the VM in percent | `WARNING-JOURNAL-USAGE-PRCT`, `CRITICAL-JOURNAL-USAGE-PRCT` |
+| `vm.io.operations.persecond` | `iops` | I/O operations per second of the VM | `WARNING-IOPS`, `CRITICAL-IOPS` |
+| `vm.throughput.bytespersecond` | `B/s` | Throughput of the VM | `WARNING-THROUGHPUT`, `CRITICAL-THROUGHPUT` |
+| `vm.bandwidth.outgoing.bitspersecond` | `b/s` | Outgoing bandwidth of the VM | `WARNING-OUTGOING-BANDWIDTH`, `CRITICAL-OUTGOING-BANDWIDTH` |
+| `vm.storage.used.bytes` | `B` | Recovery storage used by the VM | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### VPG volumes {/* #apps-backup-zerto-zvm-restapi-vpg-volumes */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `VOLUME-TYPE` |  | Only check one type of volume, filtered by the API. Can be: Protected, Recovery, Journal, Scratch, Appliances, Unknown. |
+| `INCLUDE-NAME` |  | Filter volumes by full path (can be a regexp). |
+| `EXCLUDE-NAME` |  | Exclude volumes by full path (can be a regexp). |
+| `INCLUDE-VM` |  | Filter volumes by the name of the protected or owning VM (can be a regexp). |
+| `EXCLUDE-VM` |  | Exclude volumes by the name of the protected or owning VM (can be a regexp). |
+| `INCLUDE-DATASTORE` |  | Filter volumes by datastore name (can be a regexp). |
+| `EXCLUDE-DATASTORE` |  | Exclude volumes by datastore name (can be a regexp). |
+| `WARNING-TYPE-VOLUMES` |  | Warning threshold for the number of volumes of each type. |
+| `CRITICAL-TYPE-VOLUMES` |  | Critical threshold for the number of volumes of each type. |
+| `WARNING-TYPE-USED` |  | Warning threshold for the space used by the volumes of each type (in B). |
+| `CRITICAL-TYPE-USED` |  | Critical threshold for the space used by the volumes of each type (in B). |
+| `WARNING-TYPE-PROVISIONED` |  | Warning threshold for the space provisioned for the volumes of each type (in B). |
+| `CRITICAL-TYPE-PROVISIONED` |  | Critical threshold for the space provisioned for the volumes of each type (in B). |
+| `WARNING-USED` |  | Warning threshold for the space used by each volume (in B). |
+| `CRITICAL-USED` |  | Critical threshold for the space used by each volume (in B). |
+| `WARNING-PROVISIONED` |  | Warning threshold for the space provisioned for each volume (in B). |
+| `CRITICAL-PROVISIONED` |  | Critical threshold for the space provisioned for each volume (in B). |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `volumes.total.count` |  | Total number of volumes | `WARNING-TYPE-VOLUMES`, `CRITICAL-TYPE-VOLUMES` |
+| `volumes.space.used.bytes` | `B` | Used space of all volumes | `WARNING-TYPE-USED`, `CRITICAL-TYPE-USED` |
+| `volumes.space.provisioned.bytes` | `B` | Provisioned space of all volumes | `WARNING-TYPE-PROVISIONED`, `CRITICAL-TYPE-PROVISIONED` |
+| `volume.space.used.bytes` | `B` | Used space of the volume | `WARNING-USED`, `CRITICAL-USED` |
+| `volume.space.provisioned.bytes` | `B` | Provisioned space of the volume | `WARNING-PROVISIONED`, `CRITICAL-PROVISIONED` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Datastores {/* #apps-backup-zerto-zvm-restapi-datastores */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{health_status} =~ /Warning/i \|\| %{availability_status} =~ /Maintenance/i` | Condition for the WARNING status of a datastore. Variables: %\{name\}, %\{id\}, %\{cluster\}, %\{health_status\}, %\{availability_status\}. %\{health_status\} can be: NotApplicable, Error, Normal, Warning. %\{availability_status\} can be: EnteringMaintenance, InMaintenance, Normal, Unavailable. |
+| `CRITICAL-STATUS` | `%{health_status} =~ /Error/i \|\| %{availability_status} =~ /Unavailable/i` | Condition for the CRITICAL status of a datastore. Variables: %\{name\}, %\{id\}, %\{cluster\}, %\{health_status\}, %\{availability_status\}. %\{health_status\} can be: NotApplicable, Error, Normal, Warning. %\{availability_status\} can be: EnteringMaintenance, InMaintenance, Normal, Unavailable. |
+| `WARNING-USAGE-PRCT` | `80` | Warning threshold for the used space (in %). |
+| `CRITICAL-USAGE-PRCT` | `90` | Critical threshold for the used space (in %). |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-NAME` |  | Filter datastores by name (can be a regexp). |
+| `EXCLUDE-NAME` |  | Exclude datastores by name (can be a regexp). |
+| `INCLUDE-CLUSTER` |  | Filter datastores by datastore cluster name (can be a regexp). |
+| `EXCLUDE-CLUSTER` |  | Exclude datastores by datastore cluster name (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of a datastore. Variables: %\{name\}, %\{id\}, %\{cluster\}, %\{health_status\}, %\{availability_status\}. %\{health_status\} can be: NotApplicable, Error, Normal, Warning. %\{availability_status\} can be: EnteringMaintenance, InMaintenance, Normal, Unavailable. |
+| `WARNING-DATASTORES-TOTAL` |  | Warning threshold for the total number of datastores. |
+| `CRITICAL-DATASTORES-TOTAL` |  | Critical threshold for the total number of datastores. |
+| `WARNING-USAGE` |  | Warning threshold for the used space (in B). |
+| `CRITICAL-USAGE` |  | Critical threshold for the used space (in B). |
+| `WARNING-USAGE-FREE` |  | Warning threshold for the free space (in B). |
+| `CRITICAL-USAGE-FREE` |  | Critical threshold for the free space (in B). |
+| `WARNING-JOURNAL-USED` |  | Warning threshold for the space used by Zerto journal volumes (in B). |
+| `CRITICAL-JOURNAL-USED` |  | Critical threshold for the space used by Zerto journal volumes (in B). |
+| `WARNING-RECOVERY-USED` |  | Warning threshold for the space used by Zerto recovery volumes (in B). |
+| `CRITICAL-RECOVERY-USED` |  | Critical threshold for the space used by Zerto recovery volumes (in B). |
+| `WARNING-INCOMING-VMS` |  | Warning threshold for the number of VMs recovered to the datastore. |
+| `CRITICAL-INCOMING-VMS` |  | Critical threshold for the number of VMs recovered to the datastore. |
+| `WARNING-OUTGOING-VMS` |  | Warning threshold for the number of VMs protected from the datastore. |
+| `CRITICAL-OUTGOING-VMS` |  | Critical threshold for the number of VMs protected from the datastore. |
+| `WARNING-VRAS` |  | Warning threshold for the number of VRAs using the datastore. |
+| `CRITICAL-VRAS` |  | Critical threshold for the number of VRAs using the datastore. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `datastores.total.count` |  | Total number of datastores | `WARNING-DATASTORES-TOTAL`, `CRITICAL-DATASTORES-TOTAL` |
+| `datastore.space.usage.bytes` | `B` | Used datastore space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `datastore.space.free.bytes` | `B` | Free datastore space | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `datastore.space.usage.percentage` | `%` | Used datastore space in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `datastore.zerto.journal.used.bytes` | `B` | Journal space used on the datastore | `WARNING-JOURNAL-USED`, `CRITICAL-JOURNAL-USED` |
+| `datastore.zerto.recovery.used.bytes` | `B` | Recovery space used on the datastore | `WARNING-RECOVERY-USED`, `CRITICAL-RECOVERY-USED` |
+| `datastore.vms.incoming.count` |  | Incoming VMs on the datastore | `WARNING-INCOMING-VMS`, `CRITICAL-INCOMING-VMS` |
+| `datastore.vms.outgoing.count` |  | Outgoing VMs on the datastore | `WARNING-OUTGOING-VMS`, `CRITICAL-OUTGOING-VMS` |
+| `datastore.vras.count` |  | VRAs using the datastore | `WARNING-VRAS`, `CRITICAL-VRAS` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Peer sites {/* #apps-backup-zerto-zvm-restapi-peer-sites */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{pairing_status} eq "Pairing"` | Condition for the WARNING status of a peer site. Variables: %\{name\}, %\{id\}, %\{hostname\}, %\{location\}, %\{pairing_status\}, %\{version\}. %\{pairing_status\} can be: Paired, Pairing, Unpaired. |
+| `CRITICAL-STATUS` | `%{pairing_status} =~ /Unpaired/i` | Condition for the CRITICAL status of a peer site. Variables: %\{name\}, %\{id\}, %\{hostname\}, %\{location\}, %\{pairing_status\}, %\{version\}. %\{pairing_status\} can be: Paired, Pairing, Unpaired. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-NAME` |  | Filter peer sites by name (can be a regexp). |
+| `EXCLUDE-NAME` |  | Exclude peer sites by name (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of a peer site. Variables: %\{name\}, %\{id\}, %\{hostname\}, %\{location\}, %\{pairing_status\}, %\{version\}. %\{pairing_status\} can be: Paired, Pairing, Unpaired. |
+| `WARNING-SITES-TOTAL` |  | Warning threshold for the total number of peer sites. |
+| `CRITICAL-SITES-TOTAL` |  | Critical threshold for the total number of peer sites. |
+| `WARNING-SITES-PAIRED` |  | Warning threshold for the number of paired peer sites. |
+| `CRITICAL-SITES-PAIRED` |  | Critical threshold for the number of paired peer sites. |
+| `WARNING-INCOMING-THROUGHPUT` |  | Warning threshold for the incoming throughput of the VMs recovered on the peer site (in b/s). |
+| `CRITICAL-INCOMING-THROUGHPUT` |  | Critical threshold for the incoming throughput of the VMs recovered on the peer site (in b/s). |
+| `WARNING-STORAGE-PROVISIONED` |  | Warning threshold for the storage provisioned for the VMs recovered to the peer site (in B). |
+| `CRITICAL-STORAGE-PROVISIONED` |  | Critical threshold for the storage provisioned for the VMs recovered to the peer site (in B). |
+| `WARNING-STORAGE-USED` |  | Warning threshold for the storage used by the VMs recovered to the peer site (in B). |
+| `CRITICAL-STORAGE-USED` |  | Critical threshold for the storage used by the VMs recovered to the peer site (in B). |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `peersites.total.count` |  | Total number of peer sites | `WARNING-SITES-TOTAL`, `CRITICAL-SITES-TOTAL` |
+| `peersites.paired.count` |  | Paired peer sites | `WARNING-SITES-PAIRED`, `CRITICAL-SITES-PAIRED` |
+| `peersite.throughput.incoming.bitspersecond` | `b/s` | Incoming throughput from the peer site | `WARNING-INCOMING-THROUGHPUT`, `CRITICAL-INCOMING-THROUGHPUT` |
+| `peersite.storage.provisioned.bytes` | `B` | Provisioned storage of the peer site | `WARNING-STORAGE-PROVISIONED`, `CRITICAL-STORAGE-PROVISIONED` |
+| `peersite.storage.used.bytes` | `B` | Used storage of the peer site | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Protected VMs {/* #apps-backup-zerto-zvm-restapi-vms */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{status} =~ /RpoNotMeetingSLA\|HistoryNotMeetingSLA/i \|\| %{substatus} =~ /Paused\|DisconnectedFromPeer\|BeforeCommit/i` | Condition for the WARNING status of a protected VM. Variables: %\{name\}, %\{id\}, %\{vpg\}, %\{status\}, %\{substatus\}. %\{status\} and %\{substatus\} have the same values as in the vpgs mode. |
+| `CRITICAL-STATUS` | `%{status} eq "NotMeetingSLA" \|\| %{substatus} =~ /Error\|NeedsConfiguration/i` | Condition for the CRITICAL status of a protected VM. Variables: %\{name\}, %\{id\}, %\{vpg\}, %\{status\}, %\{substatus\}. %\{status\} and %\{substatus\} have the same values as in the vpgs mode. |
+| `WARNING-JOURNAL-USAGE-PRCT` | `80` | Warning threshold for the journal storage used against the journal hard limit (in %). Only available when the hard limit is defined as a size. |
+| `CRITICAL-JOURNAL-USAGE-PRCT` | `90` | Critical threshold for the journal storage used against the journal hard limit (in %). Only available when the hard limit is defined as a size. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-NAME` |  | Filter VMs by name (can be a regexp). |
+| `EXCLUDE-NAME` |  | Exclude VMs by name (can be a regexp). |
+| `INCLUDE-VPG` |  | Filter VMs by VPG name (can be a regexp). |
+| `EXCLUDE-VPG` |  | Exclude VMs by VPG name (can be a regexp). |
+| `INCLUDE-VPG-ID` |  | Filter VMs by VPG ID (can be a regexp). |
+| `EXCLUDE-VPG-ID` |  | Exclude VMs by VPG ID (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of a protected VM. Variables: %\{name\}, %\{id\}, %\{vpg\}, %\{status\}, %\{substatus\}. %\{status\} and %\{substatus\} have the same values as in the vpgs mode. |
+| `WARNING-VMS-TOTAL` |  | Warning threshold for the total number of protected VMs. |
+| `CRITICAL-VMS-TOTAL` |  | Critical threshold for the total number of protected VMs. |
+| `WARNING-VMS-MEETING-SLA` |  | Warning threshold for the number of VMs meeting the SLA. |
+| `CRITICAL-VMS-MEETING-SLA` |  | Critical threshold for the number of VMs meeting the SLA. |
+| `WARNING-VMS-NOT-MEETING-SLA` |  | Warning threshold for the number of VMs not meeting the SLA. |
+| `CRITICAL-VMS-NOT-MEETING-SLA` |  | Critical threshold for the number of VMs not meeting the SLA. |
+| `WARNING-ACTUAL-RPO` |  | Warning threshold for the actual RPO (in seconds). |
+| `CRITICAL-ACTUAL-RPO` |  | Critical threshold for the actual RPO (in seconds). |
+| `WARNING-JOURNAL-USAGE` |  | Warning threshold for the journal storage used (in B). |
+| `CRITICAL-JOURNAL-USAGE` |  | Critical threshold for the journal storage used (in B). |
+| `WARNING-IOPS` |  | Warning threshold for the IO operations per second. |
+| `CRITICAL-IOPS` |  | Critical threshold for the IO operations per second. |
+| `WARNING-THROUGHPUT` |  | Warning threshold for the replication throughput (in B/s). |
+| `CRITICAL-THROUGHPUT` |  | Critical threshold for the replication throughput (in B/s). |
+| `WARNING-OUTGOING-BANDWIDTH` |  | Warning threshold for the outgoing bandwidth (in b/s). |
+| `CRITICAL-OUTGOING-BANDWIDTH` |  | Critical threshold for the outgoing bandwidth (in b/s). |
+| `WARNING-STORAGE-USED` |  | Warning threshold for the storage used at the recovery site (in B). |
+| `CRITICAL-STORAGE-USED` |  | Critical threshold for the storage used at the recovery site (in B). |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `vms.total.count` |  | Total number of VMs | `WARNING-VMS-TOTAL`, `CRITICAL-VMS-TOTAL` |
+| `vms.sla.meeting.count` |  | VMs meeting the SLA | `WARNING-VMS-MEETING-SLA`, `CRITICAL-VMS-MEETING-SLA` |
+| `vms.sla.notmeeting.count` |  | VMs not meeting the SLA | `WARNING-VMS-NOT-MEETING-SLA`, `CRITICAL-VMS-NOT-MEETING-SLA` |
+| `vm.rpo.actual.seconds` | `s` | Actual RPO of the VM | `WARNING-ACTUAL-RPO`, `CRITICAL-ACTUAL-RPO` |
+| `vm.journal.usage.bytes` | `B` | Journal space used by the VM | `WARNING-JOURNAL-USAGE`, `CRITICAL-JOURNAL-USAGE` |
+| `vm.journal.usage.percentage` | `%` | Journal space used by the VM in percent | `WARNING-JOURNAL-USAGE-PRCT`, `CRITICAL-JOURNAL-USAGE-PRCT` |
+| `vm.io.operations.persecond` | `iops` | I/O operations per second of the VM | `WARNING-IOPS`, `CRITICAL-IOPS` |
+| `vm.throughput.bytespersecond` | `B/s` | Throughput of the VM | `WARNING-THROUGHPUT`, `CRITICAL-THROUGHPUT` |
+| `vm.bandwidth.outgoing.bitspersecond` | `b/s` | Outgoing bandwidth of the VM | `WARNING-OUTGOING-BANDWIDTH`, `CRITICAL-OUTGOING-BANDWIDTH` |
+| `vm.storage.used.bytes` | `B` | Recovery storage used by the VM | `WARNING-STORAGE-USED`, `CRITICAL-STORAGE-USED` |
+
+</div>
+
+</details>
+
+## Changelog
+
+Changes of the plugin pack per release, compared with the previous release.
+
+<details className="plugin-pack-details" open>
+<summary>20261100 - 20261207</summary>
+
+- Plugin pack `Zerto Virtual Manager`
+    - Plugin pack added
+
+</details>
+
+The plugin pack was added in `20261100 - 20261207`.

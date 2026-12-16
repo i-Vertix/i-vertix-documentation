@@ -1,18 +1,16 @@
 import React from 'react';
+import SearchBar from '@theme/SearchBar';
 import styles from './styles.module.css';
 import SearchIcon from "./search.svg";
 
+// The local search bar of the navbar, shown as the large search field of the landing page:
+// results open below the field and "See all results" leads to the search page.
 const Search = () => {
-
-    const onInputFocus = (e: any) => {
-        (document.querySelector('.DocSearch') as HTMLElement).click();
-    }
-
     return (
         <section className={styles.container}>
             <div className={styles.searchContainer}>
                 <SearchIcon />
-                <input className={styles.searchInput} placeholder={"Search"} onFocus={onInputFocus}/>
+                <SearchBar />
             </div>
         </section>
     );

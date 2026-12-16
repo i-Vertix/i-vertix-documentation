@@ -1,0 +1,485 @@
+---
+title: "Proxmox Backup Server"
+hide_title: true
+---
+
+import PluginPackHeader from "@site/src/components/PluginPackHeader";
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import image from "../assets/pluginpacks/Brands/Proxmox.png";
+
+<PluginPackHeader name="Proxmox Backup Server" image={image} category="Application" metadata={["API", "HTTPS"]} />
+
+## Description
+
+Monitors Proxmox Backup Server through its REST API: node usage, datastore usage and garbage collection, backup snapshots and their verification, tasks, services, disk health and the installed version.
+
+The plugin pack provides these checks:
+
+* [Backup snapshots](#apps-proxmox-bs-restapi-snapshots)
+* [Datastore usage](#apps-proxmox-bs-restapi-datastore-usage)
+* [Disks](#apps-proxmox-bs-restapi-disks)
+* [Node usage](#apps-proxmox-bs-restapi-node-usage)
+* [Services](#apps-proxmox-bs-restapi-services)
+* [Tasks](#apps-proxmox-bs-restapi-tasks)
+* [Version](#apps-proxmox-bs-restapi-version)
+
+## Discovery
+
+### Host Discovery
+
+The hosts of this plugin pack are found by these host discoveries:
+
+* [Proxmox Backup Server](/monitoring/monitoring-resources/discovery/common-discovery)
+
+### Service Discovery
+
+The service discovery creates one service per discovered object, with these rules:
+
+<div className="plugin-pack-templates">
+
+| Service template | Service name |
+|------------------|--------------|
+| [Datastore usage](#apps-proxmox-bs-restapi-datastore-usage) | `Datastore usage - <name>` |
+| [Backup snapshots](#apps-proxmox-bs-restapi-snapshots) | `Backup snapshots - <name>` |
+
+</div>
+
+See [Service Discovery](/monitoring/monitoring-resources/discovery/service-discovery) for how to run it.
+
+## Host Templates
+
+### Proxmox-BackupServer
+
+*Proxmox Backup Server* · Parent template: `generic-host`
+
+<details className="plugin-pack-details">
+<summary>Macros (10)</summary>
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `PORT` | `8007` | TCP port of the Proxmox Backup Server API (default: 8007). |
+| `PROTOCOL` | `https` | Protocol used to reach the Proxmox Backup Server API. Can be 'http' or 'https' (default: https). |
+| `REALM` | `pbs` | Realm appended to a user without a realm (default: pbs). |
+| `NODE` | `localhost` | Node name of the Proxmox Backup Server (default: localhost). |
+| `TIMEOUT` | `10` | Timeout in seconds for the API requests (default: 10). |
+| `API-TOKEN-SECRET` | *(password)* | Secret of the API token. |
+| `API-PASSWORD` | *(password)* | Password of the user. |
+| `API-TOKEN-ID` |  | API token ID, e.g. monitoring@pbs!user-api (recommended authentication). The token needs the Audit privilege on / (Sys.Audit, Datastore.Audit). |
+| `API-USERNAME` |  | User to authenticate with when no API token is set, e.g. monitoring@pbs. Without a realm, REALM is appended. |
+| `EXTRA-OPTS` |  | Additional plugin options for all services of this host. |
+
+</div>
+
+Macros without a default value are only defined in the check commands. Set them on the host where needed.
+
+</details>
+
+#### Service Templates
+
+<Tabs>
+<TabItem value="linked" label="Linked to the host template" default>
+
+These service templates are linked to the host template: the services are created automatically on every host using it.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Disks](#apps-proxmox-bs-restapi-disks) | `apps-proxmox-bs-restapi-disks` |
+| [Node usage](#apps-proxmox-bs-restapi-node-usage) | `apps-proxmox-bs-restapi-node-usage` |
+| [Services](#apps-proxmox-bs-restapi-services) | `apps-proxmox-bs-restapi-services` |
+| [Tasks](#apps-proxmox-bs-restapi-tasks) | `apps-proxmox-bs-restapi-tasks` |
+| [Version](#apps-proxmox-bs-restapi-version) | `apps-proxmox-bs-restapi-version` |
+| [Ping](#ping-lan) (inherited from `generic-host`) | `Ping-LAN` |
+
+</div>
+
+</TabItem>
+<TabItem value="others" label="Other service templates">
+
+These service templates are part of the plugin pack, but not linked to the host template. Create the services manually or by a service discovery.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Backup snapshots](#apps-proxmox-bs-restapi-snapshots) | `apps-proxmox-bs-restapi-snapshots` |
+| [Datastore usage](#apps-proxmox-bs-restapi-datastore-usage) | `apps-proxmox-bs-restapi-datastore-usage` |
+
+</div>
+
+</TabItem>
+</Tabs>
+
+## Service Templates
+
+<details className="plugin-pack-details">
+<summary>
+
+### Disks {/* #apps-proxmox-bs-restapi-disks */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `CRITICAL-STATUS` | `%{status} eq "failed"` | Define the conditions to match for the status to be CRITICAL (default: '%\{status\} eq "failed"'). You can use the following variables: %\{name\}, %\{devpath\}, %\{type\}, %\{used\}, %\{model\}, %\{serial\}, %\{status\}. |
+| `WARNING-LIFE-REMAINING` | `20:` | Warning threshold for the remaining life of a disk in percent, e.g. 20:. Only solid-state drives report it. |
+| `CRITICAL-LIFE-REMAINING` | `10:` | Critical threshold for the remaining life of a disk in percent, e.g. 10:. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-NAME` |  | Filter disks by name (can be a regexp), e.g. ^sd[ab]$. |
+| `EXCLUDE-NAME` |  | Exclude disks by name (can be a regexp). |
+| `INCLUDE-TYPE` |  | Filter disks by type (can be a regexp): hdd, ssd, usb or unknown. |
+| `EXCLUDE-TYPE` |  | Exclude disks by type (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Define the conditions to match for the status to be UNKNOWN. You can use the following variables: %\{name\}, %\{devpath\}, %\{type\}, %\{used\}, %\{model\}, %\{serial\}, %\{status\}. |
+| `WARNING-STATUS` |  | Define the conditions to match for the status to be WARNING. You can use the following variables: %\{name\}, %\{devpath\}, %\{type\}, %\{used\}, %\{model\}, %\{serial\}, %\{status\}. %\{status\} is the SMART status: passed, failed or unknown. |
+| `WARNING-DISKS-TOTAL` |  | Warning threshold for the number of disks. |
+| `CRITICAL-DISKS-TOTAL` |  | Critical threshold for the number of disks. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `disks.total.count` |  | Total number of disks | `WARNING-DISKS-TOTAL`, `CRITICAL-DISKS-TOTAL` |
+| `disk.life.remaining.percentage` | `%` | Remaining life of the disk | `WARNING-LIFE-REMAINING`, `CRITICAL-LIFE-REMAINING` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Node usage {/* #apps-proxmox-bs-restapi-node-usage */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-CPU-USAGE` | `80` | Warning threshold for the CPU usage in percent. |
+| `CRITICAL-CPU-USAGE` | `90` | Critical threshold for the CPU usage in percent. |
+| `WARNING-MEMORY-USAGE-PRCT` | `80` | Warning threshold for the used memory in percent. |
+| `CRITICAL-MEMORY-USAGE-PRCT` | `90` | Critical threshold for the used memory in percent. |
+| `WARNING-SWAP-USAGE-PRCT` | `25` | Warning threshold for the used swap in percent. |
+| `CRITICAL-SWAP-USAGE-PRCT` | `60` | Critical threshold for the used swap in percent. |
+| `WARNING-ROOT-USAGE-PRCT` | `80` | Warning threshold for the used space of the root filesystem in percent. |
+| `CRITICAL-ROOT-USAGE-PRCT` | `90` | Critical threshold for the used space of the root filesystem in percent. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `WARNING-CPU-IOWAIT` |  | Warning threshold for the CPU I/O wait in percent. |
+| `CRITICAL-CPU-IOWAIT` |  | Critical threshold for the CPU I/O wait in percent. |
+| `WARNING-LOAD1` |  | Warning threshold for the load average over 1 minute. |
+| `CRITICAL-LOAD1` |  | Critical threshold for the load average over 1 minute. |
+| `WARNING-LOAD5` |  | Warning threshold for the load average over 5 minutes. |
+| `CRITICAL-LOAD5` |  | Critical threshold for the load average over 5 minutes. |
+| `WARNING-LOAD15` |  | Warning threshold for the load average over 15 minutes. |
+| `CRITICAL-LOAD15` |  | Critical threshold for the load average over 15 minutes. |
+| `WARNING-UPTIME` |  | Warning threshold for the uptime in seconds. |
+| `CRITICAL-UPTIME` |  | Critical threshold for the uptime in seconds. |
+| `WARNING-MEMORY-USAGE` |  | Warning threshold for the used memory in bytes. |
+| `CRITICAL-MEMORY-USAGE` |  | Critical threshold for the used memory in bytes. |
+| `WARNING-MEMORY-USAGE-FREE` |  | Warning threshold for the free memory in bytes. |
+| `CRITICAL-MEMORY-USAGE-FREE` |  | Critical threshold for the free memory in bytes. |
+| `WARNING-SWAP-USAGE` |  | Warning threshold for the used swap in bytes. |
+| `CRITICAL-SWAP-USAGE` |  | Critical threshold for the used swap in bytes. |
+| `WARNING-SWAP-USAGE-FREE` |  | Warning threshold for the free swap in bytes. |
+| `CRITICAL-SWAP-USAGE-FREE` |  | Critical threshold for the free swap in bytes. |
+| `WARNING-ROOT-USAGE` |  | Warning threshold for the used space of the root filesystem in bytes. |
+| `CRITICAL-ROOT-USAGE` |  | Critical threshold for the used space of the root filesystem in bytes. |
+| `WARNING-ROOT-USAGE-FREE` |  | Warning threshold for the free space of the root filesystem in bytes. |
+| `CRITICAL-ROOT-USAGE-FREE` |  | Critical threshold for the free space of the root filesystem in bytes. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `node.cpu.utilization.percentage` | `%` | CPU usage of the node | `WARNING-CPU-USAGE`, `CRITICAL-CPU-USAGE` |
+| `node.cpu.iowait.percentage` | `%` | CPU I/O wait of the node | `WARNING-CPU-IOWAIT`, `CRITICAL-CPU-IOWAIT` |
+| `node.load.1m.average.count` |  | Load average over 1 minute | `WARNING-LOAD1`, `CRITICAL-LOAD1` |
+| `node.load.5m.average.count` |  | Load average over 5 minutes | `WARNING-LOAD5`, `CRITICAL-LOAD5` |
+| `node.load.15m.average.count` |  | Load average over 15 minutes | `WARNING-LOAD15`, `CRITICAL-LOAD15` |
+| `node.uptime.seconds` | `s` | Uptime of the node | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Services {/* #apps-proxmox-bs-restapi-services */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `CRITICAL-STATUS` | `%{unit_state} eq "enabled" and %{state} ne "running"` | Define the conditions to match for the status to be CRITICAL (default: '%\{unit_state\} eq "enabled" and %\{state\} ne "running"'). You can use the following variables: %\{name\}, %\{description\}, %\{state\}, %\{unit_state\}. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-NAME` |  | Filter services by name (can be a regexp), e.g. ^proxmox-backup. |
+| `EXCLUDE-NAME` |  | Exclude services by name (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Define the conditions to match for the status to be UNKNOWN. You can use the following variables: %\{name\}, %\{description\}, %\{state\}, %\{unit_state\}. |
+| `WARNING-STATUS` |  | Define the conditions to match for the status to be WARNING. You can use the following variables: %\{name\}, %\{description\}, %\{state\}, %\{unit_state\}. %\{state\} is the systemd sub-state, e.g. running, dead, failed. %\{unit_state\} is the systemd unit state, e.g. enabled, disabled, static, masked. |
+| `WARNING-SERVICES-RUNNING` |  | Warning threshold for the number of running services. |
+| `CRITICAL-SERVICES-RUNNING` |  | Critical threshold for the number of running services. |
+| `WARNING-SERVICES-STOPPED` |  | Warning threshold for the number of services not running. |
+| `CRITICAL-SERVICES-STOPPED` |  | Critical threshold for the number of services not running. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `services.running.count` |  | Running services | `WARNING-SERVICES-RUNNING`, `CRITICAL-SERVICES-RUNNING` |
+| `services.stopped.count` |  | Services not running | `WARNING-SERVICES-STOPPED`, `CRITICAL-SERVICES-STOPPED` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Tasks {/* #apps-proxmox-bs-restapi-tasks */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `TIMEFRAME` | `86400` | Define the timeframe in seconds to check the tasks started within it (default: 86400). Set it to an empty value to check all the tasks returned by the API. |
+| `WARNING-STATUS` | `%{state} eq "warning"` | Define the conditions to match for the status to be WARNING (default: '%\{state\} eq "warning"'). You can use the following variables: %\{upid\}, %\{type\}, %\{id\}, %\{user\}, %\{state\}, %\{status\}, %\{elapsed\}. %\{state\} can be: running, ok, warning, error, unknown. %\{status\} is the status returned by the API, e.g. the error message. |
+| `CRITICAL-STATUS` | `%{state} eq "error"` | Define the conditions to match for the status to be CRITICAL (default: '%\{state\} eq "error"'). You can use the following variables: %\{upid\}, %\{type\}, %\{id\}, %\{user\}, %\{state\}, %\{status\}, %\{elapsed\}. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-TYPE` |  | Filter tasks by type (can be a regexp), e.g. ^backup$ or verificationjob\|garbage_collection. |
+| `EXCLUDE-TYPE` |  | Exclude tasks by type (can be a regexp). |
+| `INCLUDE-ID` |  | Filter tasks by ID (can be a regexp), e.g. store01\:vm/157 for the backups of a VM. |
+| `EXCLUDE-ID` |  | Exclude tasks by ID (can be a regexp). |
+| `INCLUDE-USER` |  | Filter tasks by the user who started them (can be a regexp). |
+| `EXCLUDE-USER` |  | Exclude tasks by the user who started them (can be a regexp). |
+| `DATASTORE` |  | Only check the tasks of this datastore (filtered by the API). |
+| `UNKNOWN-STATUS` |  | Define the conditions to match for the status to be UNKNOWN. You can use the following variables: %\{upid\}, %\{type\}, %\{id\}, %\{user\}, %\{state\}, %\{status\}, %\{elapsed\}. |
+| `WARNING-TASKS-TOTAL` |  | Warning threshold for the number of tasks. |
+| `CRITICAL-TASKS-TOTAL` |  | Critical threshold for the number of tasks. |
+| `WARNING-TASKS-RUNNING` |  | Warning threshold for the number of running tasks. |
+| `CRITICAL-TASKS-RUNNING` |  | Critical threshold for the number of running tasks. |
+| `WARNING-TASKS-OK` |  | Warning threshold for the number of tasks ended successfully. |
+| `CRITICAL-TASKS-OK` |  | Critical threshold for the number of tasks ended successfully. |
+| `WARNING-TASKS-WARNING` |  | Warning threshold for the number of tasks ended with warnings. |
+| `CRITICAL-TASKS-WARNING` |  | Critical threshold for the number of tasks ended with warnings. |
+| `WARNING-TASKS-ERROR` |  | Warning threshold for the number of failed tasks. |
+| `CRITICAL-TASKS-ERROR` |  | Critical threshold for the number of failed tasks. |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Version {/* #apps-proxmox-bs-restapi-version */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Ping {/* #ping-lan */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `PING_NUMBER` | `5` | number of packets to send |
+| `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
+| `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Datastore usage {/* #apps-proxmox-bs-restapi-datastore-usage */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{mount_status} eq "notmounted" or %{maintenance} ne ""` | Define the conditions to match for the status to be WARNING (default: '%\{mount_status\} eq "notmounted" or %\{maintenance\} ne ""'). You can use the following variables: %\{name\}, %\{backend_type\}, %\{mount_status\}, %\{maintenance\}, %\{error\}. %\{mount_status\} can be: mounted, notmounted, nonremovable. %\{maintenance\} is empty or the maintenance type: read-only, offline, delete, unmount, s3-refresh. |
+| `CRITICAL-STATUS` | `%{error} ne ""` | Define the conditions to match for the status to be CRITICAL (default: '%\{error\} ne ""'). You can use the following variables: %\{name\}, %\{backend_type\}, %\{mount_status\}, %\{maintenance\}, %\{error\}. |
+| `WARNING-USAGE-PRCT` | `80` | Warning threshold for the used space in percent. |
+| `CRITICAL-USAGE-PRCT` | `90` | Critical threshold for the used space in percent. |
+| `WARNING-ESTIMATED-FULL` | `30:` | Warning threshold for the number of days until the datastore is estimated full, e.g. 30:. No value if PBS has no estimate or the usage does not grow. |
+| `CRITICAL-ESTIMATED-FULL` | `7:` | Critical threshold for the number of days until the datastore is estimated full, e.g. 7:. |
+| `CRITICAL-CHUNKS-BAD` | `0` | Critical threshold for the number of chunks still marked as bad after the last garbage collection. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-NAME` |  | Filter datastores by name (can be a regexp). |
+| `EXCLUDE-NAME` |  | Exclude datastores by name (can be a regexp). |
+| `INCLUDE-BACKEND-TYPE` |  | Filter datastores by backend type (can be a regexp): filesystem or s3. |
+| `EXCLUDE-BACKEND-TYPE` |  | Exclude datastores by backend type (can be a regexp). |
+| `UNKNOWN-STATUS` |  | Define the conditions to match for the status to be UNKNOWN. You can use the following variables: %\{name\}, %\{backend_type\}, %\{mount_status\}, %\{maintenance\}, %\{error\}. |
+| `WARNING-USAGE` |  | Warning threshold for the used space in bytes. |
+| `CRITICAL-USAGE` |  | Critical threshold for the used space in bytes. |
+| `WARNING-USAGE-FREE` |  | Warning threshold for the free space in bytes. |
+| `CRITICAL-USAGE-FREE` |  | Critical threshold for the free space in bytes. |
+| `WARNING-DEDUPLICATION-FACTOR` |  | Warning threshold for the deduplication factor (data referenced by the backups divided by the data on disk). |
+| `CRITICAL-DEDUPLICATION-FACTOR` |  | Critical threshold for the deduplication factor. |
+| `WARNING-GC-PENDING` |  | Warning threshold for the bytes pending removal after the last garbage collection. |
+| `CRITICAL-GC-PENDING` |  | Critical threshold for the bytes pending removal after the last garbage collection. |
+| `WARNING-GC-LAST-AGE` |  | Warning threshold for the time in seconds since the start of the last garbage collection. |
+| `CRITICAL-GC-LAST-AGE` |  | Critical threshold for the time in seconds since the start of the last garbage collection. |
+| `WARNING-CHUNKS-BAD` |  | Warning threshold for the number of chunks still marked as bad after the last garbage collection. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `datastore.space.usage.bytes` | `B` | Used datastore space | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `datastore.space.free.bytes` | `B` | Free datastore space | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `datastore.space.usage.percentage` | `%` | Used datastore space in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `datastore.space.full.estimated.days` | `d` | Days until the datastore is estimated full | `WARNING-ESTIMATED-FULL`, `CRITICAL-ESTIMATED-FULL` |
+| `datastore.deduplication.factor.count` |  | Deduplication factor | `WARNING-DEDUPLICATION-FACTOR`, `CRITICAL-DEDUPLICATION-FACTOR` |
+| `datastore.gc.pending.bytes` | `B` | Data pending removal by garbage collection | `WARNING-GC-PENDING`, `CRITICAL-GC-PENDING` |
+| `datastore.gc.last.age.seconds` | `s` | Time since the last garbage collection | `WARNING-GC-LAST-AGE`, `CRITICAL-GC-LAST-AGE` |
+| `datastore.chunks.bad.count` |  | Bad chunks after the last garbage collection | `WARNING-CHUNKS-BAD`, `CRITICAL-CHUNKS-BAD` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Backup snapshots {/* #apps-proxmox-bs-restapi-snapshots */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `CRITICAL-STATUS` | `%{last_verify_state} eq "failed"` | Define the conditions to match for the status to be CRITICAL (default: '%\{last_verify_state\} eq "failed"'). You can use the following variables: %\{datastore\}, %\{type\}, %\{id\}, %\{comment\}, %\{last_verify_state\}, %\{owner\}. |
+| `WARNING-LAST-AGE` | `93600` | Warning threshold for the age of the last snapshot in seconds, e.g. 93600 (26 hours). |
+| `CRITICAL-LAST-AGE` | `180000` | Critical threshold for the age of the last snapshot in seconds. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-DATASTORE` |  | Filter datastores by name (can be a regexp). |
+| `EXCLUDE-DATASTORE` |  | Exclude datastores by name (can be a regexp). |
+| `INCLUDE-TYPE` |  | Filter backup groups by type (can be a regexp): vm, ct or host. |
+| `EXCLUDE-TYPE` |  | Exclude backup groups by type (can be a regexp). |
+| `INCLUDE-ID` |  | Filter backup groups by ID (can be a regexp), e.g. the VM ID ^157$. |
+| `EXCLUDE-ID` |  | Exclude backup groups by ID (can be a regexp). |
+| `INCLUDE-COMMENT` |  | Filter snapshots by comment (can be a regexp). The comment is usually the guest name. |
+| `EXCLUDE-COMMENT` |  | Exclude snapshots by comment (can be a regexp). |
+| `NAMESPACE` |  | Define the datastore namespace to check (default: the root namespace). |
+| `UNKNOWN-STATUS` |  | Define the conditions to match for the status to be UNKNOWN. You can use the following variables: %\{datastore\}, %\{type\}, %\{id\}, %\{comment\}, %\{last_verify_state\}, %\{owner\}. |
+| `WARNING-STATUS` |  | Define the conditions to match for the status to be WARNING. You can use the following variables: %\{datastore\}, %\{type\}, %\{id\}, %\{comment\}, %\{last_verify_state\}, %\{owner\}. %\{last_verify_state\} can be: ok, failed, none (not verified yet). |
+| `WARNING-GROUPS-TOTAL` |  | Warning threshold for the number of backup groups. |
+| `CRITICAL-GROUPS-TOTAL` |  | Critical threshold for the number of backup groups. |
+| `WARNING-SNAPSHOTS-TOTAL` |  | Warning threshold for the number of snapshots of all the backup groups. |
+| `CRITICAL-SNAPSHOTS-TOTAL` |  | Critical threshold for the number of snapshots of all the backup groups. |
+| `WARNING-LAST-SIZE` |  | Warning threshold for the size of the last snapshot in bytes. |
+| `CRITICAL-LAST-SIZE` |  | Critical threshold for the size of the last snapshot in bytes. |
+| `WARNING-SNAPSHOTS` |  | Warning threshold for the number of snapshots of a backup group. |
+| `CRITICAL-SNAPSHOTS` |  | Critical threshold for the number of snapshots of a backup group. |
+| `WARNING-VERIFY-FAILED` |  | Warning threshold for the number of snapshots of a backup group whose verification failed. |
+| `CRITICAL-VERIFY-FAILED` |  | Critical threshold for the number of snapshots of a backup group whose verification failed. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `backupgroups.total.count` |  | Total number of backup groups | `WARNING-GROUPS-TOTAL`, `CRITICAL-GROUPS-TOTAL` |
+| `snapshots.total.count` |  | Total number of snapshots | `WARNING-SNAPSHOTS-TOTAL`, `CRITICAL-SNAPSHOTS-TOTAL` |
+| `backupgroup.snapshot.last.age.seconds` | `s` | Age of the last snapshot | `WARNING-LAST-AGE`, `CRITICAL-LAST-AGE` |
+| `backupgroup.snapshot.last.size.bytes` | `B` | Size of the last snapshot | `WARNING-LAST-SIZE`, `CRITICAL-LAST-SIZE` |
+| `backupgroup.snapshots.count` |  | Snapshots of the backup group | `WARNING-SNAPSHOTS`, `CRITICAL-SNAPSHOTS` |
+| `backupgroup.snapshots.verify.failed.count` |  | Snapshots with failed verification | `WARNING-VERIFY-FAILED`, `CRITICAL-VERIFY-FAILED` |
+
+</div>
+
+</details>
+
+## Changelog
+
+Changes of the plugin pack per release, compared with the previous release.
+
+<details className="plugin-pack-details" open>
+<summary>20261100 - 20261207</summary>
+
+- Plugin pack `Proxmox Backup Server`
+    - Plugin pack added
+
+</details>
+
+The plugin pack was added in `20261100 - 20261207`.

@@ -1,0 +1,408 @@
+---
+title: "Aruba Instant On switch"
+hide_title: true
+---
+
+import PluginPackHeader from "@site/src/components/PluginPackHeader";
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import image from "../assets/pluginpacks/Brands/Aruba.png";
+
+<PluginPackHeader name="Aruba Instant On switch" image={image} category="Network" metadata={["SNMP"]} />
+
+## Description
+
+Monitors Aruba Instant On switches through SNMP: CPU usage, classifier (TCAM) rule usage, hardware status with fans, power supplies, temperatures and PoE, interfaces with PoE power, spanning tree and uptime.
+
+The plugin pack provides these checks:
+
+* [Classifier rules](#network-aruba-instanton-snmp-classifier-usage)
+* [CPU](#network-aruba-instanton-snmp-cpu)
+* [Hardware](#network-aruba-instanton-snmp-hardware)
+* [Interfaces](#network-aruba-instanton-snmp-interfaces)
+* [Spanning tree](#network-aruba-instanton-snmp-spanning-tree)
+* [Uptime](#network-aruba-instanton-snmp-uptime)
+
+## Discovery
+
+### Host Discovery
+
+The hosts of this plugin pack are found by these host discoveries:
+
+* [Network Topology Discovery](/monitoring/monitoring-resources/discovery/nedi)
+
+### Service Discovery
+
+The service discovery creates one service per discovered object, with these rules:
+
+<div className="plugin-pack-templates">
+
+| Service template | Service name |
+|------------------|--------------|
+| [Interfaces](#network-aruba-instanton-snmp-interfaces) | `Interface - <name>` |
+
+</div>
+
+See [Service Discovery](/monitoring/monitoring-resources/discovery/service-discovery) for how to run it.
+
+## Host Templates
+
+### Aruba-Instant-On-Switch
+
+*Aruba Instant On switch* · Parent template: `generic-host`
+
+<details className="plugin-pack-details">
+<summary>Macros (9)</summary>
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `SNMPCOMMUNITY` |  | SNMP community. |
+| `SNMPVERSION` |  | SNMP version. |
+| `EXTRA-OPTS` |  | Additional plugin options for all services of this host. |
+| `SNMPUSERNAME` |  | Identifier used in SNMPv3 for authentication. |
+| `SNMPTIMEOUT` |  | Duration that an SNMP manager waits for a response (in seconds). |
+| `SNMPAUTH-PASSPHRASE` |  | Authentication password used in SNMPv3 for secure communication. |
+| `SNMPAUTH-PROTOCOL` |  | Authentication protocol used in SNMPv3 for securing communication (MD5, SHA). |
+| `SNMPPRIV-PASSPHRASE` |  | Encryption password used in SNMPv3 to secure data transmission. |
+| `SNMPPRIV-PROTOCOL` |  | Encryption protocol used in SNMPv3 to protect data confidentiality. |
+
+</div>
+
+Macros without a default value are only defined in the check commands. Set them on the host where needed.
+
+</details>
+
+#### Service Templates
+
+<Tabs>
+<TabItem value="linked" label="Linked to the host template" default>
+
+These service templates are linked to the host template: the services are created automatically on every host using it.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Classifier rules](#network-aruba-instanton-snmp-classifier-usage) | `network-aruba-instanton-snmp-classifier-usage` |
+| [CPU](#network-aruba-instanton-snmp-cpu) | `network-aruba-instanton-snmp-cpu` |
+| [Hardware](#network-aruba-instanton-snmp-hardware) | `network-aruba-instanton-snmp-hardware` |
+| [Spanning tree](#network-aruba-instanton-snmp-spanning-tree) | `network-aruba-instanton-snmp-spanning-tree` |
+| [Uptime](#network-aruba-instanton-snmp-uptime) | `network-aruba-instanton-snmp-uptime` |
+| [Ping](#ping-lan) (inherited from `generic-host`) | `Ping-LAN` |
+
+</div>
+
+</TabItem>
+<TabItem value="others" label="Other service templates">
+
+These service templates are part of the plugin pack, but not linked to the host template. Create the services manually or by a service discovery.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Interfaces](#network-aruba-instanton-snmp-interfaces) | `network-aruba-instanton-snmp-interfaces` |
+
+</div>
+
+</TabItem>
+</Tabs>
+
+## Service Templates
+
+<details className="plugin-pack-details">
+<summary>
+
+### Classifier rules {/* #network-aruba-instanton-snmp-classifier-usage */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-USAGE-PRCT` | `80` | Warning threshold for the classifier (TCAM) rules usage of the switch (in %). |
+| `CRITICAL-USAGE-PRCT` | `90` | Critical threshold for the classifier (TCAM) rules usage of the switch (in %). |
+| `WARNING-UNIT-USAGE-PRCT` | `80` | Warning threshold for the classifier rules usage of a stack unit (in %). |
+| `CRITICAL-UNIT-USAGE-PRCT` | `90` | Critical threshold for the classifier rules usage of a stack unit (in %). |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `INCLUDE-UNIT` |  | Only check the stack units whose ID matches this regular expression. |
+| `EXCLUDE-UNIT` |  | Exclude the stack units whose ID matches this regular expression. |
+| `WARNING-USAGE` |  | Warning threshold for the number of classifier rules used on the switch. |
+| `CRITICAL-USAGE` |  | Critical threshold for the number of classifier rules used on the switch. |
+| `WARNING-USAGE-FREE` |  | Warning threshold for the number of free classifier rules on the switch. |
+| `CRITICAL-USAGE-FREE` |  | Critical threshold for the number of free classifier rules on the switch. |
+| `WARNING-UNIT-USAGE` |  | Warning threshold for the number of classifier rules used on a stack unit. |
+| `CRITICAL-UNIT-USAGE` |  | Critical threshold for the number of classifier rules used on a stack unit. |
+| `WARNING-UNIT-USAGE-FREE` |  | Warning threshold for the number of free classifier rules on a stack unit. |
+| `CRITICAL-UNIT-USAGE-FREE` |  | Critical threshold for the number of free classifier rules on a stack unit. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `classifier.rules.usage.percentage` | `%` | Used classifier rules of the switch in percent | `WARNING-USAGE-PRCT`, `CRITICAL-USAGE-PRCT` |
+| `classifier.rules.usage.count` |  | Used classifier rules of the switch | `WARNING-USAGE`, `CRITICAL-USAGE` |
+| `classifier.rules.free.count` |  | Free classifier rules of the switch | `WARNING-USAGE-FREE`, `CRITICAL-USAGE-FREE` |
+| `unit.classifier.rules.usage.percentage` | `%` | Used classifier rules of the stack unit in percent | `WARNING-UNIT-USAGE-PRCT`, `CRITICAL-UNIT-USAGE-PRCT` |
+| `unit.classifier.rules.usage.count` |  | Used classifier rules of the stack unit | `WARNING-UNIT-USAGE`, `CRITICAL-UNIT-USAGE` |
+| `unit.classifier.rules.free.count` |  | Free classifier rules of the stack unit | `WARNING-UNIT-USAGE-FREE`, `CRITICAL-UNIT-USAGE-FREE` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### CPU {/* #network-aruba-instanton-snmp-cpu */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-AVERAGE-1S` | `85` | Warning threshold for the CPU usage during the last second (in %). |
+| `CRITICAL-AVERAGE-1S` | `95` | Critical threshold for the CPU usage during the last second (in %). |
+| `WARNING-AVERAGE-1M` | `80` | Warning threshold for the CPU usage during the last minute (in %). |
+| `CRITICAL-AVERAGE-1M` | `90` | Critical threshold for the CPU usage during the last minute (in %). |
+| `WARNING-AVERAGE-5M` | `80` | Warning threshold for the CPU usage during the last 5 minutes (in %). |
+| `CRITICAL-AVERAGE-5M` | `90` | Critical threshold for the CPU usage during the last 5 minutes (in %). |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `cpu.utilization.1s.percentage` | `%` | Average CPU usage over 1 second | `WARNING-AVERAGE-1S`, `CRITICAL-AVERAGE-1S` |
+| `cpu.utilization.1m.percentage` | `%` | Average CPU usage over 1 minute | `WARNING-AVERAGE-1M`, `CRITICAL-AVERAGE-1M` |
+| `cpu.utilization.5m.percentage` | `%` | Average CPU usage over 5 minutes | `WARNING-AVERAGE-5M`, `CRITICAL-AVERAGE-5M` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Hardware {/* #network-aruba-instanton-snmp-hardware */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `COMPONENT` | `.*` | Which component to check (regular expression). Can be: 'fan', 'psu', 'temperature', 'poe'. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `FILTER` |  | Exclude the items given as a comma-separated list (example: psu). You can also exclude an instance: psu,stack.1.redundant.psu. |
+| `ABSENT-PROBLEM` |  | Return an error if a component is not present (default is skipping). Can be global or for an instance (example: fan or fan,stack.1.fan.2). |
+| `NO-COMPONENT` |  | Status returned when no component is checked (default: critical). |
+| `THRESHOLD-OVERLOAD` |  | Override the status returned for a status label (syntax: section,[instance,]status,regexp). Example: fan,CRITICAL,^(?!(normal)$). |
+| `WARNING` |  | Warning thresholds for 'temperature' (in C), 'fan' speed (in rpm) and 'poe' power consumption (in W) (syntax: type,regexp,threshold). Example: fan,.*,1000:. Without a temperature or poe threshold the thresholds of the switch are used. |
+| `CRITICAL` |  | Critical thresholds for 'temperature' (in C), 'fan' speed (in rpm) and 'poe' power consumption (in W) (syntax: type,regexp,threshold). Example: temperature,.*,70. |
+| `WARNING-COUNT-FAN` |  | Warning threshold for the number of fans checked. |
+| `CRITICAL-COUNT-FAN` |  | Critical threshold for the number of fans checked. |
+| `WARNING-COUNT-PSU` |  | Warning threshold for the number of power supplies checked. |
+| `CRITICAL-COUNT-PSU` |  | Critical threshold for the number of power supplies checked. |
+| `WARNING-COUNT-TEMPERATURE` |  | Warning threshold for the number of temperature sensors checked. |
+| `CRITICAL-COUNT-TEMPERATURE` |  | Critical threshold for the number of temperature sensors checked. |
+| `WARNING-COUNT-POE` |  | Warning threshold for the number of PoE power sources checked. |
+| `CRITICAL-COUNT-POE` |  | Critical threshold for the number of PoE power sources checked. |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Spanning tree {/* #network-aruba-instanton-snmp-spanning-tree */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `CRITICAL-STP-STATUS` | `%{op_status} =~ /up/ && %{state} =~ /blocking\|broken/` | Define the conditions to match for the spanning tree port status to be CRITICAL (default: %\{op_status\} =~ /up/ && %\{state\} =~ /blocking\|broken/). You can use the following variables: %\{state\}, %\{op_status\}, %\{admin_status\}, %\{port\}, %\{index\}. |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `FILTER-PORT` |  | Only check the ports whose name matches this regular expression. |
+| `WARNING-STP-STATUS` |  | Define the conditions to match for the spanning tree port status to be WARNING. You can use the following variables: %\{state\}, %\{op_status\}, %\{admin_status\}, %\{port\}, %\{index\}. |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Uptime {/* #network-aruba-instanton-snmp-uptime */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-UPTIME` | `1800:` | Warning threshold for the uptime (in seconds). Example: 1800: to alert during the first 30 minutes after a reboot. |
+| `CRITICAL-UPTIME` | `900:` | Critical threshold for the uptime (in seconds). |
+| `REBOOT-WINDOW` | `5000` | Time window in milliseconds used to detect a reboot when the uptime counter overflows (default: 5000). |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `system.uptime.seconds` | `s` | System uptime | `WARNING-UPTIME`, `CRITICAL-UPTIME` |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Ping {/* #ping-lan */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `PING_NUMBER` | `5` | number of packets to send |
+| `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
+| `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Interfaces {/* #network-aruba-instanton-snmp-interfaces */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `INTERFACE` | `.*` | Interface index (ifIndex) to check, as a regular expression (example: ^12$). Set by the discovery. |
+| `UNITS-TRAFFIC` | `%` | Unit of the traffic thresholds. Can be: '%' (of the interface speed), 'bps' (bits per second), 'counter'. |
+| `UNITS-ERRORS` | `%` | Unit of the error and discard thresholds. Can be: '%' (of the packets), 'delta' (packets since the last check), 'deltaps' (packets per second), 'counter'. |
+| `OID-DISPLAY` | `ifName` | OID used to display the interface name. Can be: 'ifName', 'ifDesc', 'ifAlias'. |
+| `CRITICAL-STATUS` | `%{admstatus} eq "up" and %{opstatus} ne "up"` | Define the conditions to match for the status to be CRITICAL (default: %\{admstatus\} eq "up" and %\{opstatus\} ne "up"). You can use the following variables: %\{admstatus\}, %\{opstatus\}, %\{duplexstatus\}, %\{display\}. |
+| `CRITICAL-POE-STATUS` | `%{poestatus} =~ /fault/i` | Define the conditions to match for the PoE status to be CRITICAL (default: %\{poestatus\} =~ /fault/i). You can use the following variables: %\{poestatus\}, %\{admstatus\}, %\{opstatus\}, %\{display\}. |
+| `WARNING-IN-TRAFFIC` | `80` | Warning threshold for the incoming traffic (unit of UNITS-TRAFFIC). |
+| `CRITICAL-IN-TRAFFIC` | `90` | Critical threshold for the incoming traffic (unit of UNITS-TRAFFIC). |
+| `WARNING-OUT-TRAFFIC` | `80` | Warning threshold for the outgoing traffic (unit of UNITS-TRAFFIC). |
+| `CRITICAL-OUT-TRAFFIC` | `90` | Critical threshold for the outgoing traffic (unit of UNITS-TRAFFIC). |
+| `WARNING-IN-ERROR` | `0` | Warning threshold for the incoming packets in error (unit of UNITS-ERRORS). |
+| `CRITICAL-IN-ERROR` | `10` | Critical threshold for the incoming packets in error (unit of UNITS-ERRORS). |
+| `WARNING-OUT-ERROR` | `0` | Warning threshold for the outgoing packets in error (unit of UNITS-ERRORS). |
+| `CRITICAL-OUT-ERROR` | `10` | Critical threshold for the outgoing packets in error (unit of UNITS-ERRORS). |
+| `WARNING-IN-DISCARD` | `0` | Warning threshold for the incoming packets discarded (unit of UNITS-ERRORS). |
+| `CRITICAL-IN-DISCARD` | `10` | Critical threshold for the incoming packets discarded (unit of UNITS-ERRORS). |
+| `WARNING-OUT-DISCARD` | `0` | Warning threshold for the outgoing packets discarded (unit of UNITS-ERRORS). |
+| `CRITICAL-OUT-DISCARD` | `10` | Critical threshold for the outgoing packets discarded (unit of UNITS-ERRORS). |
+| `EXTRA-OPTS` |  | Additional plugin options for this service. |
+| `SPEED` |  | Interface speed for incoming and outgoing traffic (in Mb/s). Overrides the speed reported by the switch. |
+| `SPEED-IN` |  | Interface speed for incoming traffic (in Mb/s). |
+| `SPEED-OUT` |  | Interface speed for outgoing traffic (in Mb/s). |
+| `WARNING-STATUS` |  | Define the conditions to match for the status to be WARNING. You can use the following variables: %\{admstatus\}, %\{opstatus\}, %\{duplexstatus\}, %\{display\}. |
+| `WARNING-POE-STATUS` |  | Define the conditions to match for the PoE status to be WARNING. You can use the following variables: %\{poestatus\}, %\{admstatus\}, %\{opstatus\}, %\{display\}. |
+| `WARNING-POE-POWER-ACTUAL` |  | Warning threshold for the PoE power delivered by the port (in mW). |
+| `CRITICAL-POE-POWER-ACTUAL` |  | Critical threshold for the PoE power delivered by the port (in mW). |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `interface.poe.power.actual.milliwatt` | `mW` | Current PoE power of the interface | `WARNING-POE-POWER-ACTUAL`, `CRITICAL-POE-POWER-ACTUAL` |
+| `total.interfaces.count` |  | Total number of interfaces |  |
+| `total.interfaces.admin.up.count` |  | Interfaces with administrative status up |  |
+| `total.interfaces.admin.down.count` |  | Interfaces with administrative status down |  |
+| `total.interfaces.operational.up.count` |  | Interfaces with operational status up |  |
+| `total.interfaces.operational.down.count` |  | Interfaces with operational status down |  |
+| `interface.traffic.in.bitspersecond` | `b/s` | Inbound traffic of the interface | `WARNING-IN-TRAFFIC`, `CRITICAL-IN-TRAFFIC` |
+| `interface.traffic.out.bitspersecond` | `b/s` | Outbound traffic of the interface | `WARNING-OUT-TRAFFIC`, `CRITICAL-OUT-TRAFFIC` |
+| `interface.packets.in.discard.count` |  | Discarded inbound packets | `WARNING-IN-DISCARD`, `CRITICAL-IN-DISCARD` |
+| `interface.packets.in.error.count` |  | Inbound packets with errors | `WARNING-IN-ERROR`, `CRITICAL-IN-ERROR` |
+| `interface.packets.out.discard.count` |  | Discarded outbound packets | `WARNING-OUT-DISCARD`, `CRITICAL-OUT-DISCARD` |
+| `interface.packets.out.error.count` |  | Outbound packets with errors | `WARNING-OUT-ERROR`, `CRITICAL-OUT-ERROR` |
+| `interface.packets.in.unicast.count` |  | Inbound unicast packets |  |
+| `interface.packets.in.broadcast.count` |  | Inbound broadcast packets |  |
+| `interface.packets.in.multicast.count` |  | Inbound multicast packets |  |
+| `interface.packets.out.unicast.count` |  | Outbound unicast packets |  |
+| `interface.packets.out.broadcast.count` |  | Outbound broadcast packets |  |
+| `interface.packets.out.multicast.count` |  | Outbound multicast packets |  |
+| `interface.speed.bitspersecond` | `b/s` | Speed of the interface |  |
+| `interface.volume.in.bytes` | `B` | Inbound data volume of the interface |  |
+| `interface.volume.out.bytes` | `B` | Outbound data volume of the interface |  |
+
+</div>
+
+</details>
+
+## Changelog
+
+Changes of the plugin pack per release, compared with the previous release.
+
+<details className="plugin-pack-details" open>
+<summary>20261100 - 20261207</summary>
+
+- Plugin pack `Aruba Instant On switch`
+    - Plugin pack added
+
+</details>
+
+The plugin pack was added in `20261100 - 20261207`.

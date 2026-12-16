@@ -1,0 +1,174 @@
+---
+title: "AWS Cloudwatch Logs"
+hide_title: true
+---
+
+import PluginPackHeader from "@site/src/components/PluginPackHeader";
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import image from "../../assets/pluginpacks/Infrastructure/AWS-Cloudwatch-Logs.png";
+
+<PluginPackHeader name="AWS Cloudwatch Logs" image={image} category="Cloud" metadata={["API"]} />
+
+## Description
+
+Monitors Amazon CloudWatch Logs: checks the new log events of a log group, or of one of its log streams, against warning and critical patterns.
+
+The plugin pack provides these checks:
+
+* [Logs](#cloud-aws-cloudwatchlogs-get-logs)
+
+## Prerequisites
+
+The plugin pack retrieves the metrics through the AWS API (Amazon CloudWatch). Before you can monitor the resources, you need an
+AWS user with the required read permissions and its credentials (*Access Key ID* and *Secret Access Key*), and the *region* of the resources.
+
+See [AWS Prerequisites](/monitoringplugins/cloud/aws/aws-prerequisites) for a step-by-step guide and the required permissions.
+
+## Discovery
+
+### Host Discovery
+
+The hosts of this plugin pack are found by these host discoveries:
+
+* [AWS-Cloudwatch-Logs](/monitoring/monitoring-resources/discovery/common-discovery#aws)
+
+### Service Discovery
+
+The service discovery creates one service per discovered object, with these rules:
+
+<div className="plugin-pack-templates">
+
+| Service template | Service name |
+|------------------|--------------|
+| [Logs](#cloud-aws-cloudwatchlogs-get-logs) | `Logs - <group_name>` |
+
+</div>
+
+See [Service Discovery](/monitoring/monitoring-resources/discovery/service-discovery) for how to run it.
+
+## Host Templates
+
+### AWS-Cloudwatch-Logs
+
+*AWS Cloudwatch Logs* · Parent template: `generic-host`
+
+<details className="plugin-pack-details">
+<summary>Macros (2)</summary>
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `REGION` | `eu-west-1` | Set the region name (required). |
+| `AWS-SECRET-KEY` | *(password)* | Set AWS secret key. |
+
+</div>
+
+</details>
+
+#### Service Templates
+
+<Tabs>
+<TabItem value="linked" label="Linked to the host template" default>
+
+These service templates are linked to the host template: the services are created automatically on every host using it.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Ping](#ping-lan) (inherited from `generic-host`) | `Ping-LAN` |
+
+</div>
+
+</TabItem>
+<TabItem value="others" label="Other service templates">
+
+These service templates are part of the plugin pack, but not linked to the host template. Create the services manually or by a service discovery.
+
+<div className="plugin-pack-templates">
+
+| Service template | Name |
+|------------------|------|
+| [Logs](#cloud-aws-cloudwatchlogs-get-logs) | `cloud-aws-cloudwatchlogs-get-logs` |
+
+</div>
+
+</TabItem>
+</Tabs>
+
+## Service Templates
+
+<details className="plugin-pack-details">
+<summary>
+
+### Ping {/* #ping-lan */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `PING_NUMBER` | `5` | number of packets to send |
+| `WARNING` | `100ms,20%` | warning threshold (200ms,40%) |
+| `CRITICAL` | `200ms,60%` | critical threshold (500ms,80%) |
+
+</div>
+
+#### Metrics
+
+<div className="plugin-pack-macros">
+
+| Metric | Unit | Description | Threshold macros |
+|--------|------|-------------|------------------|
+| `rta` | `ms` | Average round-trip time | `WARNING`, `CRITICAL` |
+| `pl` | `%` | Packet loss | `WARNING`, `CRITICAL` |
+| `rtmax` | `ms` | Maximum round-trip time |  |
+| `rtmin` | `ms` | Minimum round-trip time |  |
+
+</div>
+
+</details>
+
+<details className="plugin-pack-details">
+<summary>
+
+### Logs {/* #cloud-aws-cloudwatchlogs-get-logs */}
+
+</summary>
+
+#### Macros
+
+<div className="plugin-pack-macros">
+
+| Macro | Default value | Description |
+|-------|---------------|-------------|
+| `WARNING-STATUS` | `%{message} =~ /warn/i` | Condition for the WARNING status of a log event. Variables: %\{message\}, %\{stream_name\}, %\{since\} (age in seconds). Leave empty to disable it. |
+| `CRITICAL-STATUS` | `%{message} =~ /error\|fatal/i` | Condition for the CRITICAL status of a log event. Variables: %\{message\}, %\{stream_name\}, %\{since\} (age in seconds). Leave empty to disable it. |
+| `EXTRAOPTS` |  | Additional plugin options for this service |
+| `GROUP-NAME` |  | Name of the CloudWatch Logs log group to check (required). |
+| `STREAM-NAME` |  | Only check the log events of this log stream. Leave empty to check all log streams of the group. |
+| `START-TIME-SINCE` |  | Check the log events of the last X seconds. Leave empty to check the log events written since the last execution. |
+| `UNKNOWN-STATUS` |  | Condition for the UNKNOWN status of a log event. Variables: %\{message\}, %\{stream_name\}, %\{since\} (age in seconds). Leave empty to disable it. |
+
+</div>
+
+</details>
+
+## Changelog
+
+Changes of the plugin pack per release, compared with the previous release.
+
+<details className="plugin-pack-details" open>
+<summary>20261100 - 20261207</summary>
+
+- Plugin pack `AWS Cloudwatch Logs`
+    - Plugin pack added
+
+</details>
+
+The plugin pack was added in `20261100 - 20261207`.
