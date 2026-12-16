@@ -12,7 +12,7 @@ and the centreon-plugins sources.
 | `genpage.py` | Renders the MDX page from that JSON |
 | `plugininfo.py` | Reads option help (POD) and metrics (perfdata) of a plugin mode from centreon-plugins, starting from a command line |
 | `prerequisites/*.md` | Content of the *Prerequisites* section. Shared by the packs of one technology (`technologies.<tech>.prerequisites`): a short text linking to the technology's own prerequisites page, absolute links only. For a single pack (`packs.<id>.prerequisites`, takes precedence): the full content with `###` sub-headings, rendered as a collapsed section on the pack page (`genpage.py --prerequisites-collapsed`); links relative to that page |
-| `portal-doc-links.mjs` | Writes `portal-doc-links.sql`: for every pack of `packs.json` it sets `plugin_pack.documentation_url` and appends the documentation link to `plugin_pack.description` in the portal DB (release `packs.json` -> `release.id`, docs host as variable `@docs_host`). Run it after every release run |
+| `portal-doc-links.mjs` | Writes `portal-doc-links.sql` into the portal backend repository (`../i-vertix-portal-backend/database/documentation-updates/`, or `PORTAL_BACKEND_DIR`): for every pack of `packs.json` it sets `plugin_pack.documentation_url` and appends the documentation link to `plugin_pack.description` in the portal DB (release `packs.json` -> `release.id`, docs host as variable `@docs_host`). Run it after every release run |
 | `descriptions.json` | Intro sentence of the *Description* section per pack (`unique_id` -> `name`, `intro`); a pack without one gets a generic sentence and a warning. The checks listed below it and the *Discovery* section are generated from the portal data (cloud/common host discoveries, NeDi, Network Scan, Meraki and VMware host discovery rules, service discovery rules; parts without data are left out), the portal description is not used |
 
 The Claude Code skill `.claude/skills/pluginpack-docs-release` describes the whole release workflow.
@@ -35,7 +35,11 @@ node scripts/pluginpacks/update-release.mjs --new               # also generate 
 node scripts/pluginpacks/update-release.mjs --pack "Azure MySQL" --pack 258   # generate/regenerate single packs
 ```
 
-Options: `--no-fetch` (no `git fetch` in centreon-plugins), `--skip-notes` (leave the release notes page alone).
+Options: `--no-fetch` (no `git fetch` in centreon-plugins), `--skip-notes` (leave the release notes page alone),
+`--only` (regenerate only the packs given with `--pack` / added by `--new`; without any, only the release notes and
+`packs.json` are updated, which takes seconds instead of a full run), `--refresh-notes` (replace the entry of the
+release on the release notes page with the current portal notes, e.g. after the release was re-imported; manual
+cleanups of that entry are lost). Curly braces of the portal notes are escaped for MDX (outside inline code).
 
 - A pack is identified by its `unique_id`. The portal DB can be rebuilt, which reassigns `unique_id`s: a pack whose name no
   longer matches `packs.json` is skipped with a warning; correct its `unique_id` in `packs.json` (or pass `--pack <id>` for a real rename).
@@ -44,8 +48,9 @@ Options: `--no-fetch` (no `git fetch` in centreon-plugins), `--skip-notes` (leav
   and run `node scripts/build-sidebar.js --docs=monitoringplugins`.
 - Release notes of published releases newer than the newest entry of `monitoring-plugins/release-notes.md` are prepended.
 - Do not run `npm run build` while the dev server runs: both write `.docusaurus/`.
-- Afterwards regenerate the portal SQL with `node scripts/pluginpacks/portal-doc-links.mjs` (writes the file itself as UTF-8)
-  and run `portal-doc-links.sql` in `ivertix_portal` with `@docs_host` set for the dev or productive portal: it sets
+- Afterwards regenerate the portal SQL with `node scripts/pluginpacks/portal-doc-links.mjs` (writes the file itself as UTF-8
+  to `database/documentation-updates/portal-doc-links.sql` of the portal backend, commit it there)
+  and run it in `ivertix_portal` with `@docs_host` set for the dev or productive portal: it sets
   `documentation_url` and the description link together.
 
 ## Single page by hand

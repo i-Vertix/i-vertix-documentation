@@ -6,7 +6,11 @@
 //   4. records the release in packs.json and prints a report (new / removed packs, missing sidebar entries)
 //
 //   node scripts/pluginpacks/update-release.mjs [--version latest|open|<version>] [--pack <id|name>]... [--new]
-//                                               [--dry-run] [--no-fetch] [--skip-notes]
+//                                               [--only] [--dry-run] [--no-fetch] [--skip-notes] [--refresh-notes]
+//
+// --only: regenerate only the packs given with --pack / added by --new (without any: no page, only release
+// notes and packs.json). --refresh-notes: replace the entry of the release on release-notes.md with the current
+// notes of the portal (manual cleanups of that entry are lost).
 //
 // Needs: built i-vertix-pluginpack-mcp checkout with DB access, IVERTIX_MCP_TOKEN (images), centreon-plugins
 // checkout (only read: git fetch + git archive), Python 3 ($PYTHON, default "python").
@@ -30,7 +34,7 @@ const CATEGORY_FOLDERS = {
 const EXCLUDED_CATEGORIES = new Set(["Notification"]);
 
 // ---------------------------------------------------------------------------------------------- arguments
-const args = { version: "latest", packs: [], new: false, dryRun: false, fetch: true, notes: true };
+const args = { version: "latest", packs: [], new: false, only: false, dryRun: false, fetch: true, notes: true, refreshNotes: false };
 for (let i = 2; i < process.argv.length; i++) {
     const a = process.argv[i];
     if (a === "--version") args.version = process.argv[++i];
@@ -39,6 +43,8 @@ for (let i = 2; i < process.argv.length; i++) {
     else if (a === "--dry-run") args.dryRun = true;
     else if (a === "--no-fetch") args.fetch = false;
     else if (a === "--skip-notes") args.notes = false;
+    else if (a === "--only") args.only = true;
+    else if (a === "--refresh-notes") args.refreshNotes = true;
     else {
         console.error(`unknown argument ${a}\n` + fs.readFileSync(fileOf(import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("//")).join("\n"));
         process.exit(2);
@@ -96,12 +102,15 @@ try {
         report.added.push({ ...entry, unique_id: p.unique_id });
     }
 
+    const selected = new Set(requested.map((p) => String(p.unique_id)));
+    const packsToDo = Object.entries(manifest.packs).filter(([uid]) => !args.only || selected.has(uid));
+
     // ------------------------------------------------------------------------------- plugin sources
-    const pluginsSrc = args.dryRun ? null : exportPluginSources();
+    const pluginsSrc = args.dryRun || !packsToDo.length ? null : exportPluginSources();
 
     // ------------------------------------------------------------------------------- pages
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ivertix-packs-"));
-    for (const [uid, entry] of Object.entries(manifest.packs).sort((a, b) => a[1].name.localeCompare(b[1].name))) {
+    for (const [uid, entry] of packsToDo.sort((a, b) => a[1].name.localeCompare(b[1].name))) {
         const id = Number(uid);
         let version = null;
         if (inTarget.has(id)) {
@@ -241,13 +250,26 @@ async function updateReleaseNotes(target) {
     // entries for releases that are not (or no longer) published
     const known = new Set(published.map(anchor));
     for (const id of onPage) if (!known.has(id)) report.warnings.push(`release notes: "${id}" is on the page but not a published release`);
+    const entry = (v, body) => `<details>\n<summary><h3 id="${anchor(v)}">${v.plugin_version} - ${v.config_version}</h3></summary>\n\n${body}\n\n</details>\n`;
+    // --refresh-notes: the entry of the target release is replaced by the current notes of the portal
+    if (args.refreshNotes && target.status === "published" && onPage.has(anchor(target))) {
+        const [notes] = await getReleaseNotes(String(target.id), 1);
+        const re = new RegExp(`<details( open)?>\\n<summary><h3 id="${anchor(target).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">[\\s\\S]*?</details>\\n`);
+        const old = text.match(re);
+        const fresh = entry(target, sections(notes?.changelog_markdown ?? "")).replace("<details>", `<details${old[1] ?? ""}>`);
+        if (old[0] !== fresh) {
+            text = text.replace(re, () => fresh);
+            report.notes.push(`${target.plugin_version} - ${target.config_version} (refreshed)`);
+            if (!args.dryRun) fs.writeFileSync(notesFile, text);
+        }
+    }
     const missing = published.filter((v) => v.id <= target.id && !onPage.has(anchor(v)) && v.id > Math.max(0, ...published.filter((p) => onPage.has(anchor(p))).map((p) => p.id)));
     if (!missing.length) return;
     const blocks = [];
     for (const v of missing.sort((a, b) => b.id - a.id)) {
         const [notes] = await getReleaseNotes(String(v.id), 1);
         const body = sections(notes?.changelog_markdown ?? "");
-        blocks.push(`<details>\n<summary><h3 id="${anchor(v)}">${v.plugin_version} - ${v.config_version}</h3></summary>\n\n${body}\n\n</details>\n`);
+        blocks.push(entry(v, body));
         report.notes.push(`${v.plugin_version} - ${v.config_version}`);
     }
     if (args.dryRun) return;
@@ -259,9 +281,11 @@ async function updateReleaseNotes(target) {
     fs.writeFileSync(notesFile, text);
 }
 
-/** Release notes Markdown of the portal -> page format: "###" -> "####", empty sections left out. */
+/** Release notes Markdown of the portal -> page format: "###" -> "####", empty sections left out,
+ *  curly braces outside inline code escaped (MDX evaluates {...} as an expression, e.g. %{status}). */
 function sections(md) {
-    const parts = md.split(/^### /m).slice(1).map((s) => {
+    const escaped = md.split(/(`[^`\n]*`)/).map((part, i) => (i % 2 ? part : part.replace(/(?<!\\)([{}])/g, "\\$1"))).join("");
+    const parts = escaped.split(/^### /m).slice(1).map((s) => {
         const [title, ...rest] = s.split("\n");
         return { title: title.trim(), body: rest.join("\n").trim() };
     });
@@ -279,7 +303,7 @@ function printReport() {
     list("New packs in this release (generate with --new or --pack)", report.newInRelease.filter((p) => !manifest.packs[p.unique_id]), (p) => `${p.name} (${p.unique_id}, ${p.category})`);
     list("Packs removed in this release", report.removedInRelease, (p) => `${p.name} (${p.unique_id})`);
     list("Pages missing in monitoringplugins_sidebars/sidebar.yaml", report.sidebar, (x) => `${x.folder}: - id: ${x.id} / label: ${x.label}`);
-    list("Release notes added", report.notes);
+    list("Release notes added / refreshed", report.notes);
     list("Warnings", report.warnings);
     if (args.dryRun) console.log("\n(dry run: nothing written)");
 }
