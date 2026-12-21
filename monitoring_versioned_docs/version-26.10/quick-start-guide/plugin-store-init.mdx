@@ -1,0 +1,94 @@
+---
+id: plugin-store-init
+title: Initialize the Plugin Store
+---
+
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
+
+<Breadcrumb crumbs={["Administration", "Stores", "Plugin Store"]} />
+
+On a fresh system, the monitoring plugins must first be upgraded to their latest version before you can install *plugin packs*.
+This page shows how to perform the first upgrade and how to install your first plugin packs.
+
+:::warning[Mandatory]
+
+This task is mandatory to ensure a properly working monitoring experience.
+
+It must be done after completing the [*Plugin Store Configuration*](./plugin-store-configuration.mdx).
+
+:::
+
+## The Plugin Store page
+
+Navigate to <Breadcrumb crumbs={["Administration", "Stores", "Plugin Store"]} />. The page shows a grid of the available *plugin packs* and a toolbar:
+
+![Plugin Store toolbar](../assets/quick-start/plugin-store-toolbar-annotated.png)
+
+- <ImageCounter num={1} disableMargin /> **Plugin Pack or Metadata**: search by plugin pack name or by metadata (for example the technology used, such as `SNMP`).
+- <ImageCounter num={2} disableMargin /> **Category**: filter by category.
+- <ImageCounter num={3} disableMargin /> **NEW / NOT INSTALLED / INSTALLED**: filter by installation state.
+- <ImageCounter num={4} disableMargin /> `Version`: show the changes brought by the upcoming *Upgrade*.
+- <ImageCounter num={5} disableMargin /> `Upgrade`: download and install new *plugin versions*; also applies any pending *Update*.
+- <ImageCounter num={6} disableMargin /> `Update`: apply pending changes to command and template configurations of the installed plugin packs.
+- <ImageCounter num={7} disableMargin /> `Install`: install the selected plugin packs.
+- <ImageCounter num={8} disableMargin /> **Check all**: select all visible plugin packs.
+
+The colored bar at the bottom of each card shows its state: green for *not installed*, grey for *new* (not installed yet) and dark blue for *installed*.
+
+## Step 1: Perform the first plugins upgrade
+
+Click <ImageCounter num={5} disableMargin /> `Upgrade` to install the latest plugin versions on your fresh monitoring system.
+
+:::warning
+
+Do not close the page while the upgrade is running — the process may take some time.
+
+:::
+
+:::info
+
+If an alert states that you don't have access to the resources of the *Plugin Store*, the [*Plugin Store credentials*](./plugin-store-configuration.mdx)
+are missing or incorrect. Make sure to provide the correct credentials.
+
+:::
+
+After the first upgrade is complete you can start installing *plugin packs*.
+
+:::tip
+
+If Smart Pollers are already attached, synchronize the new plugins with them right away by running `sudo /opt/i-vertix/scripts/i-vertix/sync_poller.sh` on the Central Manager. Otherwise the synchronization runs automatically every 4 hours.
+
+:::
+
+To learn more about the upgrade process, see the detailed [*Plugin Store* guide](../monitoring-resources/plugin-packs.mdx), which covers the whole *Plugin Store* ecosystem.
+
+## Step 2: Install your first plugin packs
+
+The *Plugin Store* contains over 400 *plugin packs*, covering more than 750 technologies ready to monitor.
+You can read more about plugin packs in the [What is a Plugin Pack](../monitoring-resources/plugin-packs.mdx#plugin-pack) chapter.
+
+![Select plugin packs and install them](../assets/quick-start/plugin-store-select-and-install-blue.png)
+
+You have several possibilities to install *plugin packs*:
+
+- **Several plugin packs**: <ImageCounter color="#1F5FA8" num={1} disableMargin /> click the cards you want to install to select them (a check mark is displayed over the logo), then click <ImageCounter color="#1F5FA8" num={2} disableMargin /> `Install`.
+- **All visible plugin packs**: select <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Check all** and click <ImageCounter color="#1F5FA8" num={2} disableMargin /> `Install`. Combine this with the search and filters to install, for example, all plugin packs of a category.
+- **A single plugin pack**: hover over the logo of a card, click the `i` icon and click `Install` in the details panel (see below).
+
+<details>
+<summary>Check what is contained in a plugin pack</summary>
+
+To see what is inside a *plugin pack*, hover over the logo of a card and click the `i` icon.
+The details (description, metadata and an `Install` button) appear in a panel on the right of the page.
+
+![Plugin Pack details](../assets/quick-start/plugin-store-pack-details.png)
+
+</details>
+
+:::warning
+
+Some plugin packs require additional connectors to work properly.
+Check the details of each plugin pack you are about to install to verify whether additional actions are required.
+
+:::

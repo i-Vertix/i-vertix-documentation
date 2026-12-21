@@ -1,0 +1,68 @@
+---
+id: changelog-26-10
+title: Changelog i-Vertix 26.10
+---
+
+i-Vertix 26.10 brings many under the hood changes, but also more apparent changes such as UI changes. 
+
+To upgrade an existing installation, follow the [upgrade guide from 24.10 to 26.10](../upgrade/upgrade-from_24.10.mdx).
+
+## Monitoring Platform
+
+### Web Interface
+
+- Refreshed look: redesigned status tiles in the top banner, profile menu avatar with initials, new resource icons
+  and updated colors for light and dark mode
+- Redesigned *Administration > About* page
+- Redesigned *Host Categories* page with live search, inline enable/disable and a new add/edit form
+- Updated *Commands* configuration page
+- *Resource macros* have been renamed to *Global macros*
+
+### Dashboards & Graphs
+
+- Performance graphs can now display up to 20 metrics
+- Meta service graphs show their titles
+- *Status Grid* widget can filter on resource state
+- *Resource Table* widget has new *Notes* and *Action* columns
+- Dashboards can be shared with contact groups of an ACL group
+
+### Pollers & Agents
+
+- New *Create new poller* shortcut (Beta) in the top banner: generates a single command line to deploy a poller
+- New authentication token type *poller*
+- Agent configurations can combine poller-initiated and agent-initiated connections
+- Token and agent configuration are created automatically when adding a poller
+- Broker communication uses BBDO 3.1.0 by default
+- Improved performance of the Perl connector
+- Monitoring Agent: native custom script checks, time period support for scheduling, per-check timeout,
+  automatic host creation and deployment scripts for Windows and Linux
+
+### API
+
+- New endpoints to create pollers and to manage global, installed and standard macros
+- New endpoints to read hosts, host templates, services, service templates, service severities and media
+- New endpoints to read and update service categories and service groups
+- Invalid `page` or `limit` values now return HTTP 400 instead of 500
+
+### Security
+
+- TLS 1.3 support for the connection between the web interface and the database
+- A token is now mandatory for agent connections in *No TLS* mode
+- Broker limits its event queue size to prevent out-of-memory situations on reverse connections
+
+### Behavior Changes
+
+- The *Replication enabled* option has been removed from the Broker output form
+- SAML: *Requested Authentication Context* is disabled by default. Verify your SAML settings after the upgrade
+- Engine and Broker on pollers are now controlled via `systemctl` instead of `service`
+
+## System Components
+
+- Updated PHP to **8.4**
+- Updated MariaDB to **11.8**, now using the MariaDB packages provided by Oracle Linux 9
+
+## Upgrade
+
+- New automated upgrade playbooks for Central and Poller (`upgrade-i-vertix-26.10`)
+- The playbooks check the prerequisites (root privileges, Oracle Linux 9, free disk space) before changing anything
+- Locally modified configuration files that could not be replaced (`.rpmnew`) are listed at the end of the upgrade

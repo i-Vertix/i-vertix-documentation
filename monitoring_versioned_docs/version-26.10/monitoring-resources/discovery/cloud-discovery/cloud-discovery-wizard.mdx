@@ -1,0 +1,279 @@
+---
+id: cloud-discovery-wizard
+title: "Cloud discovery: job wizard"
+sidebar_label: Job wizard
+slug: /monitoring-resources/discovery/common-discovery
+---
+
+import ImageCounter from "../../../../../src/components/ImageCounter";
+import Breadcrumb from "../../../../../src/components/Breadcrumb";
+
+:::info
+The features described in this section require a recent version of the monitoring system.
+If they are not visible in your installation, please update to the latest available release.
+
+Also it may be required to update to the latest plugin version in the [Plugin Store](../../../monitoring-resources/plugin-packs.mdx)
+to get access to the individual job types.
+:::
+
+## Introduction
+
+The i-Vertix *Common Cloud Discovery* covers different technologies across different vendors.
+The discovery process for each technology is based on the same principles, but the configuration parameters and
+the discovered devices may vary depending on the technology.
+
+Currently, following technologies are covered by the i-Vertix *Common Cloud Discovery*:
+* **AWS**: EC2, EBS, S3, RDS, Lambda, ELB, ElastiCache, API Gateway, SQS
+* **Azure**: App Gateway, Load Balancer, NetApp Pool, Public IP, SQL Database, SQL Server, Storage Accounts, Virtual Hub, Virtual Machine, Virtual Network
+* **Cisco**: Webex
+* **VMware VeloCloud**
+* **ExtremeCloud IQ**: Building, Device, Floor, Sites
+* **Proxmox VE**
+
+To create a new discovery job for the above mentioned technologies, have a look at the [job creation dialogue](../description.mdx#create-discovery-jobs) and select
+the desired technology.
+The cloud discovery documentation is split into three parts:
+
+1. **Job wizard** (this page): create and configure a cloud discovery job.
+2. **[Job results](./cloud-discovery-results.mdx)**: review the discovered resources and create or update the monitored hosts.
+3. **[Prerequisites](./cloud-discovery-prerequisites.mdx)**: prepare the accounts, permissions and tokens each technology needs.
+
+:::tip[Before you start]
+
+Check the [prerequisites](./cloud-discovery-prerequisites.mdx) for your technology first: without the required permissions or tokens the discovery job cannot collect any results.
+
+:::
+
+## Job wizard overview
+
+As already mentioned, the discovery process for each technology is based on the same principles, 
+therefore also each wizard for the discovery job creation has the same structure and the same sections, which are described below.
+The wizard consists of the steps *Settings* (sections [Main Settings](#main-settings) and [Configuration Parameters](#configuration-parameters)), *Hosts Configuration* ([Host Configuration](#host-configuration)) and *Update Profiles* ([Update Profiles](#update-profiles)).
+
+## Main Settings
+
+This step of the wizard configures basic information for the job as well as anything regarding access, 
+authentication and other information required by the discovery type and filters.
+
+### Basic information
+
+![Basic information](../../../assets/discovery/cd_ms_basic.png)
+
+* **Job Name** <ImageCounter num={1} disableMargin />: Choose a descriptive name for your discovery job
+* **Poller** <ImageCounter num={2} disableMargin />: Select the poller that will be used for this discovery.
+  The poller is responsible for executing the discovery command and any created hosts from this discovery will land on the selected poller
+* **Host search scope** <ImageCounter num={3} disableMargin />: Select the host search scope that will be used for this discovery job.
+  The host search scope determines, which pollers are used to search for already existing hosts.
+  This setting is useful in case you have a multi-poller setup and distributed host management.
+  It allows you to avoid creating duplicate hosts in different pollers.
+  By default, the main poller is always selected as the host search scope, but you can select additional pollers if you want to search for existing hosts in those pollers as well.
+* **Access groups** <ImageCounter num={4} disableMargin />: Select access groups that will have access to this discovery job.
+  While being logged in as an administrator, you can also omit this field which leaves the discovery job only accessible to administrators
+
+After configuring the basic information for you job you can move to the next section of this step, which is the configuration of the discovery parameters.
+
+## Configuration Parameters
+
+In this section of the *Main Settings* step you need to configure anything regarding access, authentication and other information required by the discovery type.
+This section is different for each discovery type. The image below shows an example of a discovery job related to *Azure*.
+We use this example to explain the different fields and their meaning.
+
+![Azure Configuration Parameters](../../../assets/discovery/cd_ms_configuration_parameters-blue.png)
+
+### Authentication
+
+Some fields of the <ImageCounter color="#1F5FA8" num={1} disableMargin /> authentication section, marked by the key icon, are directly linked to credentials that you can create and manage in the *Credential Vault*.
+Azure discoveries for example requires a Tenant ID, Client ID, Client Secret and a Subscription ID to authenticate and access the Azure API.
+Whilst Tenant ID and Subscription ID are "normal" inputs, Client ID and Client Secret are linked to a credential, which you can create and manage in the *Credential Vault*.
+To do so, click the <ImageCounter color="#1F5FA8" num={2} disableMargin /> Credential button on the top right of the authentication section. From there you can either select already existing (in this case Azure) credentials or create a new one. 
+After selecting a credential, any connected fields are populated with the credential values.
+
+<details>
+<summary><h5 id="credential-vault">Credential Vault</h5></summary>
+
+When opening the *Credential Vault* you can see a <ImageCounter color="#2E7D32" num={1} disableMargin /> list of all existing credentials of a certain type, required by the current discovery job.
+
+![Credential Vault](../../../assets/discovery/cd_ms_credential_vault-green.png)
+
+To create a new credential, click the `Add Credential` button on the top right of the dialog. On the right side of the dialog,
+a form will open where you can enter the required information for your new credential: 
+
+* <ImageCounter color="#2E7D32" num={3} disableMargin /> **Name**: Choose a descriptive name for the new credential
+* <ImageCounter color="#2E7D32" num={4} disableMargin /> **Subtype**: The subtype is populated by default, based on the current discovery job type
+* <ImageCounter color="#2E7D32" num={5} disableMargin /> **Accessible by**: Choose access groups, which will have access to the new credential.
+  As an administrator, you can omit this field to grant acceess only to administrators
+* <ImageCounter color="#2E7D32" num={6} disableMargin /> **Accessible by everyone**: This checkbox is only available while being logged in as an administrator. If you check this checkbox, 
+  any previously selected access groups are omitted and the new credential will be accessible by everyone, regardless of access groups.
+  Setting this checkbox is **not recommended** for credentials used by discoveries.
+* <ImageCounter color="#2E7D32" num={7} disableMargin /> A notice will be displayed, in case the credential will be only available to administrators or everyone
+* <ImageCounter color="#2E7D32" num={8} disableMargin /> & <ImageCounter color="#2E7D32" num={9} disableMargin /> The remaining fields depend on the credential type you are about to create.
+  For the current example of an *Azure Credential*, a Client ID and Secret are required
+* <ImageCounter color="#2E7D32" num={10} disableMargin /> **Save**: Saves the current credential if all required fields are filled.
+  After saving, the new credential will be available in the list and is already selected
+* <ImageCounter color="#2E7D32" num={11} disableMargin /> **Select**: Uses the currently selected credential for your discovery job and closes the dialog.
+  Any connected fields in the authentication section are populated with the credential values
+
+</details>
+
+:::info[<ImageCounter color="#2E7D32" num={3} disableMargin /> Import Job Configuration]
+It is possible to import configuration parameters from existing discovery jobs of the same vendor type.
+To import parameters, click the <ImageCounter color="#2E7D32" num={3} disableMargin /> `Import Job Configuration` button on the top right of the configuration parameters section.
+Please note that only parameters present in both source and current discovery job are imported.
+Mostly this is the case for authentication and connection parameters, but not for all parameters because some may only be available in certain contexts.
+:::
+
+### Other Configuration Parameters
+
+Besides *Authentication* parameters, there may be other parameters to set for the discovery job, depending on the discovery type.
+For example, in the case of an *Azure* discovery job, you can configure the API urls and the timeout used for the discovery command -
+in case of *AWS* discovery jobs, you must choose the region to discover and the API url for the discovery command.
+
+---
+
+After you have filled all required configuration parameters you can move to the [next step](#host-configuration) of the wizard.
+
+## Host Configuration
+
+In this section, you can configure how hosts are generated from the discovery results.
+
+### Host Fields
+
+Initially you will be able to configure following fields:
+
+![Host Configuration](../../../assets/discovery/cd_hc_fields-purple.png)
+
+* <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Default Host Name Pattern**: Pattern used to generate the host name
+* <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Default Host Alias Pattern**: Pattern used to generate the host alias
+* <ImageCounter color="#6A1B9A" num={3} disableMargin /> **Default Host Note Pattern**: Pattern used to generate the host notes
+* <ImageCounter color="#6A1B9A" num={4} disableMargin /> **Default Host Address Pattern**: Pattern used to generate the host address
+* <ImageCounter color="#6A1B9A" num={5} disableMargin /> **Default Host Geo Coordinates Pattern**: Pattern used to generate the host geographic coordinates
+
+Some fields can already be filled with default presets. Please note that these presets are not mandatory and can be changed to any other pattern you want.
+The default *Host Name Pattern* and *Host Address Pattern* are required, otherwise the discovery is not able to generate fully qualified hosts. Any other fields are optional.
+It is also possible that some discovery types preset `127.0.0.1` for the *Host Address Pattern* because there is no realistic result address available.
+
+:::info[Pattern Properties]
+You can and should use result properties inside the pattern fields. You can identify a result property by the `$property$` syntax.
+To insert properties inside a pattern field you can use the <ImageCounter color="#6A1B9A" num={7} disableMargin /> dropdown on the right side of the field.
+This dropdown contains all available result properties for the current discovery job.
+
+There are two different type of properties available:
+
+![Property](../../../assets/discovery/cd_hc_parameters.png)
+
+* <ImageCounter color="#88B922">R</ImageCounter> Discovery result properties marked by a green `R`
+* <ImageCounter color="#2E68AA">R</ImageCounter> Job configuration parameters marked by a blue `P`
+
+To append the selected property to the current pattern, click the `<-` button to the left of the dropdown.
+The property will be inserted at the current cursor position in the pattern field.
+:::
+
+:::note
+In case you want to return to the preset value of a pattern field, you can click the `Reset` button on the right side of any changed field.
+![Reset pattern](../../../assets/discovery/cd_hc_reset_button.png)
+:::
+
+### Geographic Maps
+
+It is possible to add hosts, which are discovered by the discovery job, automatically to geographic maps.
+To do so, you need to set the *Default Host Geo Coordinates Pattern* field with a pattern that contains the latitude and longitude of the discovered devices.
+The pattern must follow the format: `latitude,longitude` (for example: `46.49067,11.33982`).
+You can use result properties in the pattern to dynamically set the coordinates based on the discovered device's properties.
+Please note that not every discovery type returns the latitude and longitude coordinates.
+
+### Template Rules
+
+By default, this section of the *Host Configuration* step is hidden.
+To activate the section, you must enable the <ImageCounter color="#6A1B9A" num={8} disableMargin /> `Expert mode` in the top right corner of the wizard.
+
+:::warning
+Please be aware, that you should only enable the `Expert mode` in case you need to modify how and which templates need to be assigned to discovery results!
+A faulty configuration of template rules may result to broken mappings or results with no host templates assigned.
+:::
+
+In case you don't need or want to modify any template rules, move to the [next wizard step](#update-profiles), otherwise enable the *expert mode*.
+
+---
+
+Once the mode is enabled, the *Template Rules* section will be available.
+
+![Template Rules](../../../assets/discovery/cd_hc_rules-orange.png)
+
+Most discovery types only have one default template rule, some may come with two preset rules. A *Template rule* consists of following information:
+
+* <ImageCounter color="#B45309" num={1} disableMargin /> **Rule Name**
+* <ImageCounter color="#B45309" num={2} disableMargin /> **Host Template**: the selected host template will be assigned to any result/host of the discovery,
+  that satisfies the configured <ImageCounter color="#B45309" num={3} disableMargin /> conditions
+* <ImageCounter color="#B45309" num={3} disableMargin /> **Conditions**: configured conditions are applied to every discovery result and decide,
+  whether the template rule will be applied to the result/host or not. **In case no condition is present, the template rule will be applied to every result automatically**
+* <ImageCounter color="#B45309" num={4} disableMargin /> **Macro Mappings**: define, how and which *Host macros* are populated for every result/host.
+  The value of a host macro can either be a <ImageCounter color="#88B922">R</ImageCounter> *result property*, 
+  <ImageCounter color="#2E68AA">R</ImageCounter> *job configuration parameter* or a <ImageCounter color="#BDBDBD">C</ImageCounter> *custom value*
+* <ImageCounter color="#B45309" num={5} disableMargin /> **Service Discoveries**: additional service discoveries which are executed for every result that applies the template rule
+
+:::info
+Each part of a template rule is editable, but as already mentioned, please be aware that wrong configurations can cause
+host configuration problems or result in unusable discovery results.
+:::
+
+In case you modified a rule and want to revert it to its original state you can click the `Rollback` button next to the delete button on the top right of a *Template rule*.
+
+:::warning[Snapshots]
+When creating a new job from scratch, the latest rule-presets will be used. Once you save your new job,
+the rules are saved directly to the job and are no longer directly connected to the intial presets.
+As a result, the job doesn't automatically get rule-updates in case the presets changed.
+
+To align the job's template rule to the latest presets you must manually <ImageCounter color="#B45309" num={6} disableMargin /> load the
+*latest template rule defaults* by clicking the button on the top right corner of the section.
+:::
+
+#### Create a custom Template Rule
+
+You are free to create a custom *Template Rule* by clicking the <ImageCounter color="#B45309" num={7} disableMargin /> `+` button next to the section title.
+A new dialogue will open, asking you to choose a *rule name* and a *host template* for your new rule.
+Afterwards you can configure *conditions*, *host macro mappings* and *service discoveries*.
+
+:::danger[Prevent multiple rule applications]
+When adding new rules you need to be very careful when it comes down to the question, when and which template rule needs to be applied to a result.
+The best practice should be to make sure (via conditions), that only one template rule gets applied to a result.
+
+There are circumstances and special cases where you need to assign a custom macro to **every** result/host but without modifying the original template rule.
+In such cases you can create a second custom template rule with the same exact *Host Template* and no conditions plus your desired *macro mapping*.
+Both template rules will be applied, all macros written to the host but the common host template will only be assigned once.
+:::
+
+## Update Profiles
+
+The last step of the wizard contains the *Update Profiles* for the discovery job.
+
+Currently you can only modify the *Manual Configuration Update Profile*.
+The idea behind these update profiles is that you can manage, which properties of
+a host get updated when you select results to update the monitoring configuration from.
+
+![Update profiles](../../../assets/discovery/cd_up_profiles.png)
+
+By default, following profile-presets are available:
+
+* All
+* None
+
+:::info
+Default presets can be configured in <Breadcrumb crumbs={["Administration", "Discovery", "Host Discovery"]} />.
+:::
+
+What you can do now is to select the default-selected preset. The selected profile will later be used as
+the default profile during when updating the monitoring configuration on the results page.
+
+:::tip[Custom Profile]
+It is also possible to create a custom profile for a discovery job. To create the custom profile,
+expand the profile and click `Customize` while having selected a preset, otherwise you can directly select the *Custom* profile from the dropdown.
+All update-options should be available to be selected/removed from the profile.
+:::
+
+---
+
+Click `Save` to save and start the job. You will be directly redirected to the job's result page.
+
+---
+
+Next: [Job results](./cloud-discovery-results.mdx)

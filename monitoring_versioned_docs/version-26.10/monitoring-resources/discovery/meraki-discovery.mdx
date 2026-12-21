@@ -1,0 +1,186 @@
+---
+id: meraki-discovery
+title: Cisco Meraki Discovery
+---
+
+import ImageCounter from "../../../../src/components/ImageCounter";
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+
+The *Cisco Meraki* discovery finds all Meraki devices (access points, switches, security appliances, ...) of your Meraki organization
+through the **Meraki Dashboard API** and proposes the matching monitoring templates.
+No SNMP or direct network access to the devices is needed: all information is retrieved from the Meraki cloud.
+
+## Prerequisites
+
+1. Install the **Cisco Meraki Cloud Controller** plugin from the Plugin Store: <Breadcrumb crumbs={["Administration", "Stores", "Plugin Store"]} />.
+
+   ![Meraki plugin](../../assets/discovery/meraki1.png)
+
+2. Create a **Meraki API token** in the Meraki dashboard. The token is required to access the Meraki Dashboard API.
+3. The poller that runs the discovery must be able to reach the Meraki Dashboard API.
+
+## Create a Cisco Meraki discovery job
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Hosts", "Discovery Jobs"]} />, open the [job creation dialog](./description.mdx#create-discovery-jobs)
+and select `Cisco Meraki`.
+
+The job wizard consists of the steps [Settings](#settings), [Template Rules](#template-rules), [Advanced Options](#advanced-options) and [Scan Results](#scan-results).
+
+### Settings
+
+![Main settings](../../assets/discovery/meraki-settings.png)
+
+#### Main Settings
+
+- <ImageCounter num={1} disableMargin /> **Job Name** (required): use a meaningful name.
+- <ImageCounter num={2} disableMargin /> **Poller** (required): select the poller that runs the scan.
+- <ImageCounter num={3} disableMargin /> **Meraki API Token** (required): the API token used to access your Meraki organization.
+  The token is stored as a credential in the [Credential Vault](./cloud-discovery/cloud-discovery-wizard.mdx#authentication): clicking the field opens the vault,
+  where you select an existing Meraki token or create a new one with **Add Credential**.
+  The authentication token itself is provided by the Meraki dashboard.
+- <ImageCounter num={4} disableMargin /> **Organization** (required): select the Meraki organization to discover.
+- <ImageCounter num={5} disableMargin /> **Networks** (optional): limit the discovery to the selected networks of the organization.
+- <ImageCounter num={6} disableMargin /> **Hostname Prefix** (optional): a string added to the host names of the discovered devices, for example to identify the customer or site.
+  Prefix and host name are joined with `_`.
+- <ImageCounter num={7} disableMargin /> **Use cache** (enabled by default): use this option if you have a large number of devices and the number of API requests is high.
+
+#### Access
+
+- <ImageCounter num={8} disableMargin /> **Access Groups**: the access groups that can view and modify this job and all the hosts it discovers.
+
+#### Host Search Scope
+
+- <ImageCounter num={9} disableMargin /> **Pollers** (required): the pollers that are used to search for already existing hosts.
+  The main poller is selected by default. See [host search scope](./cloud-discovery/cloud-discovery-wizard.mdx#basic-information) for details.
+
+#### Excluded Objects
+
+The list of hosts excluded from the discovery.
+
+Click **Next** to go to the next step.
+
+### Template Rules
+
+Template rules map the discovered Meraki devices to monitoring host templates.
+The mapping rules are preconfigured and maintained by i-Vertix.
+
+![Template rules](../../assets/discovery/meraki4.png)
+
+:::note[Missing template rules]
+
+It can happen that some template rules are missing. In such a case:
+
+1. **Download the relevant plugin** from the [Plugin Store](../plugin-packs.mdx) and install it.
+2. Click **Reset** to add the template rules included in the plugin you have just installed to the template rule list.
+
+If the template rule is still not available, contact support@i-vertix.com.
+
+:::
+
+### Advanced Options
+
+- **Maps**: devices with coordinates can be placed on an [i-Vertix geographical map](../../maps/map-types.md#geographical-map).
+  Create the geographical map before running the discovery.
+- **Host groups**: devices can be assigned to custom host groups, or to host groups named after their Meraki network or organization.
+
+### Scan Results
+
+Once the scan completes, its **results are displayed**.
+Which results are displayed depends on host reachability, template rule mapping, API reachability and the applied status filters.
+By default, the status filters **new** and **existing (ip)** are applied.
+
+![Scan results](../../assets/discovery/meraki5.png)
+
+#### Filters
+
+The available filters are **Device**, **Type**, **Networks**, **Device Status**, **Status**, **Model**, **Serial** and **Tags**.
+
+**Device Status** reflects the state reported by the Meraki cloud: *Online*, *Offline*, *Alerting* or *Dormant*.
+
+**Status** reflects the monitoring situation of the result:
+
+| Status | Meaning |
+| ------ | ------- |
+| **new** | Highlighted in green. The connection was established and matching templates were assigned. Select these hosts and click **Sync with Monitoring** to start monitoring them. |
+| **existing (ip)** | A host with the **same IP address** already exists. The host is likely already monitored. |
+| **existing** | A host with the **same IP address and host name** already exists. The host is likely already monitored. |
+| **conflict** | A host with the **same host name** already exists, or **the host does not have any host name**. To resolve the conflict, enter or modify the host name. |
+| **excluded** | The host was excluded from the discovery (*Excluded host*). |
+| **no template assigned** | The host did not match any template rule. Amend the discovery job and assign a new template rule, or add the host manually. |
+
+![Result filters](../../assets/discovery/meraki6.png)
+
+#### Result columns
+
+| Column | Description |
+| ------ | ----------- |
+| **Device name** | Name of the device in the Meraki dashboard |
+| **Type** | Device type |
+| **Model** | Device model |
+| **IP** | IP address of the device |
+| **Serial** | Serial number |
+| **Network** | Meraki network the device belongs to |
+| **Templates** | Templates assigned to the host |
+| **Status** | Result status (see [filters](#filters)) |
+
+#### Device details
+
+Click a device to open its details.
+
+![Device details](../../assets/discovery/meraki7.png)
+
+<details>
+<summary>Device info and device fields</summary>
+
+**Device info**
+
+- **Hostname**: can be changed as long as the host is not yet monitored.
+- **Alias**: optional description, can always be changed.
+- **IP**: IP address of the host.
+
+**Device**
+
+- **Device Name**
+- **Device Status**: *online*, *offline*, *alerting* or *dormant*
+- **Type**: device type
+- **Model**: device model
+- **Serial**: device serial number
+- **MAC**: MAC address
+- **Firmware**: firmware version
+- **Network**: the Meraki network the device belongs to
+- **Public IP**
+- **Location**: device location
+- **Tags**
+- **Notes**: description field
+
+</details>
+
+**Host templates**: the host templates assigned to the device by the template rules (*Templates from rules*).
+To replace them or add more templates, click **+ Host Template**.
+
+![Host templates](../../assets/discovery/meraki8.png)
+
+#### Linked host
+
+Linking a result to an already monitored host is only available for devices with status **existing** or **existing (ip)**.
+
+![Linked host](../../assets/discovery/meraki9.png)
+
+## Add hosts to the monitoring
+
+1. Select the devices you want to monitor.
+2. Click **Sync with Monitoring**.
+3. [Export the configuration](../export-configuration.mdx) to the pollers.
+
+![Sync with monitoring](../../assets/discovery/meraki10.png)
+
+:::warning[Export the configuration]
+
+The new hosts are only monitored once the configuration has been **exported to the poller(s)**.
+
+:::
+
+## Meraki Dashboard
+
+Once the discovery is complete, you can view detailed information about the wireless devices in the
+[Cisco Meraki Dashboard](../../reporting/dashboard-meraki.md).

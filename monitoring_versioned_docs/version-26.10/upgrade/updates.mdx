@@ -1,0 +1,183 @@
+---
+id: updates
+title: Update
+---
+
+import ImageCounter from "../../../src/components/ImageCounter";
+import Breadcrumb from "../../../src/components/Breadcrumb";
+
+Minor updates (e.g. from 26.10.1 to 26.10.2) bring bug fixes and security patches within the same i-Vertix version.
+They are installed with the package manager of the operating system: the package repositories stay the same and no upgrade playbooks are needed.
+
+:::info
+
+This page covers updates **within** version 26.10. To move from version 24.10 to 26.10, follow the
+[Upgrade from 24.10 to 26.10](./upgrade-from_24.10.mdx) guide instead.
+
+:::
+
+The update consists of:
+
+1. [Updating the packages on the Central server](#update-the-central-server)
+2. [Running the upgrade wizard and updating the modules](#update-the-web-application) in the monitoring interface (Central only)
+3. [Updating the packages on each Poller](#update-the-pollers)
+4. [Exporting the configuration and restarting the monitoring engines](#export-the-configuration-and-restart-the-pollers)
+
+## Prerequisites
+
+:::warning[Before you start]
+
+- Create a snapshot or a backup of your i-Vertix Central virtual machine and of every other machine involved.
+- A working connection to the i-Vertix package repositories (internet connection) is required on the Central and on each Poller.
+- Temporarily remove all antivirus or similar software that might interfere with the update process. You can install it again after the update.
+
+:::
+
+## Update the Central server
+
+1. Log into the Central server using SSH. The user needs to be able to run commands with `sudo`.
+2. Clean the package cache and update all packages. This updates the i-Vertix packages (e.g. `centreon-*` and `ivertix-*`) as well as the other system packages:
+
+    ```bash
+    sudo dnf clean all && sudo dnf update
+    ```
+
+3. Review the list of packages that `dnf` is about to update and confirm with `y`.
+
+:::warning[Review modified configuration files]
+
+If a configuration file was modified locally, the update does not replace it. The new version is saved with the extension `.rpmnew`
+next to the original file (e.g. `/etc/httpd/conf.d/10-centreon.conf.rpmnew`) and `dnf` prints a warning for it.
+
+Review each of these files and merge the changes into the original configuration file before continuing.
+
+:::
+
+<details>
+<summary>Only check which updates are available</summary>
+
+To list the available updates without installing anything, run:
+
+```bash
+sudo dnf clean all && sudo dnf check-update
+```
+
+</details>
+
+## Update the web application
+
+### Upgrade wizard
+
+If the update contains a new version of the web application, the monitoring interface displays an upgrade wizard.
+
+1. Log out of the monitoring interface (you must be **logged out** to access the wizard).
+2. Open the monitoring interface in your browser.
+3. Step through the wizard by clicking `Next` on each step and `Finish` on the last one.
+
+If no wizard is displayed, the web application does not need to be upgraded and you can continue with the next step.
+
+<details>
+<summary>Upgrade wizard screenshots</summary>
+
+![Upgrade wizard - step 1](../assets/upgrade/upgrade-from_24.10/webui_step1.png)
+![Upgrade wizard - step 5](../assets/upgrade/upgrade-from_24.10/webui_step5.png)
+
+</details>
+
+### Update the modules
+
+Log in with an administrator account and navigate to <Breadcrumb crumbs={["Administration", "Extensions", "Manager"]} />.
+Modules with an available update are shown in orange.
+
+![Extensions update](../assets/upgrade/upgrade-from_24.10/update-extensions-numbered.png)
+
+1. <ImageCounter num={1} disableMargin /> Click the `Update all` button to update all installed *modules*.
+2. <ImageCounter num={2} disableMargin /> Optionally, click the `Install all` button to install all available *modules* that are not installed yet.
+
+:::note
+
+The modules are updated simultaneously. It may take some time until every module is updated.
+
+:::
+
+## Update the Pollers
+
+Update the Pollers **after** the Central server. On each Poller:
+
+1. Log into the Poller using SSH.
+2. Clean the package cache and update all packages:
+
+    ```bash
+    sudo dnf clean all && sudo dnf update
+    ```
+
+3. Review the `.rpmnew` files, if any, as described for the [Central server](#update-the-central-server).
+
+<details>
+<summary>Update all Pollers at once from the Central server</summary>
+
+Instead of logging into every Poller, you can update all Pollers from the Central server with an Ansible playbook.
+It uses the same Poller inventory as the upgrade: see [Prepare the Upgrade](./upgrade-from_24.10.mdx#prepare-the-upgrade-1) to update and check it.
+
+```bash
+sudo ansible-playbook /opt/i-vertix/scripts/ansible/update-ivertix-poller-full-update.yml
+```
+
+The playbook asks
+
+- whether the Pollers are rebooted after the update (`Reboot poller hosts after upgrade? (yes/no)`, default `yes`),
+- how many Pollers are updated at the same time (default `5`; a percentage such as `50%` is also possible).
+
+On every Poller it updates the release package `ivertix-monitoring-releases`, then the i-Vertix and Centreon packages
+(restarting `centengine` if they changed), then all other packages, and finally reboots the Poller if requested.
+To update only one Poller, add `--limit <poller name>`.
+
+</details>
+
+## Export the configuration and restart the pollers
+
+To make sure every monitoring engine runs the updated version, [export the monitoring configuration](../monitoring-resources/export-configuration.mdx)
+of all pollers (including the Central) and **restart** the monitoring engines.
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Pollers"]} />, select all pollers and click `Export configuration`.
+
+![Export configuration with restart](../assets/upgrade/updates/export-configuration-restart-blue.png)
+
+1. <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Pollers**: check that all pollers are selected.
+2. <ImageCounter color="#1F5FA8" num={2} disableMargin /> Check **Generate Configuration Files**.
+3. <ImageCounter color="#1F5FA8" num={3} disableMargin /> Check **Move Export Files**.
+4. <ImageCounter color="#1F5FA8" num={4} disableMargin /> Check **Restart Monitoring Engine** and <ImageCounter color="#1F5FA8" num={5} disableMargin /> select the method `Restart` instead of `Reload`.
+5. <ImageCounter color="#1F5FA8" num={6} disableMargin /> Click `Export`.
+
+## Verify the update
+
+Navigate to <Breadcrumb crumbs={["Configuration", "Pollers", "Pollers"]} /> and check for every poller that
+
+- it is running (*Is running ?*),
+- it is sending data to the Central server (*Last Update*),
+- it runs the new version (*Version*).
+
+See [Verify Poller Upgrade](./upgrade-from_24.10.mdx#verify-poller-upgrade) for details.
+
+:::note
+
+Each *Poller* may take some time to send the collected monitoring data after the update.
+If not every *Last Update* is up-to-date during your initial check, wait a few minutes and verify again.
+
+:::
+
+<details>
+<summary>A poller does not respond after the update</summary>
+
+- Check the output of `dnf` for errors on the affected poller.
+- Restart the Gorgone service on the Central server and on the affected poller:
+
+    ```bash
+    sudo systemctl restart gorgoned
+    ```
+
+- Export the configuration again with the method `Restart`, as described [above](#export-the-configuration-and-restart-the-pollers).
+
+If the problem persists, contact [i-Vertix Support](mailto:support@i-vertix.com).
+
+</details>

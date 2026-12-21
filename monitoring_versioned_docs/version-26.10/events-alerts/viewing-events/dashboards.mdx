@@ -1,0 +1,281 @@
+---
+id: dashboards
+title: Dashboards
+---
+
+import Tabs from "@theme/Tabs";
+import TabItem from "@theme/TabItem";
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
+
+<Breadcrumb crumbs={["Home", "Dashboards"]} />
+
+Dashboards let you build your own monitoring views from widgets (status charts, resource tables, metric graphs, maps,
+etc.) to display and monitor your resources in real time. Dashboards can be shared with other users and presented as
+a slideshow using playlists.
+
+![Dashboard example](../../assets/alerts/dashboards/dashboard-view.png)
+
+## Activating the Dashboards feature
+
+Access to the Dashboards feature is not managed at the user level but through access groups and ACLs (Access Control
+Lists). You allow users to access the feature by granting rights to the ACL their access group belongs to (read more
+[about ACLs](../../managing-users-contacts/acl.md)).
+
+There are three dashboard profiles:
+
+| Profile           | Rights                                                       |
+|-------------------|--------------------------------------------------------------|
+| **Viewer**        | Can only view the dashboards they have access to.            |
+| **Creator**       | Can create dashboards and edit the dashboards they have access to. |
+| **Administrator** | Can access and edit all dashboards.                          |
+
+### Configure the ACL
+
+:::note
+
+You must be logged in to the monitoring interface as an administrator.
+
+:::
+
+In this example, we create a new ACL called **Dashboards users** for the users belonging to the **Guests** access group.
+
+1. Navigate to <Breadcrumb crumbs={["Administration", "ACL", "Menus Access"]} />.
+2. Click **Add**. This opens the **Add an ACL** form.
+3. Name the **ACL Definition**, in this example **Dashboards users**.
+4. Select **Enabled** in the **Status** parameter.
+5. Select the **Linked Groups** to include in this ACL, in this example **Guests**.
+6. In the **Accessible Pages** section, expand the **Home** menu, then the **Dashboards** one. This displays the list of profiles.
+7. Select the profile to grant, in this example **Viewer**.
+8. Click **Save**.
+
+## The dashboard library
+
+The dashboard library is the entry point of the feature. It lists all dashboards you have access to.
+
+![Dashboard library](../../assets/alerts/dashboards/dashboards-library.png)
+
+- <ImageCounter num={1} disableMargin /> **Add**: creates a new dashboard.
+- <ImageCounter num={2} disableMargin /> **Search**: filters the dashboards by name.
+- <ImageCounter num={3} disableMargin /> **View as cards**: displays the dashboards as cards with a thumbnail. Thumbnails show a snapshot of your data, taken when the dashboard is saved.
+- <ImageCounter num={4} disableMargin /> **View as list**: displays the dashboards as a list.
+- <ImageCounter num={5} disableMargin /> **Show only dashboards added to favorites**: hides all dashboards that are not marked as favorite.
+- <ImageCounter num={6} disableMargin /> **Playlists**: opens the [dashboard playlists](#dashboard-playlists).
+- <ImageCounter num={7} disableMargin /> **Dashboard card**: click it to open the dashboard.
+- <ImageCounter num={8} disableMargin /> **Favorite**: adds the dashboard to (or removes it from) your favorites.
+- <ImageCounter num={9} disableMargin /> **Share with contacts**: opens the [access rights](#share-a-dashboard) of the dashboard.
+- <ImageCounter num={10} disableMargin /> **More actions**: edit the properties of the dashboard, duplicate it, or delete it (see [Managing dashboards](#managing-dashboards)).
+
+## Creating your first dashboard
+
+:::note
+
+You must be logged in as an administrator, or with a user account that has the **Creator** profile.
+
+:::
+
+1. Navigate to <Breadcrumb crumbs={["Home", "Dashboards"]} />.
+2. In the dashboard library, click **Add**. The **Create dashboard** window opens.
+
+    ![Create dashboard](../../assets/alerts/dashboards/dashboards-create-blue.png)
+
+    - <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Name**: the name of the dashboard (mandatory).
+    - <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Description**: an optional description.
+    - <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Create**: creates the dashboard.
+
+3. Click **Create**. The new dashboard opens and you can directly start adding widgets.
+
+### Add widgets
+
+Open the dashboard and click **Edit dashboard** to switch to the edition mode.
+
+![Dashboard in edition mode](../../assets/alerts/dashboards/dashboard-edit-mode-green.png)
+
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Add a widget**: opens the widget configuration window. When the dashboard already contains widgets, use the **Add a widget** button of the dashboard toolbar instead.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Cancel**: leaves the edition mode and discards your changes.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Save**: saves your changes.
+
+In the **Add widget** window, select the **Widget type** first. The widgets are grouped into categories:
+
+![Add widget](../../assets/alerts/dashboards/dashboard-add-widget-purple.png)
+
+- <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Generic widgets**: widgets that do not display monitoring data (clock/timer, generic text, web page).
+- <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Real time widgets**: widgets that display monitoring data (group monitoring, map, metrics graph, resource table, status grid, etc.). See the [list of widgets](#list-of-widgets).
+- <ImageCounter color="#6A1B9A" num={3} disableMargin /> **Preview**: once a widget type is selected, a preview of the widget is displayed here.
+
+Most widgets are then configured in the following steps:
+
+1. Select the type of widget. The widget parameters depend on the widget you select.
+2. Select the resources to display.
+3. Select the metrics to display (for widgets displaying performance data).
+
+Click **Save** in the widget window to add the widget to the dashboard.
+
+:::warning[Save your dashboard]
+
+Click **Save** in the dashboard toolbar to save the dashboard. If you leave the edition mode without saving, your
+changes are permanently lost.
+
+:::
+
+### More actions on widgets
+
+In edition mode, click the **three vertical dots** menu at the top right of a widget to edit it or to access more actions:
+
+- **Refresh**
+- **Duplicate**
+- **Delete widget**
+
+You can also move and resize widgets in edition mode. Make sure to save your changes.
+
+### Link to the Resources Status page
+
+Some widgets display a screen pictogram at their top right: this button allows you to **See more on the Resources
+Status page**. It opens a new tab on the [Resources Status](resources-status.md) page, filtered on the resources of the
+widget.
+
+## Viewing a dashboard
+
+Click a dashboard in the library to open it.
+
+![Dashboard toolbar](../../assets/alerts/dashboards/dashboard-view-toolbar-orange.png)
+
+- <ImageCounter color="#B45309" num={1} disableMargin /> **Quick access**: switch directly to another dashboard.
+- <ImageCounter color="#B45309" num={2} disableMargin /> **Favorite**: adds the dashboard to (or removes it from) your favorites.
+- <ImageCounter color="#B45309" num={3} disableMargin /> **Edit properties**: changes the name and description of the dashboard.
+- <ImageCounter color="#B45309" num={4} disableMargin /> **Share**: opens the [access rights](#share-a-dashboard) of the dashboard.
+- <ImageCounter color="#B45309" num={5} disableMargin /> **Refresh**: refreshes the data of all widgets.
+- <ImageCounter color="#B45309" num={6} disableMargin /> **Edit dashboard**: switches to the edition mode.
+
+## Managing dashboards
+
+The actions below are available from the dashboard library. Click the **More actions** button (three dots) of a dashboard card:
+
+![Dashboard card menu](../../assets/alerts/dashboards/dashboards-card-menu-teal.png)
+
+- <ImageCounter color="#00796B" num={1} disableMargin /> **Edit properties**: changes the name and description of the dashboard.
+- <ImageCounter color="#00796B" num={2} disableMargin /> **Duplicate**: creates a copy of the dashboard.
+- <ImageCounter color="#00796B" num={3} disableMargin /> **Delete**: deletes the dashboard after confirmation.
+
+:::danger[Deleting a dashboard]
+
+Deleting a dashboard cannot be undone. It is also removed for all users it was shared with.
+
+:::
+
+To edit the widgets of a dashboard, open it and click **Edit dashboard**.
+
+### Share a dashboard
+
+You share dashboards with contacts or contact groups using the **Manage access rights** window. Each contact receives
+one of the following roles on the dashboard:
+
+- **Viewer**: can only view the dashboard.
+- **Editor**: can view and edit the dashboard.
+
+1. Click the **Share with contacts** button of the dashboard card (or the **Share** button of an open dashboard).
+
+    ![Manage access rights](../../assets/alerts/dashboards/dashboards-share.png)
+
+    - <ImageCounter num={1} disableMargin /> **Share with**: choose whether to add a **Contact** or a **Contact group**.
+    - <ImageCounter num={2} disableMargin /> **Add a contact** (or contact group): select the contact or contact group to add.
+    - <ImageCounter num={3} disableMargin /> **Role**: select **Viewer** or **Editor**.
+    - <ImageCounter num={4} disableMargin /> **Add**: adds the selected contact with the selected role to the list.
+    - <ImageCounter num={5} disableMargin /> **User rights**: the contacts and contact groups that have access to the dashboard, with their role. Change a role with the dropdown list, or remove an access with the trash icon.
+    - <ImageCounter num={6} disableMargin /> **Save**: saves the access rights.
+
+2. Repeat the selection for each contact or contact group you want to add.
+3. Click **Save**.
+
+The contacts you added now have access to the dashboard, according to the role you set for them.
+
+## List of widgets
+
+| Widget                    | Description                                                                                  |
+|---------------------------|----------------------------------------------------------------------------------------------|
+| Business Activity Diagram | Displays graphically a business activity hierarchy of KPIs and lets you navigate through it. |
+| Clock/Timer               | Displays the time according to the selected time zone, or a timer.                           |
+| Generic text              | Allows you to add free text to your dashboards (section titles, information, etc.).          |
+| Group monitoring          | Displays the distribution of current statuses on selected groups of resources, as a table.   |
+| Map                       | Allows you to select and visualize a map created from i-Vertix Maps.                         |
+| Metrics graph             | Displays metrics for a given time period.                                                    |
+| Resource table            | Displays data on resource status and events, centralized in a table.                         |
+| Single metric             | Displays the value of a single metric as a text, a gauge or a bar chart.                     |
+| Status chart              | Displays the distribution of current statuses on selected resources, as a chart.             |
+| Status grid               | Displays the current status of selected resources, as a grid.                                |
+| Top/bottom                | Displays the top or bottom x hosts, for a selected metric.                                   |
+| Topology Map              | Allows you to select and visualize a topology map created from i-Vertix Topology Maps.       |
+| Web page                  | Displays a web page.                                                                         |
+
+## Dashboard playlists
+
+Playlists present a selection of dashboards as a slideshow, for example on a wall screen in your operations center.
+
+### Manage playlists
+
+Click **Playlists** at the top right of the dashboard library to display the list of playlists.
+
+![Dashboard playlists](../../assets/alerts/dashboards/playlists-list-blue.png)
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Add Playlist**: creates a new playlist.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Name or Description**: searches the playlists by name or description. The **Dashboards** filter next to it limits the list to playlists containing specific dashboards.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Dashboards**: returns to the dashboard library.
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **created by me**: displays the playlists you created.
+- <ImageCounter color="#1F5FA8" num={5} disableMargin /> **shared with me**: displays the playlists other users shared with you.
+- <ImageCounter color="#1F5FA8" num={6} disableMargin /> **Playlists**: the current view.
+
+The list shows, for each playlist, its **Name**, **Owner**, **Shares**, **Dashboards**, **Rotation** and **Last Update**.
+
+### Create a playlist
+
+Click **Add Playlist**. The **Add Playlist** panel opens on the right.
+
+<Tabs queryString="playlist">
+<TabItem value="general" label="Playlist">
+
+![Add Playlist](../../assets/alerts/dashboards/playlist-add-green.png)
+
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Playlist name**: a descriptive name for the playlist (mandatory).
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Description**: an optional description.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Rotation (seconds)**: how long each dashboard is displayed before switching to the next one (mandatory).
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **Add Dashboards**: selects the dashboards to present. The selected dashboards are listed under **Selected dashboards**.
+- <ImageCounter color="#2E7D32" num={5} disableMargin /> **Share**: opens the sharing settings of the playlist (see the **Share** tab).
+- <ImageCounter color="#2E7D32" num={6} disableMargin /> **Save**: saves the playlist.
+- <ImageCounter color="#2E7D32" num={7} disableMargin /> **Reset**: discards your entries.
+
+</TabItem>
+<TabItem value="share" label="Share">
+
+![Share Playlist](../../assets/alerts/dashboards/share-playlist.png)
+
+You can share the playlist with other users, or with the users of contact groups. Choose between two roles:
+**viewer** or **editor**. The role defines the permissions granted to the users.
+
+</TabItem>
+</Tabs>
+
+After entering all required information, click **Save**.
+
+### View a playlist
+
+![Playlist actions](../../assets/alerts/dashboards/playlist-actions-purple.png)
+
+- <ImageCounter color="#6A1B9A" num={1} disableMargin /> **Play**: starts the slideshow.
+- <ImageCounter color="#6A1B9A" num={2} disableMargin /> **Edit**: edits the playlist.
+- <ImageCounter color="#6A1B9A" num={3} disableMargin /> **Delete**: deletes the playlist.
+
+When you click **Play**, the slideshow starts:
+
+![Slideshow](../../assets/alerts/dashboards/slideshow-orange.png)
+
+- <ImageCounter color="#B45309" num={1} disableMargin /> Name of the currently displayed playlist.
+- <ImageCounter color="#B45309" num={2} disableMargin /> Switch to another playlist.
+- <ImageCounter color="#B45309" num={3} disableMargin /> Pause the automatic rotation of the dashboards, or go to the previous or next dashboard.
+- <ImageCounter color="#B45309" num={4} disableMargin /> View all dashboards contained in the playlist.
+- <ImageCounter color="#B45309" num={5} disableMargin /> Return to the dashboard library.
+- <ImageCounter color="#B45309" num={6} disableMargin /> Return to the playlist configuration.
+
+## Related pages
+
+- [Resources Status page](resources-status.md)
+- [Access control lists](../../managing-users-contacts/acl.md)

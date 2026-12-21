@@ -1,0 +1,184 @@
+---
+id: saml
+title: Configuring connection via SAML
+---
+
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+<Breadcrumb crumbs={["Administration", "Authentication"]} />
+
+i-Vertix IT Monitoring supports SAML v2 authentication: users are authenticated by an external identity provider (IdP)
+such as Microsoft Entra ID (Azure AD), Okta or Keycloak. Optionally, users, their access groups and their contact
+groups can be created and assigned automatically from the attributes sent by the IdP.
+
+## Configure SAML authentication
+
+Navigate to <Breadcrumb crumbs={["Administration", "Authentication"]} /> and open the **SAML configuration** tab.
+The form is divided into collapsible sections. When you are done, click **Save** at the bottom of the form
+(**Reset** discards your changes).
+
+### Activation and identity provider
+
+![SAML - activation and identity provider](../../assets/administration/authentication/saml-activation-identity-provider.png)
+
+**Activation**
+
+- <ImageCounter num={1} disableMargin /> **Enable SAMLv2 authentication**: enables or disables SAML authentication.
+- <ImageCounter num={2} disableMargin /> **Authentication mode**:
+  - **SAML only**: users can only log in through the identity provider.
+  - **Mixed**: users created manually in the monitoring interface (and not identified via SAML) can also log in with
+    their local credentials.
+
+:::tip[Keep access to the local admin account]
+
+While you set up the configuration, use the **Mixed** mode. This way you keep access to the local `admin` account in
+case of a misconfiguration.
+
+:::
+
+**Identity provider**
+
+- <ImageCounter num={3} disableMargin /> **Remote login URL** (mandatory): the identity provider's login URL used to identify users.
+- <ImageCounter num={4} disableMargin /> **Issuer (Entity ID) URL** (mandatory): the URL representing the unique name of the SAML entity.
+- <ImageCounter num={5} disableMargin /> **Copy/paste x.509 certificate** (mandatory): the x.509 certificate of the identity provider.
+- <ImageCounter num={6} disableMargin /> **User ID (login) attribute for Centreon user** (mandatory): which attribute
+  returned by the identity provider is used as the user's login, for example `email`.
+- <ImageCounter num={7} disableMargin /> **Enable requested authentication context**: sends a requested authentication
+  context in the authentication request. Enable it only if your identity provider requires it.
+- <ImageCounter num={8} disableMargin /> **Logout from**:
+  - **Centreon UI only**: users are only logged out from the monitoring interface.
+  - **Both identity provider and Centreon UI**: users are logged out from both the monitoring interface and the identity provider.
+- <ImageCounter num={9} disableMargin /> **Logout URL**: the identity provider's logout URL. It is required if you
+  select **Both identity provider and Centreon UI**.
+
+### Authentication conditions and auto import
+
+![SAML - authentication conditions and auto import](../../assets/administration/authentication/saml-conditions-auto-import-blue.png)
+
+**Authentication conditions**
+
+You can define conditions that users must fulfill to log in, based on the attributes received from the identity provider:
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Enable conditions on identity provider**: enables the conditions.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Conditions attribute path**: the attribute whose value is checked.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Condition value** (under **Define authorized conditions values**): the
+  authorized values. If you enter several values, all of them must be met. Users with another value cannot log in.
+
+**Auto import users**
+
+<Tabs groupId="sync">
+<TabItem value="Users automatic management" label="Automatic management">
+
+If you turn on **Enable auto import**, users who log in for the first time are created in the monitoring configuration.
+
+:::info
+
+**Enable auto import** does not import all users of your infrastructure: users are only created when they log in for the first time.
+
+:::
+
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Enable auto import**: enables or disables the automatic import of users. If it
+  is disabled, you have to [create each user manually](../../managing-users-contacts/create-users-manually.md) before they can log in.
+- <ImageCounter color="#1F5FA8" num={5} disableMargin /> **Contact template**: the [contact template](../../managing-users-contacts/contact-templates.md)
+  applied to newly imported users. It defines, among others, the default configuration of the
+  [notifications](../../events-alerts/managing-notifications/configuring-notification.md).
+- <ImageCounter color="#1F5FA8" num={6} disableMargin /> **Email attribute**: which attribute returned by the IdP contains the user's email address.
+- <ImageCounter color="#1F5FA8" num={7} disableMargin /> **Full name attribute**: which attribute returned by the IdP contains the user's full name.
+
+</TabItem>
+<TabItem value="Users manual management" label="Manual management">
+
+On the <Breadcrumb crumbs={["Configuration", "Users", "Contacts / Users"]} /> page,
+[create the users](../../managing-users-contacts/create-users-manually.md) who will log in using SAML.
+
+</TabItem>
+</Tabs>
+
+### Roles and groups mapping
+
+![SAML - roles and groups mapping](../../assets/administration/authentication/saml-roles-groups-mapping-green.png)
+
+**Roles mapping**
+
+<Tabs groupId="sync">
+<TabItem value="Role automatic management" label="Automatic management">
+
+If you turn on **Enable automatic management**, users who log in are automatically
+[granted rights](../../managing-users-contacts/acl.md#granting-rights-to-a-user): they are linked to
+[access groups](../../managing-users-contacts/acl.md#creating-an-access-group) according to the rules you define.
+
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Enable automatic management**: enables the automatic assignment of access groups.
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Apply only first role**: if several roles are found for a user, only the first
+  one is applied. If the option is turned off, all roles are applied.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Roles attribute path**: the attribute that contains the user's roles.
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **Role value** and <ImageCounter color="#2E7D32" num={5} disableMargin /> **ACL access group**:
+  under **Define relations between roles and ACL access groups**, match each role value with an access group.
+
+:::note
+
+Each time the user logs in, the authorizations are reinitialized to take into account any new information from the identity provider.
+
+:::
+
+</TabItem>
+<TabItem value="Role manual management" label="Manual management">
+
+If you turn off **Enable automatic management**, you have to [grant rights](../../managing-users-contacts/acl.md)
+manually by linking users to [access groups](../../managing-users-contacts/acl.md#creating-an-access-group).
+
+</TabItem>
+</Tabs>
+
+**Groups mapping**
+
+<Tabs groupId="sync">
+<TabItem value="Groups automatic management" label="Automatic management">
+
+If you turn on **Enable automatic management**, users who log in are attached to the
+[contact groups](../../managing-users-contacts/contact-groups.md) you define.
+
+- <ImageCounter color="#2E7D32" num={6} disableMargin /> **Enable automatic management**: enables the automatic assignment of contact groups.
+- <ImageCounter color="#2E7D32" num={7} disableMargin /> **Groups attribute path**: the attribute that contains the user's groups.
+- <ImageCounter color="#2E7D32" num={8} disableMargin /> **Group value** and <ImageCounter color="#2E7D32" num={9} disableMargin /> **Contact group**:
+  under **Define the relation between groups and contact groups**, match each group value with a contact group.
+
+:::note
+
+Each time the user logs in, the contact groups are reinitialized to take into account any new information from the identity provider.
+
+:::
+
+</TabItem>
+<TabItem value="Groups manual management" label="Manual management">
+
+If you turn off **Enable automatic management**, you have to manage the relations between contacts and
+[contact groups](../../managing-users-contacts/contact-groups.md) manually.
+
+</TabItem>
+</Tabs>
+
+## Configure your identity provider (IdP)
+
+Configure your identity provider so that the monitoring interface can use the SAML protocol to authenticate your
+users. Here is an example of the fields you may have to fill in:
+
+| IdP option                           | Value                                                          |
+| ------------------------------------ | -------------------------------------------------------------- |
+| Client ID                            | `https://<Monitoring_IP_address>`                              |
+| Assertion Consumer Service (ACS) URL | `https://<Monitoring_IP_address>/centreon/api/latest/saml/acs` |
+| Redirect Binding URLs for SLO        | `https://<Monitoring_IP_address>/centreon/api/latest/saml/sls` |
+
+## Troubleshooting
+
+<details>
+<summary>Users are redirected to the IdP but cannot log in</summary>
+
+- Check that the **Issuer (Entity ID) URL** and the x.509 certificate match the configuration of your IdP.
+- Check that the attribute set in **User ID (login) attribute for Centreon user** is sent by the IdP.
+- If **Enable auto import** is off, check that the user exists in the monitoring configuration.
+- Enable **Authentication debug** in <Breadcrumb crumbs={["Administration", "Parameters", "Debug"]} /> and check the logs.
+
+</details>

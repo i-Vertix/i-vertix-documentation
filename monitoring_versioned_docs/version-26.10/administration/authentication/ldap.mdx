@@ -1,0 +1,148 @@
+---
+id: ldap
+title: LDAP
+---
+
+import Breadcrumb from "../../../../src/components/Breadcrumb";
+import ImageCounter from "../../../../src/components/ImageCounter";
+
+When you connect the i-Vertix monitoring interface to an LDAP directory (for example Microsoft Active Directory, OpenLDAP
+or Okta), users of this directory can log in with their LDAP credentials.
+
+Connecting the monitoring interface to an LDAP directory does not create [users](../../managing-users-contacts/contacts-users.md)
+automatically. Depending on your configuration, LDAP users are created automatically the first time they log in, or you
+import them manually.
+
+Rights are not granted by the LDAP configuration itself: [grant rights to these users](../../managing-users-contacts/acl.md)
+indirectly by adding them to a contact group, which in turn is linked to an
+[access group](../../managing-users-contacts/acl.md#creating-an-access-group).
+
+:::tip
+
+If you want to use single sign-on, read [Configuring a Web SSO connection](./websso-WEBSSO.md),
+[OpenID Connect](./openid-OPENID.mdx) or [SAML](./saml.mdx).
+
+:::
+
+## Add an LDAP configuration
+
+1. Navigate to <Breadcrumb crumbs={["Administration", "Parameters", "LDAP"]} />.
+2. Click **Add**.
+3. Fill in the form as described below.
+4. Click **Save**.
+
+The list on this page shows all LDAP configurations with their name, description and status. Use **More actions...**
+to delete, enable or disable selected configurations.
+
+### General information
+
+![LDAP configuration - general information](../../assets/administration/ldap/ldap-form-general.png)
+
+- <ImageCounter num={1} disableMargin /> **Configuration name**: name of the LDAP configuration.
+- <ImageCounter num={2} disableMargin /> **Description**: description of the LDAP configuration.
+- <ImageCounter num={3} disableMargin /> **Enable LDAP authentication**: enables authentication via the LDAP server(s).
+- <ImageCounter num={4} disableMargin /> **Store LDAP password**: stores the user passwords in the database. This is useful
+  to authenticate users if the connection with the LDAP server is lost.
+- <ImageCounter num={5} disableMargin /> **Auto import users**:
+  - **Yes**: all users of the directory can log in. The first time they log in, they are created on the
+    <Breadcrumb crumbs={["Configuration", "Users", "Contacts / Users"]} /> page with their LDAP attributes (name, email address, etc.).
+  - **No**: users can only log in if their account has been imported manually.
+  - **Import users manually**: whether or not auto import is enabled, use this button to search the directory and import
+    selected users into the list of contacts.
+- <ImageCounter num={6} disableMargin /> **LDAP connection timeout**: maximum time (in seconds) to establish the connection with the LDAP server.
+- <ImageCounter num={7} disableMargin /> **LDAP search size limit**: limits the number of users returned by a search.
+- <ImageCounter num={8} disableMargin /> **LDAP search timeout**: maximum time (in seconds) for an LDAP search.
+- <ImageCounter num={9} disableMargin /> **Contact template**: the [contact template](../../managing-users-contacts/contact-templates.md)
+  linked to all users imported from this directory. It defines, among others, their default notification settings.
+- <ImageCounter num={10} disableMargin /> **Default contactgroup**: contact group to which new users are added. This allows
+  you to [grant rights](../../managing-users-contacts/acl.md) to LDAP users indirectly.
+- <ImageCounter num={11} disableMargin /> **Use service DNS**: indicates whether the DNS server must be used to resolve the
+  address of the LDAP directory.
+- <ImageCounter num={12} disableMargin /> **Enable LDAP synchronization on login**: if enabled, the user's LDAP data is
+  synchronized at login to update the contact data and to recalculate the user's ACLs.
+- <ImageCounter num={13} disableMargin /> **LDAP synchronization interval (in hours)**: minimum time between two LDAP
+  synchronizations of a user. By default, this field is set to the lowest value: 1 hour.
+- <ImageCounter num={14} disableMargin /> **LDAP servers**: click **+ Add a new entry** to add one or more LDAP servers to
+  which the monitoring interface will connect:
+
+  | Column       | Description                                                       |
+  | ------------ | ----------------------------------------------------------------- |
+  | Host address | IP address or DNS name of the LDAP server                         |
+  | Port         | Connection port of the LDAP server                                |
+  | SSL          | Use the SSL protocol for the connection to the server             |
+  | TLS          | Use the TLS protocol for the connection to the server             |
+
+  Use the arrows icon to change the order of the servers and the red cross to remove a server.
+
+<details>
+<summary>How the LDAP synchronization works</summary>
+
+The contact's LDAP data is not updated in the monitoring configuration until the next synchronization is due.
+If needed, an on-demand synchronization is available from the <Breadcrumb crumbs={["Administration", "Sessions"]} />
+page (**Refresh LDAP**) and from the <Breadcrumb crumbs={["Configuration", "Users", "Contacts / Users"]} /> list
+(**More actions... > Synchronize LDAP**).
+
+A timestamp is saved in the database as reference date and updated by the CentAcl cron job. The reference date is used
+to calculate the next expected LDAP synchronization. If you modify one of the two synchronization fields, the reference
+timestamp is reset to the current time.
+
+</details>
+
+### LDAP information
+
+![LDAP configuration - LDAP information](../../assets/administration/ldap/ldap-form-information-blue.png)
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Bind user**: DN of the user used to connect to the LDAP server.
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **Bind password**: password of the bind user.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Protocol version**: version of the LDAP protocol (**3** or **2**).
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Template**: pre-fills the search filters and attributes below for
+  **Active Directory**, **Okta** or **Posix** directories.
+
+:::info
+
+Before importing users, check the values pre-filled by the template. If you do not select a template, you have to fill
+in the search filters and attributes manually.
+
+:::
+
+The remaining fields define where and how users and groups are searched in the directory:
+
+| #  | Field                      | Description                                                              |
+| -- | -------------------------- | ------------------------------------------------------------------------ |
+| 5  | Search user base DN        | Base DN under which users are searched                                   |
+| 6  | Search group base DN       | Base DN under which groups are searched                                  |
+| 7  | User filter                | LDAP filter used to find users                                           |
+| 8  | Login attribute            | Attribute used as login (alias) of the user                              |
+| 9  | User group attribute       | Attribute of a user that contains its groups                             |
+| 10 | User displayname attribute | Attribute used as the full name of the contact                           |
+| 11 | User firstname attribute   | Attribute containing the first name                                      |
+| 12 | User lastname attribute    | Attribute containing the last name                                       |
+| 13 | User email attribute       | Attribute containing the email address                                   |
+| 14 | User pager attribute       | Attribute containing the pager / phone number                            |
+| 15 | Group filter               | LDAP filter used to find groups                                          |
+| 16 | Group attribute            | Attribute used as the name of the group                                  |
+| 17 | Group member attribute     | Attribute of a group that lists its members                              |
+
+<details>
+<summary>Using Okta as LDAP server</summary>
+
+You can use **Okta** as LDAP server with the
+[SWA plugin](https://help.okta.com/en/prod/Content/Topics/Apps/Apps_Configure_Template_App.htm). Define:
+
+- `uid=<USER>,dc=<ORGANIZATION>,dc=okta,dc=com` for the **Bind user** field
+- `ou=<OU>,dc=<ORGANIZATION>,dc=okta,dc=com` for the **Search group base DN** field
+
+</details>
+
+## Troubleshooting
+
+<details>
+<summary>LDAP users cannot log in</summary>
+
+- Check that **Enable LDAP authentication** is set to **Yes** and that the configuration is enabled in the list.
+- Check that the monitoring server can reach the LDAP server on the configured port (firewall, SSL/TLS settings).
+- If **Auto import users** is set to **No**, make sure the user has been imported.
+- Enable **LDAP User Import debug** and **Authentication debug** in
+  <Breadcrumb crumbs={["Administration", "Parameters", "Debug"]} /> (see [Debug](../parameters/debug-Debug.md)) and check the logs.
+
+</details>

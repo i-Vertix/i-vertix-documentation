@@ -1,0 +1,55 @@
+---
+id: ncb-events
+title: Backup Event Logs
+---
+
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
+
+<Breadcrumb crumbs={["Configuration", "NCB", "Event Logs"]} />
+
+Every backup attempt of the backup service creates events. Use this page to check whether the backups of your devices succeed
+and to find out why a backup failed.
+
+## View events
+
+![Event logs](../assets/ncb/event_history.png)
+
+- <ImageCounter num={1} disableMargin /> **Period**: choose one of the predefined periods,
+- <ImageCounter num={2} disableMargin /> or set a custom period using the calendar.
+
+The list can additionally be filtered <ImageCounter num={3} disableMargin /> by:
+* Status
+* Hostname (regex match)
+* IP (regex match)
+* Poller
+* Vendor
+* OS Model
+* Event
+
+## Event types
+
+### Successful events
+
+A successful backup attempt creates one or two events:
+
+| Event | Meaning |
+| ----- | ------- |
+| **Connection** | The device was reached and the configuration was read. If the configuration did not change since the last backup, this is the only event. |
+| **Configuration Backup** | Additionally created when a difference to the last backup was detected. From this event you can jump directly to the stored configuration in the [configuration viewer](./ncb-view-configuration.mdx). |
+
+### Failed events
+
+An error occurred while backing up the device. Errors can happen for many different reasons, but are mostly caused by misconfiguration.
+The error description gives a hint on why the error occurred.
+
+<details>
+<summary>Troubleshooting failed backups</summary>
+
+- **Authentication errors**: check the credential assigned to the backup job (username, password, SSH port and *enable* password) in [Backup Jobs](./ncb-config.mdx).
+- **Connection errors or timeouts**: make sure the poller of the host can reach the device via SSH.
+- **Unexpected output**: make sure the *Vendor* and *OS Model* of the backup job match the device.
+- **Errors of the backup service itself** (not related to a single device): check the backup engine logs on the [Administration](./ncb-administration.mdx) page.
+  If you are not an administrator, contact your local administrator.
+
+</details>

@@ -1,0 +1,82 @@
+---
+id: log-Log
+title: Logging configuration changes
+---
+
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
+
+<Breadcrumb crumbs={["Administration", "Logs"]} />
+
+The i-Vertix monitoring interface can record every configuration change made by users in an **audit log**: which
+object was added, changed, deleted, enabled or disabled, by whom and when. For each object, you can also see the
+history of its changes field by field.
+
+## Enable the audit log
+
+Navigate to <Breadcrumb crumbs={["Administration", "Parameters", "Options"]} /> and go to the **Audit log activation** section:
+
+![Audit log activation](../assets/administration/log/audit-log-options.png)
+
+- <ImageCounter num={1} disableMargin /> **Enable/Disable audit logs**: enables the recording of configuration changes.
+- <ImageCounter num={2} disableMargin /> **Retention duration for audit logs**: how many days the audit logs are kept.
+
+Click **Save**. The other options of this page are described in
+[Performance Data Management](./parameters/performance-Management.md).
+
+## View the configuration changes
+
+Navigate to <Breadcrumb crumbs={["Administration", "Logs"]} />.
+
+![Audit log](../assets/administration/log/audit-log-list-blue.png)
+
+Use the filters to narrow down the list, then click **Search**:
+
+- <ImageCounter color="#1F5FA8" num={1} disableMargin /> **Object**: filters on the object name (host, service, contact, SNMP trap
+  definition, group, etc.).
+- <ImageCounter color="#1F5FA8" num={2} disableMargin /> **User**: filters on the author of the change.
+- <ImageCounter color="#1F5FA8" num={3} disableMargin /> **Object Type**: filters on the type of object (command, time period, contact,
+  host, service, poller, access group, ...).
+- <ImageCounter color="#1F5FA8" num={4} disableMargin /> **Search**: applies the filters.
+
+For example, to see all changes made by the user **admin**, enter `admin` in the **User** field and click **Search**.
+
+The table contains the following columns:
+
+| Column                                                  | Description                                    |
+| ------------------------------------------------------- | ---------------------------------------------- |
+| Date                                                    | Date and time of the change                    |
+| <ImageCounter color="#1F5FA8" num={5} disableMargin /> Modification type | Type of action (see below)                     |
+| Objects                                                 | Type of the object                             |
+| Object Name                                             | Name of the object                             |
+| Authors                                                 | User who made the change                       |
+
+The modification types are:
+
+- **Added**: the object has been added.
+- **Changed**: the object has been changed.
+- **Deleted**: the object has been deleted.
+- **Massive Change**: the configuration of several objects has been changed at once (mass change).
+- **Enabled**: the object has been enabled.
+- **Disabled**: the object has been disabled.
+
+## View the history of an object
+
+Click <ImageCounter color="#1F5FA8" num={6} disableMargin /> the name of an object to view the history of its changes:
+
+![Object history](../assets/administration/log/audit-log-object-history-green.png)
+
+- <ImageCounter color="#2E7D32" num={1} disableMargin /> **Back**: returns to the list of changes.
+
+Each change is introduced by a line indicating its type, its author and its date (for example
+*Change by ... at ...*), followed by a table:
+
+- <ImageCounter color="#2E7D32" num={2} disableMargin /> **Field Name**: the field that has been changed.
+- <ImageCounter color="#2E7D32" num={3} disableMargin /> **Before**: the previous value.
+- <ImageCounter color="#2E7D32" num={4} disableMargin /> **After**: the new value.
+
+:::note
+
+Passwords are masked (`******`) in the history.
+
+:::

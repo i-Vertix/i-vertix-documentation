@@ -151,11 +151,17 @@ const config = {
             {
                 id: 'monitoring',
                 path: 'monitoring',
+                remarkPlugins: [require('./plugins/remark-inline-icons')],
                 routeBasePath: 'monitoring',
                 includeCurrentVersion: false,
                 versions: {
+                    "26.10": {
+                        label: "✨ 26.10",
+                        banner: "none",
+                        badge: true
+                    },
                     "24.10": {
-                        label: "✨ 24.10",
+                        label: "24.10",
                         banner: "none",
                         badge: true
                     },
@@ -183,6 +189,7 @@ const config = {
                 // not bound to a monitoring version -> unversioned (current version only)
                 id: 'monitoringplugins',
                 path: 'monitoringplugins',
+                remarkPlugins: [require('./plugins/remark-inline-icons')],
                 routeBasePath: 'monitoringplugins',
                 sidebarPath: require.resolve('./monitoringplugins_sidebars/sidebars.json'),
             },
@@ -192,6 +199,7 @@ const config = {
             {
                 id: 'asset-management',
                 path: 'asset-management',
+                remarkPlugins: [require('./plugins/remark-inline-icons')],
                 routeBasePath: 'asset-management',
                 includeCurrentVersion: false,
                 versions: {
@@ -226,7 +234,7 @@ const config = {
                 }
             },
             zoom: {
-                selector: '.markdown img',
+                selector: '.markdown img:not(.ivx-inline-icon)',
                 background: {
                     light: 'rgba(255, 255, 255, 0.7)',
                     dark: 'rgba(50, 50, 50, 0.7)'

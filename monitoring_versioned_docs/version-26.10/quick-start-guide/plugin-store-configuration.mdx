@@ -1,0 +1,58 @@
+---
+id: plugin-store-configuration
+title: Authenticate the Plugin Store
+---
+
+import Breadcrumb from "../../../src/components/Breadcrumb";
+import ImageCounter from "../../../src/components/ImageCounter";
+
+<Breadcrumb crumbs={["Administration", "Stores", "Settings"]} />
+
+The *i-Vertix Plugin Store* provides the monitoring plugins and plugin packs for your system. To access it, the system authenticates
+against the *i-Vertix Portal* with your personal credentials. This page explains where to enter them.
+
+:::info[Before you start]
+
+- The [license is activated](../installation/setup-central-poller/license.md) and the Central Manager has Internet access (HTTPS, TCP 443).
+- You have received your *i-Vertix Portal* credentials together with your i-Vertix license. If not, ask our [support team](mailto:support@i-vertix.com).
+- You are logged in to the web interface as an administrator.
+
+:::
+
+## Enter the Portal credentials
+
+1. Navigate to <Breadcrumb crumbs={["Administration", "Stores", "Settings"]} />.
+2. Fill in the *Portal Authentication* section:
+
+    ![Plugin Store settings](../assets/quick-start/store-settings-portal.png)
+
+    - <ImageCounter num={1} disableMargin /> **Portal Url**: 
+
+        ```text
+        https://api.portal.i-vertix.cloud/
+        ```
+
+    - <ImageCounter num={2} disableMargin /> **Username**: the username of your i-Vertix Portal account.
+    - <ImageCounter num={3} disableMargin /> **Password**: the password of your i-Vertix Portal account.
+
+3. Click <ImageCounter num={4} disableMargin /> `Save`.
+
+:::warning[Mandatory]
+
+This task is mandatory to ensure a properly working monitoring experience: without valid credentials, plugins cannot be installed or upgraded.
+
+After completion, proceed with the next step: [Initialize the Plugin Store](./plugin-store-init.mdx).
+
+:::
+
+## Troubleshooting
+
+<details>
+<summary>The Plugin Store reports that you do not have access to its resources</summary>
+
+- Check the **Username** and **Password** for typos and save them again.
+- Check that the **Portal Url** is exactly `https://api.portal.i-vertix.cloud/`.
+- Make sure the Central Manager can reach the Internet on TCP 443 (see [Table of network flows](../installation/before-you-start/technical-information.md)).
+- If the problem persists, contact our [support team](mailto:support@i-vertix.com) to verify your credentials.
+
+</details>

@@ -1,0 +1,181 @@
+---
+id: cloud-discovery-results
+title: "Cloud discovery: job results"
+sidebar_label: Job results
+---
+
+import ImageCounter from "../../../../../src/components/ImageCounter";
+import Breadcrumb from "../../../../../src/components/Breadcrumb";
+
+This page describes the results of a [cloud discovery job](./cloud-discovery-wizard.mdx): how to review the discovered resources, create and update the monitored hosts, link duplicates and customize single results.
+
+The job results page for discovery jobs is available from the <Breadcrumb crumbs={["Configuration", "Hosts", "Discovery Jobs"]} /> page by clicking the row of the job.
+
+Here is an example of the job result page of an *Azure Storageaccount* job:
+
+![Azure Storageaccounts](../../../assets/discovery/cd_results-teal.png)
+
+## Result List
+
+The list shows the most relevant result information, including the generated *Host Name*, the <ImageCounter color="#00796B" num={5} disableMargin /> *Result Status*,
+the *name* of the result as well as other result-related properties.
+
+To filter for specific results you can use the <ImageCounter num={1} disableMargin /> filter bar at the very top of the page or directly filter for columns
+using the <ImageCounter num={2} disableMargin /> filter icon next to a column title. 
+
+Some discovery results may return a lot of different properties and by default, only the first 6 result properties are displayed.
+You can choose, which columns are displayed by selecting the desired columns from the <ImageCounter num={3} disableMargin /> column dropdown
+next to the *Rows per page* setting above the list on the right.
+
+In case you have a lot of results, use the <ImageCounter num={4} disableMargin /> pagination above the list on the right to navigate to the next or previous result page.
+
+## Result Status
+
+Each result comes with a *Result Status*. This status indicates, whether a result is *already existing*, *new*, *a duplicate* or *not configured correctly*.
+These are the possible states a device can have:
+
+* *Existing*: the result is *already* monitored, *linked* to a host and can be used to update the linked host
+* *New*: the result is *not yet* monitored but can be used to create a host
+* *Conflict (existing name)*: the result is *not yet* monitored and *can't be used to create a host* because the generated *host name is already in use*
+* *Conflict (out of scope)*: the result is *already* monitored and *linked* to a host but *can't be used to update the host* because the host is out of [scope](./cloud-discovery-wizard.mdx#basic-information)
+* *Incomplete*: the result is missing mappings or host properties and must be re-evaluated manually
+* *Duplicate*: the result is *already* monitored but *needs to be linked* to the existing host
+
+## Create and update Hosts
+
+You can easily create new and update existing hosts by clicking the <ImageCounter num={6} disableMargin /> `Update Monitoring Configuration` button above the list.
+By simply clicking the button, **all selected** results with status *new* will be used to create new hosts and all with status *existing* will be used to update each linked host.
+
+In case you want to massively update the monitoring configuration you can select a massive-update action from the <ImageCounter num={7} disableMargin /> dropdown.
+The dropdown includes also an option to include only filtered results so you are more precise, which results you want to use.
+
+### Update hosts
+
+When it comes to updating existing hosts it may be required to only update certain properties and keep the rest as-is.
+To do so you can change or modify the [Configuration Update Profile](./cloud-discovery-wizard.mdx#update-profiles) which determines, what is getting updated.
+Click the <ImageCounter num={8} disableMargin /> *Profile* icon next to the `Update Monitoring Configuration` button.
+Choose a suitable profile-preset or modify the custom profile to fit your needs.
+
+:::tip
+In case you are missing configuration changes of already existing hosts, verify the currently selected *Configuration Update Profile*.
+:::
+
+---
+
+After updating the monitoring configuration a dialog opens and shows the results of the task.
+It is also possible to show detailed results by enabling the *Detailed* checkbox in the top right corner of the dialog.
+
+:::warning[Export the configuration]
+
+Created and updated hosts are only monitored once the configuration has been [exported](../../export-configuration.mdx) to the poller(s).
+
+:::
+
+## Link duplicate hosts
+
+Discovery results with the status `Duplicate` cannot be used directly to update the monitoring configuration.
+Before an update can be performed, the result must be linked to an existing host configuration.
+
+![Duplicate results](../../../assets/discovery/cd_link_results.png)
+
+A duplicate result indicates that the discovered device already exists in the monitoring system.
+To ensure that the correct host configuration is updated, the discovery process requires the user to explicitly assign the result to the corresponding host.
+
+This can be achieved by linking a single duplicate result using the <ImageCounter num={10} disableMargin /> `Link` button of the first column,
+or by linking all, all using filters or all selected using the <ImageCounter num={9} disableMargin /> `Link results to existing hosts` button above the list.
+
+## Result Detail
+
+Besides the information displayed in the list, each result can be displayed with more detailed information.
+Click a row to open the sidepanel for the targeted result.
+
+![Result detail](../../../assets/discovery/cd_detail-blue.png)
+
+The sidepanel is divided into 4 tabs:
+
+* <ImageCounter color="#1F5FA8" num={1} disableMargin /> Scan results
+* <ImageCounter color="#1F5FA8" num={2} disableMargin /> Host Configuration
+* <ImageCounter color="#1F5FA8" num={3} disableMargin /> Services
+* <ImageCounter color="#1F5FA8" num={4} disableMargin /> Monitored Host
+
+### <ImageCounter color="#2E7D32" num={1} disableMargin /> Scan results
+
+The first tab *Scan results* displays <ImageCounter color="#2E7D32" num={5} disableMargin /> all the information the discovery retrieved.
+In case an additional discovery was also performed, the discovery results of the additional discovery will also be displayed in this tab.
+
+### <ImageCounter color="#2E7D32" num={2} disableMargin /> Host Configuration
+
+The second tab *Host Configuration* displays the values for the monitoring host.
+![Host configuration](../../../assets/discovery/cd_detail_host_configuration-green.png)
+
+The first section in this tab covers the generated main host information, such as:
+
+* <ImageCounter color="#2E7D32" num={6} disableMargin /> Host name
+* <ImageCounter color="#2E7D32" num={7} disableMargin /> Host address
+* <ImageCounter color="#2E7D32" num={8} disableMargin /> Host alias
+* <ImageCounter color="#2E7D32" num={9} disableMargin /> Host notes
+* <ImageCounter color="#2E7D32" num={10} disableMargin /> Host geo coordinates
+
+Please note the <ImageCounter color="#999999">P</ImageCounter> or <ImageCounter color="#FD9F27">C</ImageCounter> at the beginning of every field.
+The <ImageCounter color="#999999">P</ImageCounter> indicates, that the field is currently managed by the pattern defined in the
+[host configuration section of the wizard](./cloud-discovery-wizard.mdx#host-configuration) whilst a <ImageCounter color="#FD9F27">C</ImageCounter> marks,
+that the current set value was overwritten/customized.
+
+:::tip[Customize fields]
+Fields managed by <ImageCounter color="#999999">P</ImageCounter> pattern are disabled. To enable editing/customizing the field, 
+click the <ImageCounter color="#999999">P</ImageCounter> icon.
+In case you want to reset a customized field, click the <ImageCounter color="#FD9F27">C</ImageCounter> icon to return to the pattern value.
+:::
+
+To save any customizations, click the `Save` button at the right top of the sidepanel.
+
+Below the fields the <ImageCounter color="#2E7D32" num={11} disableMargin /> host templates are displayed, which will be added/set on the host when updating the monitoring configuration.
+
+:::warning[No host template present]
+In case no host template is present, this usually means that no [Template rule](./cloud-discovery-wizard.mdx#template-rules) matched for this result.
+Please check the dedicated job configuration section to find the issue.
+:::
+
+At the bottom of the tab you find <ImageCounter color="#2E7D32" num={12} disableMargin /> all host macros that will be added/set on the host when updating the monitoring configuration.
+The `key` icon after a macro value indicates, that the macro value is populated from the credential selected in the [authentication section](./cloud-discovery-wizard.mdx#authentication) 
+of the job configuration parameters.
+The `target` icon after a macro name indicates, that the macro is used as an identifier to prevent the creation of duplicate hosts.
+
+### <ImageCounter color="#1F5FA8" num={3} disableMargin /> Services
+
+This tab is only enabled in case an addititonal service discovery was performed for this result.
+These can be configured in the [Template rules](./cloud-discovery-wizard.mdx#template-rules) section of the job wizard.
+
+In case no service discovery was performed the tab is disabled as in the above picture.
+
+In case there are additional discovered services, the list of found services is displayed, grouped by the *service discovery template*:
+
+![Service discovery](../../../assets/discovery/cd_detail_service_discovery.png)
+
+All selected services will be created when [updating the monitoring configuration](#create-and-update-hosts).
+It is also possible to uncheck services, resulting to skip such services when updating the monitoring configuration.
+To save the changed selection of services, click the `Save` button at the top right of the sidepanel.
+
+### <ImageCounter color="#1F5FA8" num={4} disableMargin /> Monitored Host
+
+This tab is only enabled in case a monitored host is already linked to this credential or there are host candidates available to link.
+It is also possible to change the currently linked host in case the current linked host is wrong.
+
+![Link host](../../../assets/discovery/cd_detail_monitored_host_link.png)
+
+In case a host is already linked, some relevant host information is displayed for the linked host:
+
+![Link host](../../../assets/discovery/cd_detail_monitored_host-purple.png)
+
+To remove or change the currently linked host, click the <ImageCounter color="#6A1B9A" num={13} disableMargin /> `Unlink` button next to the host name.
+After removing or changing the linked host you must save the changes using the `Save` button at the top right of the sidepanel.
+
+---
+
+:::info
+All customized and **saved** changes in the result detail will be taken into account when updating the monitoring configuration.
+:::
+
+---
+
+Previous: [Job wizard](./cloud-discovery-wizard.mdx) · Next: [Prerequisites](./cloud-discovery-prerequisites.mdx)
