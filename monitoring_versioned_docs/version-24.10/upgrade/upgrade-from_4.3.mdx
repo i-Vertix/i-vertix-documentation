@@ -59,6 +59,22 @@ The user needs to be able to run commands with sudo.
 Make sure that the version reported in the login banner is `4.3.0`.
 ![login banner](../assets/upgrade/upgrade-from_4.3/central_version.png)
 
+Update `ivertix-main-central` to the latest version:
+```bash
+sudo dnf clean all && sudo dnf update ivertix-main-central -y
+```
+
+Then replace the `ansible` package with `ansible-core`:
+```bash
+sudo dnf -y swap ansible ansible-core
+```
+
+:::warning
+
+Do not skip these two steps. Otherwise the upgrade will not run correctly.
+
+:::
+
 Install the automated upgrade scripts with following command:
 ```bash
 sudo dnf clean all && sudo dnf install --repo=i-vertix-monitoring-stable ivertix-ansible-playbooks -y

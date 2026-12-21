@@ -38,7 +38,7 @@ The required storage depends on:
 - the number of generated reports,
 - the configured [retention](./bi-settings.mdx#retention) of performance data, state event data and generated reports.
 
-The table below helps you find the right hardware resources for the i-Vertix BI instance based on the number of hosts
+The table below helps you find the recommended hardware resources for the i-Vertix BI instance based on the number of hosts
 monitored by your monitoring system.
 
 |         | 1.000 Hosts | 2.500 Hosts | 5.000 Hosts | 10.000 Hosts |
